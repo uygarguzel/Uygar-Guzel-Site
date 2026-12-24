@@ -1,0 +1,174 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Odak Uzaklığı ve Perspektif Simülatörü · Uygar Güzel</title>
+<style>
+
+header.ugbar{position:relative;z-index:40;background:#151715;color:#faf8f2;display:flex;align-items:center;gap:12px;padding:12px max(2%,calc((100% - 1460px)/2));flex-wrap:wrap;min-height:0;justify-content:flex-start;overflow:visible;font:14px Arial,sans-serif}
+.ugbar .mark img{display:block;width:100px;height:auto;max-height:60px;object-fit:contain;border:none;padding:0}
+.ugbar .modules{position:relative;margin:0 auto 0 0;text-align:left}
+.ugbar summary{display:block;list-style:none;cursor:pointer}
+.ugbar summary:after{display:none}
+.ugbar summary small{display:block;color:#d6b88b;font:10px Arial,sans-serif;letter-spacing:.13em}
+.ugbar .modules h1{margin:3px 0 0;font:400 clamp(22px,2.5vw,38px)/1.1 Georgia,serif;color:white;letter-spacing:-.03em}
+.ugbar h1 em{color:#d6b88b;font-style:italic}
+.ugbar h1:after{content:" ▾";font-size:16px;color:#d6b88b}
+.ugbar aside{position:absolute;top:calc(100% + 9px);left:0;width:min(310px,72vw);background:#151715;padding:8px;box-shadow:0 10px 30px #0004;box-sizing:border-box;max-height:65vh;overflow:auto;display:block}
+.ugbar aside a{display:block;color:white;text-decoration:none;padding:11px;font:14px Arial}
+.ugbar aside a:hover,.ugbar aside a:focus,.ugbar aside a[aria-current]{color:#e7c28d;background:#ffffff14}
+.ugbar button,.ugbar .return{border:1px solid #d6b88b70;background:transparent;color:white;font:13px Arial,sans-serif;border-radius:22px;padding:9px 13px;text-decoration:none;margin:0;cursor:pointer;min-width:0;min-height:0;height:auto}
+.ugbar button:hover,.ugbar .return:hover{color:#151715;background:#d6b88b}
+@media(max-width:850px){header.ugbar{gap:7px;justify-content:center}.ugbar .mark img{width:60px}.ugbar .modules{width:calc(100% - 74px);margin:0}.ugbar summary small{font-size:8px}.ugbar button,.ugbar .return{font-size:12px;padding:8px}.ugbar .modules h1{font-size:20px}}
+
+*{box-sizing:border-box}body{--bg:#101211;--ink:#f4f1ea;--hint:#b3b6ae;--line:#ffffff23;--gold:#eac28b;--panel:#1b1e1c;background:var(--bg);color:var(--ink);margin:0;font:14px/1.45 Arial,sans-serif}
+body.light{--bg:#eeeae2;--ink:#24251f;--hint:#605e54;--line:#0002;--gold:#845620;--panel:#fffdf8}
+button,select{font:inherit;color:inherit;border:1px solid var(--line);background:var(--panel);border-radius:24px;padding:8px 14px;cursor:pointer}button[aria-pressed=true],main button:hover{background:var(--gold);color:var(--bg)}:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+main,footer{width:min(1190px,94%);margin:20px auto}main{display:grid;grid-template-columns:1fr 350px;gap:20px}
+section{display:flex;flex-direction:column;min-width:0}.bar,.row,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.bar{margin-bottom:12px}.bar span{margin-left:auto;font-size:12px;color:var(--hint)}
+article{background:var(--panel);padding:20px;border-radius:14px;align-self:start}h2{font:26px Georgia;margin:0 0 14px}.row{justify-content:space-between}button{padding:8px 11px}select{width:100%;border-radius:7px;margin:5px 0 14px}input{accent-color:var(--gold);cursor:pointer}input[type=range]{width:100%;height:24px;margin:6px 0}output,a,b{color:var(--gold)}output{font-variant-numeric:tabular-nums}.group{margin:17px 0}.group button{flex:1;padding:6px}.small,footer,#tip{color:var(--hint)}.small,footer{font-size:13px}footer{justify-content:space-between;border-top:1px solid var(--line);padding:14px 0}canvas{width:100%;height:auto;border-radius:9px;display:block}#stage{display:grid;gap:8px}#stage.duo{grid-template-columns:1fr 1fr}figure{margin:0;min-width:0}figcaption{margin-top:7px;font-size:13px}#tip{margin:12px 0}#metrics{padding-top:12px;border-top:1px solid var(--line);line-height:1.9}.bar select{width:auto;margin:0}button:disabled{opacity:.5;cursor:default}#ruler{margin:12px 0;height:46px;position:relative;border-bottom:2px solid var(--line)}#camera{position:absolute;bottom:2px;color:var(--gold);font-size:12px}#ruler span{position:absolute;bottom:2px;font-size:12px}#ruler span:last-child{right:0}
+@media(max-width:960px){main{grid-template-columns:1fr 305px}.bar button,.bar select{font-size:12px;padding:8px}.bar{gap:4px}}
+@media(max-width:780px){main{display:block;margin:12px auto}.bar select{flex:auto}article{padding:14px}.group{margin:10px 0}h2{font-size:22px}#stage.duo{grid-template-columns:1fr 1fr}figcaption{font-size:11px}#tip{font-size:13px}.bar{flex-wrap:wrap}#stage.duo canvas{border-radius:4px}}
+</style><style>.ug-name{display:inline-block;white-space:nowrap;color:#d9bd92;font:italic 400 24px/1.2 'Iowan Old Style','Baskerville','Palatino Linotype',Georgia,serif;letter-spacing:-.025em;text-transform:none}
+header .mark,.note .bar a:first-child{text-decoration:none}
+@media(max-width:850px){.ug-name{font-size:20px}header.ugbar .modules{width:auto;flex:1;min-width:140px}header.ugbar .modules h1{font-size:18px}header.ugbar aside{left:auto;right:0;max-width:78vw}}
+@media(max-width:850px){header.ugbar .modules{position:static}header.ugbar .modules aside{left:3%;right:auto;top:100%;width:min(350px,94vw);max-width:none}}
+</style><style>#ugTop{position:relative;isolation:isolate;z-index:45;box-sizing:border-box;display:block;flex:none;width:100%;height:auto;min-height:0;max-width:none;margin:0;padding:0;background:#141614;color:#faf8f3;border:0;border-bottom:1px solid #ffffff1c;overflow:visible;letter-spacing:normal;text-transform:none;font:14px/1.3 system-ui,sans-serif}
+#ugTop *{box-sizing:border-box}
+#ugTop .ugHead{display:grid;grid-template-columns:1fr minmax(0,auto) 1fr;align-items:center;gap:15px;width:100%;max-width:1600px;min-height:72px;padding:11px clamp(16px,3vw,50px);margin:auto}
+#ugTop .ugHome,#ugTop .ugBack{margin:0;border:0;background:none;display:flex;align-items:center;padding:4px 0;text-decoration:none;white-space:nowrap;min-height:34px;width:auto}
+#ugTop .ugHome{justify-self:end}
+#ugTop .ug-name{color:#ddbf91;font:italic 400 clamp(20px,1.85vw,27px)/1.2 'Iowan Old Style',Baskerville,Georgia,serif;letter-spacing:-.02em}
+#ugTop .ugBack{justify-self:start;gap:10px;font:500 14px/1.3 system-ui,sans-serif;color:#cccac5}
+#ugTop .ugBack svg{display:block;flex:none;width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.6}
+#ugTop .ugBack:hover,#ugTop .ugHome:hover .ug-name{color:#ffe1ac}
+#ugTop .modules{display:block;position:relative;min-width:0;max-width:50vw;width:fit-content;justify-self:center;text-align:center;padding:0;border:0;margin:0;background:none;overflow:visible}
+#ugTop summary{display:flex;align-items:center;justify-content:center;padding:3px 0;gap:11px;list-style:none;cursor:pointer;border:0;background:none;color:#faf8f3}
+#ugTop summary::-webkit-details-marker{display:none}
+#ugTop summary:after{content:'';display:block;width:9px;height:9px;border:solid #dbbb88;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);flex:none;margin:0}
+#ugTop details[open] summary:after{transform:translateY(3px) rotate(225deg)}
+#ugTop .ugTitle{display:inline;margin:0;padding:0;border:0;font:500 clamp(25px,2.65vw,39px)/1.13 'Iowan Old Style',Baskerville,Georgia,serif;letter-spacing:-.026em;text-transform:none;color:inherit;text-wrap:balance}
+#ugTop .ugTitle:after{content:none}
+#ugTop .ugTitle em{font:inherit;font-style:italic;color:#debf90}
+#ugTop .ugMenu{position:absolute;z-index:5;top:calc(100% + 7px);left:50%;transform:translateX(-50%);width:min(350px,92vw);max-height:65dvh;overflow:auto;padding:6px;background:#202320;border:1px solid #ffffff2b;box-shadow:0 16px 40px #0007;border-radius:10px}
+#ugTop .ugMenu a{display:block;text-align:left;font:14px/1.35 system-ui;color:#f2efe8;padding:10px 12px;text-decoration:none;border:0;border-radius:5px;margin:0;background:none;white-space:normal}
+#ugTop .ugMenu a:is(:hover,:focus,[aria-current]){color:#efcd98;background:#ffffff0e}
+#ugTop .ugTools{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;width:100%;margin:0;padding:6px 10px;background:#1a1c1a;border-top:1px solid #ffffff12}
+#ugTop .ugTools button{margin:0;width:auto;min-height:31px;padding:6px 12px;font:500 12px/1.3 system-ui;border-radius:6px}
+#ugTop button:not(.primary):not(#multiSave:enabled){background:#ffffff06;color:#f2eee7;border:1px solid #ffffff30}
+#ugTop button:enabled:hover{background:#e1c291!important;color:#121412!important}
+#ugTop :focus-visible{outline:2px solid #edca93;outline-offset:2px}
+@media(max-width:900px){
+#ugTop .ugHead{gap:9px;padding:10px 14px;min-height:62px}
+#ugTop .ugBack{font-size:12px;gap:5px}
+#ugTop .ugTitle{font-size:23px}
+}
+@media(max-width:760px){
+#ugTop .ugHead{grid-template-columns:1fr 1fr;gap:0 6px;padding:4px 15px 9px}
+#ugTop .ugHome{grid-area:1/2}
+#ugTop .ug-name{font-size:18px}
+#ugTop .modules{grid-area:2/1/3/3;max-width:100%}
+#ugTop .ugTitle{font-size:clamp(21px,5.9vw,26px)}
+#ugTop .ugBack svg{width:17px;height:17px}
+#ugTop .ugTools{gap:5px;padding:6px}
+#ugTop .ugTools button{font-size:11px;padding:6px 8px}
+#ugTop summary:after{width:7px;height:7px}
+}
+@media(max-width:365px){#ugTop .ugBack{font-size:11px}#ugTop .ugHead{padding-inline:9px}}
+@media print{#ugTop{display:none!important}}
+#ugTop .ugBack svg{background:none;padding:0;border:0;box-shadow:none;border-radius:0}
+@media print{
+body.note #ugTop{display:block!important;background:white;color:black;border:none}
+body.note #ugTop .ugHead{display:block}
+body.note #ugTop .modules{margin:auto;max-width:100%}
+body.note #ugTop :is(.ugBack,.ugHome,.ugMenu,summary:after){display:none!important}
+body.note #ugTop :is(summary,.ugTitle em){color:black}
+}
+</style><header id="ugTop" class="ugbar"><div class="ugHead">
+ <a class="ugBack" href="../index.html#akademi"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg>Simülatörler</a>
+ <details class="modules"><summary><h1 class="ugTitle">Odak Uzaklığı <em>ve Perspektif</em></h1></summary><div class="ugMenu"><a href="../akademi/alan-derinligi.html">Diyafram ve Alan Derinliği</a><a href="../akademi/enstantane-ve-hareket.html">Enstantane ve Hareket</a><a href="../akademi/iso.html">ISO ve Görüntü Gürültüsü</a><a href="../akademi/pozlama-ucgeni.html">Pozlama Üçgeni</a><a href="../akademi/portre-isigi.html">Portre Işığı</a><a href="../akademi/odak-perspektif.html" aria-current="page">Odak Uzaklığı ve Perspektif</a></div></details>
+ <a class="ugHome" href="../index.html" aria-label="Uygar Güzel · Ana sayfa"><span class="ug-name">Uygar Güzel</span></a></div><div class="ugTools"><button id="theme">◐ Tema</button><button id="full">⛶ Sunum</button><button id="reset">Sıfırla</button></div></header>
+ <script>(()=>{const m=document.querySelector('#ugTop details');document.addEventListener('click',e=>{if(!m.contains(e.target)||e.target.closest('.ugMenu a'))m.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}})})()</script>
+<main><section>
+<div class="bar"><select id="scene" aria-label="Sahne"><option value="">İskele · Perspektif</option><option value="76-0">Yol · 8 mm</option><option value="56-0">Gize · 17,5 mm</option></select><button id="save">Kareyi tut</button><button id="clear" hidden>Tek kare</button><span id="credit">Perspektif deneyi</span></div>
+<div id="stage"><figure id="past" hidden><canvas id="still" width="1350" height="900"></canvas><figcaption id="caption"></figcaption></figure><figure><canvas id="view" width="1350" height="900" aria-label="Seçilen görüş açısı ve mesafedeki sahne"></canvas><figcaption id="current"></figcaption></figure></div>
+<p id="tip"></p></section>
+<article><h2>Çekim noktası</h2><label for="mode">Deney</label><select id="mode"><option value="lock">Can simidinin boyunu koru</option><option value="fixed">Kamera sabit</option><option value="free">Serbest hareket</option></select>
+<label for="sensor">Sensör</label><select id="sensor"><option value="1">Tam kare · 1×</option><option value="1.5">APS-C · 1,5×</option><option value="1.6">APS-C · 1,6×</option><option value="2">2× çarpan</option></select>
+<div class="group"><label class="row" for="f"><span id="fl">Odak uzaklığı</span> <output id="fv"></output></label><input type="range" id="f" min="16" max="200" value="35" step="0.5"><div class="row" id="stops"></div></div>
+<div id="move"><label class="row" for="d">Konuya uzaklık <output id="dv"></output></label><input id="d" type="range" min="1" max="48" step="0.01" value="4"><div class="small" id="hint"></div><div id="ruler"><i id="camera">Kamera</i><span id="subject">Can simidi</span><span>Fener</span></div></div>
+<div id="metrics"><div class="row">Tam kare eşdeğeri <output id="eq"></output></div><div class="row">Yatay görüş açısı <output id="angle"></output></div><div class="row" id="width">Konudaki alan genişliği <output id="area"></output></div></div>
+</article></main><footer><a href="objektif-ders-notu.html">Objektifler ve Odak Uzaklığı</a><a href="perspektif-ders-notu.html">Perspektif</a><a href="sensor-ders-notu.html">Sensör Boyutları ve Çarpan Faktörü</a></footer>
+<script>
+const $=id=>document.getElementById(id),ctx=$('view').getContext('2d'),fmt=n=>n.toLocaleString('tr-TR',{maximumFractionDigits:2}),tau=Math.PI*2;
+function pier(mm,d){
+const c=ctx,F=1350*mm/36,mid=450;
+let seed=57;function rand(){seed=seed*16807%2147483647;return seed/2147483647}
+function rect(x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h)}
+function poly(col,...a){c.fillStyle=col;c.beginPath();for(let i=0;i<a.length;i+=2)c.lineTo(a[i],a[i+1]);c.closePath();c.fill()}
+function grad(y,z,...colors){let g=c.createLinearGradient(0,y,0,z);colors.forEach((a,i)=>g.addColorStop(i/(colors.length-1),a));return g}
+function circle(x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,tau);c.fill()}
+function place(x,z,h,fn){let s=F/(z+d);c.save();c.translate(675+s*x,mid+s*(1.35-h));c.scale(s,s);fn();c.restore()}
+rect(0,0,1350,450,grad(0,450,'#365879','#94a5b7','#ffba84','#ffdf9f'));
+const sx=675-F*.135,sy=450-F*.078;
+let g=c.createRadialGradient(sx,sy,0,sx,sy,F*.22);g.addColorStop(0,'#ffefab');g.addColorStop(1,'#fca55500');rect(0,0,1350,450,g);circle(sx,sy,F*.018,'#fffcdc');
+for(let k=0;k<3;k++){
+ let a=[0,453];for(let x=0;x<1360;x+=4){let u=(x-675)/F; a.push(x,450-F*(.013+(.02-.006*k)*(1+Math.sin(u*21+k*4)+.35*Math.cos(55*u+k)+.15*Math.sin(121*u))) -rand()*2)}
+ poly(['#af7a73','#795f6a','#484b5d'][k],...a,1360,453)
+}
+rect(0,450,1350,450,grad(450,900,'#e3ac88','#68808a','#22505d','#122e39'));
+for(let i=0;i<4200;i++){let u=rand(),x=rand()*1350;rect(x,450+450*u*u,rand()*(8+u*48),1+u*2,Math.abs(x-sx)<rand()*(44+u*110)?'#ffdf9aab':rand()<.5?'#fff7cb25':'#0c263644')}
+place(4.25,25,-.45,()=>{
+ poly('#282e3b',-4,0,-2.5,-.4,1,-.35,3,-.55,5,0);
+ poly('#ffe2bc',-1,-.25,-.55,-4.3,.55,-4.3,1,-.25);
+ poly('#c34c3a',-.78,-2.2,-.67,-3.2,.67,-3.2,.78,-2.2);
+ poly('#35283888',.02,-4.3,.55,-4.3,1,-.25,.07,-.25);
+ rect(-.14,-1.4,.34,1,'#312e39');rect(-.82,-4.45,1.64,.22,'#1f2c3a');rect(-.49,-5.3,.98,.87,'#292f39');rect(-.38,-5.2,.67,.62,'#fac974');circle(0,-4.9,.23,'#fffac5');
+ poly('#913a2f',-.75,-5.3,0,-5.85,.75,-5.3);rect(-.025,-6.22,.05,.55,'#292f39')
+});
+for(let z=6;z+d>.05;z-=.25){let near=Math.max(.05,d+z-.25),l=F/(d+z),r=F/near;
+ poly('#493537',675-l*1.35,450+l*1.35,675+l*1.35,450+l*1.35,675+r*1.35,450+r*1.35,675-r*1.35,450+r*1.35);
+ poly(rand()<.5?'#ae7554':'#976046',675-l*1.34,450+l*1.35,675+l*1.34,450+l*1.35,675+r*1.34,450+r*1.35-2,675-r*1.34,450+r*1.35-2);
+ for(let j=0;j<12;j++)rect(675+l*(rand()*2.5-1.34),450+l*1.35+rand()*(r-l)*1.35,l*rand()*.5,1,'#f9bf8344')
+}
+for(let z=6;z+d>.25;z-=2){
+ if(z===0)place(0,0,1.35,()=>{
+ rect(-.065,0,.13,1.36,'#472b26');rect(-.065,0,.027,1.36,'#ce9160');
+ function rim(r,w,col,start=0,end=tau){c.beginPath();c.arc(0,0,r,start,end);c.strokeStyle=col;c.lineWidth=w;c.stroke()}
+ rim(.51,.018,'#482e29');rim(.402,.226,'#6d241c');rim(.395,.2,grad(-.5,.5,'#ff963e','#fa5024','#a62919'));rim(.46,.01,'#ffce7c');
+ for(let i=0;i<4;i++){let a=i*tau/4+.785;rim(.399,.214,'#ffedcd',a-.19,a+.19)}
+ rim(.307,.018,'#64231a66')
+ });
+ for(let side of [-1,1])place(side*1.26,z,0,()=>{rect(-.07,-.83,.14,.84,'#382a2a');rect(-.07,-.83,.04,.84,'#98624a');rect(-.08,-.85,.16,.04,'#e4ac77');rect(-.071,-.69,.142,.06,'#d7ba91')})
+}
+}
+const f=$('f'),distance=$('d'),sensor=$('sensor'),mode=$('mode'),scene=$('scene'),photos={};let dist=4;
+function show(){
+ const photo=scene.value,mm=+f.value,eq=mm*+sensor.value,base=photo==='76-0'?8:17.5;
+ if(mode.value==='lock')dist=eq*.12;
+ distance.value=dist;distance.disabled=mode.value!=='free';$('move').hidden=!!photo;$('width').style.display=photo?'none':'flex';
+ $('fl').textContent=photo?'Kırpmanın karşılığı':'Odak uzaklığı';
+ if(photo){
+ let im=photos[photo],scale=mm/base;$('save').disabled=!im.naturalWidth;if(!im.naturalWidth)ctx.clearRect(0,0,1350,900);if(im.naturalWidth){let w=im.width/scale,h=im.height/scale;ctx.drawImage(im,(im.width-w)/2,(im.height-h)/2,w,h,0,0,1350,900)}
+ $('tip').textContent='Merkezden kırpma · Tek fotoğrafın yaklaşık %'+fmt(100/(scale*scale))+' kadarı kalıyor. Kamera yerinde kaldığı için yakın ve uzak nesnelerin oranı değişmiyor. Büyütmek yeni ayrıntı eklemez.';
+ }else{
+ pier(eq,dist);
+ $('tip').textContent=mode.value==='lock'?'Can simidinin çapı aynı kalıyor. Önce 24 mm’de kareyi tut, sonra 85 mm’yi seç. Kamera geriye gidince fenerin simide göre ne kadar büyüdüğüne bak.':mode.value==='fixed'?'Kamera yerinde. Odak uzaklığını artırdığında iki nesne de aynı oranda büyür. İskele kenarlarından ne kadarını kaybettin?':'Odak uzaklığını sabit tutup mesafeyi değiştir. Yaklaştıkça can simidi, 25 m arkasındaki fenerden daha hızlı büyür.';
+ $('hint').textContent=mode.value==='lock'?'Kamera otomatik hareket ediyor.':mode.value==='free'?'Mesafeyi kendin ayarla.':'Bu deneyde mesafe sabit.';
+ $('camera').style.left=(48-dist)/73*75+'%';$('subject').style.left='55%';$('subject').style.top='0';
+ }
+ $('current').textContent=fmt(mm)+' mm · '+fmt(+sensor.value)+'× · '+(photo?'Kırpma':fmt(dist)+' m');
+ $('fv').textContent=fmt(mm)+' mm';$('dv').textContent=fmt(dist)+' m';$('eq').textContent=fmt(eq)+' mm';$('angle').textContent=fmt(360/Math.PI*Math.atan(18/eq))+'°';$('area').textContent=fmt(36*dist/eq)+' m';
+ document.querySelectorAll('#stops button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.mm===mm))
+}
+function clearPair(){$('stage').classList.remove('duo');$('past').hidden=$('clear').hidden=true}
+function setup(){
+ clearPair();$("save").disabled=false;let key=scene.value,photo=!!key;f.min=photo?(key==='76-0'?8:17.5):16;f.max=photo?+f.min*4:200;f.value=photo?f.min:35;mode.disabled=sensor.disabled=photo;sensor.value=photo?'1.5':'1';mode.value=photo?'fixed':'lock';
+ $('credit').textContent=photo?'Uygar Güzel · X-H2 · Kırpma':'Perspektif deneyi';
+ $('stops').replaceChildren();for(let n of photo?[1,1.5,2,3,4].map(x=>Math.round(x*f.min*2)/2):[16,24,35,50,85,135,200]){let b=document.createElement('button');b.textContent=fmt(n);b.dataset.mm=n;b.onclick=()=>{f.value=n;show()};$('stops').append(b)}
+ if(photo&&!photos[key]){let im=photos[key]=new Image;im.onload=show;im.src='kareler/'+key+'.webp'}
+ show()
+}
+$('save').onclick=()=>{$('still').getContext('2d').drawImage($('view'),0,0);$('caption').textContent=$('current').textContent;$('past').hidden=$('clear').hidden=false;$('stage').classList.add('duo')};
+$('clear').onclick=clearPair;scene.onchange=setup;mode.onchange=show;sensor.onchange=show;f.oninput=show;distance.oninput=()=>{dist=+distance.value;show()};
+$('reset').onclick=()=>{scene.value='';setup()};
+$('theme').onclick=()=>document.body.classList.toggle('light');$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
+document.addEventListener('click',e=>{if(!e.target.closest('details'))document.querySelector('details').open=false});setup()
+</script></html>

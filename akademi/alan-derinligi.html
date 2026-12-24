@@ -1,0 +1,345 @@
+<!doctype html><html lang=tr><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Alan Derinliği Simülatörü — Uygar Güzel Fotoğraf Akademisi</title>
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/g-192.png">
+<link rel="icon" type="image/png" sizes="48x48" href="../assets/icons/g-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/g-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/g-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>*{box-sizing:border-box;font-size:inherit}
+body{margin:auto;max-width:1800px;background:var(--bg);color:var(--fg);font:clamp(12px,1.54vh,14px)/1.28 system-ui;--bg:#101112;--fg:#faf4e8;--gold:#efc584;--panel:#1c1e21;--line:#8885;--green:#8ce5a4;color-scheme:dark;--gap:clamp(5px,1vh,12px)}
+.light{--bg:#f7f3ec;--fg:#231d14;--panel:white;--gold:#895012;--green:#006658;color-scheme:light}
+header,nav,section,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{background:black;color:white;padding:0 1.4%}img{height:clamp(48px,7vh,76px);width:auto}small,b,.eq,summary{color:var(--gold)}header small{color:#eac181;letter-spacing:2px}h1{font:clamp(18px,2.6vh,25px) Georgia;margin:2px 0}
+nav,footer,body>details{margin:var(--gap) 1.2%}button,input,select{font:inherit;background:var(--panel);color:var(--fg);border:1px solid var(--line);padding:clamp(3px,.56vh,7px) 7px;border-radius:6px;max-width:100%;min-width:0}button,select,summary{cursor:pointer}button:hover,button.active{background:var(--gold);color:var(--bg)}
+main{display:flex;gap:12px;margin:0 1.2%}article{flex:1;min-width:0;display:grid;grid-template-columns:clamp(212px,18vw,265px) minmax(0,1fr) clamp(200px,17vw,254px);gap:12px}
+aside,figure{margin:0;border-radius:12px;background:var(--panel);padding:clamp(8px,1.4vh,15px);min-width:0}
+aside:first-child{display:flex;flex-direction:column;gap:var(--gap)}
+section{justify-content:space-between;flex-wrap:nowrap}input{width:70px}
+input[type=range]{width:100%;accent-color:var(--gold);padding:0;display:block;height:16px;margin:0}
+label{display:flex;align-items:center;justify-content:space-between;gap:5px}label select{flex:1;width:0}
+aside label select{max-width:72%}details section{margin-top:5px}strong{display:block;color:var(--green);font-weight:700;padding:6px 0}
+aside:last-child section{border-bottom:1px solid var(--line);padding:clamp(4px,.84vh,10px) 0}
+figure{padding:0;align-self:start;overflow:hidden;background:transparent}
+canvas{display:block;width:100%;touch-action:none;cursor:crosshair}
+.view,.ruler{width:min(100%,calc((100dvh - 259px)*1.4545));margin:auto}
+.view{position:relative;border-radius:10px 10px 0 0;overflow:hidden}
+.ruler{border-radius:0 0 10px 10px}
+.hud{position:absolute;top:3%;left:2%;background:#0a1017cc;color:white;padding:6px 10px;border-radius:6px;pointer-events:none}.hud b{color:#ffd697}
+i{display:inline-block;width:30px;height:30px;background:repeating-conic-gradient(#777 0deg,#353535 38deg,#aaa 40deg);border-radius:50%;position:relative}i:after{content:'';position:absolute;inset:var(--iris);border-radius:50%;background:white}
+.diff{border-left:3px solid var(--gold);padding-left:4px}
+.special{display:grid;grid-template-columns:1fr 1fr;gap:6px;text-align:center}.special button{width:100%}output{display:block;color:var(--gold);margin-top:3px}
+.tools{margin-top:var(--gap);background:var(--panel);border-radius:9px;padding:8px;display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:12px}.tools label{display:block}.tools input{margin-top:6px}.tools select{width:65%}.tools b{font-weight:500}.tools .pos{display:inline}
+body>details{background:var(--panel);padding:7px 12px;border-radius:7px}footer{display:none}
+main.dual article{grid-template-columns:1fr 1fr;align-content:start;gap:8px}main.dual figure{grid-row:1;grid-column:1/-1}main.dual .view,main.dual .ruler{width:min(100%,max(340px,calc((100dvh - 655px)*1.45)))}
+main.dual aside:first-child{gap:4px}main.dual aside:last-child section{padding:4px 0}
+@media(max-height:760px){body{--gap:4px}aside:first-child{gap:4px}.view,.ruler{width:min(100%,calc((100dvh - 210px)*1.4545))}aside:last-child section{padding:4px 0}i{width:24px;height:24px}}
+@media(max-width:990px){article{grid-template-columns:210px 1fr}aside:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:4px 15px}main.dual article{display:flex;flex-direction:column}main.dual figure{order:-1;width:100%}main.dual aside:last-child{display:block}.tools{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){header{justify-content:center;padding:5px}header small{letter-spacing:.5px}img{height:40px}main,article{display:block}aside,figure{margin:6px 0}nav>*{flex:auto}.view,.ruler,main.dual .view,main.dual .ruler{width:100%}.hud{padding:2px 5px}aside:last-child{display:block}figure{position:relative}.tools{grid-template-columns:1fr 1fr}}
+@media(min-width:991px){
+main.dual article{position:relative;display:flex;flex-direction:column;gap:5px}
+main.dual figure{order:-1;width:100%}
+main.dual .view,main.dual .ruler{width:min(100%,calc((100dvh - 307px)*1.4545))}
+main.dual aside:first-child{position:absolute;z-index:4;top:34px;left:0;width:240px;box-shadow:0 6px 24px #0009;max-height:calc(100dvh - 170px);overflow:auto}
+main.dual article:not(.edit) aside:first-child{display:none}
+main.dual .editbtn{order:-2;align-self:flex-start}
+main.dual aside:last-child{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;padding:6px}
+main.dual aside:last-child section{gap:4px;border:0}main.dual aside:last-child section:nth-of-type(n+4),main.dual aside:last-child br{display:none}
+}
+@media(max-width:990px){.editbtn{display:none}}
+:root{--sans:'DM Sans',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--serif:'Iowan Old Style','Baskerville','Palatino Linotype',Georgia,serif}
+html{background:#151715}
+body{max-width:none;min-height:100dvh;font-family:var(--sans);--bg:#151715;--panel:#212420;--fg:#f7f6f1;--gold:#d6b88b;--green:#d6b88b;--line:#ffffff30}
+body.light{--bg:#efeee9;--panel:#f7f6f1;--fg:#151715;--gold:#835d2e;--green:#835d2e;--line:#181a172b}
+header{background:#151715;color:#f7f6f1;padding:0 max(2%,calc((100% - 1400px)/2));gap:clamp(16px,2.4vw,44px);min-height:clamp(76px,11vh,116px)}
+a{color:inherit;text-decoration:none}
+.logo{display:flex;align-items:center;justify-content:center;padding-right:clamp(12px,2vw,34px);border-right:1px solid #d6b88b55}
+.logo img{width:auto;height:clamp(54px,8.4vh,92px)}
+.identity{margin-right:auto;padding:8px 0}
+.identity>a{font:700 10px/1.45 var(--sans);text-transform:uppercase;letter-spacing:.18em;color:#d6b88b}
+.identity>a em{font-style:normal}
+.modules{position:relative;z-index:12}
+.modules summary{color:#f7f6f1;display:flex;align-items:center;gap:20px;list-style:none}
+.modules summary::-webkit-details-marker{display:none}
+.modules summary:after{content:'';width:9px;height:9px;border:solid #d6b88b;border-width:0 1px 1px 0;transform:rotate(45deg)}
+.modules[open] summary:after{transform:rotate(225deg)}
+.modules h1{font:400 clamp(31px,min(3.25vw,5.4vh),52px)/1.06 var(--serif);letter-spacing:-.045em;margin:3px 0}
+h1 em{color:#d6b88b}
+.catalog{position:absolute;top:calc(100% + 8px);left:0;background:#151715;color:#f7f6f1;width:min(360px,88vw);box-shadow:0 16px 35px #0003;padding:5px 18px 12px;border-top:1px solid #d6b88b}
+.catalog>*{display:block;padding:13px 0;border-bottom:1px solid #ffffff25}
+.catalog a,.catalog small{color:#d6b88b}.catalog small{float:right}
+.actions{display:flex;gap:8px;align-items:center}
+.actions button,.back{background:transparent;color:#f7f6f1;border:1px solid #ffffff50;padding:8px 11px;font-weight:500}
+.actions button:hover,.back:hover{background:#d6b88b;color:#151715}
+button,select,input,aside,.tools,body>details,.view,.ruler,.hud{border-radius:2px}
+nav,main,body>details{width:min(1400px,96%);margin-inline:auto}
+nav{margin-block:clamp(6px,1.2vh,14px)}
+nav button,nav select{font-weight:500}
+#saved{max-width:170px}
+nav button:last-child{margin-left:auto}
+aside,.tools,body>details{border:1px solid var(--line)}
+aside:first-child>b,aside:last-child>small{font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+aside:last-child>strong{font-family:var(--serif);font-size:clamp(22px,3.5vh,34px);letter-spacing:-.03em;font-weight:400;color:var(--fg)}
+aside:last-child section b{color:var(--fg);font-weight:600}
+.hud{background:#151715d9}.hud b{color:#d6b88b}
+.view,.ruler{width:min(100%,calc((100dvh - 294px)*1.4545))}
+@media(max-height:760px){.view,.ruler{width:min(100%,calc((100dvh - 245px)*1.4545))}header{min-height:70px}.identity{padding:5px 0}.logo img{height:53px}aside:last-child>strong{padding:3px 0}}
+@media(min-width:991px){main.dual .view,main.dual .ruler{width:min(100%,calc((100dvh - 349px)*1.4545))}}
+@media(max-width:990px){header{gap:14px}.actions{gap:4px}.actions button,.back{padding:6px}.logo img{height:48px}.identity>a{font-size:9px;letter-spacing:.12em}.modules h1{font-size:28px}.view,.ruler{width:100%}}
+@media(max-width:810px){header{padding:10px 3%;gap:8px 14px}.actions{width:100%;justify-content:space-between}.logo img{height:40px}.identity{padding:0}.modules h1{font-size:clamp(21px,5vw,30px)}.identity>a{letter-spacing:.08em;font-size:8px}.modules summary{gap:9px}.catalog{left:auto;right:0;width:min(310px,75vw)}.actions button,.back{border:0}nav button:last-child{margin:0}}
+@media(max-width:460px){.logo img{height:30px}.logo{padding-right:8px}.identity{flex:1}.modules h1{font-size:20px}.identity>a{font-size:7px}.catalog{width:70vw}.catalog small{float:none;display:block}.modules summary:after{width:6px;height:6px}}
+ .special button{padding-inline:2px}.zoneOpen,.applyZone{background:var(--gold);color:var(--bg);font-weight:700}
+dialog{background:var(--panel);color:var(--fg);border:1px solid var(--line);padding:clamp(16px,3vw,30px);width:min(570px,94vw);max-height:92dvh;line-height:1.45;font-size:14px}
+dialog::backdrop{background:#0b100eca;backdrop-filter:blur(3px)}
+dialog h2{font:32px var(--serif);margin:0}dialog p{margin:7px 0 14px}
+dialog .entry{display:flex;flex-wrap:wrap;gap:10px;margin-block:12px}
+dialog .entry label{display:grid;gap:4px;flex:1;min-width:90px}dialog input{width:100%}
+dialog .result{border-left:3px solid var(--gold);background:var(--bg);padding:13px;margin:12px 0}
+dialog .result strong{font:25px var(--serif);padding:0 0 6px}
+dialog section{flex-wrap:wrap}dialog button{padding:7px 10px}
+dialog button:disabled{opacity:.45;cursor:default}
+</style>
+<body><link rel="stylesheet" href="ortak.css"><style>.ug-name{display:inline-block;white-space:nowrap;color:#d9bd92;font:italic 400 24px/1.2 'Iowan Old Style','Baskerville','Palatino Linotype',Georgia,serif;letter-spacing:-.025em;text-transform:none}
+header .mark,.note .bar a:first-child{text-decoration:none}
+@media(max-width:850px){.ug-name{font-size:20px}header.ugbar .modules{width:auto;flex:1;min-width:140px}header.ugbar .modules h1{font-size:18px}header.ugbar aside{left:auto;right:0;max-width:78vw}}
+@media(max-width:850px){header.ugbar .modules{position:static}header.ugbar .modules aside{left:3%;right:auto;top:100%;width:min(350px,94vw);max-width:none}}
+</style><style>#ugTop{position:relative;isolation:isolate;z-index:45;box-sizing:border-box;display:block;flex:none;width:100%;height:auto;min-height:0;max-width:none;margin:0;padding:0;background:#141614;color:#faf8f3;border:0;border-bottom:1px solid #ffffff1c;overflow:visible;letter-spacing:normal;text-transform:none;font:14px/1.3 system-ui,sans-serif}
+#ugTop *{box-sizing:border-box}
+#ugTop .ugHead{display:grid;grid-template-columns:1fr minmax(0,auto) 1fr;align-items:center;gap:15px;width:100%;max-width:1600px;min-height:72px;padding:11px clamp(16px,3vw,50px);margin:auto}
+#ugTop .ugHome,#ugTop .ugBack{margin:0;border:0;background:none;display:flex;align-items:center;padding:4px 0;text-decoration:none;white-space:nowrap;min-height:34px;width:auto}
+#ugTop .ugHome{justify-self:end}
+#ugTop .ug-name{color:#ddbf91;font:italic 400 clamp(20px,1.85vw,27px)/1.2 'Iowan Old Style',Baskerville,Georgia,serif;letter-spacing:-.02em}
+#ugTop .ugBack{justify-self:start;gap:10px;font:500 14px/1.3 system-ui,sans-serif;color:#cccac5}
+#ugTop .ugBack svg{display:block;flex:none;width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.6}
+#ugTop .ugBack:hover,#ugTop .ugHome:hover .ug-name{color:#ffe1ac}
+#ugTop .modules{display:block;position:relative;min-width:0;max-width:50vw;width:fit-content;justify-self:center;text-align:center;padding:0;border:0;margin:0;background:none;overflow:visible}
+#ugTop summary{display:flex;align-items:center;justify-content:center;padding:3px 0;gap:11px;list-style:none;cursor:pointer;border:0;background:none;color:#faf8f3}
+#ugTop summary::-webkit-details-marker{display:none}
+#ugTop summary:after{content:'';display:block;width:9px;height:9px;border:solid #dbbb88;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);flex:none;margin:0}
+#ugTop details[open] summary:after{transform:translateY(3px) rotate(225deg)}
+#ugTop .ugTitle{display:inline;margin:0;padding:0;border:0;font:500 clamp(25px,2.65vw,39px)/1.13 'Iowan Old Style',Baskerville,Georgia,serif;letter-spacing:-.026em;text-transform:none;color:inherit;text-wrap:balance}
+#ugTop .ugTitle:after{content:none}
+#ugTop .ugTitle em{font:inherit;font-style:italic;color:#debf90}
+#ugTop .ugMenu{position:absolute;z-index:5;top:calc(100% + 7px);left:50%;transform:translateX(-50%);width:min(350px,92vw);max-height:65dvh;overflow:auto;padding:6px;background:#202320;border:1px solid #ffffff2b;box-shadow:0 16px 40px #0007;border-radius:10px}
+#ugTop .ugMenu a{display:block;text-align:left;font:14px/1.35 system-ui;color:#f2efe8;padding:10px 12px;text-decoration:none;border:0;border-radius:5px;margin:0;background:none;white-space:normal}
+#ugTop .ugMenu a:is(:hover,:focus,[aria-current]){color:#efcd98;background:#ffffff0e}
+#ugTop .ugTools{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;width:100%;margin:0;padding:6px 10px;background:#1a1c1a;border-top:1px solid #ffffff12}
+#ugTop .ugTools button{margin:0;width:auto;min-height:31px;padding:6px 12px;font:500 12px/1.3 system-ui;border-radius:6px}
+#ugTop button:not(.primary):not(#multiSave:enabled){background:#ffffff06;color:#f2eee7;border:1px solid #ffffff30}
+#ugTop button:enabled:hover{background:#e1c291!important;color:#121412!important}
+#ugTop :focus-visible{outline:2px solid #edca93;outline-offset:2px}
+@media(max-width:900px){
+#ugTop .ugHead{gap:9px;padding:10px 14px;min-height:62px}
+#ugTop .ugBack{font-size:12px;gap:5px}
+#ugTop .ugTitle{font-size:23px}
+}
+@media(max-width:760px){
+#ugTop .ugHead{grid-template-columns:1fr 1fr;gap:0 6px;padding:4px 15px 9px}
+#ugTop .ugHome{grid-area:1/2}
+#ugTop .ug-name{font-size:18px}
+#ugTop .modules{grid-area:2/1/3/3;max-width:100%}
+#ugTop .ugTitle{font-size:clamp(21px,5.9vw,26px)}
+#ugTop .ugBack svg{width:17px;height:17px}
+#ugTop .ugTools{gap:5px;padding:6px}
+#ugTop .ugTools button{font-size:11px;padding:6px 8px}
+#ugTop summary:after{width:7px;height:7px}
+}
+@media(max-width:365px){#ugTop .ugBack{font-size:11px}#ugTop .ugHead{padding-inline:9px}}
+@media print{#ugTop{display:none!important}}
+#ugTop .ugBack svg{background:none;padding:0;border:0;box-shadow:none;border-radius:0}
+@media print{
+body.note #ugTop{display:block!important;background:white;color:black;border:none}
+body.note #ugTop .ugHead{display:block}
+body.note #ugTop .modules{margin:auto;max-width:100%}
+body.note #ugTop :is(.ugBack,.ugHome,.ugMenu,summary:after){display:none!important}
+body.note #ugTop :is(summary,.ugTitle em){color:black}
+}
+</style><header id="ugTop" class="ugbar"><div class="ugHead">
+ <a class="ugBack" href="../index.html#akademi"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg>Simülatörler</a>
+ <details class="modules"><summary><h1 class="ugTitle">Diyafram ve <em>Alan Derinliği</em></h1></summary><div class="ugMenu"><a href="../akademi/alan-derinligi.html" aria-current="page">Diyafram ve Alan Derinliği</a><a href="../akademi/enstantane-ve-hareket.html">Enstantane ve Hareket</a><a href="../akademi/iso.html">ISO ve Görüntü Gürültüsü</a><a href="../akademi/pozlama-ucgeni.html">Pozlama Üçgeni</a><a href="../akademi/portre-isigi.html">Portre Işığı</a><a href="../akademi/odak-perspektif.html">Odak Uzaklığı ve Perspektif</a></div></details>
+ <a class="ugHome" href="../index.html" aria-label="Uygar Güzel · Ana sayfa"><span class="ug-name">Uygar Güzel</span></a></div><div class="ugTools"><button onclick="document.body.classList.toggle('light')">◐ Tema</button><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">⛶ Sunum</button><button onclick="resetAll()">Sıfırla</button></div></header>
+ <script>(()=>{const m=document.querySelector('#ugTop details');document.addEventListener('click',e=>{if(!m.contains(e.target)||e.target.closest('.ugMenu a'))m.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}})})()</script>
+<nav><button id=compare onclick="dual=!dual;build()">A / B karşılaştır</button><button id=copyB onclick="states[1]=structuredClone(states[0]);build()">A → B kopyala</button><select aria-label=Karşılaştırma onchange="pair(this.selectedIndex);this.selectedIndex=0"><option>Hazır karşılaştırmalar</option><option>f/2.8 • f/11</option><option>16 • 55 mm</option><option>2 • 10 m</option><option>APS-C • FF / aynı odak</option><option>APS-C • FF / aynı görüş</option><option>Geniş açı • tele</option><option>Aynı kadraj / farklı mesafe</option></select><button onclick="save()">Kaydet</button><select id=saved aria-label=Kayıtlar onchange="restore(this.value)"></select><button onclick="png()">PNG indir</button></nav>
+<main></main><details><summary>Yardım · Optik formüller ve varsayımlar</summary>
+<p>Netleme planla ile yakın ve uzak sınırları gir. Önerilen mesafe, iki sınırın harmonik ortalamasıdır. Netlik noktasını listeden veya çizimden seç. Yeşil kare seçilen nesneyi gösterir. Nesne kadraj dışındaysa daha kısa bir odak uzaklığı dene. Kamerayı ileri ve geri hareket ettirdiğinde seçtiğin nesne net kalır. Alt ölçekteki noktaları sürükleyerek nesneleri taşıyabilirsin. Görsel, etkileri anlatmak için sadeleştirilmiştir. Sayısal değerler gerçek mesafeler üzerinden hesaplanır.</p><p>f gerçek odak uzaklığı, s netleme mesafesi, N diyafram sayısı, c kabul edilebilir bulanıklık çemberi (CoC). Hesaplar mm cinsinden. K = f²/(Nc), H = K + f. Yakın = Ks/(K+s−f), uzak = Ks/(K−s+f). s ≥ H ise uzak sınır ∞. Sonsuza netlemede yakın sınır K. Görüş açısı = 2 atan(sensör kenarı / 2f). Giriş pupili ≈ f/N.</p>
+<p>CoC baskı boyutuna, bakış mesafesine ve keskinlik beklentisine bağlıdır. Vizör temsili ve parlaklığı sabittir. İnce mercek modeli makroda, içten netlemeli objektiflerde ve kırınımın belirgin olduğu açıklıklarda sınırlıdır. Objektiflerin minimum netleme mesafeleri modellenmez. Aynı kamera konumunda zoom görüş açısını değiştirir. Aynı kadraj için kamerayı taşımak perspektifi de değiştirir.</p></details>
+<dialog id="plan" aria-labelledby="planTitle">
+<section><h2 id="planTitle">Nereye netlemeliyim?</h2><button data-close aria-label="Kapat">✕</button></section>
+<p data-setting></p>
+<section><button data-mode="zone">Belirli bir aralık</button><button data-mode="hyp">Hiperfokal</button><button data-mode="inf">Sonsuz</button></section>
+<p data-help style="margin-top:14px"></p>
+<div data-range><div class="entry"><label>Yakın sınır (m)<input inputmode="decimal" value="1,5"></label><label>Uzak sınır (m)<input inputmode="decimal" value="5"></label></div>
+<button data-demo>Sokak örneği · APS-C, 23 mm, f/8</button></div>
+<div class="result" aria-live="polite"></div>
+<p data-tip></p>
+<section><button data-close>Vazgeç</button><button class="applyZone">Uygula</button></section>
+</dialog><footer>Uygar Güzel | Fotoğraf Eğitimi　·　4.0</footer>
+<script>
+const sensors=[['APS-C • 1,5×',23.5,15.6,.02],['Full Frame',36,24,.03],['Orta format',44,33,.037],['APS-C • 1,5×',23.5,15.6,.02],['APS-C • 1,6×',22.3,14.9,.019],['Micro Four Thirds',17.3,13,.015],['1 inç',13.2,8.8,.011],['Özel',36,24,.03]]
+const stops=[1,1.1,1.2,1.4,1.6,1.8,2,2.2,2.5,2.8,3.2,3.5,4,4.5,5,5.6,6.3,7.1,8,9,10,11,13,14,16,18,20,22,25,29,32]
+const names=['Çiçek','Deniz','Ece','Ağaç','Ev','Dağ'], lessons=['Portre','Manzara','Sokak','Grup','Yakın çekim','Hiperfokal','Arka planı erit'], sets=[[55,2.8,3],[16,11,12],[23,8,4],[35,8,6],[55,4,.55],[16,8,2],[140,2.8,5]]
+const fresh=()=>({sensor:0,side:0,travel:0,title:"Serbest çekim",w:23.5,h:15.6,c:.02,f:55,n:2.8,s:3,z:[1.4,3,6,12,35,260],note:'Diyaframı f/11’e kıs. Netlik sınırları nasıl değişiyor?'})
+let states=[fresh(),fresh()],dual=false,records={},main=document.querySelector('main')
+try{records=JSON.parse(localStorage.ug3Save||'{}');if(localStorage.ug4Now)[states,dual]=JSON.parse(localStorage.ug4Now)}catch{}
+const fmt=(v,d=2)=>isFinite(v)?v.toLocaleString('tr-TR',{maximumFractionDigits:d}):'∞',m=v=>isFinite(v)?(v>0&&v<.01?fmt(v*1000)+' mm':v>0&&v<1?fmt(v*100)+' cm':fmt(v)+' m'):'∞'
+function calc({w,h,c,f,n,s}){
+let k=f*f/n/c,H=(k+f)/1000,S=s*1000,a=s?k*s/(k+S-f):k/1000,b=!s||s>=H-1e-12?Infinity:k*s/(k-S+f),D=b-a,r=Math.hypot(36,24)/Math.hypot(w,h),ang=x=>fmt(360/Math.PI*Math.atan(x/2/f),1)+'°'
+return {a,b,D,H,rows:{'Yakın sınır':m(a),'Uzak sınır':m(b),'Hiperfokal':m(H),'Ön alan':s?m(s-a):'—','Arka alan':s?m(b-s):'—','Ön / arka':isFinite(D)?fmt(100*(s-a)/D,1)+'% / '+fmt(100*(b-s)/D,1)+'%':'—','Sensör (mm)':fmt(w)+' × '+fmt(h),'Çarpan':fmt(r)+'×','35 mm eşdeğer':fmt(f*r,1)+' mm','Yatay / dikey':ang(w)+' / '+ang(h),'Kadraj eni ≈':m(s?s*w/f:Infinity),'Giriş pupili':fmt(f/n)+' mm'}}}
+function solveZone(p,L,U){
+ if(!Number.isFinite(L)||!Number.isFinite(U)||L<.2||U>1000||U<=L||L*1000<=p.f)return null
+ const s=2*L*U/(L+U),required=p.f*p.f*(U-L)/((L+U)*p.c*(s*1000-p.f))
+ const min=stops.find(n=>n>=required-1e-10),ok=p.n>=required-1e-10
+ const n=ok?p.n:min,actual=calc({...p,s}),proposed=n?calc({...p,s,n}):null
+ return {s,required,min,n,ok,actual,proposed}
+}
+function planner(p,i){
+ const d=document.querySelector('#plan'),get=q=>d.querySelector(q),[near,far]=d.querySelectorAll('input')
+ let mode='zone',base={...p},next
+ const apply=get('.applyZone'),span=r=>m(r.a)+' – '+m(r.b)
+ function update(){
+ next=null;apply.disabled=true;apply.textContent='Uygula'
+ get('[data-setting]').textContent='AB'[i]+'  /  '+sensors[base.sensor][0]+'  ·  '+fmt(base.f)+' mm  ·  f/'+fmt(base.n)+'  ·  CoC '+fmt(base.c,4)+' mm'
+ d.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('active',mode===x.dataset.mode))
+ get('[data-range]').hidden=mode!=='zone'
+ const res=get('.result'),help=get('[data-help]'),tip=get('[data-tip]')
+ tip.textContent='';res.textContent=''
+ if(mode==='zone'){
+ help.textContent='Sokakta önceden netlemek istediğin en yakın ve en uzak mesafeyi gir. Hesap, iki sınırdaki bulanıklığı dengeler.'
+ let z=solveZone(base,Number(near.value.replace(',','.')),Number(far.value.replace(',','.')))
+ if(!z){res.textContent='0,2–1000 m arasında iki mesafe gir. Uzak sınır daha büyük, yakın sınır odak uzaklığından uzun olmalı.';return}
+ res.innerHTML='<strong>'+m(z.s)+' mesafeye netle</strong>f/'+fmt(base.n)+' ile '+span(z.actual)+'<br>'
+ if(!z.n){res.innerHTML+='<b>Bu aralık f/32 ile bile kapsanamıyor.</b>';tip.textContent='Daha kısa odak uzaklığı seç veya hedef aralığı daralt.';return}
+ res.innerHTML+=z.ok?'<b>Aralığın tamamı kapsanıyor.</b> En açık uygun kademe f/'+fmt(z.min)+'.':'<b>Mevcut diyafram yetmiyor.</b> f/'+fmt(z.n)+' ile '+span(z.proposed)+'.'
+ tip.textContent='Bu mesafedeki bir noktaya netle ve MF ile sabitle. Sınırdaki konular için pay bırak. Hareketli kişileri donduracak enstantaneyi ayrıca kontrol et.'
+ next={...base,s:z.s,n:z.n,title:'Bölgesel netleme'}
+ apply.textContent='f/'+fmt(z.n)+' ve '+m(z.s)+' uygula'
+ }else{
+ let hyp=mode==='hyp',s=hyp?calc(base).H:0,r=calc({...base,s})
+ help.textContent=hyp?'Yakındaki konuları da kapsamak ve sonsuzu kabul edilebilir netlikte tutmak istiyorum.':'Ufuk ya da yıldızlar gibi çok uzaktaki konularda en yüksek netliği istiyorum.'
+ res.innerHTML='<strong>'+(hyp?m(s)+' mesafeye netle':'Sonsuza netle (∞)')+'</strong>Kabul edilebilir netlik aralığı　'+span(r)
+ tip.textContent=hyp?'Net alan hiperfokal mesafenin yarısında başlar. Sonsuz, kabul edilebilir keskinliğin sınırındadır.':'Net alan daha uzaktan başlar. Gerçek çekimde uzaktaki bir noktayı büyüterek netliği kontrol et.'
+ next={...base,s,title:hyp?'Hiperfokal':'Sonsuza netleme'}
+ }
+ apply.disabled=false
+ }
+ d.querySelectorAll('[data-close]').forEach(x=>x.onclick=()=>d.close())
+ d.querySelectorAll('[data-mode]').forEach(x=>x.onclick=()=>{mode=x.dataset.mode;base={...p};update()})
+ near.oninput=far.oninput=update
+ get('[data-demo]').onclick=()=>{base={...p,sensor:0,w:23.5,h:15.6,c:.02,f:23,n:8};near.value='1,5';far.value='5';update()}
+ apply.onclick=()=>{if(next){states[i]=next;d.close();build()}}
+ update();d.showModal()
+}
+function resetAll(){states=[fresh(),fresh()];dual=false;build()}
+function pair(i){if(!i)return;let A=fresh(),B=fresh();B.note=A.note='Altın şerit değişen ayarı gösterir.'
+if(i==1)B.n=11;if(i==2)A.f=16;if(i==3){A.s=2;B.s=10}
+if(i==4||i==5){Object.assign(B,{sensor:1,w:36,h:24,c:.03});if(i==5)B.f=55*36/23.5;B.note='Aynı yatay görüş için büyük sensörde daha uzun odak gerekir.'}
+if(i==6){A.f=16;B.f=140}
+if(i==7){A.f=35;B.f=105;B.s=9;B.travel=-6;B.z=B.z.map(x=>x+6);B.note='Kamera 6 m geriye taşındı. Deniz aynı boyda, arka planın göreli boyutu değişti.'}
+let titles=[[],['Açık diyafram','Kısık diyafram'],['Kısa odak','Uzun odak'],['Yakına netleme','Uzağa netleme'],['APS-C · aynı odak','Full Frame · aynı odak'],['APS-C · aynı yatay görüş','Full Frame · aynı yatay görüş'],['Geniş açı','Tele'],['Yakın kamera','6 m geriden']][i];A.title=titles[0];B.title=titles[1];states=[A,B];dual=true;build()}
+function opts(arr,i){return arr.map((x,j)=>'<option '+(x=='APS-C • 1,5×'&&j==3?'hidden ':'')+(i==j?'selected':'')+'>'+x+'</option>').join('')}
+function build(){
+compare.textContent=dual?'← A çekim ayarları':'A / B karşılaştır';main.innerHTML='';main.className=dual?'dual':'';copyB.hidden=!dual;compare.className=dual?'active':''
+saved.replaceChildren(new Option('Kayıtlar',''),...Object.keys(records).map(k=>new Option(k,k)))
+states.slice(0,dual?2:1).forEach((p,i)=>{
+let el=document.createElement('article');main.append(el)
+let lo=8,hi=800,F=stops,field=(k,t,l,h)=>'<section>'+t+'<input aria-label="'+t+'" data-k="'+k+'" data-min="'+l+'" data-max="'+h+'" value="'+String(p[k]).replace('.',',')+'"></section>'
+el.innerHTML='<aside><b>'+('AB'[i])+'　/　Çekim ayarları</b><label>Sensör<select>'+opts(sensors.map(x=>x[0]),p.sensor)+'</select></label>'+(p.sensor==7?field('w','En mm',1,200)+field('h','Boy mm',1,200):'')+'<details><summary>İleri · CoC</summary>'+field('c','CoC mm',.001,.2)+'</details>'+field('f','Odak uzaklığı (mm)',lo,hi)+'<div class=eq></div>' +'<input aria-label="Zoom" type=range min='+lo+' max='+hi+' step=1 value='+p.f+' '+(lo==hi?'disabled':'')+'><section><i></i>Diyafram <b></b></section><input type=range aria-label=Diyafram min=0 max='+(F.length-1)+' value='+F.indexOf(p.n)+'>'+ '<label>Netlik noktası<select aria-label="Netlik noktası" class=target></select></label>'+field('s' ,'Netleme (m)',.2,1000)+'<input aria-label=Mesafe type=range min=0 max=10000><div class=special><div><button>Sonsuza netle</button><output></output></div><div><button>Hiperfokale netle</button><output></output></div></div><button class=zoneOpen>Netleme planla　↗</button><label>Ders seç<select>'+opts(['Örnek çekimler',...lessons],lessons.indexOf(p.title)+1)+'</select></label></aside><figure><div class=view><canvas width=960 height=470></canvas><div class=hud></div></div><canvas class=ruler width=960 height=190></canvas><div class=tools><label>Geri ↔ İleri　<b class=travel></b><input aria-label=İleri type=range min=-6 max=1 step=.01 value='+p.travel+'></label><label>Sol ↔ Sağ　<b class=side></b><input aria-label=Yanal type=range min=-1 max=1 step=.01 value='+p.side+'></label><div><select aria-label="Taşınacak nesne">'+opts(names,1)+'</select> <div class=pos></div><input aria-label=Nesne type=range min=0 max=1000></div></div></figure><aside></aside>'
+let [sensor,target,lesson,item]=el.querySelectorAll('select'),[zoom,iris,dist,travel,side,move]=el.querySelectorAll('[type=range]'),[inf,hyp]=el.querySelectorAll('button'),cv=el.querySelector('.ruler'),view=el.querySelector('canvas')
+sensor.onchange=()=>{p.sensor=sensor.selectedIndex;[,p.w,p.h,p.c]=sensors[p.sensor];build()}
+if(dual){let edit=document.createElement('button');edit.className='editbtn';edit.textContent='AB'[i]+' ayarlarını aç';edit.onclick=()=>{let on=el.classList.toggle('edit');edit.textContent='AB'[i]+(on?' ayarlarını kapat':' ayarlarını aç')};el.insertBefore(edit,el.lastChild)}
+el.querySelector('.zoneOpen').onclick=()=>planner(p,i)
+inf.title='En uzak konuyu en net görmek için'
+hyp.title='Ön plandan sonsuza kadar kabul edilebilir netlik için'
+let special='',stamp='',key=()=>[p.sensor,p.c,p.w,p.h,p.f,p.n,p.s].join('/')
+function mark(mode){special=mode;stamp=key();draw()}
+target.onchange=()=>{if(!target.selectedIndex){dist.focus();return}if(target.selectedIndex){p.s=p.z[target.selectedIndex-1];p.note='Netlik düzlemi · '+names[target.selectedIndex-1]+' · '+m(p.s);draw()}}
+view.onclick=e=>{if(!view.hits)return;let r=view.getBoundingClientRect(),x=(e.clientX-r.left)*960/r.width,y=(e.clientY-r.top)*470/r.height;let j=near(view.hits,x,y,65);if(j>=0){p.s=p.z[j];p.note='Seçili nesne · '+names[j];draw()}}
+function near(hits,x,y,max){let j=-1;hits.forEach(([a,b],k)=>{let d=Math.hypot(x-a,y-b);if(d<max){max=d;j=k}});return j}
+function position(){let j=item.selectedIndex;move.value=1000*Math.log(p.z[j]/.2)/Math.log(5000);el.querySelector('.pos').textContent=names[j]+' · '+m(p.z[j])}
+item.onchange=position
+move.oninput=()=>{let j=item.selectedIndex;p.note='Nesne taşındı.';p.s=p.z[j]=Math.max(p.f/1000+.02,.2*5000**(move.value/1000));draw()}
+side.oninput=()=>{p.side=+side.value;draw()}
+travel.oninput=()=>{let delta=Math.min(+travel.value-p.travel,Math.min(...p.z)-Math.max(.2,p.f/1000+.03));let j=p.z.indexOf(p.s);p.z=p.z.map(z=>z-delta);p.travel+=delta;travel.value=p.travel;if(j>=0)p.s=p.z[j];draw()}
+lesson.onchange=()=>{let j=lesson.selectedIndex-1;if(j<0)return;[p.f,p.n,p.s]=sets[j];if(j==5)p.s=calc(p).H;p.title=lessons[j];p.side=p.travel=0;p.z=fresh().z;if(j==1)p.z[3]=16;if(j!=5){p.z[1]=p.s;if(j==4){p.z[0]=p.s;p.z[1]=3;p.side=-.21;}if(j==3)p.z[2]=6.3;}p.note=lessons[j]+' · '+['Açık diyafram konuyu çevresinden ayırır.','Kısa odak ve kısık diyafram geniş bir alanı kapsar.','Önceden netleme hızlı çekimi kolaylaştırır.','İki kişinin de netlik bandında olup olmadığını kontrol et.','Yaklaştıkça net alan daralır.','Yaklaşık H/2’den sonsuza kadar kabul edilebilir netlik.','Arka plan uzaklaştıkça bulanıklık artar.'][j];build()}
+inf.onclick=()=>{p.s=0;mark('inf')};hyp.onclick=()=>{p.s=calc(p).H;mark('hyp')}
+zoom.oninput=()=>{p.f=Math.round(+zoom.value);draw()};iris.oninput=()=>{let old=calc(p).D,n=p.n;p.n=F[iris.value];p.note='f/'+n+' → f/'+p.n+' · '+(p.n>n?'Açıklık küçüldü.':'Açıklık büyüdü.')+' Net alan '+m(old)+' → '+m(calc(p).D);draw()}
+dist.oninput=()=>{p.note='Netleme mesafesi değişti.';p.s=.2*5000**(dist.value/10000);draw()}
+el.querySelectorAll('[data-k]').forEach(x=>{x.onkeydown=e=>{if(e.key=='Enter')x.blur()};x.onchange=()=>{let v=Number(x.value.replace(',','.'));if(v>=+x.dataset.min&&v<=+x.dataset.max&&(x.dataset.k!='s'||v*1000>p.f)&&(x.dataset.k!='f'||!p.s||v<p.s*1000))p[x.dataset.k]=v;else alert('Aralık '+x.dataset.min+' – '+x.dataset.max+'. Netleme mesafesi odak uzaklığından büyük olmalı.');draw()}})
+let drag=-1,xy=e=>[(e.clientX-cv.getBoundingClientRect().left)*960/cv.clientWidth,(e.clientY-cv.getBoundingClientRect().top)*190/cv.clientHeight]
+cv.onpointerdown=e=>{let [x,y]=xy(e);drag=near(cv.hit,x,y,45);if(drag>=0){cv.setPointerCapture(e.pointerId);p.s=p.z[drag];p.note='Seçili nesne · '+names[drag];draw()}}
+cv.onpointermove=e=>{if(drag>=0){p.s=p.z[drag]=Math.max(.2,p.f/1000+.01,Math.min(1000,.2*5000**((xy(e)[0]-80)/840)));draw()}}
+cv.onpointerup=cv.onpointercancel=()=>drag=-1
+let originalKey=key()
+el.redraw=()=>{
+if(originalKey!==key()&&['Hiperfokal','Sonsuza netleme','Bölgesel netleme'].includes(p.title)){p.title='Serbest çekim';lesson.selectedIndex=0}
+if(p.s&&p.s*1000<=p.f)p.s=p.f/1000+.01
+let {a,b,D,H,rows}=calc(p)
+el.querySelectorAll('[data-k]').forEach(x=>{let k=x.dataset.k;x.value=k=='s'&&!p.s?'∞':String(+p[k].toFixed(k=='c'?4:2)).replace('.',',');x.parentElement.classList.toggle('diff',dual&&p[k]!=states[1-i][k])})
+;[sensor,target,iris].forEach((x,j)=>{let k=['sensor','s','n'][j];x.classList.toggle('diff',dual&&p[k]!=states[1-i][k])})
+zoom.value=p.f;dist.value=p.s?10000*Math.log(p.s/.2)/Math.log(5000):10000
+iris.previousSibling.querySelector('b').textContent='f/'+p.n;el.querySelector('i').style.setProperty('--iris',Math.min(45,50-44/p.n)+'%')
+el.lastChild.innerHTML='<small>'+('AB'[i])+'　/　ALAN DERİNLİĞİ</small><br><strong>'+m(D)+'</strong>'+Object.entries(rows).map(([k,v])=>'<section>'+k+'<b>'+v+'</b></section>').join('')
+if(stamp!==key())special=''
+let [o1,o2]=el.querySelectorAll('output')
+o1.textContent=special=='inf'?'Yakın '+m(a):''
+o2.textContent=special=='hyp'?'H = '+m(H):''
+inf.classList.toggle('active',special=='inf');hyp.classList.toggle('active',special=='hyp')
+el.querySelector('.travel').textContent=fmt(p.travel)+' m'
+el.querySelector('.side').textContent=fmt(p.side)+' m'
+el.querySelector('.eq').textContent=p.sensor==1?'': '('+fmt(p.f*Math.hypot(36,24)/Math.hypot(p.w,p.h),1)+' mm Full Frame eşdeğeri)'
+target.innerHTML=opts(['Elle netleme',...names.map((x,k)=>x+' · '+m(p.z[k]))],p.z.indexOf(p.s)+1)
+position()
+el.querySelector('.hud').innerHTML='<b>'+('AB'[i])+'　'+p.title+'</b><br>'+sensors[p.sensor][0]+'　'+fmt(p.f)+' mm　f/'+fmt(p.n)+'　'+m(p.s||Infinity)
+scene(cv,p,a,b,view)}
+});draw()}
+function draw(){for(let el of main.children)el.redraw();try{localStorage.ug4Now=JSON.stringify([states,dual])}catch{}}
+function scene(cv,p,a,b,v){
+let g=cv.getContext('2d'),green='#9caab3',gold='#ffce84'
+let X=d=>Math.min(920,Math.max(80,80+840*Math.log(d/.2)/Math.log(5000)))
+g.fillStyle='#141a1e';g.fillRect(0,0,960,190)
+function text(t,x,y,c='#faf6ef',sz=20){g.font='500 '+sz+'px system-ui';g.fillStyle=c;g.textAlign='center';g.fillText(t,x,y)}
+text('Net alan   '+m(a)+' – '+m(b),226,28,green,23);text('Mesafe  ·  m  /  logaritmik',780,28)
+for(let x of [a,b,p.s||Infinity]){g.fillStyle=x==p.s||!p.s&&x===Infinity?gold:green;g.fillRect(X(x),42,2,110)}
+g.fillStyle=gold;g.fillRect(15,91,33,23);g.fillRect(48,95,10,14)
+for(let d of [.2,.5,1,2,5,10,20,50,100,250,1000])text(fmt(d),X(d),178,'#ddd',18)
+cv.hit=p.z.map((d,j)=>{let x=X(d),y=j%2?118:65,c=d==p.s?gold:'#fff';g.fillStyle=c;g.beginPath();g.arc(x,y-8,6,0,7);g.fill();text(names[j],x,y+17,c,18);return [x,y]})
+paint(v,p)
+}
+function paint(cv,p){
+let g=cv.getContext('2d'),{s,f,w,n,z}=p
+function box(x,y,W,H,c){g.fillStyle=c;g.fillRect(x,y,W,H)}
+function circle(x,y,r,c){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+function poly(c,...v){g.beginPath();for(let j=0;j<v.length;j+=2)g.lineTo(v[j],v[j+1]);g.closePath();g.fillStyle=c;g.fill()}
+function txt(t,x,y,c='#fff',size=20){g.fillStyle=c;g.font='500 '+size+'px system-ui';g.textAlign='center';g.fillText(t,x,y)}
+function obj(j){
+if(j==5){poly('#786e76',-660,0,-250,-188,-165,-148,35,-264,280,-90,395,-142,640,0);poly('#ffe5cf',-85,-194,35,-264,142,-188,63,-216,18,-198,0,-222);poly('#535965',-600,0,-342,-130,-48,-50,154,-125,460,0)}
+if(j==4){box(-65,-70,130,70,'#ffe6c2');box(34,-106,13,52,'#815449');poly('#954d35',-78,-68,0,-116,78,-68);box(-14,-45,28,45,'#503c38');for(let x of [-54,30]){box(x,-46,24,26,'#415861');box(x+10,-46,3,26,'#fff')}}
+if(j==3){poly('#543c30',-8,0,-3,-90,4,-100,9,0);for(let t=0;t<75;t++)circle(Math.sin(t*2.4)*Math.sqrt(t)*6,-96+Math.cos(t*2.4)*Math.sqrt(t)*5,17+t%5,['#374e3c','#556638','#87934b','#bba049'][t%4])}
+if(j==1||j==2){let coat=j==1?'#b34927':'#254753';poly('#202632',-19,-85,16,-87,23,0,9,0,-3,-61,-14,0,-26,0);circle(0,-146,19,'#432e28');circle(3,-144,15,'#e8ab81');box(-6,-136,13,16,'#dc966b');poly(coat,-21,-120,16,-124,30,-70,20,-67,13,-96,20,-50,-24,-50,-17,-94,-30,-64,-39,-70);poly('#ffcb74',-17,-124,11,-128,17,-116,-12,-107,-4,-76,-16,-86);circle(0,-162,19,'#513522');box(-31,-160,65,6,'#76472e');circle(9,-145,1.7,'#322')}
+if(!j){box(-2,-108,4,108,'#425333');poly('#60753e',0,-33,-38,-65,-15,-60);for(let t=0;t<10;t++)circle(17*Math.cos(t*.628),-109+17*Math.sin(t*.628),10,'#ffe294');circle(0,-109,11,'#803916')}
+}
+cv.hits=[];g.save();g.beginPath();g.rect(0,0,960,470);g.clip()
+let sky=g.createLinearGradient(0,0,0,470);['#7396a4','#f6c8a0','#ffe399','#938555','#354d3a'].forEach((x,i)=>sky.addColorStop([0,.4,.52,.6,1][i],x));box(0,0,960,470,sky);circle(700,138,51,'#fff2c0')
+for(let j=0;j<650;j++)circle((j*311)%960,278+j*67%195,1+j%4,'#fedd8030')
+for(let j of [5,4,3,2,1,0].sort((i,j)=>z[j]-z[i])){
+let R=f*960/w/z[j],x=480+([-.21,0,.54,-1.65,5,0][j]-p.side)*R,y=245+Math.min(720,(p.title=="Yakın çekim" ? .116 : .26)*R),scale=Math.min(12,R*[.17,.51,.54,2.2,6,14][j]/160)
+cv.hits[j]=[x,y-scale*[109,146,146,95,43,182][j]]
+if(Math.abs(x-480)>500+scale*700)continue
+let blur=f*f/n*(s?Math.abs(z[j]-s)/z[j]/(1000*s-f):1/(1000*z[j]))*960/w
+g.save();g.filter='blur('+Math.min(28,blur*.4)+'px)';g.translate(x,y);g.scale(scale,scale);obj(j);g.restore()}
+
+g.restore()
+let hit=cv.hits[z.indexOf(s)]
+if(hit){let [x,y]=hit;if(x>=0&&x<=960&&y>=0&&y<=470){
+g.lineWidth=6;g.strokeStyle='#12301c';g.strokeRect(x-21,y-21,42,42);g.strokeStyle='#4cff72';g.lineWidth=3.5;g.strokeRect(x-21,y-21,42,42)}}
+}
+function save(){let k=prompt('Senaryo adı');if(!k)return;records[k]=structuredClone([states,dual]);try{localStorage.ug3Save=JSON.stringify(records)}catch{alert('Tarayıcı kalıcı kayda izin vermedi.')}build()}
+function restore(k){if(k){[states,dual]=structuredClone(records[k]);build()}}
+function png(){let c=document.createElement('canvas'),g=c.getContext('2d');c.width=dual?1920:960;c.height=1480;g.fillStyle='#161719';g.fillRect(0,0,c.width,c.height);main.querySelectorAll('.view canvas').forEach((v,i)=>{g.drawImage(v,960*i,0,960,470);g.drawImage(v.parentElement.nextElementSibling,960*i,470);let p=states[i],r=calc(p);g.fillStyle='#efc584';g.font='27px system-ui';[p.title+'   '+fmt(p.f)+' mm  f/'+fmt(p.n)+'   '+m(p.s||Infinity), 'Uygar Güzel Fotoğraf Akademisi    /    '+('AB'[i])+'    ·    '+sensors[p.sensor][0]+'    CoC '+fmt(p.c,4),'Alan derinliği   '+m(r.D),...Object.entries(r.rows).map(x=>x.join('    '))].forEach((t,j)=>g.fillText(t,i*960+42,770+42*j))});let a=document.createElement('a');a.download='UG-Alan-Derinligi.png';a.href=c.toDataURL();a.click()}
+build()
+const menu=document.querySelector('.modules')
+document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.open=false})
+document.addEventListener('keydown',e=>{if(e.key=='Escape')menu.open=false})
+</script></html>

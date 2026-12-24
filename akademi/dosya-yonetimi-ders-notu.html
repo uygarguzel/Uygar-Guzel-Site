@@ -1,0 +1,205 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dosya Yönetimi · Uygar Güzel Fotoğraf Akademisi</title>
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/g-192.png">
+<link rel="icon" type="image/png" sizes="48x48" href="../assets/icons/g-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/g-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/g-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="../styles.css" rel="stylesheet"><style>
+body.note{background:var(--paper);color:var(--ink);font:17px/1.8 var(--sans)}
+.bar{background:var(--ink);color:var(--paper);padding:11px 5vw;display:flex;align-items:center;justify-content:space-between;font-size:14px}
+.bar img{width:128px;display:block}.note a{color:inherit;text-decoration:none}.note a:hover{text-decoration:underline}
+.wrap{max-width:1170px;width:90%;margin:auto}
+.lead{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:60px 0;border-bottom:1px solid var(--line)}
+.lead img{width:38%}.lead h1{font:400 clamp(44px,5.6vw,86px)/1 var(--serif);letter-spacing:-.05em;margin:0}.lead em{color:#984538}
+.lesson-layout{display:grid;grid-template-columns:260px minmax(0,720px);gap:8%;padding:45px 0}
+.contents{position:sticky;top:24px;align-self:start;max-height:90vh;overflow:auto;font-size:14px;line-height:1.45}
+.contents a{display:block;border-top:1px solid var(--line);padding:8px 0}
+.copy{min-width:0;overflow-wrap:anywhere}.copy p{margin:0 0 1.1em}.copy h2{font:400 clamp(32px,3vw,45px)/1.12 var(--serif);letter-spacing:-.03em;border-top:1px solid var(--line);padding-top:30px;margin:55px 0 24px}
+.copy h2 small{color:#974433;font:600 14px var(--sans);display:block;margin-bottom:12px}
+.copy h3{font:500 25px/1.3 var(--serif);margin:34px 0 15px}.copy ul,.copy ol{padding-left:1.4em;margin:20px 0;list-style:revert}.copy li{margin:6px 0}
+.copy blockquote{background:var(--cream);border-left:3px solid #974433;margin:26px 0;padding:20px}.copy blockquote p:last-child{margin:0}
+.table{overflow:auto;margin:24px 0}.copy table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5}.copy th,.copy td{padding:12px;text-align:left;border-bottom:1px solid var(--line)}.copy th{background:var(--ink);color:var(--paper)}
+.copy .try{display:block;background:var(--ink);color:var(--paper);padding:18px;margin:28px 0}
+@media(max-width:880px){.lesson-layout{display:block;padding:24px 0}.contents{position:static;max-height:none;margin-bottom:28px}.lead{padding:30px 0}.lead img{display:none}.copy td,.copy th{padding:7px;font-size:13px}body.note{font-size:16px}}
+@media print{.bar,.contents,.try,.lead img{display:none!important}.lesson-layout{display:block}.copy table,blockquote{break-inside:avoid}.copy h2,.copy h3{break-after:avoid}}
+</style><link rel="stylesheet" href="kareler.css"><script defer src="kareler.js"></script><style>.lead>img{aspect-ratio:3/2;object-fit:cover}
+.copy .opening{font:400 clamp(23px,2.1vw,30px)/1.35 var(--serif)}
+.copy .by{font:500 14px/1.55 var(--sans);color:#625e56}
+.read-light{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.read-light button,.quiz button{cursor:pointer;min-height:44px;color:var(--ink);background:transparent;border:1px solid #928f83;padding:9px 14px;font:500 15px/1.35 var(--sans)}
+.read-light button:hover,.quiz button:hover{background:#e6e4da}
+.read-light [aria-pressed=true],.quiz [aria-pressed=true],.quiz [aria-pressed=true]:hover{background:#252923;color:#fff;border-color:#252923}
+.panes{padding:20px;background:#eae8df}
+.panes .kare{margin:0;padding:0;border:0}
+.panes .cizim{margin:0}.panes .cizim img,.panes .kare img{height:clamp(215px,30vw,352px);background:#181a18}
+.panes .cizim figcaption{font-size:14px}
+.panes .twin{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.panes .twin .cizim img,.panes .twin .kare img{height:clamp(205px,26vw,330px)}
+.panes h3{margin:0 0 8px}.panes figcaption{margin-bottom:0}
+.panes .kare .soru{font-size:21px}
+.quiz{padding:22px 0;border-top:1px solid var(--line)}.quiz .buyut{margin:0 auto 15px;display:block;width:100%;border:0;padding:0;position:relative;cursor:zoom-in}
+.quiz img{max-height:400px;background:#171815}
+.quiz .answers{display:grid;gap:7px}.quiz .answers button{text-align:left}.quiz h3{margin:10px 0 15px}.quiz .result:not(:empty){padding:14px;border-left:3px solid #974433;background:var(--cream);margin:12px 0}
+.quiz .result.good{border-color:#346452;background:#e2ece2}
+.quiz details{margin-top:12px;font-size:15px}.quiz summary{cursor:pointer;color:#8a392a}
+.quiz-score{font-weight:600;color:#31513d}.copy #reset{margin-top:12px}
+@media(max-width:950px){.panes .twin{grid-template-columns:1fr}.panes .twin img{height:auto!important;max-height:390px}.panes{padding:14px}.read-light button{font-size:14px;padding:9px 10px;flex:auto}}
+@media print{.panes [hidden]{display:block}.panes .twin{break-inside:avoid}.read-light,#reset{display:none}}
+</style><style>.lead h1{font-size:clamp(38px,5vw,78px);overflow-wrap:anywhere}.lead>img{object-fit:contain;aspect-ratio:auto}.copy,.lead>div{min-width:0}.folder,.tasks{padding:20px;background:#eceae2;font:16px/1.5 var(--sans);margin:24px 0}.folder label,.tasks label{display:block;padding:9px 0;border-bottom:1px solid #0002;cursor:pointer}.tasks input{width:18px;height:18px;accent-color:#385044;vertical-align:middle}.tasks label:has(:checked){color:#386449}.tasks button,.folder input{font:inherit;padding:9px;color:inherit;border:1px solid #99978b;background:#fffcf5;cursor:pointer}.folder input{display:block;width:100%;min-width:0}.folder output{display:block;overflow-wrap:anywhere;padding-top:15px;font-weight:600}.preview{position:relative;overflow:hidden}.preview img{width:100%;display:block;margin:0;max-height:none;height:auto}.preview #crop{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border:2px solid white;box-shadow:0 0 0 800px #111c}.copy .ikili .cizim{margin:0}.copy .ikili img{object-fit:contain;height:300px}.copy .cizim img{object-fit:contain}.tasks button{min-height:44px}
+@media print{.panes article[hidden]{display:block!important}.read-light,.tasks button{display:none}.tasks label{break-inside:avoid}}
+</style><style>.ug-name{display:inline-block;white-space:nowrap;color:#d9bd92;font:italic 400 24px/1.2 'Iowan Old Style','Baskerville','Palatino Linotype',Georgia,serif;letter-spacing:-.025em;text-transform:none}
+header .mark,.note .bar a:first-child{text-decoration:none}
+@media(max-width:850px){.ug-name{font-size:20px}header.ugbar .modules{width:auto;flex:1;min-width:140px}header.ugbar .modules h1{font-size:18px}header.ugbar aside{left:auto;right:0;max-width:78vw}}
+@media(max-width:850px){header.ugbar .modules{position:static}header.ugbar .modules aside{left:3%;right:auto;top:100%;width:min(350px,94vw);max-width:none}}
+body.note{font-size:15.5px;line-height:1.62}
+.note .bar{padding:10px 5vw;font-size:13px}
+.note .wrap{max-width:1090px}
+.note .lead{padding:25px 0;gap:20px}
+.note .lead img{width:32%;max-height:194px;object-fit:contain}
+.note .lead h1{font-size:clamp(34px,3.45vw,51px);line-height:1.04;letter-spacing:-.036em}
+.note .kicker{font-size:10px;letter-spacing:.13em;margin:0 0 12px}
+.note .lesson-layout{grid-template-columns:224px minmax(0,740px);gap:6%;padding:26px 0}
+.note .contents{font-size:13px;line-height:1.4}.note .contents a{padding:6px 0}
+.note .copy .opening{font-size:20px;line-height:1.36}
+.note .copy p{margin:0 0 .86em}
+.note .copy h2{font-size:clamp(24px,2.1vw,31px);margin:30px 0 14px;padding-top:19px;line-height:1.16}
+.note .copy h2 small{display:inline-block;font-size:12px;margin:0 8px 0 0;vertical-align:middle}
+.note .copy h3,.note .kare .soru{font-size:20px;margin:17px 0 9px}
+.note .copy :is(ul,ol,blockquote,.table,.saha,.kare,.cizim,.akarsu,.folder,.tasks){margin:17px 0}
+.note .copy :is(blockquote,.saha,.panes,.tasks,.folder,.try){padding:14px}
+.note .copy .try{margin:16px 0}
+.note .copy :is(.quiz,.kare){padding:12px 0}
+.note .copy :is(.kare details p,.saha p,.tasks,.folder,.quiz button,.read-light button){font-size:15px;line-height:1.55}
+.note .copy :is(.exif,.kare summary,.by,figcaption){font-size:13.5px}
+.note .copy :is(td,th){padding:8px;font-size:14px}
+.note .copy .buyut img{max-height:465px}
+.note .quiz h3{margin:6px 0 12px}
+@media(max-width:880px){.note .lead{padding:20px 0}.note .lead h1{font-size:clamp(31px,7vw,40px)}.note .kicker{font-size:9px}.note .contents{margin:0 0 15px}.note .lesson-layout{padding:16px 0}.note .copy .opening{font-size:18px}.note .copy h2{margin-top:24px}.note .copy :is(td,th){padding:6px;font-size:13px}.note .bar{gap:10px;font-size:12px}.note .copy .kare .soru{font-size:18px}}
+@media(max-width:880px){.note .contents summary{cursor:pointer;min-height:32px;display:list-item;margin-bottom:0}.note .contents a{padding:9px 0}}
+</style><style>.note .steps44{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:36px 0 20px;padding-top:18px;border-top:1px solid #84766155}
+.note .steps44 a{display:flex;flex-direction:column;justify-content:center;gap:5px;border:1px solid #84766165;border-radius:9px;padding:15px;text-decoration:none;font:500 14px/1.4 system-ui;color:#242520;min-width:0}
+.note .steps44 a:last-child{text-align:right;background:#171916;color:#fffaf2}
+.note .steps44 a span{font:600 12px/1.35 system-ui;color:#89502e}
+.note .steps44 a:last-child span{color:#ebc893}
+.note .steps44 a:is(:hover,:focus-visible){box-shadow:0 0 0 2px #b89061}
+#ugTop .ugMenu a{display:flex;gap:10px;align-items:baseline}
+#ugTop .ugMenu a span{font:500 12px/1.3 system-ui;color:#dabc8c;font-variant-numeric:tabular-nums}
+.lab44{margin:20px 0;background:#171916;color:#f9f6ed;border-radius:10px;overflow:hidden;padding:12px}
+.lab44 .plate{position:relative;margin:auto;width:fit-content}
+.lab44 .plate img{display:block;width:auto;max-width:100%;height:auto;max-height:54vh;margin:auto}
+.lab44 .plate svg{width:100%;height:100%;position:absolute;inset:0;pointer-events:none;filter:drop-shadow(0 0 2px #000)}
+.lab44 .opts{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:12px 0 4px}
+.lab44 button{border-radius:6px;padding:9px 13px;background:#292b27;border:1px solid #ffffff38;color:#faf6ec;font:500 13px system-ui;cursor:pointer}
+.lab44 button[aria-pressed=true]{color:#171916;background:#ebca94}
+.lab44 output{display:block;text-align:center;font:14px/1.55 system-ui;margin:12px auto 6px;color:#f5dfbf}
+@media(max-width:520px){.note .steps44{grid-template-columns:1fr;gap:8px}.note .steps44 a{padding:11px 13px}}
+@media print{.steps44,.lab44 .opts{display:none!important}}
+#ugTop details.modules .ugMenu a{display:flex;align-items:baseline;gap:12px}
+#ugTop details.modules .ugMenu a span{min-width:2ch}
+#ugTop .ugMenu{overscroll-behavior:contain;scrollbar-color:#ac926e #202320}
+</style></head><body class="note" id="bas"><style>#ugTop{position:relative;isolation:isolate;z-index:45;box-sizing:border-box;display:block;flex:none;width:100%;height:auto;min-height:0;max-width:none;margin:0;padding:0;background:#141614;color:#faf8f3;border:0;border-bottom:1px solid #ffffff1c;overflow:visible;letter-spacing:normal;text-transform:none;font:14px/1.3 system-ui,sans-serif}
+#ugTop *{box-sizing:border-box}
+#ugTop .ugHead{display:grid;grid-template-columns:1fr minmax(0,auto) 1fr;align-items:center;gap:15px;width:100%;max-width:1600px;min-height:72px;padding:11px clamp(16px,3vw,50px);margin:auto}
+#ugTop .ugHome,#ugTop .ugBack{margin:0;border:0;background:none;display:flex;align-items:center;padding:4px 0;text-decoration:none;white-space:nowrap;min-height:34px;width:auto}
+#ugTop .ugHome{justify-self:end}
+#ugTop .ug-name{color:#ddbf91;font:italic 400 clamp(20px,1.85vw,27px)/1.2 'Iowan Old Style',Baskerville,Georgia,serif;letter-spacing:-.02em}
+#ugTop .ugBack{justify-self:start;gap:10px;font:500 14px/1.3 system-ui,sans-serif;color:#cccac5}
+#ugTop .ugBack svg{display:block;flex:none;width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.6}
+#ugTop .ugBack:hover,#ugTop .ugHome:hover .ug-name{color:#ffe1ac}
+#ugTop .modules{display:block;position:relative;min-width:0;max-width:50vw;width:fit-content;justify-self:center;text-align:center;padding:0;border:0;margin:0;background:none;overflow:visible}
+#ugTop summary{display:flex;align-items:center;justify-content:center;padding:3px 0;gap:11px;list-style:none;cursor:pointer;border:0;background:none;color:#faf8f3}
+#ugTop summary::-webkit-details-marker{display:none}
+#ugTop summary:after{content:'';display:block;width:9px;height:9px;border:solid #dbbb88;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);flex:none;margin:0}
+#ugTop details[open] summary:after{transform:translateY(3px) rotate(225deg)}
+#ugTop .ugTitle{display:inline;margin:0;padding:0;border:0;font:500 clamp(25px,2.65vw,39px)/1.13 'Iowan Old Style',Baskerville,Georgia,serif;letter-spacing:-.026em;text-transform:none;color:inherit;text-wrap:balance}
+#ugTop .ugTitle:after{content:none}
+#ugTop .ugTitle em{font:inherit;font-style:italic;color:#debf90}
+#ugTop .ugMenu{position:absolute;z-index:5;top:calc(100% + 7px);left:50%;transform:translateX(-50%);width:min(350px,92vw);max-height:65dvh;overflow:auto;padding:6px;background:#202320;border:1px solid #ffffff2b;box-shadow:0 16px 40px #0007;border-radius:10px}
+#ugTop .ugMenu a{display:block;text-align:left;font:14px/1.35 system-ui;color:#f2efe8;padding:10px 12px;text-decoration:none;border:0;border-radius:5px;margin:0;background:none;white-space:normal}
+#ugTop .ugMenu a:is(:hover,:focus,[aria-current]){color:#efcd98;background:#ffffff0e}
+#ugTop .ugTools{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;width:100%;margin:0;padding:6px 10px;background:#1a1c1a;border-top:1px solid #ffffff12}
+#ugTop .ugTools button{margin:0;width:auto;min-height:31px;padding:6px 12px;font:500 12px/1.3 system-ui;border-radius:6px}
+#ugTop button:not(.primary):not(#multiSave:enabled){background:#ffffff06;color:#f2eee7;border:1px solid #ffffff30}
+#ugTop button:enabled:hover{background:#e1c291!important;color:#121412!important}
+#ugTop :focus-visible{outline:2px solid #edca93;outline-offset:2px}
+@media(max-width:900px){
+#ugTop .ugHead{gap:9px;padding:10px 14px;min-height:62px}
+#ugTop .ugBack{font-size:12px;gap:5px}
+#ugTop .ugTitle{font-size:23px}
+}
+@media(max-width:760px){
+#ugTop .ugHead{grid-template-columns:1fr 1fr;gap:0 6px;padding:4px 15px 9px}
+#ugTop .ugHome{grid-area:1/2}
+#ugTop .ug-name{font-size:18px}
+#ugTop .modules{grid-area:2/1/3/3;max-width:100%}
+#ugTop .ugTitle{font-size:clamp(21px,5.9vw,26px)}
+#ugTop .ugBack svg{width:17px;height:17px}
+#ugTop .ugTools{gap:5px;padding:6px}
+#ugTop .ugTools button{font-size:11px;padding:6px 8px}
+#ugTop summary:after{width:7px;height:7px}
+}
+@media(max-width:365px){#ugTop .ugBack{font-size:11px}#ugTop .ugHead{padding-inline:9px}}
+@media print{#ugTop{display:none!important}}
+#ugTop .ugBack svg{background:none;padding:0;border:0;box-shadow:none;border-radius:0}
+@media print{
+body.note #ugTop{display:block!important;background:white;color:black;border:none}
+body.note #ugTop .ugHead{display:block}
+body.note #ugTop .modules{margin:auto;max-width:100%}
+body.note #ugTop :is(.ugBack,.ugHome,.ugMenu,summary:after){display:none!important}
+body.note #ugTop :is(summary,.ugTitle em){color:black}
+}
+</style><header id="ugTop" class=""><div class="ugHead">
+ <a class="ugBack" href="../index.html#temel"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg>Temel Fotoğrafçılık</a>
+ <details class="modules"><summary><h1 class="ugTitle">Dosya <em>Yönetimi</em></h1></summary><div class="ugMenu"><a href="fotograf-nedir-ders-notu.html"><span>01</span> Fotoğraf Nedir?</a><a href="yolculuk-ders-notu.html"><span>02</span> Fotoğraf Makinesinin Yolculuğu</a><a href="kompozisyon-ders-notu.html"><span>03</span> Kompozisyon</a><a href="makine-ders-notu.html"><span>04</span> Fotoğraf Makinesini Tanıyalım</a><a href="hazirlik-ders-notu.html"><span>05</span> Çekime Hazırlık</a><a href="kamera-ayarlari-ders-notu.html"><span>06</span> Kamera Ayarları</a><a href="dosya-yonetimi-ders-notu.html" aria-current="page"><span>07</span> Dosya Yönetimi</a><a href="isik-ders-notu.html"><span>08</span> Işığı Tanımak ve Okumak</a><a href="diyafram-ders-notu.html"><span>09</span> Diyafram ve Alan Derinliği</a><a href="enstantane-ders-notu.html"><span>10</span> Enstantane ve Hareket</a><a href="iso-ders-notu.html"><span>11</span> ISO ve Görüntü Gürültüsü</a><a href="pozlama-ders-notu.html"><span>12</span> Pozlama Üçgeni</a><a href="objektif-ders-notu.html"><span>13</span> Objektifler ve Odak Uzaklığı</a><a href="perspektif-ders-notu.html"><span>14</span> Perspektif ve Çekim Noktası</a><a href="sensor-ders-notu.html"><span>15</span> Sensör Boyutları ve Çarpan Faktörü</a><a href="optik-ders-notu.html"><span>16</span> Optik Kusurlar ve Filtreler</a><a href="olcum-ders-notu.html"><span>17</span> Işık Ölçümü ve Histogram</a><a href="cekim-modlari-ders-notu.html"><span>18</span> Çekim Modları</a><a href="netleme-ders-notu.html"><span>19</span> Netleme ve Konu Takibi</a><a href="beyaz-ayari-ders-notu.html"><span>20</span> Beyaz Ayarı ve Kelvin</a><a href="renk-kontrast-ders-notu.html"><span>21</span> Renk ve Kontrast</a><a href="flas-ders-notu.html"><span>22</span> Yapay Işık ve Flaş</a><a href="sahada-ders-notu.html"><span>23</span> Çekim Sırasında Karar Verme</a><a href="portre-ders-notu.html"><span>24</span> Portre Fotoğrafçılığı</a><a href="manzara-ders-notu.html"><span>25</span> Manzara ve Doğa Fotoğrafçılığı</a><a href="sokak-ders-notu.html"><span>26</span> Sokak ve Belgesel Fotoğrafçılık</a><a href="kavramsal-ders-notu.html"><span>27</span> Kavramsal Fotoğraf</a><a href="duzenleme-ders-notu.html"><span>28</span> Temel Fotoğraf Düzenleme</a><a href="sorun-cozme-ders-notu.html"><span>29</span> Çekim Hataları ve Sorun Çözme</a><a href="okuma-ders-notu.html"><span>30</span> Fotoğraf Okuma ve Eleştiri</a></div></details>
+ <a class="ugHome" href="../index.html" aria-label="Uygar Güzel · Ana sayfa"><span class="ug-name">Uygar Güzel</span></a></div></header>
+ <script>(()=>{const m=document.querySelector('#ugTop details');document.addEventListener('click',e=>{if(!m.contains(e.target)||e.target.closest('.ugMenu a'))m.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}})})()</script>
+<div class="wrap"><div class="lead"><div><p class="kicker">TEMEL FOTOĞRAFÇILIK</p><div style="font:italic 34px Georgia,serif">Ders 07</div></div><img src="kareler/162-0.webp" alt=""></div>
+<div style="margin:0 0 15px"><a class="try" href="testler.html#test/20/0">Ders başlangıcı · 6 soru →</a></div><div class="lesson-layout"><details open class="contents"><summary class="kicker">İÇİNDEKİLER</summary><a href="#konu-1">01. Karttan bilgisayara</a><a href="#konu-2">02. Klasör adını oluştur</a><a href="#konu-3">03. Üç turda seçim</a><a href="#konu-4">04. Yedeği sınamak</a><a href="#konu-5">05. Arşivden geri çağır</a><a href="#konu-6">06. Kendini dene</a></details><main class="copy"><p class="opening">Altı ay sonra bir arkadaşın “İskeledeki vapurun fotoğrafını büyük boy basabilir miyiz?” diye sordu. Telefonundaki küçük kopyadan özgün dosyaya nasıl dönersin?</p><p class="by">Uygar Güzel · Görselleri büyütmek için üzerlerine dokun.</p><h2 id="konu-1"><small>01 /</small> Karttan bilgisayara</h2><figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Çekim sonrası iş akışı · Özgün dosyanın her aşamada nerede olduğunu takip et."><img loading="lazy" src="kareler/162-0.webp" width="1500" height="844" alt="Çekim sonrası iş akışı · Özgün dosyanın her aşamada nerede olduğunu takip et."></button><figcaption>Çekim sonrası iş akışı · Özgün dosyanın her aşamada nerede olduğunu takip et.</figcaption></figure><p>Kartı takmadan önce hedef diskte boş alanı kontrol et. Çekime ait yeni bir klasör oluştur. Karttaki fotoğrafları ve varsa videoları, sesleri ve yan dosyaları buraya kopyala. Kopyalama sırasında kartı yerinde bırak.</p><p>Kaynaktaki ve hedefteki dosya sayılarını ve toplam baytları karşılaştır. RAW + JPEG çektiysen bir kareye iki dosya düşebilir. Başından, ortasından ve sonundan birkaç dosyayı aç. Daha kapsamlı doğrulama için dosyaların sağlama toplamlarını karşılaştırabilen bir aktarım aracı kullan.</p><h2 id="konu-2"><small>02 /</small> Klasör adını oluştur</h2><p>Tarihi yıl, ay, gün sırasıyla yazarsan klasörler ada göre sıralandığında çekim sırası da korunur. Aynı gün ikinci bir çekim yaptıysan sonuna kısa bir konu veya sıra numarası ekle.</p><div class="folder"><label>Çekim tarihi<input id="date" type="date" value="2026-07-08"></label><label>Konu<input id="topic" value="Vapur" maxlength="40"></label><label>Yer<input id="place" value="Kadıköy" maxlength="40"></label><output id="path" aria-live="polite"></output></div><p>Bu örnek yalnızca klasör adını gösterir. Özgünleri RAW ve JPEG klasörlerinde sakla. Seçimlerini katalogda işaretle. Düzenleme bilgilerini ve dışa aktarılan dosyaları da ana çekim klasörüyle ilişkilendir.</p><figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Yıl, çekim, dosya türü ve çıktı katmanlarından oluşan bir arşiv."><img loading="lazy" src="kareler/163-0.webp" width="1500" height="844" alt="Yıl, çekim, dosya türü ve çıktı katmanlarından oluşan bir arşiv."></button><figcaption>Yıl, çekim, dosya türü ve çıktı katmanlarından oluşan bir arşiv.</figcaption></figure><h2 id="konu-3"><small>03 /</small> Üç turda seçim</h2><figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Benzer karelerin arasından bir fotoğraf seçerken hangi ayrıntıya bakarsın?"><img loading="lazy" src="kareler/164-0.webp" width="1500" height="844" alt="Benzer karelerin arasından bir fotoğraf seçerken hangi ayrıntıya bakarsın?"></button><figcaption>Benzer karelerin arasından bir fotoğraf seçerken hangi ayrıntıya bakarsın?</figcaption></figure><p><b>İlk turda</b> netlik, titreşim ve pozlama hatalarını işaretle. Bilerek oluşturduğun hareket izini koru. <b>İkinci turda</b> benzer kareleri yan yana aç. Bakışları, el hareketlerini ve kadraj kenarlarını karşılaştır. <b>Son turda</b> seriye yeni bir bilgi katan fotoğrafları seç.</p><p>Seçimleri yıldızlarla ya da renk etiketleriyle işaretle. Paylaşım ve baskı çıktılarında aynı kök adı kullan. Örneğin DSCF4194_web.jpg ile DSCF4194_baski.jpg dosyalarının hangi orijinalden geldiğini hemen bulabilirsin.</p><h2 id="konu-4"><small>04 /</small> Yedeği sınamak</h2><figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Aynı diskteki farklı klasörler disk arızasına karşı birlikte risk altındadır."><img loading="lazy" src="kareler/165-0.webp" width="1500" height="844" alt="Aynı diskteki farklı klasörler disk arızasına karşı birlikte risk altındadır."></button><figcaption>Aynı diskteki farklı klasörler disk arızasına karşı birlikte risk altındadır.</figcaption></figure><p>3-2-1 yaklaşımında özgün dosyayla birlikte üç kopya, iki farklı depolama ortamı ve başka bir yerde tutulan bir kopya hedeflenir. Örneğin çalışma diski, harici disk ve sürüm geçmişi olan uzak yedek. Eşitleme sırasında yanlışlıkla silinen bir dosya diğer cihazlardan da silinebilir.</p><p>Özgünlerin yanı sıra katalog, düzenleme ayarları ve varsa XMP dosyalarını da yedekle. Yedeği geri yüklemeyi denemeden işin bittiğini varsayma.</p><div class="tasks"><label><input type="checkbox"> Özgün dosyaları kopyaladım ve doğruladım.</label><label><input type="checkbox"> Bağımsız bir ortama ikinci kopyayı aldım.</label><label><input type="checkbox"> Ayrı konumdaki yedeklemeyi kontrol ettim.</label><label><input type="checkbox"> Yedekten örnek dosya geri yükledim ve açtım.</label><p role="status"></p><button type="button">İşaretleri temizle</button></div><p>Kartı ancak kopyaların sağlam olduğundan emin olduktan sonra tekrar kullan. Biçimlendirmeden önce makinede doğru kart yuvasını seçtiğini yeniden kontrol et.</p><h2 id="konu-5"><small>05 /</small> Arşivden geri çağır</h2><aside class="saha"><span class="yer">Saha ödevi</span><p>Bir arkadaşından geçen ay çektiğin bir kareyi tarif etmesini iste. Önce küçük JPEG’i, ardından özgün dosyayı bul. Yedekten boş bir deneme klasörüne geri yükle. Dosya adını, piksel boyutunu ve düzenlemelerin açıldığını kontrol et.</p></aside><h2 id="konu-6"><small>06 /</small> Kendini dene</h2><article class="quiz" data-key="0"><h3>İki ayrı klasör aynı diskte. Disk arızalanırsa ne olur?</h3><div class="answers"><button type="button" data-why="Aynı fiziksel diskteki kopyalar ortak arıza riski taşır." aria-pressed="false">İkisi de risk altında.</button><button type="button" data-why="Aynı fiziksel diskteki kopyalar ortak arıza riski taşır." aria-pressed="false">İkinci klasör korunur.</button><button type="button" data-why="Aynı fiziksel diskteki kopyalar ortak arıza riski taşır." aria-pressed="false">JPEG dosyaları korunur.</button></div><div class="result" role="status"></div></article><article class="quiz" data-key="1"><h3>Tarihe göre sıralama için hangi ad uygundur?</h3><div class="answers"><button type="button" data-why="Yıl, ay ve gün sabit uzunlukta yan yana yazılınca ad sırası tarih sırasını izler." aria-pressed="false">Son_seçim</button><button type="button" data-why="Yıl, ay ve gün sabit uzunlukta yan yana yazılınca ad sırası tarih sırasını izler." aria-pressed="false">20260708_Vapur_Kadıköy</button><button type="button" data-why="Yıl, ay ve gün sabit uzunlukta yan yana yazılınca ad sırası tarih sırasını izler." aria-pressed="false">08_Temmuz</button></div><div class="result" role="status"></div></article><article class="quiz" data-key="2"><h3>Kartı tekrar kullanmadan önce en güçlü kontrol hangisi?</h3><div class="answers"><button type="button" data-why="Bu deneme, kaydın ulaşılabilir ve kullanılabilir olduğunu kontrol eder." aria-pressed="false">Önizlemeyi görmek</button><button type="button" data-why="Bu deneme, kaydın ulaşılabilir ve kullanılabilir olduğunu kontrol eder." aria-pressed="false">Klasör adını okumak</button><button type="button" data-why="Bu deneme, kaydın ulaşılabilir ve kullanılabilir olduğunu kontrol eder." aria-pressed="false">Kopyaları doğrulayıp yedekten dosya açmak</button></div><div class="result" role="status"></div></article><div class="quiz"><div class="quiz-score" role="status"></div><button id="reset">Yeniden dene</button></div><a class="try" href="testler.html#test/21/0">Ders sonu testine geç →</a><nav class="steps44" aria-label="Dersler arasında geçiş"><a rel="prev" href="kamera-ayarlari-ders-notu.html"><span>← Önceki ders</span>06 · Kamera Ayarları</a><a rel="next" href="isik-ders-notu.html"><span>Sonraki ders →</span>08 · Işığı Tanımak ve Okumak</a></nav><a href="#bas">Başa dön</a></main></div></div><script>if(matchMedia('(max-width:880px)').matches)document.querySelector('.contents').open=false</script><script>(()=>{
+ const controls=document.querySelector('.read-light:not(#ratios)'),panels=[...document.querySelectorAll('.panes article')];
+ function choose(id){
+  panels.forEach(p=>p.hidden=p.id!==id);
+  [...controls.children].forEach(b=>b.setAttribute('aria-pressed',b.getAttribute('aria-controls')===id));
+ }
+ panels.forEach(p=>{
+  const b=document.createElement('button');b.type='button';b.setAttribute('aria-controls',p.id);b.textContent=p.dataset.name;b.onclick=()=>choose(p.id);controls.append(b)
+ });
+ if(panels.length)choose(panels[0].id);
+ const tests=[...document.querySelectorAll('.quiz[data-key]')],score=document.querySelector('.quiz-score');
+ function update(){const done=tests.filter(q=>q.dataset.done==='yes').length;
+ score.textContent=done===tests.length?'Üç soruyu da doğru yanıtladın.':'Doğru yanıt · '+done+' / '+tests.length}
+ tests.forEach(q=>{
+ const options=[...q.querySelectorAll('.answers button')],result=q.querySelector('.result');
+ options.forEach((b,i)=>b.onclick=()=>{
+ const correct=i===Number(q.dataset.key);
+ options.forEach(x=>x.setAttribute('aria-pressed',x===b));
+ q.dataset.done=correct?'yes':'no';result.textContent=(correct?'Doğru. ':'Tekrar bak. ')+b.dataset.why;
+ result.classList.toggle('good',correct);update()
+ })
+ });
+ document.getElementById('reset').onclick=()=>{
+ for(const q of tests){q.dataset.done='';q.querySelector('.result').textContent='';q.querySelectorAll('.answers button').forEach(b=>b.setAttribute('aria-pressed','false'))}
+ update();document.getElementById('konu-6').scrollIntoView()
+ };
+ update()
+})();
+document.querySelectorAll('.tasks').forEach(box=>{
+ const items=[...box.querySelectorAll('input')],refresh=()=>box.querySelector('p').textContent=items.filter(i=>i.checked).length+' / '+items.length+' adım tamamlandı';
+ box.onchange=refresh;box.querySelector('button').onclick=()=>{items.forEach(i=>i.checked=false);refresh()};refresh()
+});
+const get=id=>document.getElementById(id);
+if(get('ratios')){
+ const btns=[...get('ratios').children];btns.forEach(b=>b.onclick=()=>{
+ const [x,y]=b.textContent.split(':').map(Number),unit=Math.floor(Math.min(6000/x,4000/y)),w=x*unit,h=y*unit;
+ btns.forEach(a=>a.setAttribute('aria-pressed',a===b));
+ get('crop').style.width=w/60+'%';get('crop').style.height=h/40+'%';
+ get('dims').textContent=w+' × '+h+' piksel · Alanın %'+Math.round(w*h/240000)+' kadarı korunuyor.'
+ });btns[0].click()
+}
+if(get('path')){
+ const part=id=>get(id).value.trim().replace(/[^\p{L}\d-]+/gu,'_');
+ const change=()=>{const d=get('date').value.replaceAll('-','');get('path').textContent=d?d.slice(0,4)+' / '+d+'_'+(part('topic')||'Konu')+'_'+(part('place')||'Yer')+' / RAW':'Bir tarih seç.'};
+ document.querySelector('.folder').oninput=change;change()
+}
+</script><script>(()=>{const m=document.querySelector('#ugTop details'),list=m.querySelector('.ugMenu'),current=list.querySelector('[aria-current]');m.addEventListener('toggle',()=>{if(m.open)list.scrollTop=current.offsetTop-(list.clientHeight-current.offsetHeight)/2})})()</script></body></html>

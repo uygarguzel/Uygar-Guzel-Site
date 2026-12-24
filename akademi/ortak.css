@@ -1,0 +1,16 @@
+
+header.ugbar{position:relative;z-index:40;background:#151715;color:#faf8f2;display:flex;align-items:center;gap:12px;padding:12px max(2%,calc((100% - 1460px)/2));flex-wrap:wrap;min-height:0;justify-content:flex-start;overflow:visible;font:14px Arial,sans-serif}
+.ugbar .mark img{display:block;width:100px;height:auto;max-height:60px;object-fit:contain;border:none;padding:0}
+.ugbar .modules{position:relative;margin:0 auto 0 0;text-align:left}
+.ugbar summary{display:block;list-style:none;cursor:pointer}
+.ugbar summary:after{display:none}
+.ugbar summary small{display:block;color:#d6b88b;font:10px Arial,sans-serif;letter-spacing:.13em}
+.ugbar .modules h1{margin:3px 0 0;font:400 clamp(22px,2.5vw,38px)/1.1 Georgia,serif;color:white;letter-spacing:-.03em}
+.ugbar h1 em{color:#d6b88b;font-style:italic}
+.ugbar h1:after{content:" ▾";font-size:16px;color:#d6b88b}
+.ugbar aside{position:absolute;top:calc(100% + 9px);left:0;width:min(310px,72vw);background:#151715;padding:8px;box-shadow:0 10px 30px #0004;box-sizing:border-box;max-height:65vh;overflow:auto;display:block}
+.ugbar aside a{display:block;color:white;text-decoration:none;padding:11px;font:14px Arial}
+.ugbar aside a:hover,.ugbar aside a:focus,.ugbar aside a[aria-current]{color:#e7c28d;background:#ffffff14}
+.ugbar button,.ugbar .return{border:1px solid #d6b88b70;background:transparent;color:white;font:13px Arial,sans-serif;border-radius:22px;padding:9px 13px;text-decoration:none;margin:0;cursor:pointer;min-width:0;min-height:0;height:auto}
+.ugbar button:hover,.ugbar .return:hover{color:#151715;background:#d6b88b}
+@media(max-width:850px){header.ugbar{gap:7px;justify-content:center}.ugbar .mark img{width:60px}.ugbar .modules{width:calc(100% - 74px);margin:0}.ugbar summary small{font-size:8px}.ugbar button,.ugbar .return{font-size:12px;padding:8px}.ugbar .modules h1{font-size:20px}}

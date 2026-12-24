@@ -1,0 +1,41 @@
+.kare,.akarsu,.cizim{margin:32px 0;break-inside:avoid}
+.kare{border-bottom:1px solid var(--line);padding-bottom:16px}
+.kare .buyut,.cizim .buyut,.akarsu .buyut{display:block;border:0;background:none;padding:0;width:100%;cursor:zoom-in;position:relative}
+.buyut img{display:block;width:100%;height:auto;max-height:570px;object-fit:contain}
+.buyut:after{content:'⤢';position:absolute;right:9px;bottom:9px;background:#171916cc;color:white;font:20px/30px system-ui;width:30px;border-radius:50%}
+.kare figcaption,.cizim figcaption{margin-top:12px;font:14px/1.5 var(--sans);color:#595953}
+.kare .yer,.akarsu .yer,.saha .yer{font:600 13px/1.4 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:#974433}
+.kare .soru{font:normal clamp(22px,2vw,27px)/1.22 var(--serif);display:block;color:var(--ink);margin:8px 0 10px}
+.kare summary{cursor:pointer;color:#8a392a;font:600 15px/1.5 var(--sans);padding:6px 0}
+.kare summary:hover{text-decoration:underline}
+.kare details p,.saha p{font:16px/1.65 var(--sans);color:var(--ink);margin:6px 0}
+.exif{display:flex;gap:6px 14px;flex-wrap:wrap;font:600 15px/1.4 var(--sans);padding:10px 0;font-variant-numeric:tabular-nums;color:var(--ink)}
+.exif span{white-space:nowrap}
+.ikili{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:28px 0}
+.ikili .kare{margin:0}
+.ikili img{aspect-ratio:3/2;object-fit:contain;background:#151715}
+.ikili.dik img{aspect-ratio:2/3}
+.ikili .soru{font-size:22px}
+.saha{padding:20px 22px;border-left:3px solid #974433;margin:32px 0;background:var(--cream)}
+.akarsu{color:#faf8f2;background:#171b19;padding:clamp(14px,3vw,28px);scroll-margin-top:15px}
+.akarsu .yer{color:#e6bda0}
+.copy .akarsu h3{font-size:clamp(26px,3vw,34px);margin:6px 0 18px}
+.selale-govde{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(150px,1fr);gap:22px;align-items:center}
+.selale-govde img{max-height:54vh;min-height:230px;aspect-ratio:2/3;background:#0f1210}
+.akarsu output{display:block;font:400 clamp(30px,3.6vw,47px)/1.2 var(--serif);margin:6px 0;color:#f6cfaa}
+.akarsu .exif{color:#faf8f2;border-block:1px solid #ffffff38;margin:12px 0}
+.akarsu p,.akarsu small,.akarsu label{font:15px/1.5 var(--sans)}
+.akarsu small{display:block;color:#d1d5cc;margin-top:16px}
+.akarsu label{display:block;margin-top:15px}
+.akarsu input{width:100%;height:38px;cursor:ew-resize;accent-color:#efb68c;margin:0;display:block}
+.akarsu input:focus-visible,summary:focus-visible{outline:2px solid #bc6749}
+.akarsu .sec{display:flex;gap:6px;justify-content:space-between;flex-wrap:wrap}
+.sec button{flex:auto;color:inherit;background:none;border:1px solid #ffffff50;font:500 14px var(--sans);cursor:pointer;min-height:38px;border-radius:3px}
+.sec button[aria-pressed=true],.sec button:hover{background:#f3ceaa;color:#1c201d}
+.kare-modal{border:0;background:#111;color:white;padding:0;max-width:96vw;max-height:96dvh}
+.kare-modal::backdrop{background:#090b0ae8}.kare-modal img{display:block;max-height:84dvh;max-width:95vw;width:auto;height:auto;margin:auto}
+.kare-modal div{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 14px;font-size:14px}
+.kare-modal button{font:inherit;color:white;border:1px solid #fff8;padding:5px 12px;background:none;cursor:pointer}
+@media(max-width:650px){.ikili{grid-template-columns:1fr;gap:28px}.ikili img,.ikili.dik img{aspect-ratio:auto;background:none}.selale-govde{display:block}.selale-govde img{max-height:37vh;min-height:180px}.selale-govde>div{margin-top:12px}.akarsu output{font-size:29px;display:inline-block;margin:0 12px 0 0}.akarsu .exif{display:inline-flex;vertical-align:middle;padding:4px 0;border:none;margin:0;gap:8px;font-size:14px}.akarsu .yer#sira{display:block}.akarsu p{margin:6px 0;min-height:45px}.akarsu label{margin-top:8px}}
+@media print{.buyut:after,.akarsu input,.akarsu .sec{display:none}.akarsu,.akarsu *{color:black!important}.akarsu{background:white}.buyut img{max-height:310px}}
+@media(max-width:650px){.akarsu .sec{display:grid;grid-template-columns:1.33fr 1.23fr 1fr .7fr .7fr;gap:4px}.akarsu .sec button{font-size:13px;padding:0 1px;min-height:42px;line-height:1.15}.akarsu .gozlem{min-height:3em}}
