@@ -1,0 +1,1194 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Histogram ve Detay Kaybı Simülatörü · Uygar Güzel</title>
+<meta name="description" content="Pozlama değiştikçe histogramın sağa ve sola hareketini, gölge ve parlak alanlarda detay kaybını ve RAW ile JPEG kurtarma farkını canlı fotoğraflarda incele.">
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/g-192.png">
+<link rel="icon" type="image/png" sizes="48x48" href="../assets/icons/g-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/g-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/g-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+<style>
+*{box-sizing:border-box}
+:root{
+ --bg:#101211;--card:#171a18;--card2:#1d211e;--line:#2d312e;
+ --ink:#f5f2eb;--muted:#b2b6ae;--gold:#e8c288;--ok:#6fd195;--warn:#f0a85b;--err:#ef7c6d;--sky:#6fb8ff;
+}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,sans-serif;color-scheme:dark;min-height:100dvh}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+
+/* Sticky Üst Bar (#ugTop) */
+#ugTop{position:sticky;top:0;isolation:isolate;z-index:65;box-sizing:border-box;display:block;width:100%;margin:0;padding:0;background:#141614;color:#faf8f3;border-bottom:1px solid #ffffff1c;box-shadow:0 6px 20px rgba(0,0,0,.22);font:14px/1.3 system-ui,sans-serif}
+#ugTop *{box-sizing:border-box}
+#ugTop .ugHead{display:grid;grid-template-columns:1fr minmax(0,auto) 1fr;align-items:center;gap:15px;width:100%;max-width:1520px;min-height:68px;padding:10px clamp(16px,3vw,44px);margin:auto}
+#ugTop .ugHome,#ugTop .ugBack{margin:0;border:0;background:none;display:flex;align-items:center;padding:4px 0;white-space:nowrap;min-height:34px}
+#ugTop .ugHome{justify-self:end}
+#ugTop .ug-name{color:#ddbf91;font:italic 400 clamp(20px,1.8vw,26px)/1.2 'Iowan Old Style',Baskerville,Georgia,serif;letter-spacing:-.02em}
+#ugTop .ugBack{justify-self:start;gap:9px;font:500 14px/1.3 system-ui,sans-serif;color:#cccac5}
+#ugTop .ugBack svg{display:block;flex:none;width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6}
+#ugTop .ugBack:hover,#ugTop .ugHome:hover .ug-name{color:#ffe1ac}
+#ugTop .modules{display:block;position:relative;min-width:0;max-width:52vw;width:fit-content;justify-self:center;text-align:center}
+#ugTop summary{display:flex;align-items:center;justify-content:center;padding:3px 0;gap:10px;list-style:none;cursor:pointer;color:#faf8f3}
+#ugTop summary::-webkit-details-marker{display:none}
+#ugTop summary:after{content:'';display:block;width:8px;height:8px;border:solid #dbbb88;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);flex:none}
+#ugTop details[open] summary:after{transform:translateY(3px) rotate(225deg)}
+#ugTop .ugTitle{display:inline;margin:0;font:500 clamp(22px,2.3vw,34px)/1.14 'Iowan Old Style',Baskerville,Georgia,serif;letter-spacing:-.024em;color:inherit}
+#ugTop .ugTitle em{font:inherit;font-style:italic;color:#debf90}
+#ugTop .ugMenu{position:absolute;z-index:5;top:calc(100% + 7px);left:50%;transform:translateX(-50%);width:min(330px,92vw);max-height:65dvh;overflow:auto;padding:6px;background:#202320;border:1px solid #ffffff2b;box-shadow:0 16px 40px #0007;border-radius:10px}
+#ugTop .ugMenu a{display:block;text-align:left;font:14px/1.35 system-ui;color:#f2efe8;padding:10px 12px;border-radius:5px}
+#ugTop .ugMenu a:is(:hover,:focus,[aria-current]){color:#efcd98;background:#ffffff0e}
+#ugTop .ugTools{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;width:100%;padding:6px 10px;background:#1a1c1a;border-top:1px solid #ffffff12}
+#ugTop .ugTools button{min-height:30px;padding:5px 12px;font:500 12px/1.3 system-ui;border-radius:6px;background:#ffffff08;color:#f2eee7;border:1px solid #ffffff2e}
+#ugTop .ugTools button[aria-pressed=true]{background:var(--gold);color:#141614;border-color:var(--gold);font-weight:650}
+#ugTop .ugTools button:hover{border-color:var(--gold);color:#ffe4b5}
+#ugTop .ugTools button[aria-pressed=true]:hover{color:#141614}
+
+main{max-width:1380px;margin:0 auto;padding:18px clamp(14px,2.8vw,34px) 52px}
+
+/* Görev Barı */
+.mission-bar{background:var(--card);border:1px solid #524733;border-radius:14px;padding:14px 18px;margin-bottom:16px}
+.mission-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.mission-pills{display:flex;gap:6px;flex-wrap:wrap}
+.mission-pills button{padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:#1f2320;color:#d6d2c9;font:600 12px/1.2 system-ui}
+.mission-pills button.is-on{background:var(--gold);color:#141614;border-color:var(--gold)}
+.mission-pills button.is-done{border-color:rgba(111,209,149,.65);color:var(--ok)}
+.mission-pills button.is-on.is-done{background:var(--ok);color:#101a13;border-color:var(--ok)}
+.mission-body{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+.mission-body h2{margin:0 0 4px;font:500 18px/1.25 Georgia,serif;color:#faf6ee}
+.mission-body p{margin:0;font-size:13.5px;color:#d4d0c7}
+.mission-status{padding:7px 12px;border-radius:8px;font:600 12.5px/1.35 system-ui;background:#232724;border:1px solid var(--line);color:#ddd9cf;max-width:350px}
+.mission-status.ok{background:rgba(111,209,149,.13);border-color:rgba(111,209,149,.5);color:#bdf3d0}
+.mission-status.warn{background:rgba(240,168,91,.13);border-color:rgba(240,168,91,.5);color:#fae0bc}
+
+/* Sahne Seçim Şeridi (1 Çizim + 5 Gerçek Fotoğraf) */
+.scene-strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin-bottom:14px}
+.sbtn{display:flex;flex-direction:column;gap:2px;text-align:left;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:#dad6cd;transition:border-color .15s,background .15s}
+.sbtn strong{font:600 12.2px/1.25 system-ui;color:#f5f1e8}
+.sbtn small{font:500 10.8px/1.25 system-ui;color:#9ea39b}
+.sbtn:hover{border-color:#7d6b4e;background:#1d201e}
+.sbtn[aria-pressed=true]{border-color:var(--gold);background:rgba(232,194,136,.12)}
+.sbtn[aria-pressed=true] strong{color:var(--gold)}
+.sbtn.is-draw{border-style:dashed;border-color:#5d5342}
+.sbtn.is-draw[aria-pressed=true]{border-style:solid;border-color:var(--gold);background:rgba(232,194,136,.16)}
+
+/* Çizim Sahnesi Atmosfer Kontrol Çubuğu */
+.draw-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 14px;background:#181c19;border-bottom:1px solid var(--line);font-size:12px;color:#d6d2c9}
+.draw-btns{display:flex;gap:6px;flex-wrap:wrap}
+.draw-btns button{padding:5px 10px;border-radius:6px;border:1px solid #383c39;background:#121513;color:#dbd7ce;font:600 11.5px/1.2 system-ui}
+.draw-btns button:hover{border-color:var(--gold)}
+.draw-btns button[aria-pressed=true]{background:var(--gold);color:#141614;border-color:var(--gold)}
+
+/* Ana 2 Sütun */
+.stage{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(365px,1fr);gap:16px;align-items:start}
+.view-panel,.ctrl-panel{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.panel-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 14px;background:#141715;border-bottom:1px solid var(--line)}
+.panel-bar-title{font:600 11.5px/1.2 system-ui;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.bar-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.mini-btn{padding:5px 10px;border-radius:6px;border:1px solid #353936;background:#1f2320;color:#dedad1;font:600 11.5px/1.2 system-ui}
+.mini-btn:hover{border-color:var(--gold);color:#fff}
+.mini-btn.is-on{background:var(--gold);color:#141614;border-color:var(--gold)}
+.mini-btn.clip-on{background:rgba(239,124,109,.22);border-color:var(--err);color:#ffc2b8}
+
+/* Fotoğraf Canvas */
+.view-wrap{position:relative;background:#080a09;aspect-ratio:16/10;width:100%;overflow:hidden}
+#photoCanvas{display:block;width:100%;height:100%}
+.view-hud{position:absolute;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;pointer-events:none;font:600 11px/1 ui-monospace,monospace}
+.hud-chip{padding:4px 8px;border-radius:5px;background:rgba(12,14,13,.82);border:1px solid rgba(255,255,255,.16);color:#ece9e0;backdrop-filter:blur(4px)}
+.hud-chip.ok{border-color:rgba(111,209,149,.7);color:#a0f2c0}
+.hud-chip.err{border-color:rgba(239,124,109,.75);color:#ffb3a8}
+.hud-chip.warn{border-color:rgba(240,168,91,.75);color:#fae0bc}
+
+/* Alt 5 Ton Bölgesi Vurgulayıcı */
+.zone-strip{padding:11px 14px;border-top:1px solid var(--line);background:#121513}
+.zone-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:7px;font-size:12px;color:#b8bcb4}
+.zone-head strong{color:var(--gold)}
+.zone-btns{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.zbtn{padding:6px 4px;border-radius:7px;border:1px solid #303431;background:#181b19;color:#d6d2c9;font:600 11px/1.25 system-ui;text-align:center}
+.zbtn small{display:block;font:500 9.5px/1.2 ui-monospace,monospace;color:#939890;margin-top:2px}
+.zbtn:hover{border-color:var(--gold)}
+.zbtn[aria-pressed=true]{background:rgba(232,194,136,.18);border-color:var(--gold);color:var(--gold)}
+.zbtn[aria-pressed=true] small{color:#f3dfc0}
+
+/* Büyük İnteraktif Histogram Paneli (Sağ Üst) */
+.ctrl-body{padding:13px 15px 15px;display:flex;flex-direction:column;gap:11px}
+.ctrl-group{background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:11px 12px}
+.ctrl-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.ctrl-head h3{margin:0;font:600 11.5px/1.2 system-ui;letter-spacing:.11em;text-transform:uppercase;color:#d9d5cc}
+.val-pill{font:600 11.5px/1.2 ui-monospace,monospace;padding:3px 8px;border-radius:999px;background:#121513;border:1px solid #353936;color:var(--gold)}
+
+.hist-wrap{position:relative;background:#0a0c0b;border:1px solid #2b2f2c;border-radius:8px;padding:6px 6px 4px}
+.clip-lamps{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;font:700 10.5px/1 ui-monospace,monospace}
+.lamp{padding:3px 7px;border-radius:4px;border:1px solid #2f3330;background:#141715;color:#787d76;transition:all .15s}
+.lamp.sh-on{background:rgba(111,184,255,.18);border-color:var(--sky);color:#9fd0ff}
+.lamp.hi-on{background:rgba(239,124,109,.2);border-color:var(--err);color:#ffb3a8}
+#histCanvas{display:block;width:100%;height:126px}
+.hist-axis{display:grid;grid-template-columns:repeat(5,1fr);margin-top:4px;text-align:center;font:600 10px/1.2 system-ui;color:#939890}
+.hist-grad{height:6px;border-radius:999px;margin-top:4px;background:linear-gradient(90deg,#000 0%,#444 25%,#888 50%,#ccc 75%,#fff 100%);border:1px solid #2e322f}
+.hist-mode-row{display:flex;gap:5px;margin-top:8px}
+.hist-mode-row button{flex:1;padding:5px 8px;border-radius:6px;border:1px solid #343835;background:#141715;color:#ccc8bf;font:600 11.5px/1.2 system-ui}
+.hist-mode-row button[aria-pressed=true]{background:rgba(232,194,136,.16);border-color:var(--gold);color:var(--gold)}
+
+/* Pozlama Sürgüsü */
+.slider-lbl{display:flex;justify-content:space-between;font-size:12px;color:#c3c7bf;margin-bottom:5px}
+input[type=range]{width:100%;appearance:none;height:7px;border-radius:999px;background:linear-gradient(90deg,#161b22 0%,#525650 50%,#f2ead8 100%);cursor:pointer}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:18px;height:18px;border-radius:50%;background:#faf6ee;border:2px solid #141614;box-shadow:0 0 0 1.5px var(--gold)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#faf6ee;border:2px solid #141614}
+.ev-quick{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:8px}
+.ev-quick button{padding:5px 2px;border-radius:6px;border:1px solid #343835;background:#141715;color:#d6d2c9;font:600 11px/1.2 ui-monospace,monospace}
+.ev-quick button:hover,.ev-quick button.is-on{border-color:var(--gold);color:var(--gold);background:rgba(232,194,136,.12)}
+
+/* RAW vs JPEG Kurtarma Testi */
+.rec-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.rec-btn{padding:8px 6px;border-radius:8px;border:1px solid #343835;background:#141715;color:#dcd8cf;text-align:center}
+.rec-btn strong{display:block;font:600 12px/1.2 system-ui}
+.rec-btn small{display:block;font:500 10px/1.2 system-ui;color:#9aa098;margin-top:2px}
+.rec-btn:hover{border-color:var(--gold)}
+.rec-btn[aria-pressed=true]{background:rgba(232,194,136,.16);border-color:var(--gold);color:#fff}
+.rec-btn[aria-pressed=true] strong{color:var(--gold)}
+.rec-note{margin:8px 0 0;font-size:12px;line-height:1.45;color:#d6d2c9;padding:8px 10px;border-radius:7px;background:#131614;border:1px solid #2b2f2c}
+
+.btn-check{width:100%;padding:10px 12px;border-radius:9px;background:rgba(111,209,149,.18);border:1px solid rgba(111,209,149,.55);color:#bcf4d0;font:600 13px/1.2 system-ui}
+.btn-check:hover{background:var(--ok);color:#101a13}
+
+.coach-box{padding:11px 13px;border-radius:10px;background:rgba(232,194,136,.08);border:1px solid rgba(232,194,136,.32);font-size:13px;color:#ebd9bc;line-height:1.5}
+.coach-box strong{color:var(--gold)}
+
+/* Alt Rehber */
+.ref-section{margin-top:22px;display:grid;grid-template-columns:1.1fr 1fr;gap:16px}
+.ref-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.ref-card h3{margin:0 0 6px;font:400 20px/1.2 Georgia,serif;color:#faf6ee}
+.ref-card>p{margin:0 0 12px;font-size:13px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:12.8px;line-height:1.45}
+th,td{padding:8px;text-align:left;border-bottom:1px solid #272b28;vertical-align:top}
+th{color:var(--gold);font:600 11px/1.2 system-ui;letter-spacing:.08em;text-transform:uppercase;background:#141715}
+td strong{color:#f5f1e8}
+
+footer{max-width:1380px;margin:0 auto;padding:18px clamp(14px,2.8vw,34px) 32px;border-top:1px solid #252926;color:#939790;font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.topbtn{position:fixed;right:20px;bottom:20px;z-index:70;padding:10px 15px;border-radius:999px;background:rgba(20,22,20,.92);border:1px solid rgba(232,194,136,.55);color:#f5efe4;font:600 12px/1 system-ui;letter-spacing:.1em;box-shadow:0 10px 24px rgba(0,0,0,.35);backdrop-filter:blur(8px)}
+.topbtn:hover{background:var(--gold);color:#141614}
+
+@media(max-width:1100px){
+ .scene-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .stage{grid-template-columns:1fr}
+ .ref-section{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+ #ugTop .ugHead{grid-template-columns:1fr 1fr;gap:0 6px;padding:6px 14px 9px}
+ #ugTop .ugHome{grid-area:1/2}
+ #ugTop .ug-name{font-size:18px}
+ #ugTop .modules{grid-area:2/1/3/3;max-width:100%}
+ #ugTop .ugTitle{font-size:21px}
+ .scene-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .zone-btns{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .mission-body{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header id="ugTop">
+ <div class="ugHead">
+  <a class="ugBack" href="../index.html#akademi"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg>Simülatörler</a>
+  <details class="modules">
+   <summary><h1 class="ugTitle">Histogram ve <em>Detay Kaybı</em></h1></summary>
+   <div class="ugMenu">
+    <a href="../akademi/alan-derinligi.html">Diyafram ve Alan Derinliği</a>
+    <a href="../akademi/enstantane-ve-hareket.html">Enstantane ve Hareket</a>
+    <a href="../akademi/iso.html">ISO ve Görüntü Gürültüsü</a>
+    <a href="../akademi/pozlama-ucgeni.html">Pozlama Üçgeni</a>
+    <a href="../akademi/portre-isigi.html">Portre ve Yapay Işık (Stüdyo)</a>
+    <a href="../akademi/odak-perspektif.html">Odak Uzaklığı ve Perspektif</a>
+    <a href="../akademi/saat-kelvin.html">Saat ve Kelvin (Beyaz Dengesi)</a>
+    <a href="../akademi/netleme-simulatoru.html">Netleme ve Konu Takibi</a>
+    <a href="../akademi/olcum-simulatoru.html">Ölçüm Modları</a>
+    <a href="../akademi/histogram-simulatoru.html" aria-current="page">Histogram ve Detay Kaybı</a>
+   </div>
+  </details>
+  <a class="ugHome" href="../index.html" aria-label="Uygar Güzel · Ana sayfa"><span class="ug-name">Uygar Güzel</span></a>
+ </div>
+ <div class="ugTools">
+  <button type="button" id="modeFree" aria-pressed="true">Serbest Deneme</button>
+  <button type="button" id="modeMission" aria-pressed="false">7 Pratik Görev</button>
+  <button type="button" id="btnReset">Sıfırla</button>
+  <button type="button" id="btnFull">⛶ Sunum</button>
+ </div>
+</header>
+<script>(()=>{const m=document.querySelector('#ugTop details');document.addEventListener('click',e=>{if(!m.contains(e.target)||e.target.closest('.ugMenu a'))m.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}})})()</script>
+
+<main>
+ <!-- 7 Pratik Görev -->
+ <section class="mission-bar" id="missionBar" hidden>
+  <div class="mission-top">
+   <div class="mission-pills" id="missionPills"></div>
+   <span style="font-size:12px;color:#b8bcb4" id="missionScore">Tamamlanan: 0 / 7</span>
+  </div>
+  <div class="mission-body">
+   <div>
+    <h2 id="missionTitle"></h2>
+    <p id="missionDesc"></p>
+   </div>
+   <div class="mission-status" id="missionStatus" role="status"></div>
+  </div>
+ </section>
+
+ <!-- 1 Çizim Sahnesi + 5 Gerçek Fotoğraf -->
+ <div class="scene-strip" id="sceneStrip" role="group" aria-label="Histogram sahnesi seç"></div>
+
+ <section class="stage">
+  <!-- Sol: Canlı Fotoğraf / Çizim + 5 Ton Bölgesi Haritası -->
+  <div class="view-panel">
+   <div class="panel-bar">
+    <span class="panel-bar-title" id="sceneLabel">CANLI ÖNİZLEME</span>
+    <div class="bar-actions">
+     <button type="button" class="mini-btn clip-on" id="btnClip" aria-pressed="true">Kırpma Uyarısı (Kırmızı / Mavi)</button>
+    </div>
+   </div>
+
+   <!-- Yalnızca Çizim Sahnesinde Görünen Işık/Atmosfer Seçici -->
+   <div class="draw-bar" id="drawBar" hidden>
+    <span>🎨 Çizim Sahnesi · Işık Atmosferini Değiştirip Histogramın Şeklini İzle:</span>
+    <div class="draw-btns" role="group" aria-label="Çizim sahnesi ışık atmosferi">
+     <button type="button" data-mood="balanced" aria-pressed="true">Dengeli Gün</button>
+     <button type="button" data-mood="highkey" aria-pressed="false">Karlı Sis (High-Key)</button>
+     <button type="button" data-mood="lowkey" aria-pressed="false">Gece Feneri (Low-Key)</button>
+     <button type="button" id="btnDrawLabels" aria-pressed="true">Ton Etiketleri</button>
+    </div>
+   </div>
+
+   <div class="view-wrap">
+    <canvas id="photoCanvas" width="960" height="600"></canvas>
+    <div class="view-hud">
+     <span class="hud-chip" id="hudEv">Çekim: 0,0 EV</span>
+     <span class="hud-chip" id="hudRec" hidden>KURTARMA TESTİ</span>
+     <span class="hud-chip ok" id="hudHealth">DETAYLAR GÜVENDE</span>
+    </div>
+   </div>
+
+   <!-- 5 Ton Bölgesi Vurgulayıcı -->
+   <div class="zone-strip">
+    <div class="zone-head">
+     <span>Histogramın hangi bölgesi fotoğrafta nereye karşılık geliyor? (Bölge seç)</span>
+     <strong id="zoneReadout">Tüm tonlar normal</strong>
+    </div>
+    <div class="zone-btns" id="zoneBtns" role="group" aria-label="Ton bölgesi vurgula">
+     <button type="button" class="zbtn" data-zone="all" aria-pressed="true">Tümü<small>Normal</small></button>
+     <button type="button" class="zbtn" data-zone="0" aria-pressed="false">Siyahlar<small>0–50</small></button>
+     <button type="button" class="zbtn" data-zone="1" aria-pressed="false">Gölgeler<small>51–101</small></button>
+     <button type="button" class="zbtn" data-zone="2" aria-pressed="false">Orta Ton<small>102–153</small></button>
+     <button type="button" class="zbtn" data-zone="3" aria-pressed="false">Parlaklar<small>154–204</small></button>
+     <button type="button" class="zbtn" data-zone="4" aria-pressed="false">Beyazlar<small>205–255</small></button>
+    </div>
+   </div>
+  </div>
+
+  <!-- Sağ: Dev Canlı Histogram + Pozlama + RAW/JPEG Kurtarma -->
+  <aside class="ctrl-panel">
+   <div class="panel-bar">
+    <span class="panel-bar-title">CANLI HİSTOGRAM &amp; POZLAMA</span>
+    <span class="val-pill" id="ctrlSummary">0,0 EV · Dengeli</span>
+   </div>
+   <div class="ctrl-body">
+    <!-- 1. Canlı Histogram -->
+    <div class="ctrl-group">
+     <div class="ctrl-head"><h3>1. Canlı Histogram (Sol = Siyah · Sağ = Beyaz)</h3><span class="val-pill" id="shapePill">Dengeli</span></div>
+     <div class="hist-wrap">
+      <div class="clip-lamps">
+       <span class="lamp" id="lampSh">◀ KAPANAN SİYAH: %0,0</span>
+       <span class="lamp" id="lampHi">PATLAYAN BEYAZ: %0,0 ▶</span>
+      </div>
+      <canvas id="histCanvas" width="420" height="140"></canvas>
+      <div class="hist-grad" aria-hidden="true"></div>
+      <div class="hist-axis"><span>Siyah</span><span>Gölge</span><span>Orta</span><span>Parlak</span><span>Beyaz</span></div>
+     </div>
+     <div class="hist-mode-row" role="group" aria-label="Histogram görünümü">
+      <button type="button" id="btnHistLum" aria-pressed="true">Parlaklık (Luminance)</button>
+      <button type="button" id="btnHistRgb" aria-pressed="false">RGB Renk Kanalları</button>
+     </div>
+    </div>
+
+    <!-- 2. Çekim Pozlaması -->
+    <div class="ctrl-group">
+     <div class="ctrl-head"><h3>2. Çekim Anındaki Pozlama</h3><span class="val-pill" id="evPill">0,0 EV</span></div>
+     <div class="slider-lbl"><span>← Sola kaydır (Koyulaştır)</span><span>Sağa kaydır (Aydınlat) →</span></div>
+     <input type="range" id="evRange" min="-3" max="3" step="0.3333" value="0" aria-label="Çekim pozlaması">
+     <div class="ev-quick" id="evQuick">
+      <button type="button" data-ev="-3">−3</button>
+      <button type="button" data-ev="-2">−2</button>
+      <button type="button" data-ev="-1">−1</button>
+      <button type="button" data-ev="0" class="is-on">0</button>
+      <button type="button" data-ev="1">+1</button>
+      <button type="button" data-ev="2">+2</button>
+      <button type="button" data-ev="3">+3</button>
+     </div>
+    </div>
+
+    <!-- 3. Düzenlemede Kurtarma Testi (RAW vs JPEG!) -->
+    <div class="ctrl-group">
+     <div class="ctrl-head"><h3>3. Düzenlemede Kurtarma Testi</h3><span class="val-pill" id="recPill">Kapalı</span></div>
+     <div class="rec-seg" role="group" aria-label="Kurtarma simülasyonu">
+      <button type="button" class="rec-btn" data-rec="off" aria-pressed="true"><strong>Çekim Hâli</strong><small>Kurtarma yok</small></button>
+      <button type="button" class="rec-btn" data-rec="jpeg" aria-pressed="false"><strong>JPEG Kurtar</strong><small>8 bit · Sınırlı</small></button>
+      <button type="button" class="rec-btn" data-rec="raw" aria-pressed="false"><strong>RAW Kurtar</strong><small>14 bit · Esnek</small></button>
+     </div>
+     <p class="rec-note" id="recNote">Önce pozlamayı <b>+2,3 EV</b> (patlat) veya <b>−2,7 EV</b> (karart) yap; sonra <b>JPEG Kurtar</b> ve <b>RAW Kurtar</b>’a basarak bilgisayarda telafi ettiğinde hangi detayın gerçekten geri geldiğini (ve hangisinin kalıcı öldüğünü) gör!</p>
+    </div>
+
+    <button type="button" class="btn-check" id="btnCheck" hidden>✓ Görevi Kontrol Et</button>
+
+    <!-- Canlı Hoca Notu -->
+    <div class="coach-box" id="coachBox"></div>
+   </div>
+  </aside>
+ </section>
+
+ <!-- Alt Rehber -->
+ <section class="ref-section" aria-label="Histogram okuma rehberi">
+  <div class="ref-card">
+   <h3>Histogramı Doğru Okumak: Sık Yapılan 4 Hata</h3>
+   <p>Histogramın “tek bir ideal şekli” yoktur; doğru histogram <strong>çektiğin sahnenin karakterine</strong> göre değişir.</p>
+   <table>
+    <thead><tr><th>Yanılgı</th><th>Gerçek</th></tr></thead>
+    <tbody>
+     <tr><td><strong>“Dağ tam ortada olmalı.”</strong></td><td>Hayır! Gece/karanlık (Low-Key) sahnede dağ sola, kar/sis (High-Key) sahnede sağa yaslanır. Önemli olan duvarlara çarpıp <b>kesilmemesidir</b>.</td></tr>
+     <tr><td><strong>“Patlayan beyazı sonra kısarım.”</strong></td><td>Sensör <b>255</b> sınırında dolduğunda doku verisi silinir. Sonradan pozlamayı kıstığında bulut geri gelmez; yalnızca düz <b>çamurlu griye</b> döner!</td></tr>
+     <tr><td><strong>“Çok karanlık çeksem de RAW kurtarır.”</strong></td><td>RAW gölgelerde JPEG’e göre çok daha esnektir ama <b>−3 EV</b> açıldığında renk gürültüsü (kumlanma) ve kontrast kaybı hızla artar.</td></tr>
+     <tr><td><strong>“Sadece parlaklık histogramı yeter.”</strong></td><td>Gün batımı, çiçek veya ateşte toplam parlaklık normal görünürken tek başına <b>Kırmızı kanal</b> 255’e çarpıp detayı kaybedebilir.</td></tr>
+    </tbody>
+   </table>
+  </div>
+
+  <div class="ref-card">
+   <h3>5 Ton Bölgesi &amp; Detay Kaybı Sınırları</h3>
+   <p>Dijital bir 8-bit görüntüde parlaklık <strong>0 (saf siyah)</strong> ile <strong>255 (saf beyaz)</strong> arasında 256 basamaktan oluşur:</p>
+   <table>
+    <thead><tr><th>Bölge</th><th>Aralık</th><th>Fotoğrafta Ne Anlatır?</th></tr></thead>
+    <tbody>
+     <tr><td><strong>Siyahlar</strong></td><td><code>0–50</code></td><td>En derin gölgeler. <b>0 duvarına</b> yapışırsa doku siyaha gömülür (Mavi uyarı).</td></tr>
+     <tr><td><strong>Gölgeler</strong></td><td><code>51–101</code></td><td>Koyu ama hâlâ doku taşıyan alanlar.</td></tr>
+     <tr><td><strong>Orta Tonlar</strong></td><td><code>102–153</code></td><td>Cilt tonları, yapraklar, günlük sahnenin ana gövdesi.</td></tr>
+     <tr><td><strong>Parlaklar</strong></td><td><code>154–204</code></td><td>Aydınlık yüz, bulut kıvrımları, güneş alan yüzeyler.</td></tr>
+     <tr><td><strong>Beyazlar</strong></td><td><code>205–255</code></td><td>En parlak noktalar. <b>255 duvarına</b> çarparsa doku kalıcı silinir (Kırmızı uyarı).</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </section>
+</main>
+
+<button type="button" id="topBtn" class="topbtn" hidden aria-label="Yukarı çık">↑ YUKARI</button>
+<footer>
+ <span>TRAFOK · Temel Fotoğrafçılık · Histogram ve Detay Kaybı Simülatörü</span>
+ <span>Kısayol: J = Kırpma Uyarısı · Ok tuşları = Pozlamayı 1/3 durak kaydır</span>
+</footer>
+
+<script>
+(() => {
+ 'use strict';
+ const $ = id => document.getElementById(id);
+ const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+ const fmtEV = v => (v > 0.05 ? '+' : v < -0.05 ? '−' : '') + Math.abs(v).toFixed(1).replace('.', ',') + ' EV';
+
+ const SCENES = [
+  {
+   id: 'draw', short: 'Çizim: Ton Sahnesi', sub: '0→255 tüm tonlar', isDraw: true,
+   title: 'Çizim Ton Sahnesi · Parlak Bulut + Orta Göl + Gölge İçi Detay',
+   src: null,
+   kind: 'Çizim · 3 Işık Atmosferi',
+   teach: 'Bu çizimde <b>en parlak bulut/kar kıvrımlarından</b> en karanlık <b>saçak altı tahta dokusuna</b> kadar 5 ton bölgesi net biçimde ayrıldı! Üstten <b>Dengeli / Karlı Sis / Gece Feneri</b> arasında geç, pozlamayı oynatıp <b>JPEG vs RAW Kurtar</b> ile detayların ne zaman kaybolduğunu izle.'
+  },
+  {
+   id: 'lake', short: 'Yüksek Kontrast', sub: 'Son Işıkta Göl',
+   title: 'Geniş Dinamik Aralık · Son Işıkta Göl',
+   src: '../assets/photos/son-isikta-gol.jpg',
+   kind: 'Dengeli / Geniş Aralık',
+   teach: 'Pozlamayı sağa (+EV) çektikçe tüm histogram dağı sağa kayar ve bulutlar <b>255 duvarına</b> çarpıp kırmızı yanar. Sola (−EV) çektikçe gölgeler <b>0 duvarına</b> yığılıp mavi yanar.'
+  },
+  {
+   id: 'lowkey', short: 'Low-Key (Karanlık)', sub: 'Avuçtaki Işık',
+   title: 'Low-Key Sahne · Avuçtaki Işık (Doğal Sol Ağırlık)',
+   src: '../assets/photos/isik-kavramsal-13.jpg',
+   kind: 'Low-Key (Sol ağırlıklı)',
+   teach: 'Bu karede histogramın sola yaslı olması <b>hata değil, sahnenin doğasıdır</b>! Dağı “ortaya getireyim” diye +2 EV açarsan oda grileşir ve aydınlık el kalıcı patlar.'
+  },
+  {
+   id: 'highkey', short: 'High-Key (Kar)', sub: 'Beyazda Bir Adım',
+   title: 'High-Key Sahne · Beyazda Bir Adım (Doğal Sağ Ağırlık)',
+   src: '../assets/photos/beyazda-bir-adim.jpg',
+   kind: 'High-Key (Sağ ağırlıklı)',
+   teach: 'Bembeyaz karda histogramın sağa yakın olması normaldir! Sola çekersen kar grileşir; ama çok sağa (+EV) çekersen karın ince dokusu <b>255’te patlayıp</b> silinir.'
+  },
+  {
+   id: 'oven', short: 'Ateş & Cilt (RGB)', sub: 'Ocak Başında',
+   title: 'Sıcak Ateş + Koyu Fırın · Ocak Başında',
+   src: '../assets/photos/ocak-basinda.jpg',
+   kind: 'Sıcak yüksek kontrast',
+   teach: '<b>RGB Renk Kanalları</b> görünümünü aç ve pozlamayı +1 EV artır: Toplam parlaklık henüz sağlam görünürken <b>Kırmızı kanalın</b> ateş ve ciltte çok daha erken 255’e çarptığını göreceksin!'
+  },
+  {
+   id: 'siluet', short: 'Ters Işık (U Şekli)', sub: 'Gün Batımı Silueti',
+   title: 'İki Uçlu Kontrast · Gün Batımı Silueti',
+   src: 'kareler/373-0.webp',
+   kind: 'İki uçlu (Yüksek kontrast)',
+   teach: 'Ters ışıkta histogram iki ayrı tepe oluşturur: sol uçta siluetler, sağ uçta gökyüzü. Pozlamayı seçerken karar senindir: <b>gökyüzünü mü koruyacaksın, silueti mi açacaksın?</b>'
+  }
+ ];
+
+ const MISSIONS = [
+  {
+   scene: 'draw', title: 'Görev 1 · Çizim Sahnesi: Bulut ve Gölge Detayını Koru',
+   desc: 'Dengeli gün sahnesi +2,0 EV aşırı pozlanmış; karlı zirve ve bulut çizgileri kırmızıya dönüp kayboldu. Pozlamayı geri çekerek iki uçtaki detayı birden kurtar!',
+   initEV: 2.0, initRec: 'off', initHist: 'lum', initMood: 'balanced',
+   check(st, info) { return st.rec === 'off' && Math.abs(st.ev) <= 0.45 && info.hiPct <= 1.5 && info.shPct <= 5.0; },
+   okMsg: 'Harika! Hem bulut ve kar çizgileri hem de ön plandaki gölge dokusu iki duvara da çarpmadan net biçimde ortaya çıktı.',
+   hintMsg: 'İpucu: Pozlama sürgüsünü 0,0 EV civarına indir; sağdaki kırmızı patlama lambasının söndüğünü gör!'
+  },
+  {
+   scene: 'lake', title: 'Görev 2 · Gerçek Fotoğrafta Dengeli Pozlama',
+   desc: 'Son Işıkta Göl +2,0 EV aşırı pozlanmış durumda. Pozlamayı geri çekerek hem parlak bulutları (%2 altı patlama) hem gölgeleri koru.',
+   initEV: 2.0, initRec: 'off', initHist: 'lum',
+   check(st, info) { return st.rec === 'off' && Math.abs(st.ev) <= 0.45 && info.hiPct <= 2.0 && info.shPct <= 12; },
+   okMsg: 'Harika! Histogram iki duvara da çarpmadan dengeli yayıldı; hem bulut hem gölge dokusu korundu.',
+   hintMsg: 'İpucu: Pozlamayı 0,0 EV civarına indir; sağdaki kırmızı patlama lambasının söndüğünü gör!'
+  },
+  {
+   scene: 'lake', title: 'Görev 3 · Patlayan Beyazın Geri Gelmediğini Kanıtla!',
+   desc: 'Çekim pozlamasını en az +2,3 EV yap (gökyüzü patlasın), ardından “JPEG Kurtar” düğmesine basıp bilgisayarda geri çekildiğinde patlayan alanın nasıl düz gri kaldığını gör.',
+   initEV: 0.0, initRec: 'off', initHist: 'lum',
+   check(st) { return st.ev >= 2.25 && st.rec === 'jpeg'; },
+   okMsg: 'Tam isabet! Gökyüzündeki patlayan beyazlar kurtarıldığında dokusuz düz griye dönüştü — çünkü sensör 255’te bilgiyi kalıcı kaybetmişti.',
+   hintMsg: 'İpucu: Pozlamayı +2,3 EV veya üstüne çıkar, sonra 3. bölümden “JPEG Kurtar”ı seç!'
+  },
+  {
+   scene: 'lowkey', title: 'Görev 4 · Low-Key Sahnede Sola Yaslı Doğru Pozlama',
+   desc: 'Avuçtaki Işık sahnesi +2,0 EV açılmış ve el patlamış. Pozlamayı el patlamayacak (%1,5 altı) ama elin sıcak dokusu kaybolmayacak (-0,3 ile +0,3 EV) noktaya getir.',
+   initEV: 2.0, initRec: 'off', initHist: 'lum',
+   check(st, info) { return st.rec === 'off' && Math.abs(st.ev) <= 0.45 && info.hiPct <= 1.5; },
+   okMsg: 'Süper! Histogram sola yaslı kalsa da doğru pozlama budur; elin dokusu tam net, arka plan derin siyah.',
+   hintMsg: 'İpucu: Dağı ortaya çekmeye çalışma! Pozlamayı 0,0 EV civarına indir ki eldeki kırmızı patlama kaybolsun.'
+  },
+  {
+   scene: 'highkey', title: 'Görev 5 · High-Key Karda Sağ Duvara Çarpmadan Dur',
+   desc: 'Kar sahnesi −1,7 EV karanlık (gri) başlamış. Pozlamayı artırarak karı beyazlaştır ama 255 duvarında ağır patlama yapmadan (≤ %8) dur!',
+   initEV: -1.7, initRec: 'off', initHist: 'lum',
+   check(st, info) { return st.rec === 'off' && st.ev >= -0.35 && st.ev <= 0.45 && info.hiPct <= 8; },
+   okMsg: 'Mükemmel! High-Key sahnede histogram sağa yaslandı ama kar dokusu 255’te yanmadan temiz beyaz çıktı.',
+   hintMsg: 'İpucu: Pozlamayı 0,0 EV civarına çıkar; +1,3’ün üstüne çıkarsan bütün kar kırmızı patlar!'
+  },
+  {
+   scene: 'oven', title: 'Görev 6 · RGB Kanallarında Kırmızı Patlamayı Yakala',
+   desc: 'Ocak Başında sahnesinde histogramı “RGB Renk Kanalları” görünümüne al ve +1,0 EV’ye çıkınca Kırmızı kanalın nasıl sağ duvara çarptığını gözlemle.',
+   initEV: 0.0, initRec: 'off', initHist: 'lum',
+   check(st) { return st.histMode === 'rgb' && st.ev >= 0.9; },
+   okMsg: 'Harika gözlem! Sıcak ışıkta toplam parlaklık normal görünürken kırmızı kanal çoktan 255’e dayanıp renk dokusunu kaybeder.',
+   hintMsg: 'İpucu: Histogramın altından “RGB Renk Kanalları”na geç ve pozlamayı en az +1,0 EV yap!'
+  },
+  {
+   scene: 'lake', title: 'Görev 7 · Gölgede RAW ile JPEG Kurtarma Farkını Gör',
+   desc: 'Pozlamayı −2,7 EV’ye düşürüp kareyi çok karanlık çek, sonra “RAW Kurtar” modunu açarak RAW’ın gölgede kurtarabildiği detayı (ve oluşan kumlanmayı) gör.',
+   initEV: 0.0, initRec: 'off', initHist: 'lum',
+   check(st) { return st.ev <= -2.5 && st.rec === 'raw'; },
+   okMsg: 'Tebrikler! RAW gölgelerde JPEG’e kıyasla çok daha fazla ton saklar; yine de çok koyu çekimi açınca kumlanma artar.',
+   hintMsg: 'İpucu: Pozlamayı −2,7 veya −3,0 EV’ye indir, sonra 3. bölümden “RAW Kurtar”ı seç!'
+  }
+ ];
+
+ const state = {
+  appMode: 'free',
+  missionIdx: 0,
+  missionsDone: new Set(),
+  sceneIdx: 0,
+  ev: 0,
+  rec: 'off',       // off | jpeg | raw
+  histMode: 'lum',  // lum | rgb
+  showClip: true,
+  zone: 'all',      // all | 0 | 1 | 2 | 3 | 4
+  drawMood: 'balanced', // balanced | highkey | lowkey
+  showDrawLabels: true,
+  srcPixels: null,
+  photoRect: { x: 0, y: 0, w: 960, h: 600 },
+  lastInfo: { hiPct: 0, shPct: 0, mean: 128 }
+ };
+
+ const photoCanvas = $('photoCanvas'), pctx = photoCanvas.getContext('2d');
+ const histCanvas = $('histCanvas'), hctx = histCanvas.getContext('2d');
+ const workCanvas = document.createElement('canvas');
+ workCanvas.width = photoCanvas.width;
+ workCanvas.height = photoCanvas.height;
+ const wctx = workCanvas.getContext('2d');
+
+ const curScene = () => SCENES[state.sceneIdx];
+
+ /* sRGB <-> Linear dönüşüm tabloları */
+ const s2l = new Float32Array(256);
+ for (let i = 0; i < 256; i++) {
+  const c = i / 255;
+  s2l[i] = c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.2);
+ }
+ function l2s(lin) {
+  const c = lin <= 0.0031308 ? 12.92 * lin : 1.055 * Math.pow(clamp(lin, 0, 1), 1 / 2.2) - 0.055;
+  return Math.round(clamp(c, 0, 1) * 255);
+ }
+
+ /* Çekim anındaki sensör kırpmasını + ardından RAW/JPEG kurtarma fiziğini simüle eden LUT */
+ function buildChannelLUT(ev, rec) {
+  const lut = new Uint8ClampedArray(256);
+  const shootGain = Math.pow(2, ev);
+  const recoverGain = rec === 'off' ? 1 : Math.pow(2, -ev);
+  // JPEG 8-bit: sensör 1.0 üstünü sert kırpar ve 8-bit kuantizasyon alt karanlığı ezer
+  // RAW 14-bit: parlakta ~0.85 EV ekstra headroom, gölgede çok daha düşük taban gürültüsü
+  const hiCeiling = rec === 'raw' ? Math.pow(2, 0.85) : 1.0;
+  const quantLevels = rec === 'jpeg' ? 255 : 16383;
+
+  for (let i = 0; i < 256; i++) {
+   let captured = s2l[i] * shootGain;
+   // 1. Çekim anında parlak kırpma (sensör kuyusu doldu!)
+   if (captured > hiCeiling) captured = hiCeiling;
+   // 2. Çekim anında bit derinliği kuantizasyonu (JPEG 8-bit sRGB'de gölgeler basamaklanır)
+   if (rec === 'jpeg') {
+    const encoded8 = Math.round(l2s(Math.min(1, captured)));
+    captured = s2l[encoded8];
+   } else if (rec === 'raw') {
+    captured = Math.round(captured * quantLevels) / quantLevels;
+   }
+   // 3. Düzenlemede geri kurtarma (eğer açıksa -ev kadar geri çevir!)
+   const finalLin = captured * recoverGain;
+   lut[i] = l2s(finalLin);
+  }
+  return lut;
+ }
+
+ /* Deterministik hızlı gürültü (gölge açma gürültüsünü göstermek için) */
+ function hashNoise(idx) {
+  let x = (idx * 374761393) ^ (idx >> 13);
+  x = Math.imul(x ^ (x >> 15), 2246822519);
+  return ((x ^ (x >> 16)) & 255) / 255 - 0.5;
+ }
+
+ function render() {
+  if (!state.srcPixels) return;
+  const W = photoCanvas.width, H = photoCanvas.height;
+  const pr = state.photoRect;
+  const x0 = pr.x, y0 = pr.y, x1 = pr.x + pr.w, y1 = pr.y + pr.h;
+  const src = state.srcPixels;
+  const lut = buildChannelLUT(state.ev, state.rec);
+  const out = pctx.createImageData(W, H);
+  const dst = out.data;
+
+  const hLum = new Uint32Array(256);
+  const hR = new Uint32Array(256);
+  const hG = new Uint32Array(256);
+  const hB = new Uint32Array(256);
+
+  let clipHi = 0, clipSh = 0, lumSum = 0;
+  const totalPx = Math.max(1, pr.w * pr.h);
+
+  // Kurtarma modunda koyu çekimi (+EV) açarken oluşan sensör gürültüsü
+  const liftingShadows = state.rec !== 'off' && state.ev < -0.6;
+  const noiseAmp = liftingShadows ? Math.min(48, Math.abs(state.ev) * (state.rec === 'jpeg' ? 15 : 6.5)) : 0;
+  const activeZone = state.zone === 'all' ? -1 : Number(state.zone);
+
+  for (let py = 0; py < H; py++) {
+   const inY = py >= y0 && py < y1;
+   for (let px = 0; px < W; px++) {
+    const idx = py * W + px;
+    const i = idx * 4;
+    if (!inY || px < x0 || px >= x1) {
+     dst[i] = 10; dst[i + 1] = 12; dst[i + 2] = 11; dst[i + 3] = 255;
+     continue;
+    }
+    let r = lut[src[i]], g = lut[src[i + 1]], b = lut[src[i + 2]];
+
+    if (noiseAmp > 0) {
+     const origY = (src[i] * 54 + src[i + 1] * 183 + src[i + 2] * 19) >> 8;
+     const w = Math.max(0, 1 - origY / 150);
+     if (w > 0.05) {
+      const n1 = hashNoise(idx) * noiseAmp * w;
+      const n2 = hashNoise(idx + 99991) * noiseAmp * w * (state.rec === 'jpeg' ? 1.25 : 0.65);
+      r = clamp(Math.round(r + n1), 0, 255);
+      g = clamp(Math.round(g + n1 * 0.8), 0, 255);
+      b = clamp(Math.round(b + n2), 0, 255);
+     }
+    }
+
+    const y = (r * 54 + g * 183 + b * 19) >> 8;
+    hLum[y]++; hR[r]++; hG[g]++; hB[b]++;
+    lumSum += y;
+
+    const isHi = r >= 253 && g >= 253 && b >= 253;
+    const isSh = r <= 3 && g <= 3 && b <= 3;
+    if (isHi) clipHi++;
+    if (isSh) clipSh++;
+
+    if (activeZone >= 0) {
+     const zIdx = Math.min(4, Math.floor(y / 51.2));
+     if (zIdx === activeZone) {
+      dst[i] = Math.min(255, Math.round(r * 0.65 + 95));
+      dst[i + 1] = Math.min(255, Math.round(g * 0.65 + 75));
+      dst[i + 2] = Math.round(b * 0.45);
+     } else {
+      const dim = Math.round(y * 0.34);
+      dst[i] = dim; dst[i + 1] = dim; dst[i + 2] = dim;
+     }
+     dst[i + 3] = 255;
+    } else if (state.showClip && isHi) {
+     dst[i] = 242; dst[i + 1] = 66; dst[i + 2] = 56; dst[i + 3] = 255;
+    } else if (state.showClip && isSh) {
+     dst[i] = 54; dst[i + 1] = 132; dst[i + 2] = 248; dst[i + 3] = 255;
+    } else {
+     dst[i] = r; dst[i + 1] = g; dst[i + 2] = b; dst[i + 3] = 255;
+    }
+   }
+  }
+  pctx.putImageData(out, 0, 0);
+  if (curScene().isDraw && state.showDrawLabels) drawToneLabels(pr);
+  pctx.strokeStyle = 'rgba(255,255,255,0.12)'; pctx.lineWidth = 1;
+  pctx.strokeRect(pr.x + 0.5, pr.y + 0.5, pr.w - 1, pr.h - 1);
+
+  drawHistogram(hLum, hR, hG, hB, activeZone);
+
+  const hiPct = (clipHi / totalPx) * 100;
+  const shPct = (clipSh / totalPx) * 100;
+  const mean = lumSum / totalPx;
+  state.lastInfo = { hiPct, shPct, mean };
+
+  /* Lambalar & HUD */
+  const lSh = $('lampSh'), lHi = $('lampHi');
+  lSh.textContent = '◀ KAPANAN SİYAH: %' + shPct.toFixed(1).replace('.', ',');
+  lHi.textContent = 'PATLAYAN BEYAZ: %' + hiPct.toFixed(1).replace('.', ',') + ' ▶';
+  lSh.classList.toggle('sh-on', shPct >= 1.0);
+  lHi.classList.toggle('hi-on', hiPct >= 1.0);
+
+  const shape = hiPct > 4 && shPct > 15 ? 'İki Uçta Kayıp' : hiPct > 4 ? 'Sağdan Patlamış' : shPct > 28 ? 'Sol Ağırlıklı / Koyu' : mean > 165 ? 'High-Key (Sağ)' : mean < 75 ? 'Low-Key (Sol)' : 'Dengeli';
+  $('shapePill').textContent = shape;
+  $('evPill').textContent = fmtEV(state.ev);
+  $('ctrlSummary').textContent = fmtEV(state.ev) + ' · ' + shape;
+  $('hudEv').textContent = 'Çekim: ' + fmtEV(state.ev);
+
+  const hRec = $('hudRec');
+  if (state.rec === 'off') {
+   hRec.hidden = true;
+  } else {
+   hRec.hidden = false;
+   hRec.className = 'hud-chip warn';
+   hRec.textContent = (state.rec === 'raw' ? 'RAW' : 'JPEG') + ' KURTARMA (' + fmtEV(-state.ev) + ')';
+  }
+
+  const isNaturalDark = curScene().id === 'lowkey' || curScene().id === 'siluet' || (curScene().isDraw && state.drawMood === 'lowkey');
+  const hHealth = $('hudHealth');
+  if (state.rec !== 'off' && state.ev >= 1.2) {
+   hHealth.className = 'hud-chip err';
+   hHealth.textContent = state.rec === 'raw' ? 'PARLAKLAR KISMEN KURTARILDI' : 'PATLAYAN BEYAZLAR GRİ KALDI!';
+  } else if (state.rec !== 'off' && state.ev <= -1.2) {
+   hHealth.className = 'hud-chip warn';
+   hHealth.textContent = state.rec === 'raw' ? 'RAW GÖLGE AÇILDI (+HAFİF KUMLANMA)' : 'JPEG GÖLGEDE AĞIR KUMLANMA!';
+  } else if (hiPct >= 3) {
+   hHealth.className = 'hud-chip err';
+   hHealth.textContent = '⚠ PARLAK DETAY KAYBI (%' + hiPct.toFixed(1).replace('.', ',') + ')';
+  } else if (shPct >= 20 && !isNaturalDark) {
+   hHealth.className = 'hud-chip warn';
+   hHealth.textContent = '⚠ GÖLGELER KAPANIYOR (%' + shPct.toFixed(1).replace('.', ',') + ')';
+  } else {
+   hHealth.className = 'hud-chip ok';
+   hHealth.textContent = '✓ DETAYLAR KORUNUYOR';
+  }
+
+  updateNotes(hiPct, shPct, isNaturalDark);
+ }
+
+ function drawHistogram(hLum, hR, hG, hB, activeZone) {
+  const cw = histCanvas.width, ch = histCanvas.height;
+  hctx.clearRect(0, 0, cw, ch);
+
+  // 5 ton bölgesi arka plan dikey bantları
+  for (let z = 0; z < 5; z++) {
+   const x0 = (cw * z) / 5, zw = cw / 5;
+   if (z === activeZone) {
+    hctx.fillStyle = 'rgba(232,194,136,0.22)';
+    hctx.fillRect(x0, 0, zw, ch);
+   }
+   if (z > 0) {
+    hctx.strokeStyle = 'rgba(255,255,255,0.09)'; hctx.lineWidth = 1;
+    hctx.beginPath(); hctx.moveTo(x0, 0); hctx.lineTo(x0, ch); hctx.stroke();
+   }
+  }
+
+  const barW = cw / 256;
+  if (state.histMode === 'lum') {
+   let maxV = 1;
+   for (let i = 4; i < 252; i++) if (hLum[i] > maxV) maxV = hLum[i];
+   const cap = maxV * 1.12;
+   for (let i = 0; i < 256; i++) {
+    const h = Math.min(ch - 2, (hLum[i] / cap) * (ch - 4));
+    hctx.fillStyle = i >= 253 ? '#ef7c6d' : i <= 2 ? '#6fb8ff' : '#e4dfd3';
+    hctx.fillRect(i * barW, ch - h, Math.ceil(barW), h);
+   }
+  } else {
+   let maxV = 1;
+   for (let i = 4; i < 252; i++) {
+    if (hR[i] > maxV) maxV = hR[i];
+    if (hG[i] > maxV) maxV = hG[i];
+    if (hB[i] > maxV) maxV = hB[i];
+   }
+   const cap = maxV * 1.12;
+   hctx.globalCompositeOperation = 'lighter';
+   const drawChan = (arr, col) => {
+    hctx.fillStyle = col;
+    for (let i = 0; i < 256; i++) {
+     const h = Math.min(ch - 2, (arr[i] / cap) * (ch - 4));
+     hctx.fillRect(i * barW, ch - h, Math.ceil(barW), h);
+    }
+   };
+   drawChan(hR, 'rgba(235,76,66,0.68)');
+   drawChan(hG, 'rgba(72,205,112,0.68)');
+   drawChan(hB, 'rgba(72,148,245,0.68)');
+   hctx.globalCompositeOperation = 'source-over';
+  }
+ }
+
+ function updateNotes(hiPct, shPct, isNaturalDark) {
+  const sc = curScene();
+  if (state.rec === 'off') {
+   $('recNote').innerHTML = 'Önce pozlamayı <b>+2,3 EV</b> (patlat) veya <b>−2,7 EV</b> (karart) yap; sonra <b>JPEG Kurtar</b> ve <b>RAW Kurtar</b>’a basarak düzenlemede hangi detayın geri geldiğini gör!';
+  } else if (Math.abs(state.ev) < 0.4) {
+   $('recNote').innerHTML = 'Çekim zaten dengeli (<b>' + fmtEV(state.ev) + '</b>) olduğu için kurtarmaya gerek yok. Farkı görmek için pozlamayı <b>+2,3 EV</b> veya <b>−2,7 EV</b> yap!';
+  } else if (state.ev > 0) {
+   $('recNote').innerHTML = state.rec === 'jpeg'
+    ? '<b>JPEG Kurtarma Sonucu:</b> Çekimde <b>255</b> duvarına çarpıp patlayan beyaz alanlar ' + fmtEV(-state.ev) + ' kısıldığında <b>dokusuz düz griye</b> döndü — veri çekim anında silinmişti!'
+    : '<b>RAW Kurtarma Sonucu:</b> 14-bit RAW parlakta ~1 durak ekstra pay korudu; ama <b>+2 EV’nin üstünde</b> sensörü tamamen dolduran yerler RAW’da bile kalıcı düz gri kalır!';
+  } else {
+   $('recNote').innerHTML = state.rec === 'jpeg'
+    ? '<b>JPEG Gölge Açma Sonucu:</b> 8-bit karanlık pikseller ' + fmtEV(-state.ev) + ' zorla açıldığında yoğun <b>renk kumlanması ve basamaklanma</b> oluştu.'
+    : '<b>RAW Gölge Açma Sonucu:</b> 14-bit RAW, JPEG’e kıyasla karanlıkta çok daha fazla detay sakladı — yine de aşırı koyu çekimi açmak gölge gürültüsünü belirgin artırır.';
+  }
+
+  let extra = '';
+  if (hiPct >= 4) extra = ' <b>Şu an sağ duvara çarpıyorsun:</b> Kırmızı yanan bölgeler 255’te tükendi.';
+  else if (shPct >= 25 && !isNaturalDark) extra = ' <b>Şu an sol duvara yığılıyorsun:</b> Mavi yanan gölgeler siyaha kapanıyor.';
+  else if (sc.isDraw && state.drawMood === 'highkey') extra = ' <b>Karlı Sis (High-Key):</b> Histogramın sağa yaslı olması normaldir; 255’e çarpmadığın sürece kar dokusu tertemiz kalır.';
+  else if (sc.isDraw && state.drawMood === 'lowkey') extra = ' <b>Gece Feneri (Low-Key):</b> Histogramın sola yaslı olması normaldir; dağı ortaya çekmeye kalkarsan gece grileşir ve fener ışığı patlar.';
+  $('coachBox').innerHTML = '<strong>Hoca Notu (' + sc.short + '):</strong> ' + sc.teach + extra;
+ }
+
+ /* Çizim Ton Sahnesi (Enstantane / Pozlama Üçgeni Editorial Vektör Stili — 0→255 Detay Katmanları) */
+ function drawToneScene(c, W, H, mood) {
+  const isHi = mood === 'highkey';
+  const isLo = mood === 'lowkey';
+
+  // 1) Gökyüzü degrade
+  const sky = c.createLinearGradient(0, 0, 0, H * 0.56);
+  if (isHi) {
+   sky.addColorStop(0, '#cfdbe0'); sky.addColorStop(0.55, '#e3eaed'); sky.addColorStop(1, '#f0f3f4');
+  } else if (isLo) {
+   sky.addColorStop(0, '#091018'); sky.addColorStop(0.55, '#131f2c'); sky.addColorStop(1, '#1e2f3d');
+  } else {
+   sky.addColorStop(0, '#5d93a8'); sky.addColorStop(0.58, '#9dc2c9'); sky.addColorStop(1, '#f3d8a7');
+  }
+  c.fillStyle = sky;
+  c.fillRect(0, 0, W, H);
+
+  // Yıldızlar & Hilal (Gece Feneri) veya Güneş & Detaylı Bulutlar
+  if (isLo) {
+   c.fillStyle = '#dde6ee';
+   const stars = [[110,62,1.6],[195,94,1.2],[280,44,1.8],[355,82,1.1],[470,52,1.5],[585,78,1.3],[680,48,1.9],[790,92,1.2],[865,58,1.5],[420,118,1.1],[620,126,1.2],[230,132,1.1]];
+   for (const [sx, sy, sr] of stars) { c.beginPath(); c.arc(sx, sy, sr, 0, Math.PI * 2); c.fill(); }
+   // Hilal ay
+   c.fillStyle = '#e8e2c8';
+   c.beginPath(); c.arc(760, 96, 26, 0, Math.PI * 2); c.fill();
+   c.fillStyle = '#0e1823';
+   c.beginPath(); c.arc(770, 90, 23, 0, Math.PI * 2); c.fill();
+  } else {
+   // Güneş + yumuşak hale (parlak 235-248 bölgesi)
+   const gx = isHi ? W * 0.72 : W * 0.78, gy = H * 0.19;
+   const halo = c.createRadialGradient(gx, gy, 18, gx, gy, 130);
+   halo.addColorStop(0, isHi ? 'rgba(248,250,252,0.92)' : 'rgba(252,243,210,0.92)');
+   halo.addColorStop(0.45, isHi ? 'rgba(240,245,248,0.35)' : 'rgba(248,228,176,0.35)');
+   halo.addColorStop(1, 'rgba(255,255,255,0)');
+   c.fillStyle = halo; c.beginPath(); c.arc(gx, gy, 130, 0, Math.PI * 2); c.fill();
+   c.fillStyle = isHi ? '#f2f5f7' : '#f8ecc2';
+   c.beginPath(); c.arc(gx, gy, 42, 0, Math.PI * 2); c.fill();
+
+   // Katmanlı bulutlar (içinde ince parlak gri kıvrımlar — +EV patlama testi!)
+   const drawCloud = (cx, cy, s) => {
+    c.fillStyle = isHi ? '#eef2f5' : '#e9edf0';
+    c.beginPath();
+    c.arc(cx, cy, 32 * s, 0, Math.PI * 2);
+    c.arc(cx + 32 * s, cy - 12 * s, 40 * s, 0, Math.PI * 2);
+    c.arc(cx + 70 * s, cy - 4 * s, 32 * s, 0, Math.PI * 2);
+    c.arc(cx + 96 * s, cy + 8 * s, 22 * s, 0, Math.PI * 2);
+    c.arc(cx - 26 * s, cy + 10 * s, 20 * s, 0, Math.PI * 2);
+    c.fill();
+    // Bulut içi yumuşak alt gölge detayı (patlayınca ilk kaybolan ince kıvrım!)
+    c.fillStyle = isHi ? '#d7e0e6' : '#cfd9e0';
+    c.beginPath();
+    c.ellipse(cx + 34 * s, cy + 14 * s, 66 * s, 12 * s, 0, 0, Math.PI * 2);
+    c.fill();
+    c.strokeStyle = isHi ? '#c4d0d8' : '#b8c6cf'; c.lineWidth = 2;
+    c.beginPath();
+    c.arc(cx + 28 * s, cy - 10 * s, 28 * s, Math.PI * 1.15, Math.PI * 1.85);
+    c.stroke();
+   };
+   drawCloud(180, 96, 1.05);
+   drawCloud(480, 74, 0.85);
+  }
+
+  // 2) Uzak karlı dağ silsilesi
+  const drawMountain = (pts, colLight, colShade, snowTop) => {
+   c.fillStyle = colShade;
+   c.beginPath(); c.moveTo(pts[0][0], pts[0][1]);
+   for (let i = 1; i < pts.length; i++) c.lineTo(pts[i][0], pts[i][1]);
+   c.closePath(); c.fill();
+   // Aydınlık yamaç
+   c.fillStyle = colLight;
+   c.beginPath(); c.moveTo(pts[1][0], pts[1][1]); c.lineTo(pts[2][0], pts[2][1]); c.lineTo(pts[1][0] + 24, pts[2][1]); c.closePath(); c.fill();
+   if (snowTop) {
+    const [px, py] = pts[1];
+    c.fillStyle = isLo ? '#2b3b47' : (isHi ? '#edf2f5' : '#e6ecef');
+    c.beginPath();
+    c.moveTo(px, py); c.lineTo(px + 54, py + 76); c.lineTo(px + 18, py + 62);
+    c.lineTo(px - 6, py + 78); c.lineTo(px - 46, py + 66); c.closePath(); c.fill();
+    // Kar sırt çizgisi (parlaklık detayı)
+    c.strokeStyle = isLo ? '#1c2832' : '#c3cfd7'; c.lineWidth = 2;
+    c.beginPath(); c.moveTo(px, py + 4); c.lineTo(px + 12, py + 58); c.stroke();
+   }
+  };
+  drawMountain([[30, 340], [260, 128], [490, 340]], isHi ? '#cfdbe0' : isLo ? '#1a2733' : '#7b99a3', isHi ? '#bac9d1' : isLo ? '#111a24' : '#5c7a86', true);
+  drawMountain([[390, 340], [655, 162], [930, 340]], isHi ? '#d7e2e7' : isLo ? '#182430' : '#89a5ad', isHi ? '#c2d0d8' : isLo ? '#101922' : '#65818c', true);
+  drawMountain([[-40, 340], [115, 210], [290, 340]], isHi ? '#c4d2d9' : isLo ? '#14202a' : '#668790', isHi ? '#b3c3cc' : isLo ? '#0e1720' : '#4d6b75', false);
+
+  // 3) Göl yüzeyi (Orta tonlar: 102–153)
+  const lake = c.createLinearGradient(0, 336, 0, 505);
+  if (isHi) {
+   lake.addColorStop(0, '#cedae0'); lake.addColorStop(1, '#b6c6cf');
+  } else if (isLo) {
+   lake.addColorStop(0, '#12202b'); lake.addColorStop(1, '#091118');
+  } else {
+   lake.addColorStop(0, '#5a9099'); lake.addColorStop(1, '#3b6a73');
+  }
+  c.fillStyle = lake;
+  c.fillRect(0, 336, W, 180);
+
+  // Göl yatay su çizgileri & ışık yansıması
+  c.strokeStyle = isHi ? 'rgba(245,248,250,0.65)' : isLo ? 'rgba(244,195,108,0.22)' : 'rgba(245,232,196,0.45)';
+  c.lineWidth = 2.5;
+  for (let i = 0; i < 18; i++) {
+   const rx = 280 + ((i * 73) % 580), ry = 352 + i * 8;
+   const rw = 28 + ((i * 29) % 56);
+   c.beginPath(); c.moveTo(rx, ry); c.lineTo(rx + rw, ry); c.stroke();
+  }
+  if (isLo) {
+   // Gece kulübe penceresinin sudaki sıcak altın yansıması
+   const refG = c.createLinearGradient(0, 346, 0, 465);
+   refG.addColorStop(0, 'rgba(246,204,116,0.75)'); refG.addColorStop(1, 'rgba(246,164,76,0)');
+   c.fillStyle = refG;
+   for (let r = 0; r < 11; r++) {
+    c.fillRect(365 - r * 3, 354 + r * 9, 44 + r * 6, 4);
+   }
+  }
+
+  // 4) Kıyı şeridi & Çam Ormanı (Gölgeler: 51–101)
+  c.fillStyle = isHi ? '#dfe7eb' : isLo ? '#10191e' : '#6c8a5a';
+  c.beginPath(); c.moveTo(0, 336); c.quadraticCurveTo(260, 314, 485, 344); c.lineTo(485, 376); c.lineTo(0, 376); c.closePath(); c.fill();
+  c.fillStyle = isHi ? '#d5e0e5' : isLo ? '#0e171c' : '#58754a';
+  c.beginPath(); c.moveTo(570, 344); c.quadraticCurveTo(790, 316, W, 338); c.lineTo(W, 380); c.lineTo(570, 380); c.closePath(); c.fill();
+
+  const drawPine = (px, py, sc, col) => {
+   c.fillStyle = col;
+   for (let tier = 0; tier < 3; tier++) {
+    const ty = py - tier * 24 * sc, tw = (34 - tier * 7) * sc, th = 38 * sc;
+    c.beginPath(); c.moveTo(px, ty - th); c.lineTo(px + tw, ty); c.lineTo(px - tw, ty); c.closePath(); c.fill();
+   }
+  };
+  const pineCol = isHi ? '#9eb0b8' : isLo ? '#0b1419' : '#26443d';
+  const pineCol2 = isHi ? '#b4c4cb' : isLo ? '#121f26' : '#35594f';
+  [[62,348,1.15,pineCol],[112,344,0.95,pineCol2],[158,346,1.25,pineCol],[214,344,0.85,pineCol2],[740,348,1.0,pineCol2],[805,346,1.3,pineCol],[868,348,1.1,pineCol2],[918,350,1.35,pineCol]].forEach(p => drawPine(...p));
+
+  // 5) Göl Kenarı Editorial Kulübe (Parlak Cephe + Sıcak Çatı + Gece Penceresi)
+  {
+   const hx = 326, hy = 344;
+   // Duvar (aydınlık krem — Parlaklar bölgesi!)
+   c.fillStyle = isHi ? '#edf0ee' : isLo ? '#212b33' : '#ebd9b9';
+   c.fillRect(hx, hy - 68, 114, 68);
+   // Gölge yan duvar
+   c.fillStyle = isHi ? '#cfd8dc' : isLo ? '#141c22' : '#c6b190';
+   c.fillRect(hx + 84, hy - 68, 30, 68);
+   // Kiremit çatı (Kırmızı kanal testi için sıcak terracotta!)
+   c.fillStyle = isHi ? '#c8684e' : isLo ? '#352222' : '#b8543a';
+   c.beginPath(); c.moveTo(hx - 12, hy - 66); c.lineTo(hx + 46, hy - 110); c.lineTo(hx + 124, hy - 66); c.closePath(); c.fill();
+   // Kapı & Pencereler
+   c.fillStyle = isLo ? '#12181d' : '#5e3c2d';
+   c.fillRect(hx + 18, hy - 38, 18, 38);
+   // Pencere (gece sıcak altın ışıkla parlar!)
+   c.fillStyle = isLo ? '#f7cd76' : (isHi ? '#7a95a3' : '#2d4b55');
+   c.fillRect(hx + 48, hy - 48, 24, 24);
+   c.strokeStyle = isLo ? '#7c5324' : '#f2e8d4'; c.lineWidth = 2;
+   c.strokeRect(hx + 48, hy - 48, 24, 24);
+   c.beginPath(); c.moveTo(hx + 60, hy - 48); c.lineTo(hx + 60, hy - 24); c.moveTo(hx + 48, hy - 36); c.lineTo(hx + 72, hy - 36); c.stroke();
+  }
+
+  // 6) Ön Plan Karanlık Veranda / Taş Kaya & Gölge İçi Saklı Detaylar (Siyahlar: 10–48!)
+  // Bu bölge -EV'de ilk kapanan ve RAW/JPEG kurtarmada farkı net gösteren detay deposudur!
+  const fgCol = isHi ? '#c9d5dc' : isLo ? '#090d11' : '#1b2021';
+  const fgMid = isHi ? '#b7c6cf' : isLo ? '#11181f' : '#293032';
+  const fgLine = isHi ? '#9eb1bc' : isLo ? '#1d2730' : '#3a4346';
+
+  // Sol karanlık kaya / veranda zemini
+  c.fillStyle = fgCol;
+  c.beginPath(); c.moveTo(0, 445); c.lineTo(395, 488); c.lineTo(440, H); c.lineTo(0, H); c.closePath(); c.fill();
+  // Sağ karanlık kıyı kayası
+  c.fillStyle = fgCol;
+  c.beginPath(); c.moveTo(645, 515); c.lineTo(W, 456); c.lineTo(W, H); c.lineTo(590, H); c.closePath(); c.fill();
+
+  // Ahşap iskele / veranda tahtaları (gölge içi çizgi detayları!)
+  c.fillStyle = fgMid;
+  c.beginPath(); c.moveTo(20, 476); c.lineTo(368, 504); c.lineTo(392, H); c.lineTo(0, H); c.closePath(); c.fill();
+  c.strokeStyle = fgLine; c.lineWidth = 2;
+  for (let t = 0; t < 7; t++) {
+   const y1 = 486 + t * 17, y2 = 510 + t * 16;
+   c.beginPath(); c.moveTo(0, y1); c.lineTo(382, y2); c.stroke();
+  }
+  // Gölge içinde küçük ahşap fener direği + oturan kedi silueti (detay kaybı testi!)
+  c.fillStyle = fgLine;
+  c.fillRect(68, 378, 12, 134);
+  c.fillRect(58, 376, 36, 7);
+  // Fener lambası (gecede sıcak parlar, gündüzde kapalı cam)
+  c.fillStyle = isLo ? '#f6cf78' : (isHi ? '#e3eaee' : '#586468');
+  c.fillRect(82, 383, 14, 20);
+  if (isLo) {
+   const lg = c.createRadialGradient(89, 393, 4, 89, 393, 86);
+   lg.addColorStop(0, 'rgba(248,205,112,0.52)'); lg.addColorStop(1, 'rgba(248,180,80,0)');
+   c.fillStyle = lg; c.beginPath(); c.arc(89, 393, 86, 0, Math.PI * 2); c.fill();
+  }
+  // Gölgede oturan küçük kedi (koyu ton içinde ince hat!)
+  c.fillStyle = isHi ? '#8b9da7' : isLo ? '#172129' : '#313a3d';
+  c.beginPath(); c.ellipse(185, 535, 18, 24, 0, 0, Math.PI * 2); c.fill();
+  c.beginPath(); c.arc(185, 505, 12, 0, Math.PI * 2); c.fill();
+  c.beginPath(); c.moveTo(175, 498); c.lineTo(174, 486); c.lineTo(182, 495); c.moveTo(195, 498); c.lineTo(196, 486); c.lineTo(188, 495); c.fill();
+  c.strokeStyle = isHi ? '#728590' : '#4a5559'; c.lineWidth = 3;
+  c.beginPath(); c.moveTo(202, 548); c.quadraticCurveTo(226, 540, 218, 518); c.stroke();
+
+  // Sağ kayalık katman çizgileri (sağ gölge detayı)
+  c.strokeStyle = fgLine; c.lineWidth = 2;
+  c.beginPath();
+  c.moveTo(670, 560); c.lineTo(750, 518); c.lineTo(845, 534); c.lineTo(940, 492);
+  c.moveTo(710, 592); c.lineTo(815, 558); c.lineTo(945, 565);
+  c.stroke();
+
+  // Alt kenarda ince 5 basamaklı gri ton şeridi referansı yok — saf sahne kalsın ki histogram gerçekçi olsun!
+ }
+
+ function drawToneLabels(pr) {
+  const { x: ox, y: oy, w: W, h: H } = pr;
+  const items = state.drawMood === 'lowkey' ? [
+   { rx: 0.79, ry: 0.25, txt: 'Hilal & Gece Gökyüzü (Siyahlar)', col: '#9fd0ff' },
+   { rx: 0.40, ry: 0.45, txt: 'Sıcak Pencere Işığı (Parlak)', col: '#f5cd7c' },
+   { rx: 0.20, ry: 0.80, txt: 'Gölge İçi İskele & Kedi (0–40)', col: '#b8c9d4' }
+  ] : state.drawMood === 'highkey' ? [
+   { rx: 0.27, ry: 0.22, txt: 'Bulut & Sis Dokusu (210–248)', col: '#f5f2eb' },
+   { rx: 0.40, ry: 0.44, txt: 'Kırmızı Çatı (Renk Vurgusu)', col: '#f5b09a' },
+   { rx: 0.22, ry: 0.80, txt: 'Açık Kar Gölgeleri (Orta-Parlak)', col: '#d8e3e8' }
+  ] : [
+   { rx: 0.24, ry: 0.22, txt: 'Beyaz Bulut Dokusu (215–245)', col: '#f5f2eb' },
+   { rx: 0.40, ry: 0.43, txt: 'Parlak Cephe & Çatı (155–204)', col: '#f5d29c' },
+   { rx: 0.62, ry: 0.69, txt: 'Orta Ton Göl (102–153)', col: '#9ad3da' },
+   { rx: 0.84, ry: 0.50, txt: 'Koyu Çamlar (51–101)', col: '#97cfad' },
+   { rx: 0.20, ry: 0.82, txt: 'Gölge İçi Tahta & Kedi (12–48)', col: '#9fd0ff' }
+  ];
+  pctx.save();
+  pctx.font = '600 11.5px system-ui';
+  pctx.textAlign = 'center'; pctx.textBaseline = 'middle';
+  for (const it of items) {
+   const tx = ox + it.rx * W, ty = oy + it.ry * H;
+   const tw = pctx.measureText(it.txt).width + 14;
+   pctx.fillStyle = 'rgba(12,14,13,0.82)';
+   pctx.strokeStyle = it.col; pctx.lineWidth = 1;
+   pctx.beginPath(); pctx.roundRect(tx - tw / 2, ty - 11, tw, 22, 5); pctx.fill(); pctx.stroke();
+   pctx.fillStyle = it.col;
+   pctx.fillText(it.txt, tx, ty);
+  }
+  pctx.restore();
+ }
+
+ function buildDrawScene() {
+  const W = workCanvas.width, H = workCanvas.height;
+  state.photoRect = { x: 0, y: 0, w: W, h: H };
+  drawToneScene(wctx, W, H, state.drawMood);
+  state.srcPixels = wctx.getImageData(0, 0, W, H).data;
+  render();
+ }
+
+ function loadScene(idx, keepSettings = false) {
+  state.sceneIdx = clamp(idx, 0, SCENES.length - 1);
+  const sc = curScene();
+  if (!keepSettings) {
+   state.ev = 0; state.rec = 'off'; state.zone = 'all';
+   $('evRange').value = 0;
+  }
+  $('sceneLabel').textContent = (sc.isDraw ? 'ÇİZİM SAHNESİ · ' : 'CANLI ÖNİZLEME · ') + sc.title.toUpperCase();
+  updateUI();
+
+  if (sc.isDraw) {
+   buildDrawScene();
+   return;
+  }
+
+  const img = new Image();
+  img.onload = () => {
+   const W = workCanvas.width, H = workCanvas.height;
+   const scale = Math.min(W / img.naturalWidth, H / img.naturalHeight);
+   const dw = Math.round(img.naturalWidth * scale), dh = Math.round(img.naturalHeight * scale);
+   const dx = Math.round((W - dw) / 2), dy = Math.round((H - dh) / 2);
+   state.photoRect = { x: dx, y: dy, w: dw, h: dh };
+   wctx.fillStyle = '#0a0c0b';
+   wctx.fillRect(0, 0, W, H);
+   wctx.drawImage(img, dx, dy, dw, dh);
+   state.srcPixels = wctx.getImageData(0, 0, W, H).data;
+   render();
+  };
+  img.src = sc.src;
+ }
+
+ function updateUI() {
+  $('evRange').value = state.ev;
+  $('recPill').textContent = { off: 'Kapalı', jpeg: 'JPEG (8 bit)', raw: 'RAW (14 bit)' }[state.rec];
+  $('btnClip').setAttribute('aria-pressed', String(state.showClip));
+  $('btnClip').classList.toggle('clip-on', state.showClip);
+  $('btnHistLum').setAttribute('aria-pressed', String(state.histMode === 'lum'));
+  $('btnHistRgb').setAttribute('aria-pressed', String(state.histMode === 'rgb'));
+  $('btnCheck').hidden = state.appMode !== 'mission';
+  $('drawBar').hidden = !curScene().isDraw;
+  document.querySelectorAll('#drawBar [data-mood]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mood === state.drawMood)));
+  $('btnDrawLabels').setAttribute('aria-pressed', String(state.showDrawLabels));
+
+  document.querySelectorAll('#sceneStrip .sbtn').forEach((b, i) => b.setAttribute('aria-pressed', String(i === state.sceneIdx)));
+  document.querySelectorAll('[data-rec]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.rec === state.rec)));
+  document.querySelectorAll('#evQuick button').forEach(b => b.classList.toggle('is-on', Math.abs(Number(b.dataset.ev) - state.ev) < 0.18));
+  document.querySelectorAll('#zoneBtns .zbtn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.zone === state.zone)));
+  const zNames = { all: 'Tüm tonlar normal', '0': 'Yalnız Siyahlar (0–50) vurgulanıyor', '1': 'Yalnız Gölgeler (51–101) vurgulanıyor', '2': 'Yalnız Orta Tonlar (102–153) vurgulanıyor', '3': 'Yalnız Parlaklar (154–204) vurgulanıyor', '4': 'Yalnız Beyazlar (205–255) vurgulanıyor' };
+  $('zoneReadout').textContent = zNames[state.zone];
+ }
+
+ /* Görev Modu */
+ function renderMission() {
+  const m = MISSIONS[state.missionIdx];
+  $('missionBar').hidden = state.appMode !== 'mission';
+  $('modeFree').setAttribute('aria-pressed', String(state.appMode === 'free'));
+  $('modeMission').setAttribute('aria-pressed', String(state.appMode === 'mission'));
+  $('btnCheck').hidden = state.appMode !== 'mission';
+  $('missionScore').textContent = 'Tamamlanan: ' + state.missionsDone.size + ' / ' + MISSIONS.length;
+  $('missionPills').innerHTML = MISSIONS.map((x, i) => {
+   const cls = (i === state.missionIdx ? 'is-on ' : '') + (state.missionsDone.has(i) ? 'is-done' : '');
+   return '<button type="button" class="' + cls.trim() + '" data-mi="' + i + '">' + (state.missionsDone.has(i) ? '✓ ' : '') + 'G' + (i + 1) + '</button>';
+  }).join('');
+  $('missionPills').querySelectorAll('button').forEach(b => b.onclick = () => startMission(+b.dataset.mi));
+  $('missionTitle').textContent = m.title;
+  $('missionDesc').textContent = m.desc;
+  if (state.missionsDone.has(state.missionIdx)) {
+   $('missionStatus').className = 'mission-status ok';
+   $('missionStatus').textContent = '✓ ' + m.okMsg;
+  } else {
+   $('missionStatus').className = 'mission-status';
+   $('missionStatus').textContent = 'Ayarları yapıp “Görevi Kontrol Et”e bas.';
+  }
+ }
+
+ function startMission(idx) {
+  state.missionIdx = clamp(idx, 0, MISSIONS.length - 1);
+  const m = MISSIONS[state.missionIdx];
+  const scIdx = SCENES.findIndex(s => s.id === m.scene);
+  if (m.initMood) state.drawMood = m.initMood;
+  state.ev = m.initEV;
+  state.rec = m.initRec;
+  state.histMode = m.initHist;
+  state.zone = 'all';
+  if (scIdx >= 0) loadScene(scIdx, true);
+  renderMission();
+ }
+
+ $('btnCheck').onclick = () => {
+  const m = MISSIONS[state.missionIdx];
+  if (m.scene === curScene().id && m.check(state, state.lastInfo)) {
+   state.missionsDone.add(state.missionIdx);
+   renderMission();
+   $('missionStatus').className = 'mission-status ok';
+   $('missionStatus').textContent = '✓ ' + m.okMsg;
+  } else {
+   $('missionStatus').className = 'mission-status warn';
+   $('missionStatus').textContent = m.hintMsg;
+  }
+ };
+
+ /* Sahne Şeridi */
+ $('sceneStrip').innerHTML = SCENES.map((s, i) =>
+  '<button type="button" class="sbtn' + (s.isDraw ? ' is-draw' : '') + '" data-si="' + i + '" aria-pressed="' + (i === 0) + '"><strong>' + (i + 1) + '. ' + s.short + '</strong><small>' + s.sub + '</small></button>'
+ ).join('');
+ $('sceneStrip').querySelectorAll('.sbtn').forEach(b => b.onclick = () => loadScene(+b.dataset.si, false));
+
+ /* Çizim Atmosferi & Etiket Düğmeleri */
+ document.querySelectorAll('#drawBar [data-mood]').forEach(b => b.onclick = () => {
+  state.drawMood = b.dataset.mood;
+  updateUI();
+  if (curScene().isDraw) buildDrawScene();
+ });
+ $('btnDrawLabels').onclick = () => {
+  state.showDrawLabels = !state.showDrawLabels;
+  updateUI();
+  render();
+ };
+
+ /* Olaylar */
+ $('evRange').oninput = e => {
+  state.ev = Math.round(Number(e.target.value) * 3) / 3;
+  updateUI(); render();
+ };
+ $('evQuick').querySelectorAll('button').forEach(b => b.onclick = () => {
+  state.ev = Number(b.dataset.ev);
+  updateUI(); render();
+ });
+ document.querySelectorAll('[data-rec]').forEach(b => b.onclick = () => {
+  state.rec = b.dataset.rec;
+  updateUI(); render();
+ });
+ $('btnHistLum').onclick = () => { state.histMode = 'lum'; updateUI(); render(); };
+ $('btnHistRgb').onclick = () => { state.histMode = 'rgb'; updateUI(); render(); };
+ $('btnClip').onclick = () => { state.showClip = !state.showClip; updateUI(); render(); };
+ document.querySelectorAll('#zoneBtns .zbtn').forEach(b => b.onclick = () => {
+  state.zone = b.dataset.zone;
+  updateUI(); render();
+ });
+
+ $('modeFree').onclick = () => { state.appMode = 'free'; renderMission(); };
+ $('modeMission').onclick = () => { state.appMode = 'mission'; startMission(state.missionIdx); };
+ $('btnReset').onclick = () => {
+  state.ev = 0; state.rec = 'off'; state.histMode = 'lum'; state.showClip = true; state.zone = 'all';
+  updateUI(); render();
+ };
+ $('btnFull').onclick = async () => {
+  try {
+   if (document.fullscreenElement) await document.exitFullscreen();
+   else await document.documentElement.requestFullscreen();
+  } catch {}
+ };
+
+ document.addEventListener('keydown', e => {
+  if (e.target.matches('input,button,select,textarea')) return;
+  if (e.key === 'j' || e.key === 'J') { state.showClip = !state.showClip; updateUI(); render(); }
+  else if (e.key === 'ArrowRight') { state.ev = clamp(Math.round((state.ev + 1 / 3) * 3) / 3, -3, 3); updateUI(); render(); }
+  else if (e.key === 'ArrowLeft') { state.ev = clamp(Math.round((state.ev - 1 / 3) * 3) / 3, -3, 3); updateUI(); render(); }
+ });
+
+ const topBtn = $('topBtn');
+ const syncTop = () => { topBtn.hidden = window.scrollY < 260; };
+ window.addEventListener('scroll', syncTop, { passive: true });
+ topBtn.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+ syncTop();
+
+ loadScene(0, false);
+})();
+</script>
+</body>
+</html>

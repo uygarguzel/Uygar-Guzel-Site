@@ -1,197 +1,484 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Optik Kusurlar ve Filtreler · Uygar Güzel Fotoğraf Akademisi</title>
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optik Kusurlar ve Filtreler · Uygar Güzel Fotoğraf Akademisi</title>
 <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/g-192.png">
 <link rel="icon" type="image/png" sizes="48x48" href="../assets/icons/g-48.png">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/g-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/g-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<link href="../styles.css" rel="stylesheet"><style>
-body.note{background:var(--paper);color:var(--ink);font:17px/1.8 var(--sans)}
-.bar{background:var(--ink);color:var(--paper);padding:11px 5vw;display:flex;align-items:center;justify-content:space-between;font-size:14px}
-.bar img{width:128px;display:block}.note a{color:inherit;text-decoration:none}.note a:hover{text-decoration:underline}
-.wrap{max-width:1170px;width:90%;margin:auto}
-.lead{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:60px 0;border-bottom:1px solid var(--line)}
-.lead img{width:38%}.lead h1{font:400 clamp(44px,5.6vw,86px)/1 var(--serif);letter-spacing:-.05em;margin:0}.lead em{color:#984538}
-.lesson-layout{display:grid;grid-template-columns:260px minmax(0,720px);gap:8%;padding:45px 0}
-.contents{position:sticky;top:24px;align-self:start;max-height:90vh;overflow:auto;font-size:14px;line-height:1.45}
-.contents a{display:block;border-top:1px solid var(--line);padding:8px 0}
-.copy{min-width:0;overflow-wrap:anywhere}.copy p{margin:0 0 1.1em}.copy h2{font:400 clamp(32px,3vw,45px)/1.12 var(--serif);letter-spacing:-.03em;border-top:1px solid var(--line);padding-top:30px;margin:55px 0 24px}
-.copy h2 small{color:#974433;font:600 14px var(--sans);display:block;margin-bottom:12px}
-.copy h3{font:500 25px/1.3 var(--serif);margin:34px 0 15px}.copy ul,.copy ol{padding-left:1.4em;margin:20px 0;list-style:revert}.copy li{margin:6px 0}
-.copy blockquote{background:var(--cream);border-left:3px solid #974433;margin:26px 0;padding:20px}.copy blockquote p:last-child{margin:0}
-.table{overflow:auto;margin:24px 0}.copy table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5}.copy th,.copy td{padding:12px;text-align:left;border-bottom:1px solid var(--line)}.copy th{background:var(--ink);color:var(--paper)}
-.copy .try{display:block;background:var(--ink);color:var(--paper);padding:18px;margin:28px 0}
-@media(max-width:880px){.lesson-layout{display:block;padding:24px 0}.contents{position:static;max-height:none;margin-bottom:28px}.lead{padding:30px 0}.lead img{display:none}.copy td,.copy th{padding:7px;font-size:13px}body.note{font-size:16px}}
-@media print{.bar,.contents,.try,.lead img{display:none!important}.lesson-layout{display:block}.copy table,blockquote{break-inside:avoid}.copy h2,.copy h3{break-after:avoid}}
-</style><link rel="stylesheet" href="kareler.css"><script defer src="kareler.js"></script><style>.lead>img{aspect-ratio:3/2;object-fit:cover}
-.copy .opening{font:400 clamp(23px,2.1vw,30px)/1.35 var(--serif)}
-.copy .by{font:500 14px/1.55 var(--sans);color:#625e56}
-.read-light{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
-.read-light button,.quiz button{cursor:pointer;min-height:44px;color:var(--ink);background:transparent;border:1px solid #928f83;padding:9px 14px;font:500 15px/1.35 var(--sans)}
-.read-light button:hover,.quiz button:hover{background:#e6e4da}
-.read-light [aria-pressed=true],.quiz [aria-pressed=true],.quiz [aria-pressed=true]:hover{background:#252923;color:#fff;border-color:#252923}
-.panes{padding:20px;background:#eae8df}
-.panes .kare{margin:0;padding:0;border:0}
-.panes .cizim{margin:0}.panes .cizim img,.panes .kare img{height:clamp(215px,30vw,352px);background:#181a18}
-.panes .cizim figcaption{font-size:14px}
-.panes .twin{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.panes .twin .cizim img,.panes .twin .kare img{height:clamp(205px,26vw,330px)}
-.panes h3{margin:0 0 8px}.panes figcaption{margin-bottom:0}
-.panes .kare .soru{font-size:21px}
-.quiz{padding:22px 0;border-top:1px solid var(--line)}.quiz .buyut{margin:0 auto 15px;display:block;width:100%;border:0;padding:0;position:relative;cursor:zoom-in}
-.quiz img{max-height:400px;background:#171815}
-.quiz .answers{display:grid;gap:7px}.quiz .answers button{text-align:left}.quiz h3{margin:10px 0 15px}.quiz .result:not(:empty){padding:14px;border-left:3px solid #974433;background:var(--cream);margin:12px 0}
-.quiz .result.good{border-color:#346452;background:#e2ece2}
-.quiz details{margin-top:12px;font-size:15px}.quiz summary{cursor:pointer;color:#8a392a}
-.quiz-score{font-weight:600;color:#31513d}.copy #reset{margin-top:12px}
-@media(max-width:950px){.panes .twin{grid-template-columns:1fr}.panes .twin img{height:auto!important;max-height:390px}.panes{padding:14px}.read-light button{font-size:14px;padding:9px 10px;flex:auto}}
-@media print{.panes [hidden]{display:block}.panes .twin{break-inside:avoid}.read-light,#reset{display:none}}
-</style><style>.lead h1{font-size:clamp(38px,5vw,78px);overflow-wrap:anywhere}.lead>img{object-fit:contain;aspect-ratio:auto}.copy,.lead>div{min-width:0}.folder,.tasks{padding:20px;background:#eceae2;font:16px/1.5 var(--sans);margin:24px 0}.folder label,.tasks label{display:block;padding:9px 0;border-bottom:1px solid #0002;cursor:pointer}.tasks input{width:18px;height:18px;accent-color:#385044;vertical-align:middle}.tasks label:has(:checked){color:#386449}.tasks button,.folder input{font:inherit;padding:9px;color:inherit;border:1px solid #99978b;background:#fffcf5;cursor:pointer}.folder input{display:block;width:100%;min-width:0}.folder output{display:block;overflow-wrap:anywhere;padding-top:15px;font-weight:600}.preview{position:relative;overflow:hidden}.preview img{width:100%;display:block;margin:0;max-height:none;height:auto}.preview #crop{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border:2px solid white;box-shadow:0 0 0 800px #111c}.copy .ikili .cizim{margin:0}.copy .ikili img{object-fit:contain;height:300px}.copy .cizim img{object-fit:contain}.tasks button{min-height:44px}
-@media print{.panes article[hidden]{display:block!important}.read-light,.tasks button{display:none}.tasks label{break-inside:avoid}}
-.folder select{display:block;padding:9px;width:100%;font:inherit;background:white;color:#222}.folder input[type=range]{accent-color:#863c30;padding:0}.lead h1{font-size:clamp(32px,4.4vw,68px)}
-</style><style>.ug-name{display:inline-block;white-space:nowrap;color:#d9bd92;font:italic 400 24px/1.2 'Iowan Old Style','Baskerville','Palatino Linotype',Georgia,serif;letter-spacing:-.025em;text-transform:none}
-header .mark,.note .bar a:first-child{text-decoration:none}
-@media(max-width:850px){.ug-name{font-size:20px}header.ugbar .modules{width:auto;flex:1;min-width:140px}header.ugbar .modules h1{font-size:18px}header.ugbar aside{left:auto;right:0;max-width:78vw}}
-@media(max-width:850px){header.ugbar .modules{position:static}header.ugbar .modules aside{left:3%;right:auto;top:100%;width:min(350px,94vw);max-width:none}}
-body.note{font-size:15.5px;line-height:1.62}
-.note .bar{padding:10px 5vw;font-size:13px}
-.note .wrap{max-width:1090px}
-.note .lead{padding:25px 0;gap:20px}
-.note .lead img{width:32%;max-height:194px;object-fit:contain}
-.note .lead h1{font-size:clamp(34px,3.45vw,51px);line-height:1.04;letter-spacing:-.036em}
-.note .kicker{font-size:10px;letter-spacing:.13em;margin:0 0 12px}
-.note .lesson-layout{grid-template-columns:224px minmax(0,740px);gap:6%;padding:26px 0}
-.note .contents{font-size:13px;line-height:1.4}.note .contents a{padding:6px 0}
-.note .copy .opening{font-size:20px;line-height:1.36}
-.note .copy p{margin:0 0 .86em}
-.note .copy h2{font-size:clamp(24px,2.1vw,31px);margin:30px 0 14px;padding-top:19px;line-height:1.16}
-.note .copy h2 small{display:inline-block;font-size:12px;margin:0 8px 0 0;vertical-align:middle}
-.note .copy h3,.note .kare .soru{font-size:20px;margin:17px 0 9px}
-.note .copy :is(ul,ol,blockquote,.table,.saha,.kare,.cizim,.akarsu,.folder,.tasks){margin:17px 0}
-.note .copy :is(blockquote,.saha,.panes,.tasks,.folder,.try){padding:14px}
-.note .copy .try{margin:16px 0}
-.note .copy :is(.quiz,.kare){padding:12px 0}
-.note .copy :is(.kare details p,.saha p,.tasks,.folder,.quiz button,.read-light button){font-size:15px;line-height:1.55}
-.note .copy :is(.exif,.kare summary,.by,figcaption){font-size:13.5px}
-.note .copy :is(td,th){padding:8px;font-size:14px}
-.note .copy .buyut img{max-height:465px}
-.note .quiz h3{margin:6px 0 12px}
-@media(max-width:880px){.note .lead{padding:20px 0}.note .lead h1{font-size:clamp(31px,7vw,40px)}.note .kicker{font-size:9px}.note .contents{margin:0 0 15px}.note .lesson-layout{padding:16px 0}.note .copy .opening{font-size:18px}.note .copy h2{margin-top:24px}.note .copy :is(td,th){padding:6px;font-size:13px}.note .bar{gap:10px;font-size:12px}.note .copy .kare .soru{font-size:18px}}
-@media(max-width:880px){.note .contents summary{cursor:pointer;min-height:32px;display:list-item;margin-bottom:0}.note .contents a{padding:9px 0}}
-</style><style>.note .steps44{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:36px 0 20px;padding-top:18px;border-top:1px solid #84766155}
-.note .steps44 a{display:flex;flex-direction:column;justify-content:center;gap:5px;border:1px solid #84766165;border-radius:9px;padding:15px;text-decoration:none;font:500 14px/1.4 system-ui;color:#242520;min-width:0}
-.note .steps44 a:last-child{text-align:right;background:#171916;color:#fffaf2}
-.note .steps44 a span{font:600 12px/1.35 system-ui;color:#89502e}
-.note .steps44 a:last-child span{color:#ebc893}
-.note .steps44 a:is(:hover,:focus-visible){box-shadow:0 0 0 2px #b89061}
-#ugTop .ugMenu a{display:flex;gap:10px;align-items:baseline}
-#ugTop .ugMenu a span{font:500 12px/1.3 system-ui;color:#dabc8c;font-variant-numeric:tabular-nums}
-.lab44{margin:20px 0;background:#171916;color:#f9f6ed;border-radius:10px;overflow:hidden;padding:12px}
-.lab44 .plate{position:relative;margin:auto;width:fit-content}
-.lab44 .plate img{display:block;width:auto;max-width:100%;height:auto;max-height:54vh;margin:auto}
-.lab44 .plate svg{width:100%;height:100%;position:absolute;inset:0;pointer-events:none;filter:drop-shadow(0 0 2px #000)}
-.lab44 .opts{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:12px 0 4px}
-.lab44 button{border-radius:6px;padding:9px 13px;background:#292b27;border:1px solid #ffffff38;color:#faf6ec;font:500 13px system-ui;cursor:pointer}
-.lab44 button[aria-pressed=true]{color:#171916;background:#ebca94}
-.lab44 output{display:block;text-align:center;font:14px/1.55 system-ui;margin:12px auto 6px;color:#f5dfbf}
-@media(max-width:520px){.note .steps44{grid-template-columns:1fr;gap:8px}.note .steps44 a{padding:11px 13px}}
-@media print{.steps44,.lab44 .opts{display:none!important}}
-#ugTop details.modules .ugMenu a{display:flex;align-items:baseline;gap:12px}
-#ugTop details.modules .ugMenu a span{min-width:2ch}
-#ugTop .ugMenu{overscroll-behavior:contain;scrollbar-color:#ac926e #202320}
-</style></head><body class="note" id="bas"><style>#ugTop{position:relative;isolation:isolate;z-index:45;box-sizing:border-box;display:block;flex:none;width:100%;height:auto;min-height:0;max-width:none;margin:0;padding:0;background:#141614;color:#faf8f3;border:0;border-bottom:1px solid #ffffff1c;overflow:visible;letter-spacing:normal;text-transform:none;font:14px/1.3 system-ui,sans-serif}
-#ugTop *{box-sizing:border-box}
-#ugTop .ugHead{display:grid;grid-template-columns:1fr minmax(0,auto) 1fr;align-items:center;gap:15px;width:100%;max-width:1600px;min-height:72px;padding:11px clamp(16px,3vw,50px);margin:auto}
-#ugTop .ugHome,#ugTop .ugBack{margin:0;border:0;background:none;display:flex;align-items:center;padding:4px 0;text-decoration:none;white-space:nowrap;min-height:34px;width:auto}
-#ugTop .ugHome{justify-self:end}
-#ugTop .ug-name{color:#ddbf91;font:italic 400 clamp(20px,1.85vw,27px)/1.2 'Iowan Old Style',Baskerville,Georgia,serif;letter-spacing:-.02em}
-#ugTop .ugBack{justify-self:start;gap:10px;font:500 14px/1.3 system-ui,sans-serif;color:#cccac5}
-#ugTop .ugBack svg{display:block;flex:none;width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.6}
-#ugTop .ugBack:hover,#ugTop .ugHome:hover .ug-name{color:#ffe1ac}
-#ugTop .modules{display:block;position:relative;min-width:0;max-width:50vw;width:fit-content;justify-self:center;text-align:center;padding:0;border:0;margin:0;background:none;overflow:visible}
-#ugTop summary{display:flex;align-items:center;justify-content:center;padding:3px 0;gap:11px;list-style:none;cursor:pointer;border:0;background:none;color:#faf8f3}
-#ugTop summary::-webkit-details-marker{display:none}
-#ugTop summary:after{content:'';display:block;width:9px;height:9px;border:solid #dbbb88;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);flex:none;margin:0}
-#ugTop details[open] summary:after{transform:translateY(3px) rotate(225deg)}
-#ugTop .ugTitle{display:inline;margin:0;padding:0;border:0;font:500 clamp(25px,2.65vw,39px)/1.13 'Iowan Old Style',Baskerville,Georgia,serif;letter-spacing:-.026em;text-transform:none;color:inherit;text-wrap:balance}
-#ugTop .ugTitle:after{content:none}
-#ugTop .ugTitle em{font:inherit;font-style:italic;color:#debf90}
-#ugTop .ugMenu{position:absolute;z-index:5;top:calc(100% + 7px);left:50%;transform:translateX(-50%);width:min(350px,92vw);max-height:65dvh;overflow:auto;padding:6px;background:#202320;border:1px solid #ffffff2b;box-shadow:0 16px 40px #0007;border-radius:10px}
-#ugTop .ugMenu a{display:block;text-align:left;font:14px/1.35 system-ui;color:#f2efe8;padding:10px 12px;text-decoration:none;border:0;border-radius:5px;margin:0;background:none;white-space:normal}
-#ugTop .ugMenu a:is(:hover,:focus,[aria-current]){color:#efcd98;background:#ffffff0e}
-#ugTop .ugTools{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;width:100%;margin:0;padding:6px 10px;background:#1a1c1a;border-top:1px solid #ffffff12}
-#ugTop .ugTools button{margin:0;width:auto;min-height:31px;padding:6px 12px;font:500 12px/1.3 system-ui;border-radius:6px}
-#ugTop button:not(.primary):not(#multiSave:enabled){background:#ffffff06;color:#f2eee7;border:1px solid #ffffff30}
-#ugTop button:enabled:hover{background:#e1c291!important;color:#121412!important}
-#ugTop :focus-visible{outline:2px solid #edca93;outline-offset:2px}
-@media(max-width:900px){
-#ugTop .ugHead{gap:9px;padding:10px 14px;min-height:62px}
-#ugTop .ugBack{font-size:12px;gap:5px}
-#ugTop .ugTitle{font-size:23px}
-}
-@media(max-width:760px){
-#ugTop .ugHead{grid-template-columns:1fr 1fr;gap:0 6px;padding:4px 15px 9px}
-#ugTop .ugHome{grid-area:1/2}
-#ugTop .ug-name{font-size:18px}
-#ugTop .modules{grid-area:2/1/3/3;max-width:100%}
-#ugTop .ugTitle{font-size:clamp(21px,5.9vw,26px)}
-#ugTop .ugBack svg{width:17px;height:17px}
-#ugTop .ugTools{gap:5px;padding:6px}
-#ugTop .ugTools button{font-size:11px;padding:6px 8px}
-#ugTop summary:after{width:7px;height:7px}
-}
-@media(max-width:365px){#ugTop .ugBack{font-size:11px}#ugTop .ugHead{padding-inline:9px}}
-@media print{#ugTop{display:none!important}}
-#ugTop .ugBack svg{background:none;padding:0;border:0;box-shadow:none;border-radius:0}
-@media print{
-body.note #ugTop{display:block!important;background:white;color:black;border:none}
-body.note #ugTop .ugHead{display:block}
-body.note #ugTop .modules{margin:auto;max-width:100%}
-body.note #ugTop :is(.ugBack,.ugHome,.ugMenu,summary:after){display:none!important}
-body.note #ugTop :is(summary,.ugTitle em){color:black}
-}
-</style><header id="ugTop" class=""><div class="ugHead">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="../styles.css" rel="stylesheet">
+<link rel="stylesheet" href="kareler.css?v=2">
+<link rel="stylesheet" href="ders-kit.css?v=2">
+<script defer src="kareler.js?v=2"></script>
+<script defer src="ders-kit.js?v=2"></script>
+<style>
+.nd-select-row{display:flex;align-items:center;gap:12px;margin:10px 0;flex-wrap:wrap}
+.nd-select-row label{min-width:165px;color:#e7dfc8;font-weight:500;font-size:14px}
+.nd-select-row select{flex:1;min-width:180px;padding:9px 11px;border-radius:7px;border:1px solid #ffffff35;background:#252924;color:#faf7ef;font:500 14.5px var(--sans)}
+.nd-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.nd-card{background:#222621;border:1px solid #ffffff1c;border-radius:7px;padding:10px 12px}
+.nd-card small{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:#d9bd92;margin-bottom:3px}
+.nd-card strong{font:600 16px/1.3 var(--sans);color:#faf7ef}
+.nd-warn{margin-top:10px;padding:11px 13px;border-radius:7px;font-size:14px;line-height:1.5;border-left:3px solid #62d98e;background:#1c2a21;color:#e8f5ec}
+.nd-warn.mid{border-color:#ebca94;background:#2a261c;color:#f5ecd9}
+.nd-warn.tripod{border-color:#d96d54;background:#2e1d19;color:#fceae5}
+@media(max-width:660px){.nd-cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="note" id="bas" data-lesson="16">
+<header id="ugTop"><div class="ugHead">
  <a class="ugBack" href="../index.html#temel"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg>Temel Fotoğrafçılık</a>
  <details class="modules"><summary><h1 class="ugTitle">Optik Kusurlar ve <em>Filtreler</em></h1></summary><div class="ugMenu"><a href="fotograf-nedir-ders-notu.html"><span>01</span> Fotoğraf Nedir?</a><a href="yolculuk-ders-notu.html"><span>02</span> Fotoğraf Makinesinin Yolculuğu</a><a href="kompozisyon-ders-notu.html"><span>03</span> Kompozisyon</a><a href="makine-ders-notu.html"><span>04</span> Fotoğraf Makinesini Tanıyalım</a><a href="hazirlik-ders-notu.html"><span>05</span> Çekime Hazırlık</a><a href="kamera-ayarlari-ders-notu.html"><span>06</span> Kamera Ayarları</a><a href="dosya-yonetimi-ders-notu.html"><span>07</span> Dosya Yönetimi</a><a href="isik-ders-notu.html"><span>08</span> Işığı Tanımak ve Okumak</a><a href="diyafram-ders-notu.html"><span>09</span> Diyafram ve Alan Derinliği</a><a href="enstantane-ders-notu.html"><span>10</span> Enstantane ve Hareket</a><a href="iso-ders-notu.html"><span>11</span> ISO ve Görüntü Gürültüsü</a><a href="pozlama-ders-notu.html"><span>12</span> Pozlama Üçgeni</a><a href="objektif-ders-notu.html"><span>13</span> Objektifler ve Odak Uzaklığı</a><a href="perspektif-ders-notu.html"><span>14</span> Perspektif ve Çekim Noktası</a><a href="sensor-ders-notu.html"><span>15</span> Sensör Boyutları ve Çarpan Faktörü</a><a href="optik-ders-notu.html" aria-current="page"><span>16</span> Optik Kusurlar ve Filtreler</a><a href="olcum-ders-notu.html"><span>17</span> Işık Ölçümü ve Histogram</a><a href="cekim-modlari-ders-notu.html"><span>18</span> Çekim Modları</a><a href="netleme-ders-notu.html"><span>19</span> Netleme ve Konu Takibi</a><a href="beyaz-ayari-ders-notu.html"><span>20</span> Beyaz Ayarı ve Kelvin</a><a href="renk-kontrast-ders-notu.html"><span>21</span> Renk ve Kontrast</a><a href="flas-ders-notu.html"><span>22</span> Yapay Işık ve Flaş</a><a href="sahada-ders-notu.html"><span>23</span> Çekim Sırasında Karar Verme</a><a href="portre-ders-notu.html"><span>24</span> Portre Fotoğrafçılığı</a><a href="manzara-ders-notu.html"><span>25</span> Manzara ve Doğa Fotoğrafçılığı</a><a href="sokak-ders-notu.html"><span>26</span> Sokak ve Belgesel Fotoğrafçılık</a><a href="kavramsal-ders-notu.html"><span>27</span> Kavramsal Fotoğraf</a><a href="duzenleme-ders-notu.html"><span>28</span> Temel Fotoğraf Düzenleme</a><a href="sorun-cozme-ders-notu.html"><span>29</span> Çekim Hataları ve Sorun Çözme</a><a href="okuma-ders-notu.html"><span>30</span> Fotoğraf Okuma ve Eleştiri</a></div></details>
- <a class="ugHome" href="../index.html" aria-label="Uygar Güzel · Ana sayfa"><span class="ug-name">Uygar Güzel</span></a></div></header>
- <script>(()=>{const m=document.querySelector('#ugTop details');document.addEventListener('click',e=>{if(!m.contains(e.target)||e.target.closest('.ugMenu a'))m.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}})})()</script>
-<div class="wrap"><div class="lead"><div><p class="kicker">TEMEL FOTOĞRAFÇILIK</p><div style="font:italic 34px Georgia,serif">Ders 16</div></div><img src="kareler/115-1.webp" alt=""></div>
-<div style="margin:0 0 15px"><a class="try" href="testler.html#test/30/0">Ders başlangıcı · 6 soru →</a></div><div class="lesson-layout"><details open class="contents"><summary class="kicker">İÇİNDEKİLER</summary><a href="#konu-1">01. Köşe ve kenarları oku</a><a href="#konu-2">02. Parlama ve hayalet görüntü</a><a href="#konu-3">03. Yansımayı yönetmek</a><a href="#konu-4">04. ND ile süreyi uzat</a><a href="#konu-5">05. Filtreli ve filtresiz</a><a href="#konu-6">06. Kendini dene</a></details><main class="copy"><p class="opening">Fotoğrafın köşeleri koyu, pencere kenarı mor, gökyüzünde renkli halkalar var. Her biri için aynı düzeltmeyi mi denersin?</p><p class="by">Uygar Güzel · Görselleri büyütmek için üzerlerine dokun.</p><h2 id="konu-1"><small>01 /</small> Köşe ve kenarları oku</h2><div class="read-light"></div><div class="panes"><article id="panel0" data-name="Vinyet"><figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Merkezden köşelere parlaklığın düşüşünü izle."><img loading="lazy" src="kareler/104-0.webp" width="1500" height="844" alt="Merkezden köşelere parlaklığın düşüşünü izle."></button><figcaption>Merkezden köşelere parlaklığın düşüşünü izle.</figcaption></figure><p>Eşit aydınlanan düz bir duvarı açık diyaframla ve iki durak kısarak çek. Köşeler açılıyorsa optik vinyet etkisi azalmış olabilir. Üst üste takılan filtrelerin veya yanlış parasoleyin görüntüye girip girmediğine bak.</p></article><article id="panel1" data-name="Renk saçaklanması"><figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Açık gökyüzüne karşı koyu çizginin iki yanını büyüt."><img loading="lazy" src="kareler/105-0.webp" width="1500" height="1001" alt="Açık gökyüzüne karşı koyu çizginin iki yanını büyüt."></button><figcaption>Açık gökyüzüne karşı koyu çizginin iki yanını büyüt.</figcaption></figure><p>Özellikle kenarlarda görülen kırmızı, yeşil veya mor saçaklar için kromatik sapma düzeltmesini dene. Netlik düzleminin önünde ve arkasında farklı renkler görüyorsan diyaframı biraz kısarak tekrar çek.</p></article><article id="panel2" data-name="Distorsiyon"><figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Düz bir cephede fıçı ve yastık biçimli eğilmeleri karşılaştır."><img loading="lazy" src="kareler/106-0.webp" width="1500" height="845" alt="Düz bir cephede fıçı ve yastık biçimli eğilmeleri karşılaştır."></button><figcaption>Düz bir cephede fıçı ve yastık biçimli eğilmeleri karşılaştır.</figcaption></figure><p>Fıçı tipinde doğrular dışa bombelenir. Yastık tipinde merkeze doğru bükülür. Objektif profilini uyguladıktan sonra kadraj kenarlarında kalan alanı yeniden kontrol et.</p></article></div><figure class="kare"><button class="buyut" type="button" aria-label="Büyüt · Ahşap merdivenin kavislenen kenarları"><img loading="lazy" src="kareler/108-0.webp" width="1500" height="1000" alt="Ahşap merdivenin kavislenen kenarları"></button><figcaption><span class="yer">Uygar Güzel</span><strong class="soru">Basamakların kenarlarında nasıl bir eğri görüyorsun?</strong><details><summary>Çekim bilgileri ve yorum</summary><div class="exif"><span>Fujifilm X-T20</span><span>18 mm</span><span>f/1</span><span>1/50 sn</span><span>ISO 2000</span></div><p>Merkeze yakın ve kenardaki çizgileri karşılaştır. Balıkgözü gibi özel bir projeksiyonda eğrilik bilinçli bir tercih olabilir. Bu karede sunum ile EXIF odak bilgileri farklı. Gösterilen değer dosya kaydıdır, fiziksel objektifi kesin olarak tanımlamaz.</p></details></figcaption></figure><h2 id="konu-2"><small>02 /</small> Parlama ve hayalet görüntü</h2><figure class="kare"><button class="buyut" type="button" aria-label="Büyüt · Bayrak arkasından parlayan ışık ve renkli halkalar"><img loading="lazy" src="kareler/112-0.webp" width="1500" height="1000" alt="Bayrak arkasından parlayan ışık ve renkli halkalar"></button><figcaption><span class="yer">Uygar Güzel</span><strong class="soru">Güneşin çevresindeki renkli lekeleri bulabiliyor musun?</strong><details><summary>Çekim bilgileri ve yorum</summary><div class="exif"><span>Fujifilm X-H2</span><span>39,8 mm</span><span>f/22</span><span>1/200 sn</span><span>ISO 125</span></div><p>Objektif içindeki yansımalar kontrastı düşürebilir veya belirgin renkli lekeler oluşturabilir. Yıldız gibi uzayan ışınlar ise diyafram kenarlarındaki kırınımla ilişkilidir.</p></details></figcaption></figure><p>Yandan gelen ışığı kesmek için uygun parasoleyi kullan. Ön camı kontrol et. Koruyucu filtrenin ek yüzeyleri ters ışıkta yansımayı artırabilir. Aynı kadrajı filtreli ve filtresiz karşılaştır. Kaynak kadrajın içindeyse bakış açısını biraz değiştirmeyi dene.</p><h2 id="konu-3"><small>03 /</small> Yansımayı yönetmek</h2><figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Polarize filtre örneği · Su yüzeyi ile dipteki ayrıntıları karşılaştır."><img loading="lazy" src="kareler/117-1.webp" width="1500" height="844" alt="Polarize filtre örneği · Su yüzeyi ile dipteki ayrıntıları karşılaştır."></button><figcaption>Polarize filtre örneği · Su yüzeyi ile dipteki ayrıntıları karşılaştır.</figcaption></figure><figure class="kare"><button class="buyut" type="button" aria-label="Büyüt · Ağaçların önünde turkuaz su yüzeyi"><img loading="lazy" src="kareler/118-0.webp" width="1500" height="1000" alt="Ağaçların önünde turkuaz su yüzeyi"></button><figcaption><span class="yer">Uygar Güzel</span><strong class="soru">Su altını mı, ağaçların yansımasını mı korumak istersin?</strong><details><summary>Çekim bilgileri ve yorum</summary><div class="exif"><span>Fujifilm X-H2</span><span>9,1 mm</span><span>f/22</span><span>1/125 sn</span><span>ISO 500</span></div><p>CPL filtreyi döndürerek su yüzeyindeki yansımayı farklı ölçülerde azaltabilirsin. Yansımanın tamamını bastırmak bazen kadrajdan bir hikâye öğesini çıkarır. Bu kareyi olası tercihi tartışmak için kullan.</p></details></figcaption></figure><p>CPL’nin etkisi yüzeye ve bakış açısına bağlıdır. Geniş açıda gökyüzünün bir bölümü diğerinden daha koyu görünebilir. UV veya şeffaf koruma filtresi bu görevi üstlenmez. Filtre çapını objektif üzerindeki Ø değerinden kontrol et.</p><h2 id="konu-4"><small>04 /</small> ND ile süreyi uzat</h2><figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Uygar Güzel · Suyun izlerini sabit kaya ayrıntılarıyla karşılaştır."><img loading="lazy" src="kareler/120-0.webp" width="1125" height="1500" alt="Uygar Güzel · Suyun izlerini sabit kaya ayrıntılarıyla karşılaştır."></button><figcaption>Uygar Güzel · Suyun izlerini sabit kaya ayrıntılarıyla karşılaştır.</figcaption></figure><p>ND filtre ışığı azaltır. Diyafram ve ISO sabitken her durak için süreyi iki katına çıkarırsın. Filtresiz ölçümü seç ve sonucun kaç saniyeye çıktığını izle.</p><div class="folder"><label>Filtresiz süre <select id="time"><option value="500">1/500 sn</option><option value="250">1/250 sn</option><option selected value="125">1/125 sn</option><option value="60">1/60 sn</option><option value="30">1/30 sn</option><option value="1">1 sn</option></select></label><label>ND yoğunluğu <input type="range" min="0" max="10" value="6" id="nd"></label><output id="duration" aria-live="polite"></output></div><p>Örneğin 1/125 sn ve 6 durak için 64/125 = 0,512 sn. Makinede yaklaşık 1/2 sn seç. Tripod kullan, ilk karede parlak suyun ayrıntısını kontrol et. Işık değiştiyse yeniden ölç.</p><a class="try" href="enstantane-ve-hareket.html" target="_blank" rel="noopener">Enstantane ve hareketi dene ↗</a><h2 id="konu-5"><small>05 /</small> Filtreli ve filtresiz</h2><aside class="saha"><span class="yer">Saha ödevi</span><p>Bir vitrin ya da su yüzeyi seç. İlk kareyi filtresiz, ikinci ve üçüncüyü polarize filtreyi farklı açılara döndürerek çek. Her karede benzer parlaklık için pozlamayı yeniden ölç. Yansımanın hikâyeye katkısını tek cümleyle anlat.</p></aside><h2 id="konu-6"><small>06 /</small> Kendini dene</h2><article class="quiz" data-key="1"><h3>Pencere çerçevesi düz ama yukarı doğru daralıyor. İlk şüphe nedir?</h3><div class="answers"><button type="button" data-why="Düz çizgilerin yakınsaması perspektifle ilgilidir." aria-pressed="false">Vinyet</button><button type="button" data-why="Düz çizgilerin yakınsaması perspektifle ilgilidir." aria-pressed="false">Kameranın yukarı eğilmesi</button><button type="button" data-why="Düz çizgilerin yakınsaması perspektifle ilgilidir." aria-pressed="false">Renk saçaklanması</button></div><div class="result" role="status"></div></article><article class="quiz" data-key="0"><h3>Sudaki yansımayı seçerek azaltmak için hangisini denersin?</h3><div class="answers"><button type="button" data-why="Polarize filtreyi döndürerek etkinin derecesini görürsün." aria-pressed="false">CPL</button><button type="button" data-why="Polarize filtreyi döndürerek etkinin derecesini görürsün." aria-pressed="false">ND</button><button type="button" data-why="Polarize filtreyi döndürerek etkinin derecesini görürsün." aria-pressed="false">UV</button></div><div class="result" role="status"></div></article><article class="quiz" data-key="2"><h3>1/250 sn ölçtün. Üç durak ND ile yaklaşık hangi süre gerekir?</h3><div class="answers"><button type="button" data-why="Süre sekiz katına çıkar. 8/250 sn yaklaşık 1/30 sn eder." aria-pressed="false">1/2000 sn</button><button type="button" data-why="Süre sekiz katına çıkar. 8/250 sn yaklaşık 1/30 sn eder." aria-pressed="false">1/125 sn</button><button type="button" data-why="Süre sekiz katına çıkar. 8/250 sn yaklaşık 1/30 sn eder." aria-pressed="false">1/30 sn</button></div><div class="result" role="status"></div></article><div class="quiz"><div class="quiz-score" role="status"></div><button id="reset">Yeniden dene</button></div><a class="try" href="testler.html#test/31/0">Ders sonu testine geç →</a><nav class="steps44" aria-label="Dersler arasında geçiş"><a rel="prev" href="sensor-ders-notu.html"><span>← Önceki ders</span>15 · Sensör Boyutları ve Çarpan Faktörü</a><a rel="next" href="olcum-ders-notu.html"><span>Sonraki ders →</span>17 · Işık Ölçümü ve Histogram</a></nav><a href="#bas">Başa dön</a></main></div></div><script>if(matchMedia('(max-width:880px)').matches)document.querySelector('.contents').open=false</script><script>(()=>{
- const controls=document.querySelector('.read-light:not(#ratios)'),panels=[...document.querySelectorAll('.panes article')];
- function choose(id){
-  panels.forEach(p=>p.hidden=p.id!==id);
-  [...controls.children].forEach(b=>b.setAttribute('aria-pressed',b.getAttribute('aria-controls')===id));
- }
- panels.forEach(p=>{
-  const b=document.createElement('button');b.type='button';b.setAttribute('aria-controls',p.id);b.textContent=p.dataset.name;b.onclick=()=>choose(p.id);controls.append(b)
- });
- if(panels.length)choose(panels[0].id);
- const tests=[...document.querySelectorAll('.quiz[data-key]')],score=document.querySelector('.quiz-score');
- function update(){const done=tests.filter(q=>q.dataset.done==='yes').length;
- score.textContent=done===tests.length?'Üç soruyu da doğru yanıtladın.':'Doğru yanıt · '+done+' / '+tests.length}
- tests.forEach(q=>{
- const options=[...q.querySelectorAll('.answers button')],result=q.querySelector('.result');
- options.forEach((b,i)=>b.onclick=()=>{
- const correct=i===Number(q.dataset.key);
- options.forEach(x=>x.setAttribute('aria-pressed',x===b));
- q.dataset.done=correct?'yes':'no';result.textContent=(correct?'Doğru. ':'Tekrar bak. ')+b.dataset.why;
- result.classList.toggle('good',correct);update()
- })
- });
- document.getElementById('reset').onclick=()=>{
- for(const q of tests){q.dataset.done='';q.querySelector('.result').textContent='';q.querySelectorAll('.answers button').forEach(b=>b.setAttribute('aria-pressed','false'))}
- update();document.getElementById('konu-6').scrollIntoView()
- };
- update()
+ <a class="ugHome" href="../index.html" aria-label="Uygar Güzel · Ana sayfa"><span class="ug-name">Uygar Güzel</span></a>
+</div></header>
+
+<div class="wrap">
+ <div class="lead">
+  <div>
+   <p class="kicker">TEMEL FOTOĞRAFÇILIK · TRAFOK</p>
+   <div class="lead-sub">Ders 16 · Optik Kusurlar ve Filtreler</div>
+   <div class="meta-strip">
+    <span class="meta-pill">⏱ Yaklaşık 9 dk</span>
+    <span class="meta-pill">🎛 3 interaktif araç</span>
+    <span class="meta-pill">🧮 Canlı ND hesaplayıcı</span>
+    <span class="meta-pill" id="progressPill">Durum · İnceleniyor</span>
+   </div>
+  </div>
+  <img src="kareler/115-1.webp" alt="Objektif filtreleri genel bakış: UV, CPL ve ND" width="1500" height="844">
+ </div>
+
+ <div class="lesson-layout">
+  <details open class="contents">
+   <summary class="kicker">İÇİNDEKİLER</summary>
+   <a href="#isinma">00. Başlamadan: Önce tahmin et</a>
+   <a href="#konu-1">01. Vinyet, kromatik sapma, distorsiyon</a>
+   <a href="#konu-2">02. Parlama (Flare) ve parasoley</a>
+   <a href="#konu-3">03. Filtreler: UV, CPL ve ND</a>
+   <a href="#konu-4">04. Canlı ND süre hesaplayıcısı</a>
+   <a href="#konu-5">05. Saha pratiği (5 adım)</a>
+   <a href="#konu-6">06. Kendini dene (4 kavram sorusu)</a>
+  </details>
+
+  <main class="copy">
+   <p class="opening">Fotoğrafın köşeleri koyu, pencere kenarı mor, gökyüzünde renkli halkalar var. Hiçbir objektif kusursuz değildir; önemli olan bu etkileri birbirinden ayırıp hangisini düzelteceğini, hangisini bilerek kullanacağını bilmektir.</p>
+   <p class="by">Uygar Güzel · Görselleri büyütmek için üzerlerine, altı çizili terimleri görmek için kelimelere dokun.</p>
+
+   <a class="try" href="testler.html#test/30/0">
+    <span>Ders başlangıcı kavram testi · 6 soru<small>Optik kusurlar ve filtreler hakkındaki sezgini dersten önce ölç.</small></span>
+    <span aria-hidden="true">→</span>
+   </a>
+
+   <!-- 00 / ISINMA -->
+   <section class="ed-card" id="isinma" aria-labelledby="isinma-baslik">
+    <span class="ed-label">00 / Derse başlamadan · Isınma</span>
+    <h3 id="isinma-baslik">Önce tahmin et: Optik kusur mu, filtre mi?</h3>
+    <p>İlk aklına gelen seçeneğe dokun ve arkasındaki optik mantığı gör.</p>
+    <div class="warmup-grid">
+     <div class="warmup-item">
+      <p class="warmup-q">1) Parlak güneş altında bir şelaleyi ipek gibi tül etkisiyle uzun pozlamak istiyorsun. Hangi filtre objektife giren ışığı azaltıp süreyi uzatmanı sağlar?</p>
+      <div class="warmup-opts">
+       <button type="button" data-ok="no" data-msg="UV filtre günümüzde esas olarak ön camı çizilme ve tozdan korumak için takılır; pozlama süresini uzatacak biçimde ışığı kesmez.">UV (Koruyucu) filtre</button>
+       <button type="button" data-ok="yes" data-msg="Tam isabet! ND (Nötr Yoğunluk) filtre, renkleri bozmadan ışığı 3–10 durak azaltarak gündüz vakti uzun pozlama yapmanı sağlar.">ND (Nötr Yoğunluk) filtre</button>
+      </div>
+      <div class="warmup-fb" hidden role="status"></div>
+     </div>
+     <div class="warmup-item">
+      <p class="warmup-q">2) Bir binaya aşağıdan yukarı doğru baktığında düz duvar kenarları üstte birbirine yaklaşıyor. Bu objektifin fıçı distorsiyonu mudur?</p>
+      <div class="warmup-opts">
+       <button type="button" data-ok="yes" data-msg="Harika ayrım! Çizgiler hâlâ düzse ama yukarıda daralıyorsa bu kamera eğiminden doğan perspektiftir. Distorsiyonda ise düz çizgiler yay gibi kavislenir.">Hayır, kamera eğiminden doğan perspektiftir</button>
+       <button type="button" data-ok="no" data-msg="Dikkat! Fıçı distorsiyonda düz çizgiler dışa doğru yay gibi şişer. Kenarlar düz kalıp yalnızca üstte daralıyorsa sorun objektif değil, kamerayı yukarı eğmendir.">Evet, objektifin fıçı distorsiyonudur</button>
+      </div>
+      <div class="warmup-fb" hidden role="status"></div>
+     </div>
+    </div>
+   </section>
+
+   <!-- 01 / OPTİK KUSURLAR -->
+   <h2 id="konu-1"><small>01 /</small> Köşe ve kenarları oku: Vinyet, kromatik sapma, distorsiyon</h2>
+   <p>Objektifler ışığı cam merceklerden geçirirken bazı optik etkiler üretir. Aşağıdaki üç sekmeye dokunarak her kusuru nasıl tanıyacağını ve nasıl yöneteceğini incele:</p>
+
+   <div class="read-light" role="tablist" aria-label="Optik kusur türleri"></div>
+   <div class="panes">
+    <article id="pane-vinyet" data-name="Vinyet (Köşe Kararması)">
+     <figure class="cizim">
+      <button class="buyut" type="button" aria-label="Büyüt · Vinyet etkisi örneği"><img loading="lazy" src="kareler/104-0.webp" width="1500" height="844" alt="Merkezden köşelere parlaklığın düşüşünü gösteren vinyet örneği"></button>
+      <figcaption>Merkezden köşelere doğru parlaklığın azalması: Bazen teknik kusur, bazen dikkati merkeze çeken estetik tercih.</figcaption>
+     </figure>
+     <p><button type="button" class="term-btn" data-term="Vinyet (Vignetting)" data-def="Fotoğrafın köşelerinin ve kenarlarının merkeze göre daha karanlık görünmesidir. Açık diyaframda optik olarak artar; kalın filtre veya yanlış parasoley ise mekanik vinyet yapar.">Vinyet</button>, açık diyaframda daha belirgin olur. Eşit aydınlanan düz bir duvarı tam açık ve iki durak kısık diyaframla çektiğinde köşelerin açıldığını görürsün. Geniş açıda üst üste takılan kalın filtreler veya uygun olmayan parasoley de köşelerde keskin siyah kararma (mekanik vinyet) oluşturabilir.</p>
+    </article>
+
+    <article id="pane-ca" data-name="Kromatik Sapma">
+     <figure class="cizim">
+      <button class="buyut" type="button" aria-label="Büyüt · Kromatik sapma renk saçaklanması"><img loading="lazy" src="kareler/105-0.webp" width="1500" height="1001" alt="Açık gökyüzüne karşı koyu çizginin iki yanında mor ve yeşil renk saçaklanması"></button>
+      <figcaption>Açık gökyüzüne karşı koyu kenarları %100 büyüttüğünde mor, yeşil veya mavi ince saçaklar seçilir.</figcaption>
+     </figure>
+     <p><button type="button" class="term-btn" data-term="Kromatik Sapma (Chromatic Aberration)" data-def="Farklı renk dalga boylarının mercekte tam aynı noktaya odaklanamaması sonucu yüksek kontrastlı kenarlarda oluşan mor, yeşil veya mavi renk saçaklanmasıdır.">Kromatik sapma</button>, özellikle parlak gökyüzü önündeki ağaç dalları, pencere kenarları ve metal yansımalarda açık diyaframda ortaya çıkar. Diyaframı 1–2 durak kısmak ve düzenleme yazılımında kromatik sapma düzeltmesini açmak çoğu zaman sorunu hızla temizler.</p>
+    </article>
+
+    <article id="pane-dist" data-name="Distorsiyon (Fıçı &amp; Yastık)">
+     <figure class="cizim">
+      <button class="buyut" type="button" aria-label="Büyüt · Fıçı ve yastık distorsiyon karşılaştırması"><img loading="lazy" src="kareler/106-0.webp" width="1500" height="845" alt="Düz bir cephede fıçı ve yastık biçimli eğilmelerin karşılaştırması"></button>
+      <figcaption>Fıçı distorsiyonda doğrular dışa şişer (genellikle geniş açıda); yastıkta içe çekilir (genellikle telede).</figcaption>
+     </figure>
+     <p><button type="button" class="term-btn" data-term="Distorsiyon" data-def="Gerçekte düz olan çizgilerin optik tasarım nedeniyle fotoğrafta eğri görünmesidir. Dışa bombelenmeye fıçı (barrel), içe bükülmeye yastık (pincushion) denir.">Distorsiyon</button>, geniş açı ve geniş aralıklı zoom objektiflerde daha belirgindir. Düzenleme aşamasında objektif profilini açtığında çizgiler düzelir; ancak bu düzeltme kenarlardan hafifçe kırpma yapacağı için çekimde kadraja küçük bir pay bırakmak akıllıca olur.</p>
+    </article>
+   </div>
+
+   <figure class="kare">
+    <button class="buyut" type="button" aria-label="Büyüt · Ahşap merdivenin kavislenen kenarları"><img loading="lazy" src="kareler/108-0.webp" width="1500" height="1000" alt="Ahşap merdivenin kavislenen kenarları"></button>
+    <figcaption>
+     <span class="yer">Uygar Güzel · Bilinçli Eğrilik</span>
+     <strong class="soru">Basamakların kenarlarında nasıl bir eğri görüyorsun?</strong>
+     <details>
+      <summary>Çekim bilgileri ve yorum</summary>
+      <div class="exif"><span>Fujifilm X-T20</span><span>18 mm (EXIF kaydı)</span><span>f/1</span><span>1/50 sn</span><span>ISO 2000</span></div>
+      <p>Merkezle kenardaki çizgileri karşılaştır. Balıkgözü gibi özel projeksiyonlu bir objektifte bu kavis hata değil, bilinçli görsel karakterdir. (Not: Manuel adaptörlü lenslerde EXIF değeri dosya kaydıdır, fiziksel objektifi kesin tanımlamaz.)</p>
+     </details>
+    </figcaption>
+   </figure>
+
+   <!-- OPTİK KUSUR MU, KAMERA EĞİMİ/PERSPEKTİF Mİ? -->
+   <div class="ed-card sort-game" data-win="Harika! Optik kusurlarla perspektif/kamera eğimini 6/6 birbirinden ayırdın.">
+    <span class="ed-label">Etkileşimli Teşhis Oyunu · 6 Vaka</span>
+    <h3>Optik Kusur mu, Kamera Eğimi / Perspektif mi?</h3>
+    <p>Fotoğraftaki bozulmayı doğru teşhis etmezsen yanlış çözümü denersin. Her vakanın kaynağını seç:</p>
+    <div class="sort-list">
+     <div class="sort-row" data-ans="persp">
+      <p>1. Yüksek bir binanın kenarları cetvel gibi düz ama yukarı doğru birbirine yaklaşıyor.</p>
+      <div class="sort-btns">
+       <button type="button" data-pick="optic">Optik Kusur</button>
+       <button type="button" data-pick="persp">Kamera Eğimi / Perspektif</button>
+      </div>
+      <div class="sort-why" hidden>Çizgiler hâlâ düz; bu durum objektif hatası değil, kamerayı yukarı eğmenin oluşturduğu dikey perspektiftir.</div>
+     </div>
+     <div class="sort-row" data-ans="optic">
+      <p>2. Parlak gökyüzünün önündeki koyu ağaç dallarının kenarında ince mor ve yeşil saçaklar belirdi.</p>
+      <div class="sort-btns">
+       <button type="button" data-pick="optic">Optik Kusur</button>
+       <button type="button" data-pick="persp">Kamera Eğimi / Perspektif</button>
+      </div>
+      <div class="sort-why" hidden>Bu tipik bir kromatik sapma (optik kusur) örneğidir; diyaframı biraz kısmak ve profil düzeltmesi uygulamak işe yarar.</div>
+     </div>
+     <div class="sort-row" data-ans="optic">
+      <p>3. Dümdüz bir ufuk çizgisi veya fayans duvarı kadrajın kenarlarına doğru yay gibi dışa şişmiş.</p>
+      <div class="sort-btns">
+       <button type="button" data-pick="optic">Optik Kusur</button>
+       <button type="button" data-pick="persp">Kamera Eğimi / Perspektif</button>
+      </div>
+      <div class="sort-why" hidden>Düz bir doğrunun kavislenip dışa bombelenmesi fıçı distorsiyonudur (optik kusur).</div>
+     </div>
+     <div class="sort-row" data-ans="persp">
+      <p>4. Yüze çok yaklaşıp çektiğin portrede kişinin burnu kulaklarına göre orantısız biçimde iri çıktı.</p>
+      <div class="sort-btns">
+       <button type="button" data-pick="optic">Optik Kusur</button>
+       <button type="button" data-pick="persp">Kamera Eğimi / Perspektif</button>
+      </div>
+      <div class="sort-why" hidden>Bu objektif kusuru değil, yakın çekim mesafesinden kaynaklanan perspektif abartısıdır. Geri çekilerek çözülür.</div>
+     </div>
+     <div class="sort-row" data-ans="optic">
+      <p>5. Eşit aydınlanan beyaz bir duvarın dört köşesi açık diyaframda merkeze göre belirgin biçimde koyu görünüyor.</p>
+      <div class="sort-btns">
+       <button type="button" data-pick="optic">Optik Kusur</button>
+       <button type="button" data-pick="persp">Kamera Eğimi / Perspektif</button>
+      </div>
+      <div class="sort-why" hidden>Köşelerdeki parlaklık düşüşü optik (veya kalın filtre kaynaklı mekanik) vinyettir.</div>
+     </div>
+     <div class="sort-row" data-ans="persp">
+      <p>6. Kapı eşiğinin altından yukarı bakarken sütunlar geriye doğru devriliyormuş gibi duruyor.</p>
+      <div class="sort-btns">
+       <button type="button" data-pick="optic">Optik Kusur</button>
+       <button type="button" data-pick="persp">Kamera Eğimi / Perspektif</button>
+      </div>
+      <div class="sort-why" hidden>Sensör düzlemi sütunlara paralel olmadığı için dikey çizgiler yakınsar; bu kamera eğimi ve çekim açısıyla ilgilidir.</div>
+     </div>
+    </div>
+    <div class="sort-score" role="status"></div>
+   </div>
+
+   <!-- 02 / FLARE VE PARASOLEY -->
+   <h2 id="konu-2"><small>02 /</small> Parlama (Flare), hayalet görüntü ve parasoley</h2>
+   <figure class="kare">
+    <button class="buyut" type="button" aria-label="Büyüt · Bayrak arkasından parlayan ışık ve renkli halkalar"><img loading="lazy" src="kareler/112-0.webp" width="1500" height="1000" alt="Bayrak arkasından parlayan ışık ve renkli halkalar"></button>
+    <figcaption>
+     <span class="yer">Uygar Güzel · Ters Işıkta Parlama</span>
+     <strong class="soru">Güneşin çevresindeki renkli lekeleri ve yıldız ışınlarını seçebiliyor musun?</strong>
+     <details>
+      <summary>Çekim bilgileri ve yorum</summary>
+      <div class="exif"><span>Fujifilm X-H2</span><span>39,8 mm</span><span>f/22</span><span>1/200 sn</span><span>ISO 125</span></div>
+      <p>Objektif içindeki mercek yüzeylerinden seken güçlü ışık kontrastı düşürebilir ya da renkli lekeler (hayalet görüntü / flare) oluşturabilir. Keskin yıldız ışınları ise f/22 gibi kısık diyaframda bıçak kenarlarındaki kırınımla oluşur.</p>
+     </details>
+    </figcaption>
+   </figure>
+
+   <p><button type="button" class="term-btn" data-term="Flare (Parlama)" data-def="Güneş veya güçlü bir lambanın ışığı objektifin cam elemanları arasında istenmeyen yansımalar yaptığında oluşan kontrast düşüşü, sisli örtü veya renkli ışık halkalarıdır.">Flare</button> bazen sıcak ve sinematik bir atmosfer için bilerek aranır; ama istemediğinde kontrastı öldürür. Kontrol etmek için:</p>
+   <ul>
+    <li><strong><button type="button" class="term-btn" data-term="Parasoley (Lens Hood)" data-def="Objektifin ön ucuna takılan, yan açılardan gelen istenmeyen parlayıcı ışığı keserek kontrastı koruyan ve ön camı darbelere karşı kollayan aksesuardır.">Parasoley</button> tak:</strong> Yandan gelen parlayıcı ışığı keserek hem kontrastı hem de ön camı fiziksel darbelere karşı korur.</li>
+    <li><strong>Ön camı ve koruyucu filtreyi kontrol et:</strong> Parmak izi parlamayı büyütür; kalitesiz bir koruyucu filtre ters ışıkta fazladan cam yüzeyi ekleyerek hayalet görüntüyü artırabilir.</li>
+    <li><strong>Açını hafifçe değiştir:</strong> Bir adım yana kaymak ya da elinle yandan güneşlik yapmak parlamayı anında kesebilir.</li>
+   </ul>
+
+   <!-- 03 / FİLTRELER -->
+   <h2 id="konu-3"><small>03 /</small> Filtre rehberi: UV, CPL (Polarize) ve ND</h2>
+   <p>Filtreler, objektifin önüne takılan ve ışığı daha sensöre ulaşmadan şekillendiren optik aksesuarlardır. Unutma: Filtre, kaliteli objektifinin önüne eklediğin yeni bir cam yüzeydir — ucuz cam keskinliği, kontrastı ve rengi düşürür; geniş açıda kalın çerçeveli filtreler ise köşe kararması (vinyet) yapabilir.</p>
+
+   <div class="table">
+    <table>
+     <thead><tr><th>Filtre Türü</th><th>Temel Görevi</th><th>Işık Kaybı</th><th>Nerede &amp; Nasıl Kullanılır?</th></tr></thead>
+     <tbody>
+      <tr><td><strong>UV / Koruyucu</strong></td><td>Ön camı toz, su sıçraması ve çizilmeden korumak.</td><td>Neredeyse 0 durak</td><td>Dijital sensörler zaten UV filtreli olduğundan amaç korumadır. Ters ışıkta hayalet görüntü yapıyorsa geçici olarak çıkar.</td></tr>
+      <tr><td><strong><button type="button" class="term-btn" data-term="CPL (Dairesel Polarize)" data-def="Ön halkası döndürülerek cam, su ve parlak yaprak yüzeylerindeki yansımaları azaltan, gökyüzü kontrastını belirginleştiren filtredir.">CPL (Polarize)</button></strong></td><td>Yansımaları seçerek azaltmak ve renk doygunluğunu artırmak.</td><td>~1,5 – 2 durak</td><td>Halkayı çevirerek etkiyi canlı gör. Su, cam, ıslak taş ve yapraklarda çok etkilidir; ultra geniş açıda gökyüzünde düzensiz koyulaşma yapabilir.</td></tr>
+      <tr><td><strong><button type="button" class="term-btn" data-term="ND (Nötr Yoğunluk)" data-def="Objektif için güneş gözlüğü gibi çalışır; renkleri değiştirmeden gelen ışık şiddetini belirli durak (stop) kadar azaltır.">ND (Nötr Yoğunluk)</button></strong></td><td>Rengi değiştirmeden ışığı azaltıp süreyi uzatmak veya diyaframı açmak.</td><td>1 – 10+ durak (ND8=3, ND64=6, ND1000=10)</td><td>Gündüz şelale/deniz tül etkisi, bulut hareketi, kalabalık meydanı boşaltma veya güneşli günde açık diyaframla video/portre.</td></tr>
+     </tbody>
+    </table>
+   </div>
+
+   <div class="ikili">
+    <figure class="cizim">
+     <button class="buyut" type="button" aria-label="Büyüt · Polarize filtre örneği: su yüzeyi ve dip ayrıntıları"><img loading="lazy" src="kareler/117-1.webp" width="1500" height="844" alt="Polarize filtre ile su yüzeyindeki yansımanın azalıp dipteki taşların görünmesi"></button>
+     <figcaption>CPL filtreyi döndürdüğünde su yüzeyindeki parlama geri çekilir ve dipteki ayrıntılar görünür olur.</figcaption>
+    </figure>
+    <figure class="kare">
+     <button class="buyut" type="button" aria-label="Büyüt · Ağaçların önünde turkuaz su yüzeyi"><img loading="lazy" src="kareler/118-0.webp" width="1500" height="1000" alt="Ağaçların önünde turkuaz su yüzeyi"></button>
+     <figcaption>
+      <span class="yer">Uygar Güzel · Yansıma Kararı</span>
+      <strong class="soru">Su altını mı, yoksa ağaçların yansımasını mı korumak istersin?</strong>
+      <details>
+       <summary>Çekim bilgileri ve yorum</summary>
+       <div class="exif"><span>Fujifilm X-H2</span><span>9,1 mm</span><span>f/22</span><span>1/125 sn</span><span>ISO 500</span></div>
+       <p>CPL ile yansımanın tamamını yok etmek zorunda değilsin; bazen yansımanın kendisi hikâyenin parçasıdır. Halkayı yavaşça çevirip en anlamlı dengeyi seç.</p>
+      </details>
+     </figcaption>
+    </figure>
+   </div>
+
+   <!-- 04 / ND HESAPLAYICISI -->
+   <h2 id="konu-4"><small>04 /</small> ND filtre ve canlı pozlama süresi hesaplayıcısı</h2>
+   <figure class="cizim">
+    <button class="buyut" type="button" aria-label="Büyüt · ND filtreyle uzun pozlanmış akarsu ve sabit kayalar"><img loading="lazy" src="kareler/120-0.webp" width="1125" height="1500" alt="Suyun akıcı izleri ile sabit kaya ayrıntıları"></button>
+    <figcaption>Uygar Güzel · ND filtre sayesinde gündüz ışığında uzun enstantane: Sabit kayalar keskin kalırken akan su ipeksi dokuya dönüşür.</figcaption>
+   </figure>
+
+   <p>Diyafram ve ISO sabitken ND filtrenin her <strong>1 durağı</strong> ışığı yarıya indirir; bu yüzden pozlama süresini <strong>2 katına</strong> çıkarırsın (3 durak = 8×, 6 durak = 64×, 10 durak = 1024×). Aşağıdaki hesaplayıcıda filtresiz ölçümünü ve ND filtreni seç:</p>
+
+   <!-- CANLI ND HESAPLAYICI -->
+   <div class="ed-card dark" id="ndCalcLab">
+    <span class="ed-label">Canlı Hesaplayıcı · ND Durak &amp; Pozlama Süresi</span>
+    <h3>ND Filtre Durak ve Yeni Enstantane Hesaplayıcısı</h3>
+    <div class="nd-select-row">
+     <label for="ndBaseTime">Filtresiz ölçülen süre:</label>
+     <select id="ndBaseTime">
+      <option value="1000">1/1000 sn (Çok parlak güneş)</option>
+      <option value="500">1/500 sn (Parlak gün ışığı)</option>
+      <option value="250">1/250 sn (Açık hava)</option>
+      <option value="125" selected>1/125 sn (Bulutlu / gölge)</option>
+      <option value="60">1/60 sn (Orman içi / gölge)</option>
+      <option value="30">1/30 sn (Gün batımına yakın)</option>
+      <option value="15">1/15 sn (Alacakaranlık)</option>
+      <option value="4">1/4 sn (Mavi saat)</option>
+      <option value="1">1 sn (Düşük ışık)</option>
+     </select>
+    </div>
+
+    <div class="sim-bar" role="group" aria-label="Hazır ND filtre seçimleri">
+     <button type="button" data-ndstop="0" aria-pressed="false">Filtresiz (0 durak)</button>
+     <button type="button" data-ndstop="2" aria-pressed="false">ND4 (2 durak)</button>
+     <button type="button" data-ndstop="3" aria-pressed="false">ND8 (3 durak · 8×)</button>
+     <button type="button" data-ndstop="6" aria-pressed="true">ND64 (6 durak · 64×)</button>
+     <button type="button" data-ndstop="10" aria-pressed="false">ND1000 (10 durak · 1024×)</button>
+    </div>
+
+    <div class="sim-slider-row">
+     <label for="ndStopSlider">ND yoğunluğu:</label>
+     <input id="ndStopSlider" type="range" min="0" max="10" step="1" value="6" aria-label="ND filtre durak sayısı">
+     <output id="ndStopOut">6 durak (ND64)</output>
+    </div>
+
+    <div class="nd-cards" aria-live="polite">
+     <div class="nd-card"><small>Süre Çarpanı</small><strong id="ndFactor">64×</strong></div>
+     <div class="nd-card"><small>Hesaplanan Süre</small><strong id="ndExact">0,51 sn</strong></div>
+     <div class="nd-card"><small>Makinede Seç</small><strong id="ndCamVal">yaklaşık 1/2 sn</strong></div>
+    </div>
+    <div class="nd-warn tripod" id="ndWarn" role="status"></div>
+   </div>
+
+   <a class="try" href="enstantane-ve-hareket.html" target="_blank" rel="noopener">
+    <span>Simülatörde dene: Uzun pozlamanın hareket izine etkisini izle<small>Görev: 1/500 sn ile 1 sn arasındaki farkı inceleyip ND filtrenin neden gerektiğini gör.</small></span>
+    <span aria-hidden="true">↗</span>
+   </a>
+
+   <div class="hand-box">
+    <strong>📷 Çantandaki objektifin Ø çapını kontrol et</strong>
+    <p>Filtre almadan önce objektifinin ön halkasındaki <strong>Ø</strong> işaretinin yanındaki sayıya bak (ör. Ø58, Ø67, Ø77). Birden fazla lensin varsa en büyük çaplı filtreyi alıp ucuz bir <em>step-up</em> adaptör halkasıyla daha küçük çaplı lenslerde de kullanabilirsin.</p>
+   </div>
+
+   <!-- 05 / SAHA PRATİĞİ -->
+   <h2 id="konu-5"><small>05 /</small> Saha pratiği: 5 adımda optik kusur ve filtre deneyi</h2>
+   <p>Aşağıdaki 5 deneyi kendi makinenle uygula ve işaretle:</p>
+
+   <div class="tasks">
+    <label><input type="checkbox" data-task="t1"><span><strong>1. Vinyet kontrolü:</strong> Eşit aydınlanan düz bir duvarı objektifinin en açık diyaframında ve 2 durak kısık hâlinde çek; köşelerin ne kadar açıldığını kıyasla.</span></label>
+    <label><input type="checkbox" data-task="t2"><span><strong>2. Kromatik sapma avı:</strong> Parlak gökyüzüne karşı koyu bir ağaç dalını açık diyaframda çek; %100 büyütüp mor/yeşil kenar saçaklanmasını incele, sonra 2 durak kısarak tekrar çek.</span></label>
+    <label><input type="checkbox" data-task="t3"><span><strong>3. Parasoley testi:</strong> Güneşin kadraj kenarına yakın olduğu bir sahnede aynı kareyi parasoleysiz ve parasoleyli çek; kontrast ve parlama farkına bak.</span></label>
+    <label><input type="checkbox" data-task="t4"><span><strong>4. Yansıma kontrolü:</strong> Bir vitrin camı ya da su yüzeyi seç; CPL filtren varsa halkayı 90° döndürerek (yoksa güneş gözlüğünü objektif önünde çevirerek) yansımanın nasıl kaybolup geri geldiğini izle.</span></label>
+    <label><input type="checkbox" data-task="t5"><span><strong>5. ND hesap pratiği:</strong> Dışarıda 1/250 sn ölçtüğün bir sahne için ND64 (6 durak) ve ND1000 (10 durak) takılınca kaç saniye gerekeceğini yukarıdaki araçtan doğrulayıp zihninden tekrar et.</span></label>
+    <div class="tasks-foot">
+     <p role="status">0 / 5 adım tamamlandı</p>
+     <button type="button">İşaretleri sıfırla</button>
+    </div>
+   </div>
+
+   <!-- 06 / KENDİNİ DENE -->
+   <h2 id="konu-6"><small>06 /</small> Kendini dene: 4 kavram sorusu</h2>
+   <p>Optik kusurları tanıma ve doğru filtre seçme refleksini 4 soruyla sına.</p>
+
+   <article class="quiz" data-key="1" data-back="#konu-1">
+    <div class="quiz-pic"><figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Fıçı ve yastık distorsiyon şeması"><img loading="lazy" src="kareler/106-0.webp" width="1500" height="845" alt="Fıçı ve yastık biçimli distorsiyon karşılaştırması"></button></figure></div>
+    <h3>1. Çektiğin cephe fotoğrafında pencere kenarları cetvel gibi düz ama yukarı doğru daralıyor. İlk şüphe nedir?</h3>
+    <div class="answers">
+     <button type="button" aria-pressed="false" data-why="Vinyet fotoğrafın köşelerinin kararmasıdır; dikey çizgilerin birbirine yaklaşmasına yol açmaz.">Vinyet (köşe kararması)</button>
+     <button type="button" aria-pressed="false" data-why="Düz çizgilerin kavislenmeden yukarı doğru yakınsaması optik kusur değil, kameranın yukarı eğilmesiyle oluşan perspektif etkisidir.">Kameranın yukarı doğru eğilmesi</button>
+     <button type="button" aria-pressed="false" data-why="Kromatik sapma kenarlarda renkli saçaklanma yapar; çizgilerin doğrultusunu değiştirmez.">Kromatik sapma (renk saçaklanması)</button>
+    </div>
+    <div class="result" role="status"></div>
+   </article>
+
+   <article class="quiz" data-key="0" data-back="#konu-3">
+    <div class="quiz-pic"><figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Polarize filtre örneği"><img loading="lazy" src="kareler/117-1.webp" width="1500" height="844" alt="Polarize filtre ile su yüzeyindeki yansımanın azalması"></button></figure></div>
+    <h3>2. Berrak bir göl yüzeyindeki parlamayı seçerek azaltıp dipteki taşları görünür kılmak istiyorsun. Hangi filtreyi takıp döndürürsün?</h3>
+    <div class="answers">
+     <button type="button" aria-pressed="false" data-why="CPL (dairesel polarize) filtrenin ön halkasını döndürerek su ve cam yüzeylerindeki yansımayı istediğin ölçüde azaltabilirsin.">CPL (Polarize filtre)</button>
+     <button type="button" aria-pressed="false" data-why="ND filtre yalnızca sahneye giren toplam ışığı azaltır; su veya cam üzerindeki polarize yansımaları seçerek temizlemez.">ND (Nötr yoğunluk filtresi)</button>
+     <button type="button" aria-pressed="false" data-why="UV / şeffaf koruma filtresi ön camı darbe ve tozdan korur; yansıma kontrolü sağlamaz.">UV / şeffaf koruma filtresi</button>
+    </div>
+    <div class="result" role="status"></div>
+   </article>
+
+   <article class="quiz" data-key="2" data-back="#konu-4">
+    <div class="quiz-pic"><figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Uzun pozlanmış akarsu"><img loading="lazy" src="kareler/120-0.webp" width="1125" height="1500" alt="ND filtre ile uzun pozlanmış akarsu ve sabit kayalar"></button></figure></div>
+    <h3>3. Filtresiz ölçümde enstantane 1/250 sn çıktı. Diyafram ve ISO’yu değiştirmeden ND8 (3 durak) filtre taktığında yaklaşık hangi enstantane gerekir?</h3>
+    <div class="answers">
+     <button type="button" aria-pressed="false" data-why="1/2000 sn süreyi 8 kat kısaltır; oysa ND filtre ışığı azalttığı için aynı parlaklık adına süreyi 8 kat uzatman gerekir.">1/2000 sn</button>
+     <button type="button" aria-pressed="false" data-why="1/125 sn yalnızca 1 durak (2×) uzamadır; 3 duraklı ND8 filtre için 2³ = 8 kat uzun süre gerekir.">1/125 sn</button>
+     <button type="button" aria-pressed="false" data-why="3 durak = 2³ = 8× daha uzun pozlama! 8 / 250 sn = 0,032 sn, yani makinede yaklaşık 1/30 sn seçersin.">1/30 sn</button>
+    </div>
+    <div class="result" role="status"></div>
+   </article>
+
+   <article class="quiz" data-key="0" data-back="#konu-2">
+    <div class="quiz-pic"><figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Güneş parlaması ve hayalet görüntü"><img loading="lazy" src="kareler/112-0.webp" width="1500" height="1000" alt="Bayrak arkasından parlayan ışık ve renkli halkalar"></button></figure></div>
+    <h3>4. Güneşin yan açıdan objektife vurduğu bir sahnede fotoğrafın kontrastı düşüp sisli görünüyor. İlk ve en etkili adımın ne olur?</h3>
+    <div class="answers">
+     <button type="button" aria-pressed="false" data-why="Parasoley yan açılardan gelen parlayıcı ışığı keser; açını hafifçe değiştirmek ve kalitesiz koruyucu filtreyi kontrol etmek de kontrastı hemen geri kazandırır.">Objektife uygun parasoleyi takmak ve gerekirse açıyı hafifçe değiştirmek</button>
+     <button type="button" aria-pressed="false" data-why="ISO’yu yükseltmek yan ışığın cam yüzeylerde oluşturduğu optik parlamayı kesmez; yalnızca görüntüyü aydınlatıp gürültüyü artırır.">ISO değerini 3200’e çıkarmak</button>
+     <button type="button" aria-pressed="false" data-why="Üst üste şeffaf filtre takmak ışığın yansıyacağı cam yüzeyi sayısını artırır; parlamayı azaltmak yerine daha da kötüleştirir.">Ön cama ikinci bir UV filtre daha vidalamak</button>
+    </div>
+    <div class="result" role="status"></div>
+   </article>
+
+   <div class="quiz-summary">
+    <div class="quiz-score" id="quizScore" role="status">Doğru yanıt · 0 / 4</div>
+    <button type="button" id="resetQuiz">Soruları sıfırla</button>
+   </div>
+
+   <a class="try" href="testler.html#test/31/0">
+    <span>Ders sonu kavram testine geç<small>Optik kusurlar ve filtreler bilginin son kontrolünü testler ekranında tamamla.</small></span>
+    <span aria-hidden="true">→</span>
+   </a>
+
+   <nav class="steps44" aria-label="Dersler arasında geçiş">
+    <a rel="prev" href="sensor-ders-notu.html"><span>← Önceki ders</span>15 · Sensör Boyutları ve Çarpan Faktörü</a>
+    <a rel="next" href="olcum-ders-notu.html"><span>Sonraki ders →</span>17 · Işık Ölçümü ve Histogram</a>
+   </nav>
+   <a href="#bas">↑ Başa dön</a>
+  </main>
+ </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  const baseSel = document.getElementById('ndBaseTime');
+  const stopSlider = document.getElementById('ndStopSlider');
+  const stopOut = document.getElementById('ndStopOut');
+  const ndBtns = [...document.querySelectorAll('#ndCalcLab [data-ndstop]')];
+  const factorEl = document.getElementById('ndFactor');
+  const exactEl = document.getElementById('ndExact');
+  const camEl = document.getElementById('ndCamVal');
+  const warnEl = document.getElementById('ndWarn');
+  if (!baseSel || !stopSlider) return;
+
+  const ndNames = {
+    0: 'Filtresiz', 1: 'ND2', 2: 'ND4', 3: 'ND8', 4: 'ND16',
+    5: 'ND32', 6: 'ND64', 7: 'ND128', 8: 'ND256', 9: 'ND512', 10: 'ND1000'
+  };
+  const camStops = [
+    [1/1000,'1/1000 sn'],[1/500,'1/500 sn'],[1/250,'1/250 sn'],[1/125,'1/125 sn'],
+    [1/60,'1/60 sn'],[1/30,'1/30 sn'],[1/15,'1/15 sn'],[1/8,'1/8 sn'],
+    [1/4,'1/4 sn'],[1/2,'1/2 sn'],[1,'1 sn'],[2,'2 sn'],[4,'4 sn'],
+    [8,'8 sn'],[15,'15 sn'],[30,'30 sn']
+  ];
+  const fmt = (v, d = 2) => v.toLocaleString('tr-TR', { maximumFractionDigits: d });
+
+  function formatExact(t) {
+    if (t < 0.1) return fmt(t, 4) + ' sn';
+    if (t < 60) return fmt(t, 2) + ' sn';
+    const min = Math.floor(t / 60);
+    const sec = Math.round(t % 60);
+    return min + ' dk ' + sec + ' sn';
+  }
+
+  function nearestShutter(t) {
+    if (t > 30) {
+      const min = Math.floor(t / 60);
+      const sec = Math.round(t % 60);
+      return 'Bulb modu (' + (min > 0 ? min + ' dk ' + sec + ' sn' : sec + ' sn') + ')';
+    }
+    let best = camStops[0];
+    let bestDiff = Math.abs(Math.log2(t / best[0]));
+    for (const s of camStops) {
+      const diff = Math.abs(Math.log2(t / s[0]));
+      if (diff < bestDiff) { best = s; bestDiff = diff; }
+    }
+    return 'yaklaşık ' + best[1];
+  }
+
+  function updateND() {
+    const stops = Number(stopSlider.value);
+    const denom = Number(baseSel.value);
+    const factor = Math.pow(2, stops);
+    const t = factor / denom;
+
+    stopOut.textContent = stops + ' durak (' + ndNames[stops] + ')';
+    ndBtns.forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.ndstop) === stops)));
+    factorEl.textContent = factor.toLocaleString('tr-TR') + '×';
+    exactEl.textContent = formatExact(t);
+    camEl.textContent = nearestShutter(t);
+
+    warnEl.classList.remove('mid', 'tripod');
+    if (t < 1 / 60) {
+      warnEl.innerHTML = '<strong>Elde çekilebilir:</strong> Süre hâlâ hızlı. Güneşli havada açık diyaframla (f/1,8–f/2,8) portre veya video çekmek için ideal aralık.';
+    } else if (t < 0.25) {
+      warnEl.classList.add('mid');
+      warnEl.innerHTML = '<strong>Titreşim uyarısı:</strong> Elde çekimde sarsıntı riski başlıyor. Görüntü sabitlemeyi (OIS/IBIS) aç, dirseklerini sabitle ya da tripod kullan.';
+    } else {
+      warnEl.classList.add('tripod');
+      warnEl.innerHTML = '<strong>Tripod şart!</strong> Makineyi sağlam bir tripoda sabitle, 2 sn zamanlayıcı veya kumanda kullan.' + (stops >= 6 ? ' Koyuluğu yüksek ND64/ND1000 takmadan önce netlemeyi yapıp MF’ye al.' : '');
+    }
+  }
+
+  ndBtns.forEach(b => b.addEventListener('click', () => {
+    stopSlider.value = b.dataset.ndstop;
+    updateND();
+  }));
+  stopSlider.addEventListener('input', updateND);
+  baseSel.addEventListener('change', updateND);
+  updateND();
 })();
-const by=id=>document.getElementById(id),number=v=>v.toLocaleString('tr-TR',{maximumFractionDigits:4});
-if(by('lens')){
- function updateLens(){const v=by('lens').valueAsNumber,k=+by('factor').value;by('equiv').textContent=v>=1&&v<=3000?number(v)+' mm × '+number(k)+' ≈ '+number(v*k)+' mm tam kare görüşü':'1 ile 3000 arasında bir değer gir.'}
- by('lens').oninput=by('factor').onchange=updateLens;updateLens()
-}
-if(by('nd')){
- function updateTime(){const stops=+by('nd').value,t=2**stops/by('time').value;by('duration').textContent=stops+' durak · '+2**stops+'× süre · '+number(t)+' sn'+(t<.4?' (yaklaşık 1/'+Math.round(1/t)+' sn)':'')}
- by('nd').oninput=by('time').onchange=updateTime;updateTime()
-}
-</script><script>(()=>{const m=document.querySelector('#ugTop details'),list=m.querySelector('.ugMenu'),current=list.querySelector('[aria-current]');m.addEventListener('toggle',()=>{if(m.open)list.scrollTop=current.offsetTop-(list.clientHeight-current.offsetHeight)/2})})()</script></body></html>
+</script>
+</body>
+</html>

@@ -1,205 +1,442 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kamera Ayarları · Uygar Güzel Fotoğraf Akademisi</title>
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kamera Ayarları · Uygar Güzel Fotoğraf Akademisi</title>
 <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/g-192.png">
 <link rel="icon" type="image/png" sizes="48x48" href="../assets/icons/g-48.png">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/g-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/g-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<link href="../styles.css" rel="stylesheet"><style>
-body.note{background:var(--paper);color:var(--ink);font:17px/1.8 var(--sans)}
-.bar{background:var(--ink);color:var(--paper);padding:11px 5vw;display:flex;align-items:center;justify-content:space-between;font-size:14px}
-.bar img{width:128px;display:block}.note a{color:inherit;text-decoration:none}.note a:hover{text-decoration:underline}
-.wrap{max-width:1170px;width:90%;margin:auto}
-.lead{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:60px 0;border-bottom:1px solid var(--line)}
-.lead img{width:38%}.lead h1{font:400 clamp(44px,5.6vw,86px)/1 var(--serif);letter-spacing:-.05em;margin:0}.lead em{color:#984538}
-.lesson-layout{display:grid;grid-template-columns:260px minmax(0,720px);gap:8%;padding:45px 0}
-.contents{position:sticky;top:24px;align-self:start;max-height:90vh;overflow:auto;font-size:14px;line-height:1.45}
-.contents a{display:block;border-top:1px solid var(--line);padding:8px 0}
-.copy{min-width:0;overflow-wrap:anywhere}.copy p{margin:0 0 1.1em}.copy h2{font:400 clamp(32px,3vw,45px)/1.12 var(--serif);letter-spacing:-.03em;border-top:1px solid var(--line);padding-top:30px;margin:55px 0 24px}
-.copy h2 small{color:#974433;font:600 14px var(--sans);display:block;margin-bottom:12px}
-.copy h3{font:500 25px/1.3 var(--serif);margin:34px 0 15px}.copy ul,.copy ol{padding-left:1.4em;margin:20px 0;list-style:revert}.copy li{margin:6px 0}
-.copy blockquote{background:var(--cream);border-left:3px solid #974433;margin:26px 0;padding:20px}.copy blockquote p:last-child{margin:0}
-.table{overflow:auto;margin:24px 0}.copy table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5}.copy th,.copy td{padding:12px;text-align:left;border-bottom:1px solid var(--line)}.copy th{background:var(--ink);color:var(--paper)}
-.copy .try{display:block;background:var(--ink);color:var(--paper);padding:18px;margin:28px 0}
-@media(max-width:880px){.lesson-layout{display:block;padding:24px 0}.contents{position:static;max-height:none;margin-bottom:28px}.lead{padding:30px 0}.lead img{display:none}.copy td,.copy th{padding:7px;font-size:13px}body.note{font-size:16px}}
-@media print{.bar,.contents,.try,.lead img{display:none!important}.lesson-layout{display:block}.copy table,blockquote{break-inside:avoid}.copy h2,.copy h3{break-after:avoid}}
-</style><link rel="stylesheet" href="kareler.css"><script defer src="kareler.js"></script><style>.lead>img{aspect-ratio:3/2;object-fit:cover}
-.copy .opening{font:400 clamp(23px,2.1vw,30px)/1.35 var(--serif)}
-.copy .by{font:500 14px/1.55 var(--sans);color:#625e56}
-.read-light{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
-.read-light button,.quiz button{cursor:pointer;min-height:44px;color:var(--ink);background:transparent;border:1px solid #928f83;padding:9px 14px;font:500 15px/1.35 var(--sans)}
-.read-light button:hover,.quiz button:hover{background:#e6e4da}
-.read-light [aria-pressed=true],.quiz [aria-pressed=true],.quiz [aria-pressed=true]:hover{background:#252923;color:#fff;border-color:#252923}
-.panes{padding:20px;background:#eae8df}
-.panes .kare{margin:0;padding:0;border:0}
-.panes .cizim{margin:0}.panes .cizim img,.panes .kare img{height:clamp(215px,30vw,352px);background:#181a18}
-.panes .cizim figcaption{font-size:14px}
-.panes .twin{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.panes .twin .cizim img,.panes .twin .kare img{height:clamp(205px,26vw,330px)}
-.panes h3{margin:0 0 8px}.panes figcaption{margin-bottom:0}
-.panes .kare .soru{font-size:21px}
-.quiz{padding:22px 0;border-top:1px solid var(--line)}.quiz .buyut{margin:0 auto 15px;display:block;width:100%;border:0;padding:0;position:relative;cursor:zoom-in}
-.quiz img{max-height:400px;background:#171815}
-.quiz .answers{display:grid;gap:7px}.quiz .answers button{text-align:left}.quiz h3{margin:10px 0 15px}.quiz .result:not(:empty){padding:14px;border-left:3px solid #974433;background:var(--cream);margin:12px 0}
-.quiz .result.good{border-color:#346452;background:#e2ece2}
-.quiz details{margin-top:12px;font-size:15px}.quiz summary{cursor:pointer;color:#8a392a}
-.quiz-score{font-weight:600;color:#31513d}.copy #reset{margin-top:12px}
-@media(max-width:950px){.panes .twin{grid-template-columns:1fr}.panes .twin img{height:auto!important;max-height:390px}.panes{padding:14px}.read-light button{font-size:14px;padding:9px 10px;flex:auto}}
-@media print{.panes [hidden]{display:block}.panes .twin{break-inside:avoid}.read-light,#reset{display:none}}
-</style><style>.lead h1{font-size:clamp(38px,5vw,78px);overflow-wrap:anywhere}.lead>img{object-fit:contain;aspect-ratio:auto}.copy,.lead>div{min-width:0}.folder,.tasks{padding:20px;background:#eceae2;font:16px/1.5 var(--sans);margin:24px 0}.folder label,.tasks label{display:block;padding:9px 0;border-bottom:1px solid #0002;cursor:pointer}.tasks input{width:18px;height:18px;accent-color:#385044;vertical-align:middle}.tasks label:has(:checked){color:#386449}.tasks button,.folder input{font:inherit;padding:9px;color:inherit;border:1px solid #99978b;background:#fffcf5;cursor:pointer}.folder input{display:block;width:100%;min-width:0}.folder output{display:block;overflow-wrap:anywhere;padding-top:15px;font-weight:600}.preview{position:relative;overflow:hidden}.preview img{width:100%;display:block;margin:0;max-height:none;height:auto}.preview #crop{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border:2px solid white;box-shadow:0 0 0 800px #111c}.copy .ikili .cizim{margin:0}.copy .ikili img{object-fit:contain;height:300px}.copy .cizim img{object-fit:contain}.tasks button{min-height:44px}
-@media print{.panes article[hidden]{display:block!important}.read-light,.tasks button{display:none}.tasks label{break-inside:avoid}}
-</style><style>.ug-name{display:inline-block;white-space:nowrap;color:#d9bd92;font:italic 400 24px/1.2 'Iowan Old Style','Baskerville','Palatino Linotype',Georgia,serif;letter-spacing:-.025em;text-transform:none}
-header .mark,.note .bar a:first-child{text-decoration:none}
-@media(max-width:850px){.ug-name{font-size:20px}header.ugbar .modules{width:auto;flex:1;min-width:140px}header.ugbar .modules h1{font-size:18px}header.ugbar aside{left:auto;right:0;max-width:78vw}}
-@media(max-width:850px){header.ugbar .modules{position:static}header.ugbar .modules aside{left:3%;right:auto;top:100%;width:min(350px,94vw);max-width:none}}
-body.note{font-size:15.5px;line-height:1.62}
-.note .bar{padding:10px 5vw;font-size:13px}
-.note .wrap{max-width:1090px}
-.note .lead{padding:25px 0;gap:20px}
-.note .lead img{width:32%;max-height:194px;object-fit:contain}
-.note .lead h1{font-size:clamp(34px,3.45vw,51px);line-height:1.04;letter-spacing:-.036em}
-.note .kicker{font-size:10px;letter-spacing:.13em;margin:0 0 12px}
-.note .lesson-layout{grid-template-columns:224px minmax(0,740px);gap:6%;padding:26px 0}
-.note .contents{font-size:13px;line-height:1.4}.note .contents a{padding:6px 0}
-.note .copy .opening{font-size:20px;line-height:1.36}
-.note .copy p{margin:0 0 .86em}
-.note .copy h2{font-size:clamp(24px,2.1vw,31px);margin:30px 0 14px;padding-top:19px;line-height:1.16}
-.note .copy h2 small{display:inline-block;font-size:12px;margin:0 8px 0 0;vertical-align:middle}
-.note .copy h3,.note .kare .soru{font-size:20px;margin:17px 0 9px}
-.note .copy :is(ul,ol,blockquote,.table,.saha,.kare,.cizim,.akarsu,.folder,.tasks){margin:17px 0}
-.note .copy :is(blockquote,.saha,.panes,.tasks,.folder,.try){padding:14px}
-.note .copy .try{margin:16px 0}
-.note .copy :is(.quiz,.kare){padding:12px 0}
-.note .copy :is(.kare details p,.saha p,.tasks,.folder,.quiz button,.read-light button){font-size:15px;line-height:1.55}
-.note .copy :is(.exif,.kare summary,.by,figcaption){font-size:13.5px}
-.note .copy :is(td,th){padding:8px;font-size:14px}
-.note .copy .buyut img{max-height:465px}
-.note .quiz h3{margin:6px 0 12px}
-@media(max-width:880px){.note .lead{padding:20px 0}.note .lead h1{font-size:clamp(31px,7vw,40px)}.note .kicker{font-size:9px}.note .contents{margin:0 0 15px}.note .lesson-layout{padding:16px 0}.note .copy .opening{font-size:18px}.note .copy h2{margin-top:24px}.note .copy :is(td,th){padding:6px;font-size:13px}.note .bar{gap:10px;font-size:12px}.note .copy .kare .soru{font-size:18px}}
-@media(max-width:880px){.note .contents summary{cursor:pointer;min-height:32px;display:list-item;margin-bottom:0}.note .contents a{padding:9px 0}}
-</style><style>.note .steps44{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:36px 0 20px;padding-top:18px;border-top:1px solid #84766155}
-.note .steps44 a{display:flex;flex-direction:column;justify-content:center;gap:5px;border:1px solid #84766165;border-radius:9px;padding:15px;text-decoration:none;font:500 14px/1.4 system-ui;color:#242520;min-width:0}
-.note .steps44 a:last-child{text-align:right;background:#171916;color:#fffaf2}
-.note .steps44 a span{font:600 12px/1.35 system-ui;color:#89502e}
-.note .steps44 a:last-child span{color:#ebc893}
-.note .steps44 a:is(:hover,:focus-visible){box-shadow:0 0 0 2px #b89061}
-#ugTop .ugMenu a{display:flex;gap:10px;align-items:baseline}
-#ugTop .ugMenu a span{font:500 12px/1.3 system-ui;color:#dabc8c;font-variant-numeric:tabular-nums}
-.lab44{margin:20px 0;background:#171916;color:#f9f6ed;border-radius:10px;overflow:hidden;padding:12px}
-.lab44 .plate{position:relative;margin:auto;width:fit-content}
-.lab44 .plate img{display:block;width:auto;max-width:100%;height:auto;max-height:54vh;margin:auto}
-.lab44 .plate svg{width:100%;height:100%;position:absolute;inset:0;pointer-events:none;filter:drop-shadow(0 0 2px #000)}
-.lab44 .opts{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:12px 0 4px}
-.lab44 button{border-radius:6px;padding:9px 13px;background:#292b27;border:1px solid #ffffff38;color:#faf6ec;font:500 13px system-ui;cursor:pointer}
-.lab44 button[aria-pressed=true]{color:#171916;background:#ebca94}
-.lab44 output{display:block;text-align:center;font:14px/1.55 system-ui;margin:12px auto 6px;color:#f5dfbf}
-@media(max-width:520px){.note .steps44{grid-template-columns:1fr;gap:8px}.note .steps44 a{padding:11px 13px}}
-@media print{.steps44,.lab44 .opts{display:none!important}}
-#ugTop details.modules .ugMenu a{display:flex;align-items:baseline;gap:12px}
-#ugTop details.modules .ugMenu a span{min-width:2ch}
-#ugTop .ugMenu{overscroll-behavior:contain;scrollbar-color:#ac926e #202320}
-</style></head><body class="note" id="bas"><style>#ugTop{position:relative;isolation:isolate;z-index:45;box-sizing:border-box;display:block;flex:none;width:100%;height:auto;min-height:0;max-width:none;margin:0;padding:0;background:#141614;color:#faf8f3;border:0;border-bottom:1px solid #ffffff1c;overflow:visible;letter-spacing:normal;text-transform:none;font:14px/1.3 system-ui,sans-serif}
-#ugTop *{box-sizing:border-box}
-#ugTop .ugHead{display:grid;grid-template-columns:1fr minmax(0,auto) 1fr;align-items:center;gap:15px;width:100%;max-width:1600px;min-height:72px;padding:11px clamp(16px,3vw,50px);margin:auto}
-#ugTop .ugHome,#ugTop .ugBack{margin:0;border:0;background:none;display:flex;align-items:center;padding:4px 0;text-decoration:none;white-space:nowrap;min-height:34px;width:auto}
-#ugTop .ugHome{justify-self:end}
-#ugTop .ug-name{color:#ddbf91;font:italic 400 clamp(20px,1.85vw,27px)/1.2 'Iowan Old Style',Baskerville,Georgia,serif;letter-spacing:-.02em}
-#ugTop .ugBack{justify-self:start;gap:10px;font:500 14px/1.3 system-ui,sans-serif;color:#cccac5}
-#ugTop .ugBack svg{display:block;flex:none;width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.6}
-#ugTop .ugBack:hover,#ugTop .ugHome:hover .ug-name{color:#ffe1ac}
-#ugTop .modules{display:block;position:relative;min-width:0;max-width:50vw;width:fit-content;justify-self:center;text-align:center;padding:0;border:0;margin:0;background:none;overflow:visible}
-#ugTop summary{display:flex;align-items:center;justify-content:center;padding:3px 0;gap:11px;list-style:none;cursor:pointer;border:0;background:none;color:#faf8f3}
-#ugTop summary::-webkit-details-marker{display:none}
-#ugTop summary:after{content:'';display:block;width:9px;height:9px;border:solid #dbbb88;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);flex:none;margin:0}
-#ugTop details[open] summary:after{transform:translateY(3px) rotate(225deg)}
-#ugTop .ugTitle{display:inline;margin:0;padding:0;border:0;font:500 clamp(25px,2.65vw,39px)/1.13 'Iowan Old Style',Baskerville,Georgia,serif;letter-spacing:-.026em;text-transform:none;color:inherit;text-wrap:balance}
-#ugTop .ugTitle:after{content:none}
-#ugTop .ugTitle em{font:inherit;font-style:italic;color:#debf90}
-#ugTop .ugMenu{position:absolute;z-index:5;top:calc(100% + 7px);left:50%;transform:translateX(-50%);width:min(350px,92vw);max-height:65dvh;overflow:auto;padding:6px;background:#202320;border:1px solid #ffffff2b;box-shadow:0 16px 40px #0007;border-radius:10px}
-#ugTop .ugMenu a{display:block;text-align:left;font:14px/1.35 system-ui;color:#f2efe8;padding:10px 12px;text-decoration:none;border:0;border-radius:5px;margin:0;background:none;white-space:normal}
-#ugTop .ugMenu a:is(:hover,:focus,[aria-current]){color:#efcd98;background:#ffffff0e}
-#ugTop .ugTools{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;width:100%;margin:0;padding:6px 10px;background:#1a1c1a;border-top:1px solid #ffffff12}
-#ugTop .ugTools button{margin:0;width:auto;min-height:31px;padding:6px 12px;font:500 12px/1.3 system-ui;border-radius:6px}
-#ugTop button:not(.primary):not(#multiSave:enabled){background:#ffffff06;color:#f2eee7;border:1px solid #ffffff30}
-#ugTop button:enabled:hover{background:#e1c291!important;color:#121412!important}
-#ugTop :focus-visible{outline:2px solid #edca93;outline-offset:2px}
-@media(max-width:900px){
-#ugTop .ugHead{gap:9px;padding:10px 14px;min-height:62px}
-#ugTop .ugBack{font-size:12px;gap:5px}
-#ugTop .ugTitle{font-size:23px}
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="../styles.css" rel="stylesheet">
+<link rel="stylesheet" href="kareler.css?v=2">
+<link rel="stylesheet" href="ders-kit.css?v=2">
+<script defer src="kareler.js?v=2"></script>
+<script defer src="ders-kit.js?v=2"></script>
+<style>
+/* Ders 06 · En-Boy Oranı Kırpma Önizleyici & Format Karşılaştırıcı */
+.crop-wrap{position:relative;overflow:hidden;border-radius:6px;background:#0a0c0a;margin:12px 0}
+.crop-wrap img{display:block;width:100%;height:auto;max-height:390px;object-fit:cover}
+.crop-box{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border:2px solid #ebca94;box-shadow:0 0 0 1200px rgba(8,10,8,.76);transition:width .24s ease,height .24s ease;pointer-events:none}
+.crop-box::after{content:attr(data-ratio);position:absolute;top:8px;left:8px;padding:3px 8px;border-radius:4px;background:#141614cc;color:#ebca94;font:600 12px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace}
+.fmt-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.fmt-stat{background:#222521;border:1px solid #ffffff1c;border-radius:8px;padding:11px 12px}
+.fmt-stat small{display:block;color:#ebca94;font:600 11px/1.25 var(--sans);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.fmt-stat strong{font:600 19px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;color:#faf7ef}
+.fmt-meters{display:grid;gap:9px;margin:12px 0}
+.meter-row{display:grid;grid-template-columns:155px 1fr 48px;gap:10px;align-items:center;font-size:13.5px;color:#e5dfd1}
+.meter-track{height:10px;border-radius:999px;background:#2b2f29;overflow:hidden}
+.meter-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#c99453,#ebca94);transition:width .25s ease}
+.recipe-box{margin:20px 0;padding:18px;border-radius:10px;background:#171916;color:#f4f0e7;border-left:4px solid #ebca94}
+.recipe-box h3{margin:2px 0 10px;color:#faf7ef;font:500 20px/1.28 var(--serif)}
+.recipe-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:12px 0}
+.recipe-item{background:#222621;border:1px solid #ffffff1f;border-radius:7px;padding:10px 12px}
+.recipe-item small{display:block;font:600 11px/1.25 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#ebca94;margin-bottom:3px}
+.recipe-item strong{font-size:15.5px;color:#fff}
+@media(max-width:680px){
+ .fmt-stats{grid-template-columns:1fr}
+ .meter-row{grid-template-columns:125px 1fr 42px;font-size:12.5px}
 }
-@media(max-width:760px){
-#ugTop .ugHead{grid-template-columns:1fr 1fr;gap:0 6px;padding:4px 15px 9px}
-#ugTop .ugHome{grid-area:1/2}
-#ugTop .ug-name{font-size:18px}
-#ugTop .modules{grid-area:2/1/3/3;max-width:100%}
-#ugTop .ugTitle{font-size:clamp(21px,5.9vw,26px)}
-#ugTop .ugBack svg{width:17px;height:17px}
-#ugTop .ugTools{gap:5px;padding:6px}
-#ugTop .ugTools button{font-size:11px;padding:6px 8px}
-#ugTop summary:after{width:7px;height:7px}
-}
-@media(max-width:365px){#ugTop .ugBack{font-size:11px}#ugTop .ugHead{padding-inline:9px}}
-@media print{#ugTop{display:none!important}}
-#ugTop .ugBack svg{background:none;padding:0;border:0;box-shadow:none;border-radius:0}
-@media print{
-body.note #ugTop{display:block!important;background:white;color:black;border:none}
-body.note #ugTop .ugHead{display:block}
-body.note #ugTop .modules{margin:auto;max-width:100%}
-body.note #ugTop :is(.ugBack,.ugHome,.ugMenu,summary:after){display:none!important}
-body.note #ugTop :is(summary,.ugTitle em){color:black}
-}
-</style><header id="ugTop" class=""><div class="ugHead">
+</style>
+</head>
+<body class="note" id="bas" data-lesson="06">
+<header id="ugTop"><div class="ugHead">
  <a class="ugBack" href="../index.html#temel"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg>Temel Fotoğrafçılık</a>
  <details class="modules"><summary><h1 class="ugTitle">Kamera <em>Ayarları</em></h1></summary><div class="ugMenu"><a href="fotograf-nedir-ders-notu.html"><span>01</span> Fotoğraf Nedir?</a><a href="yolculuk-ders-notu.html"><span>02</span> Fotoğraf Makinesinin Yolculuğu</a><a href="kompozisyon-ders-notu.html"><span>03</span> Kompozisyon</a><a href="makine-ders-notu.html"><span>04</span> Fotoğraf Makinesini Tanıyalım</a><a href="hazirlik-ders-notu.html"><span>05</span> Çekime Hazırlık</a><a href="kamera-ayarlari-ders-notu.html" aria-current="page"><span>06</span> Kamera Ayarları</a><a href="dosya-yonetimi-ders-notu.html"><span>07</span> Dosya Yönetimi</a><a href="isik-ders-notu.html"><span>08</span> Işığı Tanımak ve Okumak</a><a href="diyafram-ders-notu.html"><span>09</span> Diyafram ve Alan Derinliği</a><a href="enstantane-ders-notu.html"><span>10</span> Enstantane ve Hareket</a><a href="iso-ders-notu.html"><span>11</span> ISO ve Görüntü Gürültüsü</a><a href="pozlama-ders-notu.html"><span>12</span> Pozlama Üçgeni</a><a href="objektif-ders-notu.html"><span>13</span> Objektifler ve Odak Uzaklığı</a><a href="perspektif-ders-notu.html"><span>14</span> Perspektif ve Çekim Noktası</a><a href="sensor-ders-notu.html"><span>15</span> Sensör Boyutları ve Çarpan Faktörü</a><a href="optik-ders-notu.html"><span>16</span> Optik Kusurlar ve Filtreler</a><a href="olcum-ders-notu.html"><span>17</span> Işık Ölçümü ve Histogram</a><a href="cekim-modlari-ders-notu.html"><span>18</span> Çekim Modları</a><a href="netleme-ders-notu.html"><span>19</span> Netleme ve Konu Takibi</a><a href="beyaz-ayari-ders-notu.html"><span>20</span> Beyaz Ayarı ve Kelvin</a><a href="renk-kontrast-ders-notu.html"><span>21</span> Renk ve Kontrast</a><a href="flas-ders-notu.html"><span>22</span> Yapay Işık ve Flaş</a><a href="sahada-ders-notu.html"><span>23</span> Çekim Sırasında Karar Verme</a><a href="portre-ders-notu.html"><span>24</span> Portre Fotoğrafçılığı</a><a href="manzara-ders-notu.html"><span>25</span> Manzara ve Doğa Fotoğrafçılığı</a><a href="sokak-ders-notu.html"><span>26</span> Sokak ve Belgesel Fotoğrafçılık</a><a href="kavramsal-ders-notu.html"><span>27</span> Kavramsal Fotoğraf</a><a href="duzenleme-ders-notu.html"><span>28</span> Temel Fotoğraf Düzenleme</a><a href="sorun-cozme-ders-notu.html"><span>29</span> Çekim Hataları ve Sorun Çözme</a><a href="okuma-ders-notu.html"><span>30</span> Fotoğraf Okuma ve Eleştiri</a></div></details>
- <a class="ugHome" href="../index.html" aria-label="Uygar Güzel · Ana sayfa"><span class="ug-name">Uygar Güzel</span></a></div></header>
- <script>(()=>{const m=document.querySelector('#ugTop details');document.addEventListener('click',e=>{if(!m.contains(e.target)||e.target.closest('.ugMenu a'))m.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}})})()</script>
-<div class="wrap"><div class="lead"><div><p class="kicker">TEMEL FOTOĞRAFÇILIK</p><div style="font:italic 34px Georgia,serif">Ders 06</div></div><img src="kareler/154-0.webp" alt=""></div>
-<div style="margin:0 0 15px"><a class="try" href="testler.html#test/18/0">Ders başlangıcı · 6 soru →</a></div><div class="lesson-layout"><details open class="contents"><summary class="kicker">İÇİNDEKİLER</summary><a href="#konu-1">01. Çekim modunu seç</a><a href="#konu-2">02. En boy oranını dene</a><a href="#konu-3">03. Boyut ve kalite</a><a href="#konu-4">04. Kayıt biçimini seç</a><a href="#konu-5">05. Tek sahne, iki dosya</a><a href="#konu-6">06. Kendini dene</a></details><main class="copy"><p class="opening">Menüde 3:2, L ve Fine yan yana duruyor. Bunlardan hangisi gökyüzünden bir parça keser, hangisi piksel sayısını, hangisi sıkıştırmayı değiştirir?</p><p class="by">Uygar Güzel · Görselleri büyütmek için üzerlerine dokun.</p><h2 id="konu-1"><small>01 /</small> Çekim modunu seç</h2><figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Kendi makinenin hızlı menüsünde boyut, kalite ve kayıt biçimini bul."><img loading="lazy" src="kareler/154-0.webp" width="1500" height="844" alt="Kendi makinenin hızlı menüsünde boyut, kalite ve kayıt biçimini bul."></button><figcaption>Kendi makinenin hızlı menüsünde boyut, kalite ve kayıt biçimini bul.</figcaption></figure><p><b>P</b> modunda makine diyafram ve süreyi birlikte seçer. <b>A / Av</b> ile alan derinliğine, <b>S / Tv</b> ile hareketin nasıl görüneceğine öncelik verirsin. <b>M</b> modunda süreyi ve diyaframı sen belirlersin. Otomatik ISO açıksa makine ISO değerini hâlâ değiştirebilir.</p><p>Duran bir yapı için tek seferlik netlemeyi, yaklaşan bir bisikletli için sürekli netlemeyi dene. Otomatik beyaz ayarıyla başla. Sabit ışıkta art arda çekilen karelerin rengini tutarlı kılmak için aynı beyaz ayarını koru.</p><h2 id="konu-2"><small>02 /</small> En boy oranını dene</h2><p>Aynı fotoğraf üzerinde bir oran seç. Ortadan kırpıldığında sütunların, gökyüzünün ve ön plandaki taşların hangileri kadraj dışında kalıyor?</p><div class="read-light" id="ratios"><button aria-pressed="true">3:2</button><button aria-pressed="false">4:3</button><button aria-pressed="false">1:1</button><button aria-pressed="false">16:9</button></div><div class="preview"><img src="kareler/23-0.webp" alt="Sütunlar ve bulutlar"><div id="crop"></div></div><p class="by" id="dims" role="status"></p><p>Örnek hesap 6000 × 4000 piksellik bir dosyayı esas alır. Bazı makinelerde RAW dosyası sensörün daha geniş alanını korur ve seçtiğin oranı yalnızca kırpma bilgisi olarak ekler. Kendi modelinde bir RAW ve JPEG çiftini açarak kontrol et.</p><figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Yatay ve kare kadrajlarda kenarların konuya uzaklığını karşılaştır."><img loading="lazy" src="kareler/156-0.webp" width="1500" height="500" alt="Yatay ve kare kadrajlarda kenarların konuya uzaklığını karşılaştır."></button><figcaption>Yatay ve kare kadrajlarda kenarların konuya uzaklığını karşılaştır.</figcaption></figure><h2 id="konu-3"><small>03 /</small> Boyut ve kalite</h2><figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · L, M ve S · Piksel sayısı azaldıkça kırpma payı nasıl değişir?"><img loading="lazy" src="kareler/157-0.webp" width="1500" height="844" alt="L, M ve S · Piksel sayısı azaldıkça kırpma payı nasıl değişir?"></button><figcaption>L, M ve S · Piksel sayısı azaldıkça kırpma payı nasıl değişir?</figcaption></figure><p>L genellikle en büyük piksel boyutudur. 6000 × 4000 piksel 24 megapikseldir. Her kenarı yarıya indirip 3000 × 2000 piksele düşürdüğünde 6 megapiksel kalır. Bu sayı dosyanın megabayt cinsinden büyüklüğünü söylemez.</p><p>Aynı boyutta Fine JPEG genellikle Normal JPEG’e göre daha az sıkıştırılır. Yapraklar ve ince saç telleri gibi ayrıntılara büyüterek bak. RAW boyutu ve sıkıştırması için ayrıca menüyü kontrol et.</p><h2 id="konu-4"><small>04 /</small> Kayıt biçimini seç</h2><div class="read-light"></div><div class="panes"><article id="panel0" data-name="JPEG"><p>Makine renk, kontrast, keskinlik ve beyaz ayarını uygular. Hemen teslim ve geniş uyumluluk için pratiktir. Çok parlak alanlarda kaybolan ayrıntıyı sonradan geri getirmek sınırlıdır.</p></article><article id="panel1" data-name="HEIF"><p>Destekleyen makinelerde verimli sıkıştırma sağlar. Bit derinliği ve renk desteği modele göre değişir. Teslim edeceğin cihazın ve uygulamanın dosyayı açabildiğini önceden doğrula.</p></article><article id="panel2" data-name="RAW"><p>Sensör verilerini işlemek için daha fazla esneklik sağlar. Kayıpsız sıkıştırılmış bir dosya açıldığında özgün verinin tamamı geri elde edilir. Kayıplı seçenekler yer kazandırırken bazı bilgileri atabilir. Yazılımının makineyi ve seçilen RAW türünü desteklediğini dene.</p></article><article id="panel3" data-name="RAW + JPEG"><p>Tek deklanşörle iki dosya oluşur. JPEG’i hızlıca paylaşabilir, RAW’ı daha sonra düzenleyebilirsin. Kart daha çabuk dolar ve uzun serilerde yazma beklemesi artabilir.</p></article></div><figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Kalite menüsü · Fine ile RAW + Fine arasındaki farkı kendi kartında incele."><img loading="lazy" src="kareler/159-0.webp" width="1500" height="844" alt="Kalite menüsü · Fine ile RAW + Fine arasındaki farkı kendi kartında incele."></button><figcaption>Kalite menüsü · Fine ile RAW + Fine arasındaki farkı kendi kartında incele.</figcaption></figure><p>Kurs için başlangıç önerim sensörün doğal oranı, L boyut, Fine JPEG ve destekleniyorsa kayıpsız RAW. Kart kapasitesini ve bilgisayarındaki düzenleyiciyi kontrol ederek seçimini kesinleştir.</p><h2 id="konu-5"><small>05 /</small> Tek sahne, iki dosya</h2><aside class="saha"><span class="yer">Saha ödevi</span><p>Pencere önüne renkli bir nesne koy. RAW + JPEG ile çek. Bilgisayarda iki dosyanın piksel ölçüsünü ve MB değerini yaz. Aynı beyaz ayarı değişikliğini iki dosyada da dene. Gölgelerdeki renk geçişlerini karşılaştır.</p></aside><a class="try" href="pozlama-ucgeni.html" target="_blank" rel="noopener">Pozlama üçgenini dene ↗</a><h2 id="konu-6"><small>06 /</small> Kendini dene</h2><article class="quiz" data-key="1"><h3>6000 × 4000 piksellik bir kare kaç megapikseldir?</h3><div class="answers"><button type="button" data-why="İki kenarı çarptığında 24 milyon piksel elde edersin." aria-pressed="false">6</button><button type="button" data-why="İki kenarı çarptığında 24 milyon piksel elde edersin." aria-pressed="false">24</button><button type="button" data-why="İki kenarı çarptığında 24 milyon piksel elde edersin." aria-pressed="false">60</button></div><div class="result" role="status"></div></article><article class="quiz" data-key="0"><h3>Aynı piksel boyutunda JPEG sıkıştırmasını hangi seçim etkiler?</h3><div class="answers"><button type="button" data-why="Fine ve Normal JPEG sıkıştırma düzeyleridir." aria-pressed="false">Fine veya Normal</button><button type="button" data-why="Fine ve Normal JPEG sıkıştırma düzeyleridir." aria-pressed="false">A veya Av</button><button type="button" data-why="Fine ve Normal JPEG sıkıştırma düzeyleridir." aria-pressed="false">3:2 veya 1:1</button></div><div class="result" role="status"></div></article><article class="quiz" data-key="2"><h3>Hemen paylaşmak ve sonra ham veriyi işlemek istiyorsun. Hangisini seçersin?</h3><div class="answers"><button type="button" data-why="Bir çekimden hem paylaşılabilir dosya hem de ham kayıt elde edersin." aria-pressed="false">Yalnızca JPEG</button><button type="button" data-why="Bir çekimden hem paylaşılabilir dosya hem de ham kayıt elde edersin." aria-pressed="false">Yalnızca HEIF</button><button type="button" data-why="Bir çekimden hem paylaşılabilir dosya hem de ham kayıt elde edersin." aria-pressed="false">RAW + JPEG</button></div><div class="result" role="status"></div></article><div class="quiz"><div class="quiz-score" role="status"></div><button id="reset">Yeniden dene</button></div><a class="try" href="testler.html#test/19/0">Ders sonu testine geç →</a><nav class="steps44" aria-label="Dersler arasında geçiş"><a rel="prev" href="hazirlik-ders-notu.html"><span>← Önceki ders</span>05 · Çekime Hazırlık</a><a rel="next" href="dosya-yonetimi-ders-notu.html"><span>Sonraki ders →</span>07 · Dosya Yönetimi</a></nav><a href="#bas">Başa dön</a></main></div></div><script>if(matchMedia('(max-width:880px)').matches)document.querySelector('.contents').open=false</script><script>(()=>{
- const controls=document.querySelector('.read-light:not(#ratios)'),panels=[...document.querySelectorAll('.panes article')];
- function choose(id){
-  panels.forEach(p=>p.hidden=p.id!==id);
-  [...controls.children].forEach(b=>b.setAttribute('aria-pressed',b.getAttribute('aria-controls')===id));
- }
- panels.forEach(p=>{
-  const b=document.createElement('button');b.type='button';b.setAttribute('aria-controls',p.id);b.textContent=p.dataset.name;b.onclick=()=>choose(p.id);controls.append(b)
- });
- if(panels.length)choose(panels[0].id);
- const tests=[...document.querySelectorAll('.quiz[data-key]')],score=document.querySelector('.quiz-score');
- function update(){const done=tests.filter(q=>q.dataset.done==='yes').length;
- score.textContent=done===tests.length?'Üç soruyu da doğru yanıtladın.':'Doğru yanıt · '+done+' / '+tests.length}
- tests.forEach(q=>{
- const options=[...q.querySelectorAll('.answers button')],result=q.querySelector('.result');
- options.forEach((b,i)=>b.onclick=()=>{
- const correct=i===Number(q.dataset.key);
- options.forEach(x=>x.setAttribute('aria-pressed',x===b));
- q.dataset.done=correct?'yes':'no';result.textContent=(correct?'Doğru. ':'Tekrar bak. ')+b.dataset.why;
- result.classList.toggle('good',correct);update()
- })
- });
- document.getElementById('reset').onclick=()=>{
- for(const q of tests){q.dataset.done='';q.querySelector('.result').textContent='';q.querySelectorAll('.answers button').forEach(b=>b.setAttribute('aria-pressed','false'))}
- update();document.getElementById('konu-6').scrollIntoView()
- };
- update()
+ <a class="ugHome" href="../index.html" aria-label="Uygar Güzel · Ana sayfa"><span class="ug-name">Uygar Güzel</span></a>
+</div></header>
+
+<div class="wrap">
+ <div class="lead">
+  <div>
+   <p class="kicker">TEMEL FOTOĞRAFÇILIK · TRAFOK</p>
+   <div class="lead-sub">Ders 06 · Kamera Ayarları</div>
+   <div class="meta-strip">
+    <span class="meta-pill">⏱ Yaklaşık 9 dk</span>
+    <span class="meta-pill">🎛 3 interaktif araç</span>
+    <span class="meta-pill">⚙️ Makinenin menüsü açık olsun</span>
+    <span class="meta-pill" id="progressPill">Durum · İnceleniyor</span>
+   </div>
+  </div>
+  <img src="kareler/154-0.webp" alt="Kamera hızlı menüsü ve temel kayıt ayarları" width="1500" height="844">
+ </div>
+
+ <div class="lesson-layout">
+  <details open class="contents">
+   <summary class="kicker">İÇİNDEKİLER</summary>
+   <a href="#isinma">00. Başlamadan: Önce tahmin et</a>
+   <a href="#konu-1">01. Hızlı menüdeki 5 temel kayıt ayarı</a>
+   <a href="#konu-2">02. En-boy oranı (3:2 / 4:3 / 1:1 / 16:9)</a>
+   <a href="#konu-3">03. Boyut (L/M/S), kalite ve formatlar</a>
+   <a href="#konu-4">04. Kart kapasitesi ve güvenli reçete</a>
+   <a href="#konu-5">05. Tek sahne, iki dosya pratiği</a>
+   <a href="#konu-6">06. Kendini dene (4 kavram sorusu)</a>
+  </details>
+
+  <main class="copy">
+   <p class="opening">Makinenin menüsünde <strong>3:2</strong>, <strong>L</strong> ve <strong>Fine + RAW</strong> yan yana duruyor. Bunlardan hangisi gökyüzünden bir parça keser, hangisi piksel sayısını, hangisi sıkıştırma düzeyini değiştirir?</p>
+   <p class="by">Uygar Güzel · Görselleri büyütmek için üzerlerine, altı çizili terimleri görmek için kelimelere dokun.</p>
+
+   <div id="termBox" class="term-box" hidden role="region" aria-live="polite">
+    <div><strong id="termTitle"></strong><span id="termDesc"></span></div>
+    <button type="button" id="termClose" aria-label="Açıklamayı kapat">Kapat ×</button>
+   </div>
+
+   <a class="try" href="testler.html#test/18/0">
+    <span>Ders başlangıcı kavram testi · 6 soru<small>Kayıt biçimi, boyut ve en-boy oranı sezgini dersten önce ölç.</small></span>
+    <span aria-hidden="true">→</span>
+   </a>
+
+   <!-- 00 / ISINMA -->
+   <section class="ed-card" id="isinma" aria-labelledby="isinma-baslik">
+    <span class="ed-label">00 / Derse başlamadan · Isınma</span>
+    <h3 id="isinma-baslik">Önce tahmin et: Menüdeki kısaltmalar gerçekten ne yapar?</h3>
+    <p>Puan yok; en çok karıştırılan iki kamera ayarı hakkında ilk tahminini yap ve gerçeği gör.</p>
+    <div class="warmup-grid">
+     <div class="warmup-item">
+      <p class="warmup-q">1) 3:2 sensörlü makinede görüntü oranını 16:9 yaparsan kadrajda ne olur?</p>
+      <div class="warmup-opts">
+       <button type="button" data-ok="no" data-msg="Sensör fiziksel olarak genişleyemez! 16:9 yaptığında makine aslında mevcut karenin üstünden ve altından kırpma yapar.">Objektif yanlardan daha geniş alan görmeye başlar</button>
+       <button type="button" data-ok="yes" data-msg="Tam isabet! Sensör aynı kalır; makine yalnızca üst ve alt şeritleri kırparak 16:9 oranına indirir. 02. bölümde bunun tam piksel kaybını canlı göreceğiz.">Mevcut karenin üst ve altından kırpma yapılır</button>
+      </div>
+      <div class="warmup-fb" hidden role="status"></div>
+     </div>
+     <div class="warmup-item">
+      <p class="warmup-q">2) 6000 × 4000 piksel (24 MP) bir fotoğrafın hem genişliğini hem yüksekliğini yarıya (3000 × 2000) düşürürsen kaç megapiksel kalır?</p>
+      <div class="warmup-opts">
+       <button type="button" data-ok="no" data-msg="İki kenar birden yarıya düştüğü için alan yarıya değil, dörtte birine iner: 3000 × 2000 = 6 milyon piksel (6 MP)!">12 megapiksel</button>
+       <button type="button" data-ok="yes" data-msg="Harika hesap! Hem en hem boy yarıya indiğinde toplam alan 1/4’e düşer: 3000 × 2000 = 6 MP. Kırpma ve büyük baskı payı da aynı oranda azalır.">6 megapiksel</button>
+      </div>
+      <div class="warmup-fb" hidden role="status"></div>
+     </div>
+    </div>
+   </section>
+
+   <!-- 01 / HIZLI MENÜ -->
+   <h2 id="konu-1"><small>01 /</small> Hızlı menüdeki 5 temel kayıt ayarı</h2>
+   <p>Doğru kamera ayarı yalnızca çekim anını değil, çekimden sonraki düzenleme ve arşiv iş akışını da kolaylaştırır. Yanlış kayıt ayarı ise çekim sonrası geri getirilemeyecek veri kaybına yol açabilir. Çekime başlamadan önce şu 5 temel ayarı mutlaka bilmelisin:</p>
+
+   <figure class="cizim">
+    <button class="buyut" type="button" aria-label="Büyüt · Makinenin hızlı menüsünde kayıt ayarları"><img loading="lazy" src="kareler/154-0.webp" width="1500" height="844" alt="Kendi makinenin hızlı menüsünde boyut, kalite ve kayıt biçimini bul."></button>
+    <figcaption>Kendi makinenin hızlı menüsünde (Q / Fn / i) görüntü oranı, boyut, format ve kayıt kalitesini bul.</figcaption>
+   </figure>
+
+   <ul>
+    <li><strong>Görüntü oranı:</strong> Karenin en-boy ilişkisi (3:2, 4:3, 1:1, 16:9).</li>
+    <li><strong>Görüntü boyutu:</strong> Piksel çözünürlüğü (L, M, S).</li>
+    <li><strong>Dosya formatı:</strong> JPEG, HEIF, RAW veya RAW + JPEG.</li>
+    <li><strong>Kayıt kalitesi:</strong> JPEG sıkıştırma düzeyi (Fine, Normal) ve kombinasyonlar (Fine + RAW).</li>
+    <li><strong>RAW kayıt biçimi:</strong> Sıkıştırılmamış, kayıpsız sıkıştırılmış veya sıkıştırılmış RAW.</li>
+   </ul>
+
+   <p>Bunun yanında çekim modun da kontrol paylaşımını belirler: <strong>P</strong> modunda makine diyafram ve süreyi birlikte seçer; <strong>A / Av</strong> alan derinliğine, <strong>S / Tv</strong> hareket kontrolüne öncelik verir; <strong>M</strong> modunda ikisini de sen belirlersin. Duran konularda tek seferlik netleme (<strong>AF-S</strong>), hareketli konularda sürekli netleme (<strong>AF-C</strong>) ile çalış; sabit ışıkta renk tutarlılığı için beyaz ayarını koru.</p>
+
+   <!-- 02 / EN-BOY ORANI -->
+   <h2 id="konu-2"><small>02 /</small> En-boy oranını canlı dene</h2>
+   <p><button type="button" class="term-btn" data-term="En-Boy Oranı (Aspect Ratio)" data-def="Fotoğraf karesinin yatay kenarı ile dikey kenarı arasındaki orandır. Çoğu DSLR ve aynasız sensörün doğal oranı 3:2’dir.">En-boy oranı</button> fotoğrafın biçimini belirler. Aşağıdaki gerçek kare üzerinde oranları değiştir; 3:2 sensörden kırpıldığında sütunların, bulutların ve ön plandaki taşların hangilerinin kadraj dışında kaldığına dikkat et:</p>
+
+   <!-- BESPOKE INTERACTIVE 1: En-Boy Oranı Canlı Kırpma Önizleyici -->
+   <div class="ed-card dark" id="ratioLab">
+    <span class="ed-label">Etkileşimli Kırpma Önizleyici · Oran seç</span>
+    <h3>Aynı sahne, 4 farklı en-boy oranı (24 MP · 3:2 sensör)</h3>
+    <div class="sim-bar" id="ratioBtns" role="group" aria-label="En boy oranları">
+     <button type="button" data-ratio="3:2" aria-pressed="true">3:2 · Doğal</button>
+     <button type="button" data-ratio="4:3" aria-pressed="false">4:3 · Dengeli</button>
+     <button type="button" data-ratio="1:1" aria-pressed="false">1:1 · Kare</button>
+     <button type="button" data-ratio="16:9" aria-pressed="false">16:9 · Sinematik</button>
+    </div>
+    <div class="crop-wrap">
+     <img src="kareler/23-0.webp" width="1500" height="1000" alt="Geniş açıyla çekilmiş sütunlar ve gökyüzü · En-boy oranı kırpma örneği">
+     <div class="crop-box" id="cropBox" data-ratio="3:2"></div>
+    </div>
+    <p class="sim-readout" id="ratioReadout" aria-live="polite"></p>
+   </div>
+
+   <figure class="cizim">
+    <button class="buyut" type="button" aria-label="Büyüt · 3:2, 4:3, 1:1 ve 16:9 kadraj karşılaştırması"><img loading="lazy" src="kareler/156-0.webp" width="1500" height="500" alt="Yatay ve kare kadrajlarda kenarların konuya uzaklığını karşılaştır."></button>
+    <figcaption>3:2 sensörün tamamını kullanır; 16:9 sinematik his verir, 4:3 dengeli ve kompakttır, 1:1 grafik bir etki kurar. Temel kullanım için 3:2 en güvenli tercihtir — çünkü sonradan istediğin orana kırpabilirsin.</figcaption>
+   </figure>
+
+   <p>Bazı makinelerde 1:1 veya 16:9 seçtiğinde JPEG doğrudan kırpılarak kaydedilirken, RAW dosyası sensörün tam 3:2 alanını saklar ve seçtiğin oranı yalnızca kırpma etiketi olarak taşır. Kendi modelinde bir RAW + JPEG çifti çekip bilgisayarda kontrol et.</p>
+
+   <!-- 03 / BOYUT, KALİTE VE FORMATLAR -->
+   <h2 id="konu-3"><small>03 /</small> Görüntü boyutu (L / M / S), kalite ve dosya formatları</h2>
+   <p>Makinede fotoğraf boyutu genellikle <strong>L (Large)</strong>, <strong>M (Medium)</strong> ve <strong>S (Small)</strong> harfleriyle gösterilir. <strong>L</strong> seçimi sensörün tüm <button type="button" class="term-btn" data-term="Megapiksel (MP)" data-def="Fotoğrafın yatay ve dikey piksel sayısının çarpımının milyon cinsinden ifadesidir (ör. 6000 × 4000 = 24 MP). Dosyanın megabayt (MB) ağırlığıyla karıştırılmamalıdır.">megapiksel</button> kapasitesinden yararlanmanı sağlar; hem büyük baskı hem de sonradan kırpma esnekliği verir.</p>
+
+   <figure class="cizim">
+    <button class="buyut" type="button" aria-label="Büyüt · L, M ve S çözünürlük farkı"><img loading="lazy" src="kareler/157-0.webp" width="1500" height="844" alt="L, M ve S · Piksel sayısı azaldıkça kırpma payı nasıl değişir?"></button>
+    <figcaption>L, M ve S · Piksel sayısı azaldıkça büyük baskı ve kırpma payı hızla daralır. Genel kullanım için her zaman L önerilir.</figcaption>
+   </figure>
+
+   <p>Piksel boyutu sabit kalsa bile JPEG’de <button type="button" class="term-btn" data-term="Sıkıştırma (Fine / Normal)" data-def="Aynı piksel boyutundaki JPEG dosyasının ne kadar veri atılarak küçültüldüğünü belirler. Fine daha az sıkıştırır ve ince dokuları daha iyi korur; Normal daha küçük dosya verir.">sıkıştırma düzeyi</button> (<strong>Fine</strong> veya <strong>Normal</strong>) ayrıntı kalitesini değiştirir. Fine JPEG, yapraklar ve saç telleri gibi ince dokularda Normal JPEG’e göre çok daha temiz kalır. Şimdi 4 temel dosya formatını sekmelerden karşılaştır:</p>
+
+   <div class="read-light" role="tablist" aria-label="Dosya formatları"></div>
+   <div class="panes">
+    <article id="fmt0" data-name="JPEG">
+     <p><strong>Hazır, küçük ve evrensel:</strong> Makine renk, kontrast, keskinlik ve beyaz ayarını içine işleyip sıkıştırır. Hemen teslim ve telefon/web paylaşımı için çok pratiktir. Ancak 8-bit veri taşıdığı için çok parlak alanlarda patlayan ya da koyu gölgelerde kaybolan ayrıntıyı sonradan geri getirmek sınırlıdır.</p>
+    </article>
+    <article id="fmt1" data-name="HEIF">
+     <p><strong>Verimli ama uyumluluğa dikkat:</strong> Destekleyen yeni nesil makinelerde JPEG’e göre daha yüksek bit derinliği (çoğunlukla 10-bit) ve verimli sıkıştırma sunar. Ancak teslim edeceğin bilgisayar, telefon ya da baskı merkezinin <button type="button" class="term-btn" data-term="HEIF" data-def="JPEG’e göre daha verimli sıkıştırma ve daha zengin renk geçişleri (genellikle 10-bit) sunabilen modern görüntü formatıdır; eski cihazlarda uyumluluk kontrolü gerekir.">HEIF</button> dosyasını sorunsuz açabildiğini önceden doğrula.</p>
+    </article>
+    <article id="fmt2" data-name="RAW">
+     <p><strong>İşlenmemiş ham sensör verisi:</strong> Makine görüntüyü sabitlemeden sensörün kaydettiği tüm ışık ve renk bilgisini (12-bit / 14-bit) saklar. Beyaz ayarı, pozlama ve gölge-parlak alan kurtarmada muazzam esneklik sunar. Paylaşmadan önce Lightroom, Capture One gibi bir yazılımla işlenmesi gerekir.</p>
+    </article>
+    <article id="fmt3" data-name="RAW + JPEG">
+     <p><strong>İki dünyanın en iyisi:</strong> Tek deklanşörle karta iki dosya yazılır. JPEG’i saniyeler içinde paylaşabilir, RAW’ı ise önemli karelerde derinlemesine düzenlemek ve arşivlemek için saklayabilirsin. Kart daha çabuk dolar ve uzun seri çekimlerde <button type="button" class="term-btn" data-term="Tampon Bellek (Buffer)" data-def="Seri çekimde fotoğrafların hafıza kartına yazılmadan önce geçici olarak beklediği hızlı kamera belleğidir. Büyük dosyalar tamponu daha çabuk doldurur.">tampon bellek</button> daha erken dolabilir.</p>
+    </article>
+   </div>
+
+   <!-- 04 / KARŞILAŞTIRICI & GÜVENLİ REÇETE -->
+   <h2 id="konu-4"><small>04 /</small> Kayıt biçimi, kart kapasitesi ve güvenli başlangıç reçetesi</h2>
+   <p>RAW dosyaları da kendi içinde üç biçimde kaydedilebilir: <strong>Sıkıştırılmamış RAW</strong> (en büyük dosya, en güvenli ham veri), <strong>Kayıpsız Sıkıştırılmış RAW</strong> (kalite kaybı olmadan yer tasarrufu) ve <strong>Sıkıştırılmış RAW</strong> (daha küçük dosya, zorlu düzenlemelerde biraz daha az esneklik). Aşağıdaki karşılaştırıcıda kart boyutunu ve kayıt biçimini seçip aradaki dengeyi canlı incele:</p>
+
+   <!-- BESPOKE INTERACTIVE 2: Kayıt Biçimi & Kart Kapasitesi / Esneklik Karşılaştırıcı -->
+   <div class="ed-card dark" id="fmtLab">
+    <span class="ed-label">Etkileşimli Karşılaştırıcı · Format ve kart boyutunu seç</span>
+    <h3>Kayıt biçimi, kart kapasitesi ve düzenleme esnekliği</h3>
+    <div class="sim-bar" id="fmtBtns" role="group" aria-label="Kayıt biçimi seçimi">
+     <button type="button" data-fmt="jnorm" aria-pressed="false">JPEG Normal</button>
+     <button type="button" data-fmt="jfine" aria-pressed="false">JPEG Fine</button>
+     <button type="button" data-fmt="fineraw" aria-pressed="true">Fine + Kayıpsız RAW</button>
+     <button type="button" data-fmt="uncomp" aria-pressed="false">Sıkıştırılmamış RAW</button>
+    </div>
+
+    <div class="sim-slider-row">
+     <label for="cardSize">Hafıza kartı kapasitesi:</label>
+     <input id="cardSize" type="range" min="0" max="2" step="1" value="1" aria-label="Hafıza kartı GB seçimi">
+     <output id="cardOut">64 GB</output>
+    </div>
+
+    <div class="fmt-stats" aria-live="polite">
+     <div class="fmt-stat"><small>Kare başına ortalama</small><strong id="fMb">—</strong></div>
+     <div class="fmt-stat"><small>Tahmini fotoğraf sayısı</small><strong id="fCount">—</strong></div>
+     <div class="fmt-stat"><small>Kayıt dosyası</small><strong id="fType">—</strong></div>
+    </div>
+
+    <div class="fmt-meters">
+     <div class="meter-row"><span>Düzenleme esnekliği</span><div class="meter-track"><div class="meter-fill" id="mFlex"></div></div><span id="mFlexV"></span></div>
+     <div class="meter-row"><span>Hızlı paylaşım</span><div class="meter-track"><div class="meter-fill" id="mSpeed"></div></div><span id="mSpeedV"></span></div>
+     <div class="meter-row"><span>Kart alanı tasarrufu</span><div class="meter-track"><div class="meter-fill" id="mSpace"></div></div><span id="mSpaceV"></span></div>
+    </div>
+
+    <p class="sim-readout" id="fmtNote" aria-live="polite"></p>
+   </div>
+
+   <figure class="cizim">
+    <button class="buyut" type="button" aria-label="Büyüt · Kalite menüsü: Fine ve RAW + Fine"><img loading="lazy" src="kareler/159-0.webp" width="1500" height="844" alt="Kalite menüsü · Fine ile RAW + Fine arasındaki farkı kendi kartında incele."></button>
+    <figcaption>Kalite menüsü · Fine ile Fine + RAW arasındaki dosya sayısı ve boyut farkını kendi kartında gör.</figcaption>
+   </figure>
+
+   <div class="recipe-box">
+    <span class="ed-label">Eğitmen Önerisi · Güvenli Başlangıç Reçetesi</span>
+    <h3>Hangi ayarla başlamalıyım?</h3>
+    <p style="margin:0 0 8px;font-size:14.5px;color:#e4ddd0">Emin olmadığın her çekimde seni koruyan en güvenli başlangıç dörtlüsü:</p>
+    <div class="recipe-grid">
+     <div class="recipe-item"><small>Görüntü Oranı</small><strong>3:2</strong></div>
+     <div class="recipe-item"><small>Görüntü Boyutu</small><strong>L (Large)</strong></div>
+     <div class="recipe-item"><small>Kayıt Kalitesi</small><strong>Fine + RAW</strong></div>
+     <div class="recipe-item"><small>RAW Biçimi</small><strong>Sıkıştırılmamış / Kayıpsız</strong></div>
+    </div>
+    <p style="margin:0;font-size:14px;color:#d6ceb9">Büyük dosya + yüksek kalite + RAW esnekliği: Hemen paylaşmak için Fine JPEG elinin altında, arşiv ve zorlu ışık kurtarması için RAW güvende.</p>
+   </div>
+
+   <div class="hand-box">
+    <strong>📷 Şimdi kendi makinende bul</strong>
+    <p>Hızlı menüyü (Q / Fn / i) aç ve kayıt ayarını <strong>3:2 · L · Fine + RAW</strong> yap. Ayarı değiştirdiğin anda ekranın köşesindeki <em>kalan tahmini çekim sayısı</em> rakamının nasıl güncellendiğini gözlemle.</p>
+   </div>
+
+   <a class="try" href="makine-rehberi.html" target="_blank" rel="noopener">
+   <span>Bu ayarların makinedeki yerini Makine Rehberi’nde gör<small>Sony, Canon, Nikon ve Fujifilm gövdelerinde kayıt biçimi, kalite (L/M/S), en-boy oranı ve menü yollarını adım adım incele.</small></span>
+   <span aria-hidden="true">↗</span>
+  </a>
+  <a class="try" href="pozlama-ucgeni.html" target="_blank" rel="noopener">
+    <span>Pozlama üçgenini interaktif simülatörde dene<small>Kayıt ayarların hazır; diyafram, enstantane ve ISO etkileşimini canlı gör.</small></span>
+    <span aria-hidden="true">↗</span>
+   </a>
+
+   <!-- 05 / PRATİK GÖREV -->
+   <h2 id="konu-5"><small>05 /</small> Tek sahne, iki dosya pratiği</h2>
+   <p>Ayarların kâğıt üzerindeki farkını değil, gerçek dosyadaki farkını gör. Aşağıdaki 5 adımı kendi makinende uygula:</p>
+
+   <div class="tasks" id="practiceTasks">
+    <label><input type="checkbox" data-task="t1"><span><strong>1. Güvenli reçeteyi kur:</strong> Makinende görüntü oranını <code>3:2</code>, boyutu <code>L</code> ve kaliteyi <code>Fine + RAW</code> olarak ayarla; kartın kalan kare sayısını not et.</span></label>
+    <label><input type="checkbox" data-task="t2"><span><strong>2. Aynı sahneyi çek:</strong> Pencere önüne renkli bir nesne (ör. kitap veya meyve) koy; ışığın hem aydınlık hem gölge oluşturduğu açıdan bir kare çek.</span></label>
+    <label><input type="checkbox" data-task="t3"><span><strong>3. Piksel ve MB kıyasla:</strong> Bilgisayara aktardığında oluşan JPEG ve RAW dosyasının piksel boyutunu ve megabayt (MB) ağırlığını yan yana karşılaştır.</span></label>
+    <label><input type="checkbox" data-task="t4"><span><strong>4. Oran farkını test et:</strong> Aynı sahneyi bir de <code>1:1</code> oranında çekip 3:2 kareyle kıyasla; kadrajın hangi bölümlerinin kesildiğini gör (ardından 3:2’ye geri dön!).</span></label>
+    <label><input type="checkbox" data-task="t5"><span><strong>5. Beyaz ayarı &amp; gölge denemesi:</strong> Bir düzenleyici uygulamada hem JPEG’de hem RAW’da beyaz ayarını ve gölgeleri belirgin biçimde değiştir; renk geçişlerindeki farkı incele.</span></label>
+    <div class="tasks-foot">
+     <p role="status">0 / 5 adım tamamlandı</p>
+     <button type="button">İşaretleri sıfırla</button>
+    </div>
+   </div>
+
+   <!-- 06 / KENDİNİ DENE -->
+   <h2 id="konu-6"><small>06 /</small> Kendini dene: Kavramları yerleştirdik mi?</h2>
+   <p>Menü seçeneklerinin gerçekte neyi değiştirdiğini sahada ayırt edebiliyor musun? 4 kavram sorusuyla kendini dene.</p>
+
+   <article class="quiz" data-key="1" data-back="#konu-3">
+    <div class="quiz-pic"><figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · L, M ve S çözünürlük"><img loading="lazy" src="kareler/157-0.webp" width="1500" height="844" alt="L, M ve S çözünürlük karşılaştırması"></button></figure></div>
+    <h3>1. Bir arkadaşın “Hafıza kartında yer açmak için boyutu L’den S’ye düşürdüm, nasıl olsa sadece MB azalır, baskı kalitesi değişmez” diyor. Yanıldığı nokta nedir?</h3>
+    <div class="answers">
+     <button type="button" aria-pressed="false" data-why="Boyut (L/M/S) yalnızca sıkıştırmayı değil, doğrudan piksel sayısını düşürür. S seçtiğinde dosya hem küçük olur hem de çözünürlük belirgin biçimde azalır.">S seçeneği yalnızca dosya sıkıştırmasını artırır, piksel sayısına dokunmaz.</button>
+     <button type="button" aria-pressed="false" data-why="L, M ve S doğrudan yatay ve dikey piksel sayısını (megapiksel) değiştirir. S’ye düşüldüğünde büyük baskı ve sonradan kırpma esnekliği kalıcı olarak kaybolur.">Boyutu S’ye düşürmek fotoğrafın piksel sayısını (çözünürlüğünü) azaltır; kırpma ve büyük baskı payı küçülür.</button>
+     <button type="button" aria-pressed="false" data-why="S seçeneği en-boy oranını 1:1’e çevirmez; en-boy oranı ayrı bir menü ayarıdır.">Boyutu S yapınca fotoğraf otomatik olarak kare (1:1) formatına döner.</button>
+    </div>
+    <div class="result" role="status"></div>
+   </article>
+
+   <article class="quiz" data-key="0" data-back="#konu-3">
+    <h3>2. Aynı piksel boyutunda (ör. L · 24 MP) çekilen iki JPEG fotoğrafın birinde yaprak dokuları temiz, diğerinde sıkıştırma bozulmaları var. Bu farkı hangi ayar belirlemiştir?</h3>
+    <div class="answers">
+     <button type="button" aria-pressed="false" data-why="Fine ve Normal aynı piksel ölçüsünde JPEG sıkıştırma düzeyini değiştirir; Fine daha az veri attığı için ince dokuları çok daha iyi korur.">Kayıt kalitesi (Fine veya Normal sıkıştırma düzeyi)</button>
+     <button type="button" aria-pressed="false" data-why="A/Av ve S/Tv çekim modları pozlamayı kontrol eder; JPEG dosyasının sıkıştırma algoritmasını belirlemez.">Çekim modu (A/Av veya S/Tv)</button>
+     <button type="button" aria-pressed="false" data-why="3:2 ve 4:3 en-boy oranını (kadrajın şeklini) değiştirir; aynı boyuttaki JPEG sıkıştırma kalitesini belirlemez.">Görüntü oranı (3:2 veya 4:3)</button>
+    </div>
+    <div class="result" role="status"></div>
+   </article>
+
+   <article class="quiz" data-key="2" data-back="#konu-4">
+    <div class="quiz-pic"><figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Kalite menüsü"><img loading="lazy" src="kareler/159-0.webp" width="1500" height="844" alt="Fine ve RAW + Fine kalite menüsü"></button></figure></div>
+    <h3>3. Zorlu akşam ışığında bir etkinlik çekiyorsun: Bazı kareleri akşam bitmeden telefonla hızlıca paylaşman, ama ana kareleri sonra bilgisayarda detaylı düzenlemen gerekiyor. Hangi ayar en mantıklısıdır?</h3>
+    <div class="answers">
+     <button type="button" aria-pressed="false" data-why="Yalnızca JPEG Normal hızlı paylaşım sağlar ama zorlu akşam ışığında beyaz ayarı ve gölge kurtarma esnekliğini ciddi biçimde kısıtlar.">Yalnızca JPEG Normal</button>
+     <button type="button" aria-pressed="false" data-why="Yalnızca RAW düzenleme için harikadır ama etkinlik bitmeden doğrudan paylaşmak için önce dönüştürme (export) işlemi gerektirir.">Yalnızca Sıkıştırılmamış RAW</button>
+     <button type="button" aria-pressed="false" data-why="Tek deklanşörle hem anında paylaşılabilir yüksek kaliteli JPEG hem de sonradan geniş düzenleme esnekliği sunan ham RAW dosya elde edersin.">Fine + RAW (L boyut, 3:2 oran)</button>
+    </div>
+    <div class="result" role="status"></div>
+   </article>
+
+   <article class="quiz" data-key="1" data-back="#konu-2">
+    <div class="quiz-pic"><figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · En-boy oranı karşılaştırması"><img loading="lazy" src="kareler/156-0.webp" width="1500" height="500" alt="Yatay ve kare en-boy oranı karşılaştırması"></button></figure></div>
+    <h3>4. Bir sosyal medya paylaşımı için kare (1:1) fotoğraf istiyorsun ama aynı karenin ileride yatay baskısını da alma ihtimalin var. Çekim anında hangi en-boy oranı daha akıllıca olur?</h3>
+    <div class="answers">
+     <button type="button" aria-pressed="false" data-why="Makinede 1:1 seçersen (özellikle JPEG’de) sol ve sağ kenarları çekim anında kalıcı olarak kesersin; ileride yatay baskı için o alanları geri getiremezsin.">Makinede doğrudan 1:1 seçip yanları çekimde kesmek</button>
+     <button type="button" aria-pressed="false" data-why="Sensörün doğal 3:2 oranı tüm pikselleri korur; sosyal medya için sonradan 1:1 kırpabilir, yatay baskı için de özgün 3:2 kadrajı kullanabilirsin.">Doğal 3:2 oranında çekip kare sürümü sonradan kırpmak</button>
+     <button type="button" aria-pressed="false" data-why="16:9 sensörün üst ve altından kırpma yapar; bu da dikey alanı daraltarak hem 3:2 baskıda hem 1:1 kırpmada çözünürlük kaybına yol açar.">16:9 seçip daha fazla genişlik kazanmak</button>
+    </div>
+    <div class="result" role="status"></div>
+   </article>
+
+   <div class="quiz-summary">
+    <div class="quiz-score" id="quizScore" role="status">Doğru yanıt · 0 / 4</div>
+    <button type="button" id="resetQuiz">Soruları sıfırla</button>
+   </div>
+
+   <a class="try" href="testler.html#test/19/0">
+    <span>Ders sonu kavram testine geç<small>Kamera ayarlarını oturttun; şimdi bitiş testinde ilerlemeni ölç.</small></span>
+    <span aria-hidden="true">→</span>
+   </a>
+
+   <nav class="steps44" aria-label="Dersler arasında geçiş">
+    <a rel="prev" href="hazirlik-ders-notu.html"><span>← Önceki ders</span>05 · Çekime Hazırlık</a>
+    <a rel="next" href="dosya-yonetimi-ders-notu.html"><span>Sonraki ders →</span>07 · Dosya Yönetimi</a>
+   </nav>
+   <a href="#bas">↑ Başa dön</a>
+  </main>
+ </div>
+</div>
+
+<script>
+(() => {
+  /* 1. En-Boy Oranı Canlı Kırpma Önizleyici */
+  const ratioMeta = {
+    '3:2': {
+      rx: 3, ry: 2,
+      text: 'Sensörün %100’ü korunuyor (6000 × 4000 px · 24,0 MP). Hem sütunların yan boşluğu hem gökyüzü hem ön plandaki taşlar kadrajda; sonradan kırpma esnekliği en yüksek seçenek.'
+    },
+    '4:3': {
+      rx: 4, ry: 3,
+      text: 'Sol ve sağ kenarlardan hafifçe kırpılır (5333 × 4000 px · 21,3 MP · %89 alan). Daha derli toplu ve dengeli bir kadraj verir; baskı ve portrede sık sevilir.'
+    },
+    '1:1': {
+      rx: 1, ry: 1,
+      text: 'Yatay kenarların üçte biri kesilir (4000 × 4000 px · 16,0 MP · %67 alan). Sütunlar merkeze toplanır, güçlü ve grafik bir simetri oluşur ama yan çevre bilgisi gider.'
+    },
+    '16:9': {
+      rx: 16, ry: 9,
+      text: 'Üstteki bulutlardan ve alttaki taşlardan kesilir (6000 × 3375 px · 20,3 MP · %84 alan). Geniş ekran / sinematik bir his yaratır ama dikey nefes alanı daralır.'
+    }
+  };
+  const ratioBtns = [...document.querySelectorAll('#ratioBtns button')];
+  const cropBox = document.getElementById('cropBox');
+  const ratioReadout = document.getElementById('ratioReadout');
+  function setRatio(key) {
+    const r = ratioMeta[key];
+    const unit = Math.min(6000 / r.rx, 4000 / r.ry);
+    const wPct = (r.rx * unit) / 60;
+    const hPct = (r.ry * unit) / 40;
+    ratioBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.ratio === key)));
+    cropBox.style.width = wPct.toFixed(2) + '%';
+    cropBox.style.height = hPct.toFixed(2) + '%';
+    cropBox.dataset.ratio = key;
+    ratioReadout.textContent = r.text;
+  }
+  ratioBtns.forEach(b => b.addEventListener('click', () => setRatio(b.dataset.ratio)));
+  setRatio('3:2');
+
+  /* 2. Kayıt Biçimi & Kart Kapasitesi / Esneklik Karşılaştırıcı */
+  const cardSizes = [32, 64, 128];
+  const fmtData = {
+    jnorm: {
+      mb: 5, type: '1 JPEG', flex: 28, speed: 100, space: 100,
+      note: 'Çok küçük dosya ve en yüksek kart kapasitesi; ancak sıkıştırma yüksek olduğu için ince dokularda ve sonradan ışık/renk düzeltmelerinde esneklik düşüktür. Yalnızca belgeleme veya çok kısıtlı alan için.'
+    },
+    jfine: {
+      mb: 10, type: '1 Fine JPEG', flex: 45, speed: 95, space: 80,
+      note: 'İyi sıkıştırma kalitesiyle hemen paylaşıma hazır ve hızlı. Doğru pozlanmış, sakin ışıklı günlük çekimlerde pratiktir; yine de patlayan beyazlar veya zorlu beyaz ayarı düzeltmelerinde RAW kadar esnek değildir.'
+    },
+    fineraw: {
+      mb: 38, type: 'Fine + RAW', flex: 95, speed: 90, space: 42,
+      note: 'Eğitmen önerisi: Tek çekimde hem anında paylaşılabilir Fine JPEG hem de kayıpsız sıkıştırılmış ham RAW elde edersin. Kart biraz daha çabuk dolar ama hem hız hem arşiv güvenliği bir aradadır.'
+    },
+    uncomp: {
+      mb: 50, type: '1 Ham RAW', flex: 100, speed: 35, space: 25,
+      note: 'En büyük dosya, maksimum arşiv ve ham veri güvenliği. Seri çekimde tampon bellek daha çabuk dolabilir ve paylaşmadan önce yazılımdan dışa aktarım (export) gerekir; kritik profesyonel çekimler için idealdir.'
+    }
+  };
+  let curFmt = 'fineraw';
+  const fmtBtns = [...document.querySelectorAll('#fmtBtns button')];
+  const cardSlider = document.getElementById('cardSize');
+  const cardOut = document.getElementById('cardOut');
+  const fMb = document.getElementById('fMb');
+  const fCount = document.getElementById('fCount');
+  const fType = document.getElementById('fType');
+  const mFlex = document.getElementById('mFlex');
+  const mSpeed = document.getElementById('mSpeed');
+  const mSpace = document.getElementById('mSpace');
+  const mFlexV = document.getElementById('mFlexV');
+  const mSpeedV = document.getElementById('mSpeedV');
+  const mSpaceV = document.getElementById('mSpaceV');
+  const fmtNote = document.getElementById('fmtNote');
+
+  function renderFmt() {
+    const gb = cardSizes[Number(cardSlider.value)];
+    const d = fmtData[curFmt];
+    const usableMb = gb * 950;
+    const shots = Math.floor(usableMb / d.mb);
+    cardOut.textContent = gb + ' GB';
+    fMb.textContent = '~' + d.mb + ' MB';
+    fCount.textContent = '~' + shots.toLocaleString('tr-TR') + ' kare';
+    fType.textContent = d.type;
+    mFlex.style.width = d.flex + '%';
+    mSpeed.style.width = d.speed + '%';
+    mSpace.style.width = d.space + '%';
+    mFlexV.textContent = '%' + d.flex;
+    mSpeedV.textContent = '%' + d.speed;
+    mSpaceV.textContent = '%' + d.space;
+    fmtNote.textContent = d.note + ' (Hesaplamalar 24 MP bir gövde için yaklaşık değerlerdir.)';
+  }
+  fmtBtns.forEach(b => b.addEventListener('click', () => {
+    curFmt = b.dataset.fmt;
+    fmtBtns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    renderFmt();
+  }));
+  cardSlider.addEventListener('input', renderFmt);
+  renderFmt();
 })();
-document.querySelectorAll('.tasks').forEach(box=>{
- const items=[...box.querySelectorAll('input')],refresh=()=>box.querySelector('p').textContent=items.filter(i=>i.checked).length+' / '+items.length+' adım tamamlandı';
- box.onchange=refresh;box.querySelector('button').onclick=()=>{items.forEach(i=>i.checked=false);refresh()};refresh()
-});
-const get=id=>document.getElementById(id);
-if(get('ratios')){
- const btns=[...get('ratios').children];btns.forEach(b=>b.onclick=()=>{
- const [x,y]=b.textContent.split(':').map(Number),unit=Math.floor(Math.min(6000/x,4000/y)),w=x*unit,h=y*unit;
- btns.forEach(a=>a.setAttribute('aria-pressed',a===b));
- get('crop').style.width=w/60+'%';get('crop').style.height=h/40+'%';
- get('dims').textContent=w+' × '+h+' piksel · Alanın %'+Math.round(w*h/240000)+' kadarı korunuyor.'
- });btns[0].click()
-}
-if(get('path')){
- const part=id=>get(id).value.trim().replace(/[^\p{L}\d-]+/gu,'_');
- const change=()=>{const d=get('date').value.replaceAll('-','');get('path').textContent=d?d.slice(0,4)+' / '+d+'_'+(part('topic')||'Konu')+'_'+(part('place')||'Yer')+' / RAW':'Bir tarih seç.'};
- document.querySelector('.folder').oninput=change;change()
-}
-</script><script>(()=>{const m=document.querySelector('#ugTop details'),list=m.querySelector('.ugMenu'),current=list.querySelector('[aria-current]');m.addEventListener('toggle',()=>{if(m.open)list.scrollTop=current.offsetTop-(list.clientHeight-current.offsetHeight)/2})})()</script></body></html>
+</script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+ <defs>
+  <linearGradient id="skyCool" x1="0" y1="0" x2="0" y2="1">
+   <stop offset="0%" stop-color="#193454"/>
+   <stop offset="55%" stop-color="#2e5d8c"/>
+   <stop offset="100%" stop-color="#6fa4cc"/>
+  </linearGradient>
+  <linearGradient id="skyWarm" x1="0" y1="0" x2="0" y2="1">
+   <stop offset="0%" stop-color="#5a455a"/>
+   <stop offset="48%" stop-color="#c97149"/>
+   <stop offset="100%" stop-color="#f6c781"/>
+  </linearGradient>
+  <linearGradient id="waterCool" x1="0" y1="0" x2="0" y2="1">
+   <stop offset="0%" stop-color="#2c5982"/>
+   <stop offset="100%" stop-color="#132942"/>
+  </linearGradient>
+  <linearGradient id="waterWarm" x1="0" y1="0" x2="0" y2="1">
+   <stop offset="0%" stop-color="#b86c48"/>
+   <stop offset="100%" stop-color="#4e302c"/>
+  </linearGradient>
+  <clipPath id="clipL"><rect x="0" y="0" width="400" height="450"/></clipPath>
+  <clipPath id="clipR"><rect x="400" y="0" width="400" height="450"/></clipPath>
+ </defs>
+
+ <!-- SOL YARI: SOĞUK MAVİ SAAT (9000K) -->
+ <g clip-path="url(#clipL)">
+  <rect width="800" height="450" fill="url(#skyCool)"/>
+  <circle cx="155" cy="96" r="24" fill="#d8ecff"/>
+  <circle cx="164" cy="90" r="21" fill="#234870"/>
+  <circle cx="88" cy="54" r="2" fill="#e5f2ff" opacity=".8"/>
+  <circle cx="235" cy="48" r="1.6" fill="#e5f2ff" opacity=".7"/>
+  <circle cx="315" cy="82" r="2" fill="#e5f2ff" opacity=".8"/>
+  <!-- Dağlar -->
+  <polygon points="-30,255 120,126 270,255" fill="#284c72"/>
+  <polygon points="120,126 270,255 150,255" fill="#3b6893"/>
+  <polygon points="190,255 360,145 520,255" fill="#204061"/>
+  <!-- Göl -->
+  <rect x="0" y="252" width="800" height="198" fill="url(#waterCool)"/>
+  <g stroke="#92c2e8" stroke-width="2.5" opacity=".45">
+   <line x1="65" y1="278" x2="145" y2="278"/><line x1="185" y1="298" x2="290" y2="298"/>
+   <line x1="95" y1="322" x2="215" y2="322"/><line x1="230" y1="348" x2="365" y2="348"/>
+   <line x1="40" y1="372" x2="175" y2="372"/>
+  </g>
+  <!-- Kıyı & Kulübe (soğuk tonlu) -->
+  <path d="M0 248 Q160 232 340 256 L340 278 L0 278 Z" fill="#1b3954"/>
+  <polygon points="58,255 82,195 106,255" fill="#132c44"/>
+  <polygon points="94,255 114,208 134,255" fill="#1d405e"/>
+  <rect x="200" y="206" width="86" height="48" fill="#5e87ad"/>
+  <polygon points="190,208 243,174 296,208" fill="#223e59"/>
+  <rect x="233" y="220" width="20" height="18" fill="#c9e4ff"/>
+  <!-- Badge -->
+  <rect x="24" y="24" width="116" height="28" rx="6" fill="#0d1b2acc" stroke="#7fb9f0" stroke-width="1.2"/>
+  <text x="82" y="42" text-anchor="middle" fill="#a8d5ff" font-family="ui-monospace,monospace" font-size="13" font-weight="700">9000K · MAVİ</text>
+ </g>
+
+ <!-- SAĞ YARI: SICAK ALTIN SAAT (3200K) -->
+ <g clip-path="url(#clipR)">
+  <rect width="800" height="450" fill="url(#skyWarm)"/>
+  <circle cx="628" cy="118" r="78" fill="#ffe19e" opacity=".28"/>
+  <circle cx="628" cy="118" r="38" fill="#fff0bd"/>
+  <!-- Dağlar -->
+  <polygon points="270,255 460,136 640,255" fill="#7c473e"/>
+  <polygon points="460,136 640,255 500,255" fill="#a35b43"/>
+  <polygon points="550,255 715,152 860,255" fill="#683b36"/>
+  <!-- Göl -->
+  <rect x="0" y="252" width="800" height="198" fill="url(#waterWarm)"/>
+  <g fill="#ffd88a" opacity=".55">
+   <rect x="590" y="266" width="76" height="4" rx="2"/><rect x="572" y="280" width="110" height="4" rx="2"/>
+   <rect x="582" y="295" width="90" height="4" rx="2"/><rect x="558" y="312" width="136" height="4" rx="2"/>
+   <rect x="595" y="330" width="66" height="4" rx="2"/><rect x="575" y="348" width="102" height="3.5" rx="2"/>
+  </g>
+  <!-- Kıyı & Fener/Kulübe (sıcak tonlu) -->
+  <path d="M460 256 Q640 232 800 248 L800 278 L460 278 Z" fill="#59322a"/>
+  <polygon points="690,255 716,192 742,255" fill="#3f2320"/>
+  <polygon points="732,255 754,205 776,255" fill="#4f2d27"/>
+  <rect x="502" y="202" width="88" height="52" fill="#e9b784"/>
+  <polygon points="492,204 546,170 600,204" fill="#9c422c"/>
+  <rect x="536" y="218" width="22" height="20" fill="#fff0b3"/>
+  <!-- Badge -->
+  <rect x="652" y="24" width="124" height="28" rx="6" fill="#2a160dcc" stroke="#f2a866" stroke-width="1.2"/>
+  <text x="714" y="42" text-anchor="middle" fill="#ffd29d" font-family="ui-monospace,monospace" font-size="13" font-weight="700">3200K · ALTIN</text>
+ </g>
+
+ <!-- Orta Kelvin Bölücü -->
+ <line x1="400" y1="0" x2="400" y2="450" stroke="#f5f1e6" stroke-width="2.5" stroke-dasharray="6 5" opacity=".85"/>
+ <circle cx="400" cy="215" r="22" fill="#161816" stroke="#e8c288" stroke-width="2.5"/>
+ <text x="400" y="220" text-anchor="middle" fill="#e8c288" font-family="ui-monospace,monospace" font-size="13" font-weight="700">WB</text>
+</svg>

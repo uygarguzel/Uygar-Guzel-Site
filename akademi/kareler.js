@@ -9,6 +9,18 @@
   const img=b.querySelector('img'),pic=modal.querySelector('img');pic.src=img.src;pic.alt=img.alt;
   modal.querySelector('span').textContent=img.alt;modal.showModal()
  });
+ if(!el('floatingBackTop')){
+  const bt=document.createElement('button');
+  bt.id='floatingBackTop';bt.type='button';bt.className='floating-back-top';bt.hidden=true;
+  bt.title='Yukarı dön';bt.setAttribute('aria-label','Sayfanın başına dön');
+  bt.innerHTML='<span aria-hidden="true">↑</span><span class="back-label">YUKARI</span>';
+  document.body.append(bt);
+  const toggleBt=()=>{bt.hidden=window.scrollY<220};
+  window.addEventListener('scroll',toggleBt,{passive:true});
+  window.addEventListener('resize',toggleBt,{passive:true});
+  toggleBt();
+  bt.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+ }
  const slider=el('sureler');if(!slider)return;
  const steps=JSON.parse(el('adimlar').textContent),frame=el('selale').querySelector('img'),keys=el('selale').querySelectorAll('.sec button');
  let images=[],current=0;

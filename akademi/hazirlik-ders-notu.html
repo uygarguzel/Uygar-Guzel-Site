@@ -1,205 +1,456 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Çekime Hazırlık · Uygar Güzel Fotoğraf Akademisi</title>
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Çekime Hazırlık · Uygar Güzel Fotoğraf Akademisi</title>
 <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/g-192.png">
 <link rel="icon" type="image/png" sizes="48x48" href="../assets/icons/g-48.png">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/g-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/g-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<link href="../styles.css" rel="stylesheet"><style>
-body.note{background:var(--paper);color:var(--ink);font:17px/1.8 var(--sans)}
-.bar{background:var(--ink);color:var(--paper);padding:11px 5vw;display:flex;align-items:center;justify-content:space-between;font-size:14px}
-.bar img{width:128px;display:block}.note a{color:inherit;text-decoration:none}.note a:hover{text-decoration:underline}
-.wrap{max-width:1170px;width:90%;margin:auto}
-.lead{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:60px 0;border-bottom:1px solid var(--line)}
-.lead img{width:38%}.lead h1{font:400 clamp(44px,5.6vw,86px)/1 var(--serif);letter-spacing:-.05em;margin:0}.lead em{color:#984538}
-.lesson-layout{display:grid;grid-template-columns:260px minmax(0,720px);gap:8%;padding:45px 0}
-.contents{position:sticky;top:24px;align-self:start;max-height:90vh;overflow:auto;font-size:14px;line-height:1.45}
-.contents a{display:block;border-top:1px solid var(--line);padding:8px 0}
-.copy{min-width:0;overflow-wrap:anywhere}.copy p{margin:0 0 1.1em}.copy h2{font:400 clamp(32px,3vw,45px)/1.12 var(--serif);letter-spacing:-.03em;border-top:1px solid var(--line);padding-top:30px;margin:55px 0 24px}
-.copy h2 small{color:#974433;font:600 14px var(--sans);display:block;margin-bottom:12px}
-.copy h3{font:500 25px/1.3 var(--serif);margin:34px 0 15px}.copy ul,.copy ol{padding-left:1.4em;margin:20px 0;list-style:revert}.copy li{margin:6px 0}
-.copy blockquote{background:var(--cream);border-left:3px solid #974433;margin:26px 0;padding:20px}.copy blockquote p:last-child{margin:0}
-.table{overflow:auto;margin:24px 0}.copy table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5}.copy th,.copy td{padding:12px;text-align:left;border-bottom:1px solid var(--line)}.copy th{background:var(--ink);color:var(--paper)}
-.copy .try{display:block;background:var(--ink);color:var(--paper);padding:18px;margin:28px 0}
-@media(max-width:880px){.lesson-layout{display:block;padding:24px 0}.contents{position:static;max-height:none;margin-bottom:28px}.lead{padding:30px 0}.lead img{display:none}.copy td,.copy th{padding:7px;font-size:13px}body.note{font-size:16px}}
-@media print{.bar,.contents,.try,.lead img{display:none!important}.lesson-layout{display:block}.copy table,blockquote{break-inside:avoid}.copy h2,.copy h3{break-after:avoid}}
-</style><link rel="stylesheet" href="kareler.css"><script defer src="kareler.js"></script><style>.lead>img{aspect-ratio:3/2;object-fit:cover}
-.copy .opening{font:400 clamp(23px,2.1vw,30px)/1.35 var(--serif)}
-.copy .by{font:500 14px/1.55 var(--sans);color:#625e56}
-.read-light{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
-.read-light button,.quiz button{cursor:pointer;min-height:44px;color:var(--ink);background:transparent;border:1px solid #928f83;padding:9px 14px;font:500 15px/1.35 var(--sans)}
-.read-light button:hover,.quiz button:hover{background:#e6e4da}
-.read-light [aria-pressed=true],.quiz [aria-pressed=true],.quiz [aria-pressed=true]:hover{background:#252923;color:#fff;border-color:#252923}
-.panes{padding:20px;background:#eae8df}
-.panes .kare{margin:0;padding:0;border:0}
-.panes .cizim{margin:0}.panes .cizim img,.panes .kare img{height:clamp(215px,30vw,352px);background:#181a18}
-.panes .cizim figcaption{font-size:14px}
-.panes .twin{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.panes .twin .cizim img,.panes .twin .kare img{height:clamp(205px,26vw,330px)}
-.panes h3{margin:0 0 8px}.panes figcaption{margin-bottom:0}
-.panes .kare .soru{font-size:21px}
-.quiz{padding:22px 0;border-top:1px solid var(--line)}.quiz .buyut{margin:0 auto 15px;display:block;width:100%;border:0;padding:0;position:relative;cursor:zoom-in}
-.quiz img{max-height:400px;background:#171815}
-.quiz .answers{display:grid;gap:7px}.quiz .answers button{text-align:left}.quiz h3{margin:10px 0 15px}.quiz .result:not(:empty){padding:14px;border-left:3px solid #974433;background:var(--cream);margin:12px 0}
-.quiz .result.good{border-color:#346452;background:#e2ece2}
-.quiz details{margin-top:12px;font-size:15px}.quiz summary{cursor:pointer;color:#8a392a}
-.quiz-score{font-weight:600;color:#31513d}.copy #reset{margin-top:12px}
-@media(max-width:950px){.panes .twin{grid-template-columns:1fr}.panes .twin img{height:auto!important;max-height:390px}.panes{padding:14px}.read-light button{font-size:14px;padding:9px 10px;flex:auto}}
-@media print{.panes [hidden]{display:block}.panes .twin{break-inside:avoid}.read-light,#reset{display:none}}
-</style><style>.lead h1{font-size:clamp(38px,5vw,78px);overflow-wrap:anywhere}.lead>img{object-fit:contain;aspect-ratio:auto}.copy,.lead>div{min-width:0}.folder,.tasks{padding:20px;background:#eceae2;font:16px/1.5 var(--sans);margin:24px 0}.folder label,.tasks label{display:block;padding:9px 0;border-bottom:1px solid #0002;cursor:pointer}.tasks input{width:18px;height:18px;accent-color:#385044;vertical-align:middle}.tasks label:has(:checked){color:#386449}.tasks button,.folder input{font:inherit;padding:9px;color:inherit;border:1px solid #99978b;background:#fffcf5;cursor:pointer}.folder input{display:block;width:100%;min-width:0}.folder output{display:block;overflow-wrap:anywhere;padding-top:15px;font-weight:600}.preview{position:relative;overflow:hidden}.preview img{width:100%;display:block;margin:0;max-height:none;height:auto}.preview #crop{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border:2px solid white;box-shadow:0 0 0 800px #111c}.copy .ikili .cizim{margin:0}.copy .ikili img{object-fit:contain;height:300px}.copy .cizim img{object-fit:contain}.tasks button{min-height:44px}
-@media print{.panes article[hidden]{display:block!important}.read-light,.tasks button{display:none}.tasks label{break-inside:avoid}}
-</style><style>.ug-name{display:inline-block;white-space:nowrap;color:#d9bd92;font:italic 400 24px/1.2 'Iowan Old Style','Baskerville','Palatino Linotype',Georgia,serif;letter-spacing:-.025em;text-transform:none}
-header .mark,.note .bar a:first-child{text-decoration:none}
-@media(max-width:850px){.ug-name{font-size:20px}header.ugbar .modules{width:auto;flex:1;min-width:140px}header.ugbar .modules h1{font-size:18px}header.ugbar aside{left:auto;right:0;max-width:78vw}}
-@media(max-width:850px){header.ugbar .modules{position:static}header.ugbar .modules aside{left:3%;right:auto;top:100%;width:min(350px,94vw);max-width:none}}
-body.note{font-size:15.5px;line-height:1.62}
-.note .bar{padding:10px 5vw;font-size:13px}
-.note .wrap{max-width:1090px}
-.note .lead{padding:25px 0;gap:20px}
-.note .lead img{width:32%;max-height:194px;object-fit:contain}
-.note .lead h1{font-size:clamp(34px,3.45vw,51px);line-height:1.04;letter-spacing:-.036em}
-.note .kicker{font-size:10px;letter-spacing:.13em;margin:0 0 12px}
-.note .lesson-layout{grid-template-columns:224px minmax(0,740px);gap:6%;padding:26px 0}
-.note .contents{font-size:13px;line-height:1.4}.note .contents a{padding:6px 0}
-.note .copy .opening{font-size:20px;line-height:1.36}
-.note .copy p{margin:0 0 .86em}
-.note .copy h2{font-size:clamp(24px,2.1vw,31px);margin:30px 0 14px;padding-top:19px;line-height:1.16}
-.note .copy h2 small{display:inline-block;font-size:12px;margin:0 8px 0 0;vertical-align:middle}
-.note .copy h3,.note .kare .soru{font-size:20px;margin:17px 0 9px}
-.note .copy :is(ul,ol,blockquote,.table,.saha,.kare,.cizim,.akarsu,.folder,.tasks){margin:17px 0}
-.note .copy :is(blockquote,.saha,.panes,.tasks,.folder,.try){padding:14px}
-.note .copy .try{margin:16px 0}
-.note .copy :is(.quiz,.kare){padding:12px 0}
-.note .copy :is(.kare details p,.saha p,.tasks,.folder,.quiz button,.read-light button){font-size:15px;line-height:1.55}
-.note .copy :is(.exif,.kare summary,.by,figcaption){font-size:13.5px}
-.note .copy :is(td,th){padding:8px;font-size:14px}
-.note .copy .buyut img{max-height:465px}
-.note .quiz h3{margin:6px 0 12px}
-@media(max-width:880px){.note .lead{padding:20px 0}.note .lead h1{font-size:clamp(31px,7vw,40px)}.note .kicker{font-size:9px}.note .contents{margin:0 0 15px}.note .lesson-layout{padding:16px 0}.note .copy .opening{font-size:18px}.note .copy h2{margin-top:24px}.note .copy :is(td,th){padding:6px;font-size:13px}.note .bar{gap:10px;font-size:12px}.note .copy .kare .soru{font-size:18px}}
-@media(max-width:880px){.note .contents summary{cursor:pointer;min-height:32px;display:list-item;margin-bottom:0}.note .contents a{padding:9px 0}}
-</style><style>.note .steps44{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:36px 0 20px;padding-top:18px;border-top:1px solid #84766155}
-.note .steps44 a{display:flex;flex-direction:column;justify-content:center;gap:5px;border:1px solid #84766165;border-radius:9px;padding:15px;text-decoration:none;font:500 14px/1.4 system-ui;color:#242520;min-width:0}
-.note .steps44 a:last-child{text-align:right;background:#171916;color:#fffaf2}
-.note .steps44 a span{font:600 12px/1.35 system-ui;color:#89502e}
-.note .steps44 a:last-child span{color:#ebc893}
-.note .steps44 a:is(:hover,:focus-visible){box-shadow:0 0 0 2px #b89061}
-#ugTop .ugMenu a{display:flex;gap:10px;align-items:baseline}
-#ugTop .ugMenu a span{font:500 12px/1.3 system-ui;color:#dabc8c;font-variant-numeric:tabular-nums}
-.lab44{margin:20px 0;background:#171916;color:#f9f6ed;border-radius:10px;overflow:hidden;padding:12px}
-.lab44 .plate{position:relative;margin:auto;width:fit-content}
-.lab44 .plate img{display:block;width:auto;max-width:100%;height:auto;max-height:54vh;margin:auto}
-.lab44 .plate svg{width:100%;height:100%;position:absolute;inset:0;pointer-events:none;filter:drop-shadow(0 0 2px #000)}
-.lab44 .opts{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:12px 0 4px}
-.lab44 button{border-radius:6px;padding:9px 13px;background:#292b27;border:1px solid #ffffff38;color:#faf6ec;font:500 13px system-ui;cursor:pointer}
-.lab44 button[aria-pressed=true]{color:#171916;background:#ebca94}
-.lab44 output{display:block;text-align:center;font:14px/1.55 system-ui;margin:12px auto 6px;color:#f5dfbf}
-@media(max-width:520px){.note .steps44{grid-template-columns:1fr;gap:8px}.note .steps44 a{padding:11px 13px}}
-@media print{.steps44,.lab44 .opts{display:none!important}}
-#ugTop details.modules .ugMenu a{display:flex;align-items:baseline;gap:12px}
-#ugTop details.modules .ugMenu a span{min-width:2ch}
-#ugTop .ugMenu{overscroll-behavior:contain;scrollbar-color:#ac926e #202320}
-</style></head><body class="note" id="bas"><style>#ugTop{position:relative;isolation:isolate;z-index:45;box-sizing:border-box;display:block;flex:none;width:100%;height:auto;min-height:0;max-width:none;margin:0;padding:0;background:#141614;color:#faf8f3;border:0;border-bottom:1px solid #ffffff1c;overflow:visible;letter-spacing:normal;text-transform:none;font:14px/1.3 system-ui,sans-serif}
-#ugTop *{box-sizing:border-box}
-#ugTop .ugHead{display:grid;grid-template-columns:1fr minmax(0,auto) 1fr;align-items:center;gap:15px;width:100%;max-width:1600px;min-height:72px;padding:11px clamp(16px,3vw,50px);margin:auto}
-#ugTop .ugHome,#ugTop .ugBack{margin:0;border:0;background:none;display:flex;align-items:center;padding:4px 0;text-decoration:none;white-space:nowrap;min-height:34px;width:auto}
-#ugTop .ugHome{justify-self:end}
-#ugTop .ug-name{color:#ddbf91;font:italic 400 clamp(20px,1.85vw,27px)/1.2 'Iowan Old Style',Baskerville,Georgia,serif;letter-spacing:-.02em}
-#ugTop .ugBack{justify-self:start;gap:10px;font:500 14px/1.3 system-ui,sans-serif;color:#cccac5}
-#ugTop .ugBack svg{display:block;flex:none;width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.6}
-#ugTop .ugBack:hover,#ugTop .ugHome:hover .ug-name{color:#ffe1ac}
-#ugTop .modules{display:block;position:relative;min-width:0;max-width:50vw;width:fit-content;justify-self:center;text-align:center;padding:0;border:0;margin:0;background:none;overflow:visible}
-#ugTop summary{display:flex;align-items:center;justify-content:center;padding:3px 0;gap:11px;list-style:none;cursor:pointer;border:0;background:none;color:#faf8f3}
-#ugTop summary::-webkit-details-marker{display:none}
-#ugTop summary:after{content:'';display:block;width:9px;height:9px;border:solid #dbbb88;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);flex:none;margin:0}
-#ugTop details[open] summary:after{transform:translateY(3px) rotate(225deg)}
-#ugTop .ugTitle{display:inline;margin:0;padding:0;border:0;font:500 clamp(25px,2.65vw,39px)/1.13 'Iowan Old Style',Baskerville,Georgia,serif;letter-spacing:-.026em;text-transform:none;color:inherit;text-wrap:balance}
-#ugTop .ugTitle:after{content:none}
-#ugTop .ugTitle em{font:inherit;font-style:italic;color:#debf90}
-#ugTop .ugMenu{position:absolute;z-index:5;top:calc(100% + 7px);left:50%;transform:translateX(-50%);width:min(350px,92vw);max-height:65dvh;overflow:auto;padding:6px;background:#202320;border:1px solid #ffffff2b;box-shadow:0 16px 40px #0007;border-radius:10px}
-#ugTop .ugMenu a{display:block;text-align:left;font:14px/1.35 system-ui;color:#f2efe8;padding:10px 12px;text-decoration:none;border:0;border-radius:5px;margin:0;background:none;white-space:normal}
-#ugTop .ugMenu a:is(:hover,:focus,[aria-current]){color:#efcd98;background:#ffffff0e}
-#ugTop .ugTools{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;width:100%;margin:0;padding:6px 10px;background:#1a1c1a;border-top:1px solid #ffffff12}
-#ugTop .ugTools button{margin:0;width:auto;min-height:31px;padding:6px 12px;font:500 12px/1.3 system-ui;border-radius:6px}
-#ugTop button:not(.primary):not(#multiSave:enabled){background:#ffffff06;color:#f2eee7;border:1px solid #ffffff30}
-#ugTop button:enabled:hover{background:#e1c291!important;color:#121412!important}
-#ugTop :focus-visible{outline:2px solid #edca93;outline-offset:2px}
-@media(max-width:900px){
-#ugTop .ugHead{gap:9px;padding:10px 14px;min-height:62px}
-#ugTop .ugBack{font-size:12px;gap:5px}
-#ugTop .ugTitle{font-size:23px}
-}
-@media(max-width:760px){
-#ugTop .ugHead{grid-template-columns:1fr 1fr;gap:0 6px;padding:4px 15px 9px}
-#ugTop .ugHome{grid-area:1/2}
-#ugTop .ug-name{font-size:18px}
-#ugTop .modules{grid-area:2/1/3/3;max-width:100%}
-#ugTop .ugTitle{font-size:clamp(21px,5.9vw,26px)}
-#ugTop .ugBack svg{width:17px;height:17px}
-#ugTop .ugTools{gap:5px;padding:6px}
-#ugTop .ugTools button{font-size:11px;padding:6px 8px}
-#ugTop summary:after{width:7px;height:7px}
-}
-@media(max-width:365px){#ugTop .ugBack{font-size:11px}#ugTop .ugHead{padding-inline:9px}}
-@media print{#ugTop{display:none!important}}
-#ugTop .ugBack svg{background:none;padding:0;border:0;box-shadow:none;border-radius:0}
-@media print{
-body.note #ugTop{display:block!important;background:white;color:black;border:none}
-body.note #ugTop .ugHead{display:block}
-body.note #ugTop .modules{margin:auto;max-width:100%}
-body.note #ugTop :is(.ugBack,.ugHome,.ugMenu,summary:after){display:none!important}
-body.note #ugTop :is(summary,.ugTitle em){color:black}
-}
-</style><header id="ugTop" class=""><div class="ugHead">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="../styles.css" rel="stylesheet">
+<link rel="stylesheet" href="kareler.css?v=2">
+<link rel="stylesheet" href="ders-kit.css?v=2">
+<script defer src="kareler.js?v=2"></script>
+<script defer src="ders-kit.js?v=2"></script>
+<style>
+/* Ders 05 · Çanta Kontrol Listesi ve Unutulan Ayar Tuzağı LCD Ekranı */
+.bag-list{padding:18px;background:#ece9df;border:1px solid #d7d1c3;border-radius:10px;font:15px/1.55 var(--sans);margin:18px 0}
+.bag-list label{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid #00000018;cursor:pointer}
+.bag-list label:last-of-type{border-bottom:0}
+.bag-list input{width:18px;height:18px;margin-top:3px;flex:none;accent-color:#2f684d}
+.bag-list label:has(:checked){color:#255a40}
+.lcd-shell{background:#0d100e;border:2px solid #353b33;border-radius:10px;padding:14px;margin:12px 0}
+.lcd-symptom{background:#211d18;border-left:3px solid #ebca94;border-radius:0 6px 6px 0;padding:11px 13px;font-size:14.5px;line-height:1.5;color:#f6efe0;margin-bottom:12px}
+.lcd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.lcd-pill{cursor:pointer;padding:11px 10px;border-radius:7px;border:1px solid #ffffff2b;background:#191d19;color:#d6e9da;font:600 13px/1.35 ui-monospace,SFMono-Regular,Menlo,monospace;text-align:center;transition:background .15s,border-color .15s}
+.lcd-pill small{display:block;font:500 11px/1.25 var(--sans);color:#a7b2a8;margin-bottom:3px}
+.lcd-pill:hover{background:#262c26;border-color:#ebca94}
+.lcd-pill.hit{background:#1f4b35;border-color:#62d98e;color:#fff}
+.lcd-pill.miss{background:#4d231c;border-color:#d46a55;color:#fff}
+.trap-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:12px;font-size:13.5px;color:#cfc8b8}
+.trap-foot button{cursor:pointer;padding:7px 13px;border-radius:6px;border:1px solid #ffffff38;background:#242723;color:#faf6ec;font:500 13px var(--sans)}
+.trap-foot button:hover{background:#ebca94;color:#171916}
+</style>
+</head>
+<body class="note" id="bas" data-lesson="05">
+<header id="ugTop"><div class="ugHead">
  <a class="ugBack" href="../index.html#temel"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg>Temel Fotoğrafçılık</a>
  <details class="modules"><summary><h1 class="ugTitle">Çekime <em>Hazırlık</em></h1></summary><div class="ugMenu"><a href="fotograf-nedir-ders-notu.html"><span>01</span> Fotoğraf Nedir?</a><a href="yolculuk-ders-notu.html"><span>02</span> Fotoğraf Makinesinin Yolculuğu</a><a href="kompozisyon-ders-notu.html"><span>03</span> Kompozisyon</a><a href="makine-ders-notu.html"><span>04</span> Fotoğraf Makinesini Tanıyalım</a><a href="hazirlik-ders-notu.html" aria-current="page"><span>05</span> Çekime Hazırlık</a><a href="kamera-ayarlari-ders-notu.html"><span>06</span> Kamera Ayarları</a><a href="dosya-yonetimi-ders-notu.html"><span>07</span> Dosya Yönetimi</a><a href="isik-ders-notu.html"><span>08</span> Işığı Tanımak ve Okumak</a><a href="diyafram-ders-notu.html"><span>09</span> Diyafram ve Alan Derinliği</a><a href="enstantane-ders-notu.html"><span>10</span> Enstantane ve Hareket</a><a href="iso-ders-notu.html"><span>11</span> ISO ve Görüntü Gürültüsü</a><a href="pozlama-ders-notu.html"><span>12</span> Pozlama Üçgeni</a><a href="objektif-ders-notu.html"><span>13</span> Objektifler ve Odak Uzaklığı</a><a href="perspektif-ders-notu.html"><span>14</span> Perspektif ve Çekim Noktası</a><a href="sensor-ders-notu.html"><span>15</span> Sensör Boyutları ve Çarpan Faktörü</a><a href="optik-ders-notu.html"><span>16</span> Optik Kusurlar ve Filtreler</a><a href="olcum-ders-notu.html"><span>17</span> Işık Ölçümü ve Histogram</a><a href="cekim-modlari-ders-notu.html"><span>18</span> Çekim Modları</a><a href="netleme-ders-notu.html"><span>19</span> Netleme ve Konu Takibi</a><a href="beyaz-ayari-ders-notu.html"><span>20</span> Beyaz Ayarı ve Kelvin</a><a href="renk-kontrast-ders-notu.html"><span>21</span> Renk ve Kontrast</a><a href="flas-ders-notu.html"><span>22</span> Yapay Işık ve Flaş</a><a href="sahada-ders-notu.html"><span>23</span> Çekim Sırasında Karar Verme</a><a href="portre-ders-notu.html"><span>24</span> Portre Fotoğrafçılığı</a><a href="manzara-ders-notu.html"><span>25</span> Manzara ve Doğa Fotoğrafçılığı</a><a href="sokak-ders-notu.html"><span>26</span> Sokak ve Belgesel Fotoğrafçılık</a><a href="kavramsal-ders-notu.html"><span>27</span> Kavramsal Fotoğraf</a><a href="duzenleme-ders-notu.html"><span>28</span> Temel Fotoğraf Düzenleme</a><a href="sorun-cozme-ders-notu.html"><span>29</span> Çekim Hataları ve Sorun Çözme</a><a href="okuma-ders-notu.html"><span>30</span> Fotoğraf Okuma ve Eleştiri</a></div></details>
- <a class="ugHome" href="../index.html" aria-label="Uygar Güzel · Ana sayfa"><span class="ug-name">Uygar Güzel</span></a></div></header>
- <script>(()=>{const m=document.querySelector('#ugTop details');document.addEventListener('click',e=>{if(!m.contains(e.target)||e.target.closest('.ugMenu a'))m.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}})})()</script>
-<div class="wrap"><div class="lead"><div><p class="kicker">TEMEL FOTOĞRAFÇILIK</p><div style="font:italic 34px Georgia,serif">Ders 05</div></div><img src="kareler/149-0.webp" alt=""></div>
-<div style="margin:0 0 15px"><a class="try" href="testler.html#test/16/0">Ders başlangıcı · 6 soru →</a></div><div class="lesson-layout"><details open class="contents"><summary class="kicker">İÇİNDEKİLER</summary><a href="#konu-1">01. Çekim niyetini yaz</a><a href="#konu-2">02. Çantayı birlikte kontrol et</a><a href="#konu-3">03. Konuya göre ekipman</a><a href="#konu-4">04. İlk kareyi büyüt</a><a href="#konu-5">05. Beş dakikalık prova</a><a href="#konu-6">06. Kendini dene</a></details><main class="copy"><p class="opening">Sabah ilk vapurun kalkışını çekeceksin. İskeleye vardığında pilin boş ya da kartın dolu olduğunu fark edersen o anı nasıl geri getirebilirsin?</p><p class="by">Uygar Güzel · Görselleri büyütmek için üzerlerine dokun.</p><h2 id="konu-1"><small>01 /</small> Çekim niyetini yaz</h2><p>Önce tek bir cümle kur. “İlk vapur kalkarken iskelede bekleyen son yolcunun siluetini çekeceğim.” Bu cümle nerede duracağını, ne zaman orada olacağını ve ne taşıyacağını belirler.</p><figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Planlama, çekim ve arşivleme · Hazırlığın hangi adımında ikinci bir plana ihtiyacın var?"><img loading="lazy" src="kareler/146-0.webp" width="1500" height="1001" alt="Planlama, çekim ve arşivleme · Hazırlığın hangi adımında ikinci bir plana ihtiyacın var?"></button><figcaption>Planlama, çekim ve arşivleme · Hazırlığın hangi adımında ikinci bir plana ihtiyacın var?</figcaption></figure><p>Konuma ulaşım süresini, mekânın açılışını, çekim iznini, ışığın yönünü ve hava tahminini kontrol et. Vapur gecikirse iskeledeki yansımaları çekmek gibi bir yedek konu belirle.</p><a class="try" href="../kadraj-plan.html" target="_blank" rel="noopener">Kadraj Plan’da konum ve saati kontrol et ↗</a><h2 id="konu-2"><small>02 /</small> Çantayı birlikte kontrol et</h2><figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Çantayı kapatmadan önce pil, kart ve objektifleri kontrol et."><img loading="lazy" src="kareler/149-0.webp" width="1500" height="844" alt="Çantayı kapatmadan önce pil, kart ve objektifleri kontrol et."></button><figcaption>Çantayı kapatmadan önce pil, kart ve objektifleri kontrol et.</figcaption></figure><div class="tasks"><label><input type="checkbox"> Ana pili doldurdum, yedek pili çantaya koydum.</label><label><input type="checkbox"> Karttaki eski çekimlerin yedeklerini doğruladım.</label><label><input type="checkbox"> Kartın boş alanını kontrol ettim, yedek kart aldım.</label><label><input type="checkbox"> Gövdeyi, seçtiğim objektifi ve kapaklarını kontrol ettim.</label><label><input type="checkbox"> Ön camı kontrol ettim, temizleme bezi ve hava pompası aldım.</label><label><input type="checkbox"> Kayışı sabitledim, hava koşullarına uygun koruma aldım.</label><label><input type="checkbox"> Saat, tarih ve saat dilimini kontrol ettim.</label><label><input type="checkbox"> Deneme fotoğrafı çektim ve karttan açabildim.</label><p role="status"></p><button type="button">İşaretleri temizle</button></div><h2 id="konu-3"><small>03 /</small> Konuya göre ekipman</h2><figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Filtre, flaş, reflektör ve uzaktan tetikleyici hangi sorunu çözer?"><img loading="lazy" src="kareler/151-0.webp" width="1500" height="844" alt="Filtre, flaş, reflektör ve uzaktan tetikleyici hangi sorunu çözer?"></button><figcaption>Filtre, flaş, reflektör ve uzaktan tetikleyici hangi sorunu çözer?</figcaption></figure><div class="read-light"></div><div class="panes"><article id="panel0" data-name="Sokak"><p>Hafif bir gövde ve tek objektifle başla. Kalabalıkta lens değiştirmeden yaklaşabileceğin bir görüş açısı seç. Sessiz çekimi kullanacaksan yapay ışıkta bant oluşup oluşmadığını dene.</p></article><article id="panel1" data-name="Şelale"><p>Suyu akışkan göstermek için tripod ve gerekirse ND filtre al. Zamanlayıcı veya uzaktan tetikleyiciyle makineye dokunmadan çek. Ön cama düşen damlalar için kuru bez taşı.</p></article><article id="panel2" data-name="Portre"><p>Gölgedeki yüzdeki koyu alanları açmak için açık renkli bir reflektör dene. Flaş kullanacaksan pilleri, tetikleyiciyi ve aralarındaki bağlantıyı evde kontrol et.</p></article></div><figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Basit bir başlangıç seti · Bugünkü çekim için hangi parçayı evde bırakabilirsin?"><img loading="lazy" src="kareler/153-0.webp" width="1500" height="844" alt="Basit bir başlangıç seti · Bugünkü çekim için hangi parçayı evde bırakabilirsin?"></button><figcaption>Basit bir başlangıç seti · Bugünkü çekim için hangi parçayı evde bırakabilirsin?</figcaption></figure><h2 id="konu-4"><small>04 /</small> İlk kareyi büyüt</h2><p>Bir önceki çekimden kalan zamanlayıcı, pozlama telafisi, yüksek ISO, manuel netleme veya seri çekim ayarı ilk kareyi değiştirebilir. Makinenin ekranında bu simgeleri bul ve her birinin bugünkü amacına uyduğunu kontrol et.</p><p>Bir deneme karesi çek. Oynatmada net olmasını istediğin ayrıntıyı büyüt. Parlak bölgeleri ve histogramı incele. Kartın kalan kapasitesine bak. Makine kart olmadan çekime izin veriyorsa bu özelliği kapatmayı düşün.</p><h2 id="konu-5"><small>05 /</small> Beş dakikalık prova</h2><aside class="saha"><span class="yer">Saha ödevi</span><p>Evden çıkmadan çantanı kapat. Sonra bir dakikada makineyi çıkar, hareket eden birini netle ve fotoğrafı karttan aç. Seni en çok yavaşlatan adımı bulup çantanın yerleşimini değiştir.</p></aside><h2 id="konu-6"><small>06 /</small> Kendini dene</h2><article class="quiz" data-key="2"><h3>Kart dolu ve yedekten emin değilsin. Ne yaparsın?</h3><div class="answers"><button type="button" data-why="Önce veriyi koru. Eski kartı kopyalar doğrulanana kadar ayrı tut." aria-pressed="false">Kartı biçimlendiririm.</button><button type="button" data-why="Önce veriyi koru. Eski kartı kopyalar doğrulanana kadar ayrı tut." aria-pressed="false">Eski kareleri silerim.</button><button type="button" data-why="Önce veriyi koru. Eski kartı kopyalar doğrulanana kadar ayrı tut." aria-pressed="false">Boş yedek karta geçerim.</button></div><div class="result" role="status"></div></article><article class="quiz" data-key="0"><h3>Şelalede uzun pozlama için önceliğin hangisi?</h3><div class="answers"><button type="button" data-why="Makine sabitken su hareketi kaydolur ve kayalar net kalır." aria-pressed="false">Sabit tripod</button><button type="button" data-why="Makine sabitken su hareketi kaydolur ve kayalar net kalır." aria-pressed="false">Yüksek ISO</button><button type="button" data-why="Makine sabitken su hareketi kaydolur ve kayalar net kalır." aria-pressed="false">Seri çekim</button></div><div class="result" role="status"></div></article><article class="quiz" data-key="1"><h3>İlk karede gözün net olduğunu nasıl anlarsın?</h3><div class="answers"><button type="button" data-why="Histogram parlaklık dağılımını gösterir. Netliği ayrıntıyı büyüterek değerlendir." aria-pressed="false">Pil simgesine bakarım.</button><button type="button" data-why="Histogram parlaklık dağılımını gösterir. Netliği ayrıntıyı büyüterek değerlendir." aria-pressed="false">Oynatmada gözü büyütürüm.</button><button type="button" data-why="Histogram parlaklık dağılımını gösterir. Netliği ayrıntıyı büyüterek değerlendir." aria-pressed="false">Histogramı açarım.</button></div><div class="result" role="status"></div></article><div class="quiz"><div class="quiz-score" role="status"></div><button id="reset">Yeniden dene</button></div><a class="try" href="testler.html#test/17/0">Ders sonu testine geç →</a><nav class="steps44" aria-label="Dersler arasında geçiş"><a rel="prev" href="makine-ders-notu.html"><span>← Önceki ders</span>04 · Fotoğraf Makinesini Tanıyalım</a><a rel="next" href="kamera-ayarlari-ders-notu.html"><span>Sonraki ders →</span>06 · Kamera Ayarları</a></nav><a href="#bas">Başa dön</a></main></div></div><script>if(matchMedia('(max-width:880px)').matches)document.querySelector('.contents').open=false</script><script>(()=>{
- const controls=document.querySelector('.read-light:not(#ratios)'),panels=[...document.querySelectorAll('.panes article')];
- function choose(id){
-  panels.forEach(p=>p.hidden=p.id!==id);
-  [...controls.children].forEach(b=>b.setAttribute('aria-pressed',b.getAttribute('aria-controls')===id));
- }
- panels.forEach(p=>{
-  const b=document.createElement('button');b.type='button';b.setAttribute('aria-controls',p.id);b.textContent=p.dataset.name;b.onclick=()=>choose(p.id);controls.append(b)
- });
- if(panels.length)choose(panels[0].id);
- const tests=[...document.querySelectorAll('.quiz[data-key]')],score=document.querySelector('.quiz-score');
- function update(){const done=tests.filter(q=>q.dataset.done==='yes').length;
- score.textContent=done===tests.length?'Üç soruyu da doğru yanıtladın.':'Doğru yanıt · '+done+' / '+tests.length}
- tests.forEach(q=>{
- const options=[...q.querySelectorAll('.answers button')],result=q.querySelector('.result');
- options.forEach((b,i)=>b.onclick=()=>{
- const correct=i===Number(q.dataset.key);
- options.forEach(x=>x.setAttribute('aria-pressed',x===b));
- q.dataset.done=correct?'yes':'no';result.textContent=(correct?'Doğru. ':'Tekrar bak. ')+b.dataset.why;
- result.classList.toggle('good',correct);update()
- })
- });
- document.getElementById('reset').onclick=()=>{
- for(const q of tests){q.dataset.done='';q.querySelector('.result').textContent='';q.querySelectorAll('.answers button').forEach(b=>b.setAttribute('aria-pressed','false'))}
- update();document.getElementById('konu-6').scrollIntoView()
- };
- update()
+ <a class="ugHome" href="../index.html" aria-label="Uygar Güzel · Ana sayfa"><span class="ug-name">Uygar Güzel</span></a>
+</div></header>
+
+<div class="wrap">
+ <div class="lead">
+  <div>
+   <p class="kicker">TEMEL FOTOĞRAFÇILIK · TRAFOK</p>
+   <div class="lead-sub">Ders 05 · Çekime Hazırlık</div>
+   <div class="meta-strip">
+    <span class="meta-pill">⏱ Yaklaşık 8 dk</span>
+    <span class="meta-pill">🎛 3 interaktif araç</span>
+    <span class="meta-pill">🎒 Çantan yanında olsun</span>
+    <span class="meta-pill" id="progressPill">Durum · İnceleniyor</span>
+   </div>
+  </div>
+  <img src="kareler/149-0.webp" alt="Çekim öncesi ekipman ve çanta hazırlığı" width="1500" height="844">
+ </div>
+
+ <div class="lesson-layout">
+  <details open class="contents">
+   <summary class="kicker">İÇİNDEKİLER</summary>
+   <a href="#isinma">00. Başlamadan: Önce tahmin et</a>
+   <a href="#konu-1">01. Çekim niyeti ve planlama</a>
+   <a href="#konu-2">02. Çanta ve teknik kontrol listesi</a>
+   <a href="#konu-3">03. Konuya göre ekipman seçici</a>
+   <a href="#konu-4">04. Unutulan ayar tuzağı &amp; ilk kare</a>
+   <a href="#konu-5">05. Beş dakikalık saha provası</a>
+   <a href="#konu-6">06. Kendini dene (4 kavram sorusu)</a>
+  </details>
+
+  <main class="copy">
+   <p class="opening">Sabah ilk vapurun kalkışını çekmek için gün doğmadan iskeleye vardın. Pilin boş ya da hafıza kartın doluysa o eşsiz ışığı nasıl geri getirebilirsin? Teknik hazırlıktaki küçük bir eksik, sahada büyük bir kayba dönüşür.</p>
+   <p class="by">Uygar Güzel · Görselleri büyütmek için üzerlerine, altı çizili terimleri görmek için kelimelere dokun.</p>
+
+   <div id="termBox" class="term-box" hidden role="region" aria-live="polite">
+    <div><strong id="termTitle"></strong><span id="termDesc"></span></div>
+    <button type="button" id="termClose" aria-label="Açıklamayı kapat">Kapat ×</button>
+   </div>
+
+   <a class="try" href="testler.html#test/16/0">
+    <span>Ders başlangıcı kavram testi · 6 soru<small>Çekim öncesi reflekslerini dene; nerede eksiklik çıkabileceğini önceden fark et.</small></span>
+    <span aria-hidden="true">→</span>
+   </a>
+
+   <!-- 00 / ISINMA -->
+   <section class="ed-card" id="isinma" aria-labelledby="isinma-baslik">
+    <span class="ed-label">00 / Derse başlamadan · Isınma</span>
+    <h3 id="isinma-baslik">Önce tahmin et: Sahadaki en sinsi sorunlar nereden çıkar?</h3>
+    <p>Puan yok; aşağıdaki iki gerçek saha durumunda ilk tepkini seç ve nedenini gör.</p>
+    <div class="warmup-grid">
+     <div class="warmup-item">
+      <p class="warmup-q">1) Dün gece sokak fotoğrafı çektin. Bugün öğlen güneşinde makineyi açıp ilk kareyi çektin ama fotoğraf bembeyaz patladı. İlk şüpheleneceğin şey nedir?</p>
+      <div class="warmup-opts">
+       <button type="button" data-ok="yes" data-msg="Çok doğru! Fotoğrafçıların en sık düştüğü tuzak, bir önceki çekimden kalan yüksek ISO veya + pozlama telafisi gibi ayarları sıfırlamadan deklanşöre basmaktır.">Dün geceden unutulmuş bir ayar (yüksek ISO veya +EV telafisi)</button>
+       <button type="button" data-ok="no" data-msg="Modern sensörler normal gün ışığında bozulmaz. Aşırı parlaklığın kaynağı neredeyse her zaman unutulmuş bir pozlama ayarıdır.">Sensörün gün ışığında arızalanmış olması</button>
+       <button type="button" data-ok="no" data-msg="Hafıza kartı dolduğunda makine çekimi durdurur; fotoğrafı bembeyaz kaydetmez.">Hafıza kartının dolmaya yaklaşması</button>
+      </div>
+      <div class="warmup-fb" hidden role="status"></div>
+     </div>
+     <div class="warmup-item">
+      <p class="warmup-q">2) Eski çekimlerin yedeklerini doğruladıktan sonra hafıza kartını yeni çekime hazırlamanın en güvenli yolu hangisidir?</p>
+      <div class="warmup-opts">
+       <button type="button" data-ok="no" data-msg="Bilgisayardan dosya silmek karttaki klasör yapısında artık dosyalar bırakabilir. Makine içinde biçimlendirme kartı kendi dosya sistemine göre tertemiz kurar.">Bilgisayardan dosyaları tek tek silmek</button>
+       <button type="button" data-ok="yes" data-msg="Tam isabet! Yedeklerin sağlam olduğundan emin olduktan sonra kartı fotoğraf makinesinin kendi menüsünden biçimlendirmek (Format) en düzenli ve sağlıklı yoldur.">Fotoğraf makinesinin içinde biçimlendirmek (Format)</button>
+      </div>
+      <div class="warmup-fb" hidden role="status"></div>
+     </div>
+    </div>
+   </section>
+
+   <!-- 01 / ÇEKİM NİYETİ VE PLANLAMA -->
+   <h2 id="konu-1"><small>01 /</small> Çekim niyetini tek cümleyle yaz</h2>
+   <p>İyi bir çekim, evden çıkmadan önce başlar. Önce kendine tek bir cümle kur: <em>“İlk vapur kalkarken iskelede bekleyen son yolcunun siluetini çekeceğim.”</em> Bu tek cümle nerede duracağını, saat kaçta orada olacağını, hangi objektifi takacağını ve neyi evde bırakabileceğini hemen netleştirir.</p>
+
+   <figure class="cizim">
+    <button class="buyut" type="button" aria-label="Büyüt · Planlama, çekim ve arşivleme iş akışı"><img loading="lazy" src="kareler/146-0.webp" width="1500" height="1001" alt="Planlama, çekim ve arşivleme · Hazırlığın hangi adımında ikinci bir plana ihtiyacın var?"></button>
+    <figcaption>Planlama, çekim ve arşivleme · Hazırlığın hangi adımında ikinci bir plana (B planına) ihtiyacın var?</figcaption>
+   </figure>
+
+   <ul>
+    <li><strong>Işık ve saat:</strong> Güneşin hangi yönden doğup battığını, gölgelerin ne zaman uzayacağını önceden kontrol et.</li>
+    <li><strong>Mekân ve izin:</strong> Ulaşım süresini, giriş saatlerini ve gerekiyorsa tripod veya çekim iznini sor.</li>
+    <li><strong>B planı:</strong> Hava aniden kapanır veya vapur gecikirse iskeledeki ıslak yansımaları ya da çay ocağındaki portreleri çekmek gibi ikinci bir fikir cebinde olsun.</li>
+   </ul>
+
+   <a class="try" href="../kadraj-plan.html" target="_blank" rel="noopener">
+    <span>Kadraj Plan’da konum, güneş yönü ve saati kontrol et<small>Çekime gitmeden önce ışığın geliş açısını ve altın saat aralığını haritada gör.</small></span>
+    <span aria-hidden="true">↗</span>
+   </a>
+
+   <!-- 02 / ÇANTA VE TEKNİK KONTROL LİSTESİ -->
+   <h2 id="konu-2"><small>02 /</small> Çantayı kapatmadan önce 8 teknik kontrol</h2>
+   <p>Günün en iyi karesi çoğu zaman <em>“Keşke yedek pili alsaydım”</em> dediğin anda karşına çıkar. Çekime çıkmadan önce aşağıdaki 8 kontrolü sırayla işaretle (işaretlerin bu tarayıcıda saklanır):</p>
+
+   <figure class="cizim">
+    <button class="buyut" type="button" aria-label="Büyüt · Çanta kontrolü: pil, kart ve objektifler"><img loading="lazy" src="kareler/149-0.webp" width="1500" height="844" alt="Çantayı kapatmadan önce pil, kart ve objektifleri kontrol et."></button>
+    <figcaption>Çantayı kapatmadan önce pil, hafıza kartı, temizlik malzemesi ve objektif kapaklarını gözden geçir.</figcaption>
+   </figure>
+
+   <div class="bag-list" id="bagChecklist">
+    <label><input type="checkbox" data-bag="b1"><span><strong>Ana pil ve yedek pil:</strong> Ana pil %100 dolu, yedek pil de dolu olarak çantada.</span></label>
+    <label><input type="checkbox" data-bag="b2"><span><strong>Yedek doğrulama:</strong> Hafıza kartındaki eski çekimlerin bilgisayara ve harici diske yedeklendiğinden eminim.</span></label>
+    <label><input type="checkbox" data-bag="b3"><span><strong>Kart alanı ve biçimlendirme:</strong> Kartı makine içinde <button type="button" class="term-btn" data-term="Biçimlendirme (Format)" data-def="Hafıza kartındaki tüm eski verileri silip makinenin kendi klasör yapısını sıfırdan temiz biçimde kurma işlemidir. Mutlaka yedek doğrulandıktan sonra yapılmalıdır.">biçimlendirdim</button>, boş yedek kartı da çantaya koydum.</span></label>
+    <label><input type="checkbox" data-bag="b4"><span><strong>Gövde ve objektif:</strong> Bugünkü konuya uygun objektifi seçtim; ön ve arka kapaklar tam.</span></label>
+    <label><input type="checkbox" data-bag="b5"><span><strong>Optik temizlik:</strong> Objektifin ön ve arka cam yüzeyini kontrol ettim; mikrofiber bez ve hava pompası yanımda.</span></label>
+    <label><input type="checkbox" data-bag="b6"><span><strong>Taşıma ve güvenlik:</strong> Kamera kayışı ve tripod bağlantı plakası gevşek değil; hava durumuna uygun koruma (yağmurluk/poşet) hazır.</span></label>
+    <label><input type="checkbox" data-bag="b7"><span><strong>Tarih ve saat:</strong> Makinedeki tarih, saat ve saat dilimi güncel (arşiv sıralaması için kritik!).</span></label>
+    <label><input type="checkbox" data-bag="b8"><span><strong>Evde deneme karesi:</strong> Çantayı kapatmadan bir deneme fotoğrafı çektim ve karttan sorunsuz açabildim.</span></label>
+    <div class="tasks-foot">
+     <p id="bagStatus" role="status">0 / 8 kontrol tamamlandı</p>
+     <button type="button" id="bagReset">Listeyi sıfırla</button>
+    </div>
+   </div>
+
+   <!-- 03 / KONUYA GÖRE EKİPMAN SEÇİCİ -->
+   <h2 id="konu-3"><small>03 /</small> Konuya göre ekipman: Her şeyi taşımak zorunda değilsin</h2>
+   <p>Ağır bir çanta seni yorar ve gözlem yapmanı yavaşlatır. Her aksesuar belirli bir sorunu çözmek için vardır. Önce hangi yardımcı ekipmanın ne işe yaradığına bak, sonra bugünkü çekim türünü seçip çantanı sadeleştir:</p>
+
+   <figure class="cizim">
+    <button class="buyut" type="button" aria-label="Büyüt · Filtre, flaş, reflektör ve uzaktan tetikleyici"><img loading="lazy" src="kareler/151-0.webp" width="1500" height="844" alt="Filtre, flaş, reflektör ve uzaktan tetikleyici hangi sorunu çözer?"></button>
+    <figcaption>Filtre, flaş, reflektör ve uzaktan tetikleyici — her biri belirli bir saha sorununu çözer.</figcaption>
+   </figure>
+
+   <!-- BESPOKE INTERACTIVE 1: Konuya Göre Ekipman Seçici -->
+   <div class="ed-card" id="gearPicker">
+    <span class="ed-label">Etkileşimli Ekipman Seçici · Çekim türünü seç</span>
+    <h3>Bugün ne çekeceksin? Çantana yalnızca gerekeni koy</h3>
+    <p>Bir çekim türü seç; olmazsa olmazları, işe yarayacak yardımcıları ve evde bırakabileceğin ağırlıkları anında gör.</p>
+    <div class="brand-tabs" role="tablist" aria-label="Çekim türleri">
+     <button type="button" data-gear="sokak" aria-pressed="true">Sokak &amp; Gezi</button>
+     <button type="button" data-gear="selale" aria-pressed="false">Şelale &amp; Uzun Pozlama</button>
+     <button type="button" data-gear="portre" aria-pressed="false">Dış Mekân Portre</button>
+     <button type="button" data-gear="gece" aria-pressed="false">Gece &amp; Mavi Saat</button>
+     <button type="button" data-gear="manzara" aria-pressed="false">Manzara &amp; Doğa</button>
+    </div>
+    <div class="brand-grid" id="gearGrid" aria-live="polite"></div>
+   </div>
+
+   <figure class="cizim">
+    <button class="buyut" type="button" aria-label="Büyüt · Basit bir başlangıç seti"><img loading="lazy" src="kareler/153-0.webp" width="1500" height="844" alt="Basit bir başlangıç seti · Bugünkü çekim için hangi parçayı evde bırakabilirsin?"></button>
+    <figcaption>Basit bir başlangıç seti · İhtiyacın olmayan parçayı evde bırakmak sahada hız ve özgürlük kazandırır.</figcaption>
+   </figure>
+
+   <!-- 04 / UNUTULAN AYAR TUZAĞI VE İLK KARE -->
+   <h2 id="konu-4"><small>04 /</small> Önceki çekimden unutulan ayar tuzağı ve ilk kare</h2>
+   <p>Çantan kusursuz olabilir ama makinen hâlâ bir önceki çekimin ayarlarıyla çalışıyor olabilir. Özellikle <button type="button" class="term-btn" data-term="Pozlama Telafisi (EV)" data-def="Yarı otomatik modlarda (P, A/Av, S/Tv) fotoğrafı makinenin ölçümünden daha aydınlık (+EV) ya da daha karanlık (−EV) yapmanı sağlayan ayardır. Sıfırlanmazsa sonraki tüm kareleri etkiler.">pozlama telafisi</button>, zamanlayıcı, <button type="button" class="term-btn" data-term="Bracketing (Basamaklama)" data-def="Tek sahneyi farklı pozlama değerleriyle (ör. normal, karanlık ve aydınlık) otomatik olarak art arda 3 veya 5 kare çekme özelliğidir.">bracketing</button>, yüksek ISO, yanlış beyaz ayarı ve manuel netleme çok kolay unutulur.</p>
+
+   <!-- BESPOKE INTERACTIVE 2: Önceki Çekimden Unutulan Ayar Tuzağı Dedektörü -->
+   <div class="ed-card dark" id="trapLab">
+    <span class="ed-label">Etkileşimli Dedektör · Suçlu ayarı LCD’de yakala</span>
+    <h3>Önceki çekimden unutulan ayar tuzağı</h3>
+    <p style="font-size:14px;color:#d6d0c2;margin:0 0 8px">Aşağıdaki saha belirtisini oku, ardından makinenin arka ekranındaki 5 ayardan <strong>soruna yol açan unutulmuş ayara</strong> dokun.</p>
+
+    <div class="lcd-shell">
+     <div class="lcd-symptom" id="trapSymptom" aria-live="polite"></div>
+     <div class="lcd-grid" role="group" aria-label="Makine LCD ayarları">
+      <button type="button" class="lcd-pill" data-setting="ev"><small>Pozlama Telafisi</small>EV +2.0</button>
+      <button type="button" class="lcd-pill" data-setting="timer"><small>Zamanlayıcı</small>⏱ 10 sn</button>
+      <button type="button" class="lcd-pill" data-setting="bkt"><small>Basamaklama</small>BKT 3F ±1</button>
+      <button type="button" class="lcd-pill" data-setting="iso"><small>Duyarlılık</small>ISO 6400</button>
+      <button type="button" class="lcd-pill" data-setting="wb"><small>Beyaz Ayarı</small>WB 3200K</button>
+     </div>
+    </div>
+
+    <p class="sim-readout" id="trapFeedback" aria-live="polite">Bir ayara dokunarak teşhisini test et.</p>
+
+    <div class="trap-foot">
+     <span id="trapCounter">Senaryo 1 / 5 · Yakalanan: 0 / 5</span>
+     <button type="button" id="trapNext">Sonraki senaryo →</button>
+    </div>
+   </div>
+
+   <h3>İlk kareyi çek, hemen büyüt ve doğrula</h3>
+   <p>İlk çekim her zaman son fotoğraf değildir; ilk kare makinenin ve ışığın sana verdiği bir rapordur. İlk kareden sonra şu 4 kontrolü alışkanlık hâline getir:</p>
+   <div class="read-light" role="tablist" aria-label="İlk kare kontrol adımları"></div>
+   <div class="panes">
+    <article id="fc0" data-name="1. %100 Büyüt (Netlik)">
+     <p>Arka ekran küçük olduğu için hafif bulanık bir kare netmiş gibi görünebilir. Oynatma tuşuna basıp ana konuyu — portrede mutlaka <strong>gözleri</strong> — %100 büyüt. Netleme kaymışsa, kamera titremişse veya konu hareket etmişse ilk dakikada fark edersin.</p>
+    </article>
+    <article id="fc1" data-name="2. Histogram &amp; Parlak Alan">
+     <p>Güneş altında ekran parlaklığı seni kolayca yanıltır. <button type="button" class="term-btn" data-term="Histogram" data-def="Fotoğraftaki koyu (sol), orta ve parlak (sağ) tonların dağılımını gösteren grafiktir; ekran parlaklığından etkilenmez.">Histogramı</button> ve parlak alan (highlight) uyarısını aç; gökyüzü ya da beyaz elbise ayrıntısız bembeyaz patlamışsa pozlamayı hemen düzelt.</p>
+    </article>
+    <article id="fc2" data-name="3. Kadraj Kenarları">
+     <p>Başın arkasından çıkan direkler, kenara yarı kesik giren çöp kutuları veya eğik ufuk çizgisi küçük ekranda gözden kaçabilir. Kadrajın dört kenarını hızlıca dolaş; bazen bir adım sola geçmek bütün fotoğrafı temizler.</p>
+    </article>
+    <article id="fc3" data-name="4. Kart &amp; Kayıt Güvenliği">
+     <p>Kartta kalan çekim sayısına bak. Makinen hafıza kartı takılı değilken deklanşöre basmana izin veriyorsa ("Kartsız çekim / Demo modu") bu özelliği mutlaka kapat; aksi hâlde saatlerce boşuna çekim yapabilirsin.</p>
+    </article>
+   </div>
+
+   <div class="hand-box">
+    <strong>📷 Şimdi kendi makinende bul</strong>
+    <p>Menüde <strong>“Kartsız çekime izin ver”</strong> (<em>Release shutter without card / Shoot w/o card</em>) ayarını bulup <strong>Kapalı (Off)</strong> konumuna getir. Ardından tarih ve saatin doğru olduğunu kontrol et.</p>
+   </div>
+
+   <!-- 05 / BEŞ DAKİKALIK PROVA -->
+   <h2 id="konu-5"><small>05 /</small> Beş dakikalık saha provası</h2>
+   <p>Çekim günü telaş yaşamamak için evde 5 dakikalık kısa bir prova yap ve her adımı işaretle:</p>
+
+   <div class="tasks" id="practiceTasks">
+    <label><input type="checkbox" data-task="t1"><span><strong>1. 60 saniye testi:</strong> Çantanı kapat; ardından bir dakika içinde makineyi çıkarıp aç, odaklan ve bir deneme karesi çek. Seni en çok yavaşlatan bölme veya kayış düzenini hemen değiştir.</span></label>
+    <label><input type="checkbox" data-task="t2"><span><strong>2. Ayar sıfırlama turu:</strong> Pozlama telafisinin (0 EV), zamanlayıcının (kapalı), bracketing’in (kapalı), ISO’nun ve beyaz ayarının bugüne uygun olduğunu doğrula.</span></label>
+    <label><input type="checkbox" data-task="t3"><span><strong>3. Kartsız çekim kilidi:</strong> Menüden "Kartsız çekime izin ver" seçeneğini kapatıp kartsız deklanşörün gerçekten kilitlendiğini test et.</span></label>
+    <label><input type="checkbox" data-task="t4"><span><strong>4. %100 büyütme alışkanlığı:</strong> Bir nesneye odaklanıp çektiğin ilk kareyi oynatmada %100 büyüt ve histogram ekranını açıp kapatmayı elinle pratik et.</span></label>
+    <label><input type="checkbox" data-task="t5"><span><strong>5. Sabit yedek gözü:</strong> Yedek pil, yedek kart ve temizlik bezini çantada her zaman aynı göze koy; karanlıkta bile aramadan ulaş.</span></label>
+    <div class="tasks-foot">
+     <p role="status">0 / 5 adım tamamlandı</p>
+     <button type="button">İşaretleri sıfırla</button>
+    </div>
+   </div>
+
+   <!-- 06 / KENDİNİ DENE -->
+   <h2 id="konu-6"><small>06 /</small> Kendini dene: Kavramları yerleştirdik mi?</h2>
+   <p>Sahada karşına çıkacak 4 gerçek hazırlık ve kontrol senaryosu. Kararını ver, her seçeneğin arkasındaki mantığı incele.</p>
+
+   <article class="quiz" data-key="2" data-back="#konu-2">
+    <div class="quiz-pic"><figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Çanta ve kart kontrolü"><img loading="lazy" src="kareler/149-0.webp" width="1500" height="844" alt="Çanta kontrolü: pil, hafıza kartı ve objektifler"></button></figure></div>
+    <h3>1. Çekim alanına vardığında hafıza kartının neredeyse dolu olduğunu fark ettin ama içindeki eski fotoğrafların yedeklenip yedeklenmediğinden emin değilsin. En güvenli karar hangisidir?</h3>
+    <div class="answers">
+     <button type="button" aria-pressed="false" data-why="Biçimlendirme karttaki tüm veriyi sıfırlar. Yedekten kesin olarak emin olmadan kartı biçimlendirmek eski çekimleri kalıcı olarak kaybetme riski taşır.">Kartı hemen makinede biçimlendirip temiz alan açarım.</button>
+     <button type="button" aria-pressed="false" data-why="Sahada aceleyle dosya silmek hem yanlış kareyi silme riski doğurur hem de kartın dosya sistemini dağınık bırakır; yedek doğrulanmadan silme yapılmaz.">Makine ekranından gözüme kötü gelen eski kareleri silerim.</button>
+     <button type="button" aria-pressed="false" data-why="Altın kural önce veriyi korumaktır: Dolu kartı kutusuna koyup ayrı tutar, boş yedek kartla çekime devam edersin.">Dolu kartı güvenli şekilde ayırıp boş yedek karta geçerim.</button>
+    </div>
+    <div class="result" role="status"></div>
+   </article>
+
+   <article class="quiz" data-key="0" data-back="#konu-3">
+    <div class="quiz-pic"><figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Yardımcı ekipmanlar"><img loading="lazy" src="kareler/151-0.webp" width="1500" height="844" alt="Filtre, flaş, reflektör ve tetikleyici"></button></figure></div>
+    <h3>2. Öğle saatine yakın bir şelalede suyu ipeksi (akışkan) göstermek ama kayaları jilet gibi net tutmak istiyorsun. Çantandaki öncelikli ikili hangisi olmalı?</h3>
+    <div class="answers">
+     <button type="button" aria-pressed="false" data-why="Suyu akışkan göstermek için uzun pozlama gerekir: Tripod makineyi tamamen sabitler, ND filtre ise gündüz ışığını azaltarak uzun pozlama süresine inmeni sağlar.">Sağlam bir tripod ve ışığı azaltan ND filtre (veya uzaktan tetikleyici)</button>
+     <button type="button" aria-pressed="false" data-why="Yüksek ISO ve seri çekim enstantaneyi hızlandırıp suyu dondurur; oysa şelalede ipeksi etki için tam tersine uzun pozlama ve sabit makine gerekir.">Yüksek ISO ve hızlı seri çekim modu</button>
+     <button type="button" aria-pressed="false" data-why="Reflektör ve harici flaş daha çok portrede yüzdeki gölgeleri açmak için kullanılır; şelalede uzun pozlama ve sabitlik sorununu çözmez.">Katlanır reflektör ve harici flaş</button>
+    </div>
+    <div class="result" role="status"></div>
+   </article>
+
+   <article class="quiz" data-key="1" data-back="#konu-4">
+    <h3>3. Güneşli bir sokakta ilk portreyi çektin. Arka ekranda fotoğraf küçük hâliyle gayet iyi görünüyor ama gözlerin gerçekten net olup olmadığından emin olmak istiyorsun. Ne yaparsın?</h3>
+    <div class="answers">
+     <button type="button" aria-pressed="false" data-why="Histogram parlaklık ve ton dağılımını gösterir; gözün net mi yoksa hafif bulanık mı olduğunu histogramdan anlayamazsın.">Histogram grafiğini açıp sağ kenarı kontrol ederim.</button>
+     <button type="button" aria-pressed="false" data-why="Küçük ekranda ufak netleme kaymaları ve titreşimler gizlenir; gerçek netliği ancak oynatma modunda gözleri %100 büyüterek doğrulayabilirsin.">Oynatma modunda fotoğrafı gözlerin üzerine kadar %100 büyütürüm.</button>
+     <button type="button" aria-pressed="false" data-why="Ekran parlaklığını artırmak yalnızca önizlemeyi aydınlatır; fotoğrafın optik netliği hakkında bilgi vermez.">Arka ekranın parlaklığını en yüksek seviyeye getiririm.</button>
+    </div>
+    <div class="result" role="status"></div>
+   </article>
+
+   <article class="quiz" data-key="2" data-back="#konu-4">
+    <h3>4. Deklanşöre tek kez basıyorsun ama makine her seferinde biri karanlık, biri normal, biri aydınlık 3 kare birden çekiyor. Önceki çekimden unutulmuş ayar hangisidir?</h3>
+    <div class="answers">
+     <button type="button" aria-pressed="false" data-why="Zamanlayıcı çekimi 2 veya 10 saniye geciktirir ama pozlamayı değiştirerek art arda karanlık-normal-aydınlık 3 kare üretmez.">10 saniyelik zamanlayıcı</button>
+     <button type="button" aria-pressed="false" data-why="Yanlış beyaz ayarı tüm karelerin rengini sarı veya maviye kaydırır; tek basışta farklı parlaklıklarda 3 kare çekmez.">Manuel beyaz ayarı (Kelvin)</button>
+     <button type="button" aria-pressed="false" data-why="Bracketing (pozlama basamaklama / AEB) açık kaldığında makine her çekimde farklı pozlama değerleriyle 3 veya 5 karelik set üretir; çekim öncesi mutlaka kapatılmalıdır.">Pozlama basamaklama (Bracketing / AEB)</button>
+    </div>
+    <div class="result" role="status"></div>
+   </article>
+
+   <div class="quiz-summary">
+    <div class="quiz-score" id="quizScore" role="status">Doğru yanıt · 0 / 4</div>
+    <button type="button" id="resetQuiz">Soruları sıfırla</button>
+   </div>
+
+   <a class="try" href="testler.html#test/17/0">
+    <span>Ders sonu kavram testine geç<small>Hazırlık reflekslerin tamam; şimdi bitiş testinde ilerlemeni doğrula.</small></span>
+    <span aria-hidden="true">→</span>
+   </a>
+
+   <nav class="steps44" aria-label="Dersler arasında geçiş">
+    <a rel="prev" href="makine-ders-notu.html"><span>← Önceki ders</span>04 · Fotoğraf Makinesini Tanıyalım</a>
+    <a rel="next" href="kamera-ayarlari-ders-notu.html"><span>Sonraki ders →</span>06 · Kamera Ayarları</a>
+   </nav>
+   <a href="#bas">↑ Başa dön</a>
+  </main>
+ </div>
+</div>
+
+<script>
+(() => {
+  /* 1. Çanta Kontrol Listesi (bağımsız localStorage) */
+  const BAG_KEY = 'ug_akademi_05_bag';
+  const bagInputs = [...document.querySelectorAll('#bagChecklist input[type="checkbox"]')];
+  const bagStatus = document.getElementById('bagStatus');
+  let bagSaved = [];
+  try { bagSaved = JSON.parse(localStorage.getItem(BAG_KEY) || '[]'); } catch (e) {}
+  function refreshBag() {
+    const checked = bagInputs.filter(i => i.checked).map(i => i.dataset.bag);
+    try { localStorage.setItem(BAG_KEY, JSON.stringify(checked)); } catch (e) {}
+    bagStatus.textContent = checked.length === bagInputs.length
+      ? '8 / 8 · Çanta çekime hazır ✓'
+      : checked.length + ' / ' + bagInputs.length + ' kontrol tamamlandı';
+  }
+  bagInputs.forEach(i => {
+    if (Array.isArray(bagSaved) && bagSaved.includes(i.dataset.bag)) i.checked = true;
+    i.addEventListener('change', refreshBag);
+  });
+  document.getElementById('bagReset').addEventListener('click', () => {
+    bagInputs.forEach(i => { i.checked = false; });
+    refreshBag();
+  });
+  refreshBag();
+
+  /* 2. Konuya Göre Ekipman Seçici */
+  const gearData = {
+    sokak: [
+      ['Olmazsa Olmaz', 'Hafif bir gövde, tek bir sabit (35/50 mm) veya kompakt zoom objektif, yedek pil ve boş kart.'],
+      ['Faydalı Yardımcı', 'Rahat bir omuz/bilek kayışı, parasoley (hem ışık koruması hem çarpma koruması) ve mikrofiber bez.'],
+      ['Evde Bırakabilirsin', 'Ağır tripod, büyük harici flaş seti ve birden fazla ağır tele objektif.'],
+      ['Sahada Unutma İpucu', 'Sessiz elektronik perde kullanacaksan yapay LED/floresan ışıkta şerit (banding) oluşup oluşmadığını ilk karede dene.']
+    ],
+    selale: [
+      ['Olmazsa Olmaz', 'Sağlam tripod, geniş veya standart objektif, suyu akışkanlaştırmak için ND filtre ve yedek kuru bez.'],
+      ['Faydalı Yardımcı', 'Uzaktan tetikleyici (veya 2 sn zamanlayıcı), yansımaları kesmek için CPL polarize filtre, su geçirmez kılıf.'],
+      ['Evde Bırakabilirsin', 'Harici flaş, reflektör ve aşırı uzun spor tele objektifleri.'],
+      ['Sahada Unutma İpucu', 'Şelale serpintisi ön camda saniyeler içinde damlacık yapar; her birkaç karede bir lens camını kontrol et.']
+    ],
+    portre: [
+      ['Olmazsa Olmaz', 'Portreye uygun standart veya kısa tele objektif (50–85 mm eşdeğeri), dolu pil ve hızlı hafıza kartı.'],
+      ['Faydalı Yardımcı', 'Gölgedeki yüzü yumuşakça aydınlatan katlanır reflektör veya dolgu ışığı için harici flaş/tetikleyici.'],
+      ['Evde Bırakabilirsin', 'ND uzun pozlama filtreleri ve ağır manzara tripodu (doğal ışıkta hareket özgürlüğü daha değerlidir).'],
+      ['Sahada Unutma İpucu', 'Flaş ve tetikleyici kullanacaksan pilleri ve kanalların birbiriyle konuştuğunu mutlaka evde test et.']
+    ],
+    gece: [
+      ['Olmazsa Olmaz', 'Sağlam tripod, yedek pil (soğuk havada pil çabuk biter) ve düşük ışıkta rahat netleyen objektif.'],
+      ['Faydalı Yardımcı', 'Kafa lambası/küçük el feneri (düğmeleri görmek için), uzaktan kumanda veya 2 sn zamanlayıcı.'],
+      ['Evde Bırakabilirsin', 'Gündüz için kullanılan koyu ND filtreler ve büyük reflektörler.'],
+      ['Sahada Unutma İpucu', 'Tripod üzerindeyken görüntü sabitlemeyi (IS/VR/OIS) kapatmayı ve ekran parlaklığını kısmayı unutma.']
+    ],
+    manzara: [
+      ['Olmazsa Olmaz', 'Geniş açı (ve detaylar için orta/tele) objektif, sağlam tripod, yedek pil ve hava koşullarına uygun çanta.'],
+      ['Faydalı Yardımcı', 'Gökyüzü kontrastı için CPL polarize filtre, parlak gökyüzünü dengelemek için GND/ND filtre, temizlik bezi.'],
+      ['Evde Bırakabilirsin', 'Harici flaş, stüdyo tetikleyici ve portre reflektörü.'],
+      ['Sahada Unutma İpucu', 'Güneş doğmadan 30 dakika önce mekânda ol; en iyi ışık çoğu zaman altın saat ve mavi saat geçişindedir.']
+    ]
+  };
+  const gearGrid = document.getElementById('gearGrid');
+  const gearBtns = [...document.querySelectorAll('#gearPicker .brand-tabs button')];
+  function showGear(key) {
+    gearBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.gear === key)));
+    gearGrid.innerHTML = gearData[key].map(([k, v]) => '<div class="brand-item"><b>' + k + '</b><span>' + v + '</span></div>').join('');
+  }
+  gearBtns.forEach(b => b.addEventListener('click', () => showGear(b.dataset.gear)));
+  showGear('sokak');
+
+  /* 3. Önceki Çekimden Unutulan Ayar Tuzağı Dedektörü */
+  const traps = [
+    {
+      ans: 'ev',
+      symptom: 'Senaryo 1: Güneşli bir günde A (Av) modundasın ama çektiğin tüm kareler aşırı parlak, gökyüzü ve beyaz duvarlar tamamen patlıyor.',
+      ok: 'Doğru teşhis! Önceki ters ışık çekiminden kalan +2.0 EV pozlama telafisi makineye her kareyi 2 durak aşırı parlak çekmesini söylüyor. Çekim öncesi 0 EV’ye sıfırla.',
+      wrong: 'Bu ayar parlaklığı 2 durak yukarı itmez. LCD’de pozlama ölçümünü doğrudan + yöne kaydıran ayara tekrar bak.'
+    },
+    {
+      ans: 'timer',
+      symptom: 'Senaryo 2: Sokakta harika bir an yakaladın, deklanşöre bastın ama fotoğraf çekilmedi; makinenin önündeki küçük kırmızı ışık yanıp sönüyor.',
+      ok: 'Tam isabet! Dünkü grup fotoğrafından veya tripodlu uzun pozlamadan 10 saniyelik zamanlayıcı (self-timer) açık kalmış. Tek kare (Single) moda dön.',
+      wrong: 'Deklanşöre bastığında çekimi geciktirip önde uyarı ışığı yakan ayar bu değil. Zamanla ilgili simgeyi bul.'
+    },
+    {
+      ans: 'bkt',
+      symptom: 'Senaryo 3: Deklanşöre her basışında makine biri karanlık, biri normal, biri aydınlık 3 farklı fotoğraf birden kaydediyor.',
+      ok: 'Harika! Pozlama basamaklama (Bracketing / AEB) açık kalmış. Genellikle HDR veya yüksek kontrastlı manzaradan sonra kapatılması unutulur.',
+      wrong: 'Her basışta 3 farklı pozlama üreten ayar bu değil. LCD’deki çoklu pozlama (BKT) göstergesine bak.'
+    },
+    {
+      ans: 'iso',
+      symptom: 'Senaryo 4: Öğle güneşinin altında çekim yapıyorsun ama enstantane 1/8000’de yanıp sönüyor ve fotoğraflar şaşırtıcı derecede kumlu çıkıyor.',
+      ok: 'Doğru yakaladın! Dün geceki loş mekândan ISO 6400’de kalmış. Gündüz açık havada temel değere (ISO 100–200) veya sınırlı Auto ISO’ya dön.',
+      wrong: 'Gündüz hem aşırı gürültü (kumlanma) hem de enstantanenin tavana vurması, sensör duyarlılığının çok yüksek unutulmasından kaynaklanır.'
+    },
+    {
+      ans: 'wb',
+      symptom: 'Senaryo 5: Gün ışığında çektiğin tüm sokak fotoğrafları ve insan yüzleri doğal görünmek yerine buz gibi masmavi çıkıyor.',
+      ok: 'Bravo! İç mekân sarı ampul (Tungsten 3200K) beyaz ayarı açık kalmış. Makine gün ışığını sıcak sanıp aşırı soğutuyor; Auto WB veya Gün Işığına (5200–5500K) dön.',
+      wrong: 'Tüm karelerin maviye kayması pozlama ya da zamanlama değil, renk sıcaklığı (beyaz ayarı) tuzağıdır.'
+    }
+  ];
+  let tIdx = 0;
+  const solved = new Set();
+  const trapSymptom = document.getElementById('trapSymptom');
+  const trapFeedback = document.getElementById('trapFeedback');
+  const trapCounter = document.getElementById('trapCounter');
+  const lcdBtns = [...document.querySelectorAll('#trapLab .lcd-pill')];
+
+  function renderTrap() {
+    const t = traps[tIdx];
+    trapSymptom.textContent = t.symptom;
+    lcdBtns.forEach(b => b.classList.remove('hit', 'miss'));
+    trapFeedback.textContent = solved.has(tIdx)
+      ? '✓ Çözüldü: ' + t.ok
+      : 'Makinenin LCD ekranındaki 5 ayardan suçlu olanı seç.';
+    trapCounter.textContent = 'Senaryo ' + (tIdx + 1) + ' / ' + traps.length + ' · Yakalanan: ' + solved.size + ' / ' + traps.length;
+  }
+  lcdBtns.forEach(b => b.addEventListener('click', () => {
+    const t = traps[tIdx];
+    lcdBtns.forEach(x => x.classList.remove('hit', 'miss'));
+    if (b.dataset.setting === t.ans) {
+      b.classList.add('hit');
+      solved.add(tIdx);
+      trapFeedback.textContent = '✓ ' + t.ok;
+      trapCounter.textContent = 'Senaryo ' + (tIdx + 1) + ' / ' + traps.length + ' · Yakalanan: ' + solved.size + ' / ' + traps.length;
+    } else {
+      b.classList.add('miss');
+      trapFeedback.textContent = '✗ ' + t.wrong;
+    }
+  }));
+  document.getElementById('trapNext').addEventListener('click', () => {
+    tIdx = (tIdx + 1) % traps.length;
+    renderTrap();
+  });
+  renderTrap();
 })();
-document.querySelectorAll('.tasks').forEach(box=>{
- const items=[...box.querySelectorAll('input')],refresh=()=>box.querySelector('p').textContent=items.filter(i=>i.checked).length+' / '+items.length+' adım tamamlandı';
- box.onchange=refresh;box.querySelector('button').onclick=()=>{items.forEach(i=>i.checked=false);refresh()};refresh()
-});
-const get=id=>document.getElementById(id);
-if(get('ratios')){
- const btns=[...get('ratios').children];btns.forEach(b=>b.onclick=()=>{
- const [x,y]=b.textContent.split(':').map(Number),unit=Math.floor(Math.min(6000/x,4000/y)),w=x*unit,h=y*unit;
- btns.forEach(a=>a.setAttribute('aria-pressed',a===b));
- get('crop').style.width=w/60+'%';get('crop').style.height=h/40+'%';
- get('dims').textContent=w+' × '+h+' piksel · Alanın %'+Math.round(w*h/240000)+' kadarı korunuyor.'
- });btns[0].click()
-}
-if(get('path')){
- const part=id=>get(id).value.trim().replace(/[^\p{L}\d-]+/gu,'_');
- const change=()=>{const d=get('date').value.replaceAll('-','');get('path').textContent=d?d.slice(0,4)+' / '+d+'_'+(part('topic')||'Konu')+'_'+(part('place')||'Yer')+' / RAW':'Bir tarih seç.'};
- document.querySelector('.folder').oninput=change;change()
-}
-</script><script>(()=>{const m=document.querySelector('#ugTop details'),list=m.querySelector('.ugMenu'),current=list.querySelector('[aria-current]');m.addEventListener('toggle',()=>{if(m.open)list.scrollTop=current.offsetTop-(list.clientHeight-current.offsetHeight)/2})})()</script></body></html>
+</script>
+</body>
+</html>

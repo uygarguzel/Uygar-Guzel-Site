@@ -1,197 +1,582 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Temel Fotoğraf Düzenleme · Uygar Güzel Fotoğraf Akademisi</title>
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temel Fotoğraf Düzenleme · Uygar Güzel Fotoğraf Akademisi</title>
 <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/g-192.png">
 <link rel="icon" type="image/png" sizes="48x48" href="../assets/icons/g-48.png">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/g-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/g-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<link href="../styles.css" rel="stylesheet"><style>
-body.note{background:var(--paper);color:var(--ink);font:17px/1.8 var(--sans)}
-.bar{background:var(--ink);color:var(--paper);padding:11px 5vw;display:flex;align-items:center;justify-content:space-between;font-size:14px}
-.bar img{width:128px;display:block}.note a{color:inherit;text-decoration:none}.note a:hover{text-decoration:underline}
-.wrap{max-width:1170px;width:90%;margin:auto}
-.lead{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:60px 0;border-bottom:1px solid var(--line)}
-.lead img{width:38%}.lead h1{font:400 clamp(44px,5.6vw,86px)/1 var(--serif);letter-spacing:-.05em;margin:0}.lead em{color:#984538}
-.lesson-layout{display:grid;grid-template-columns:260px minmax(0,720px);gap:8%;padding:45px 0}
-.contents{position:sticky;top:24px;align-self:start;max-height:90vh;overflow:auto;font-size:14px;line-height:1.45}
-.contents a{display:block;border-top:1px solid var(--line);padding:8px 0}
-.copy{min-width:0;overflow-wrap:anywhere}.copy p{margin:0 0 1.1em}.copy h2{font:400 clamp(32px,3vw,45px)/1.12 var(--serif);letter-spacing:-.03em;border-top:1px solid var(--line);padding-top:30px;margin:55px 0 24px}
-.copy h2 small{color:#974433;font:600 14px var(--sans);display:block;margin-bottom:12px}
-.copy h3{font:500 25px/1.3 var(--serif);margin:34px 0 15px}.copy ul,.copy ol{padding-left:1.4em;margin:20px 0;list-style:revert}.copy li{margin:6px 0}
-.copy blockquote{background:var(--cream);border-left:3px solid #974433;margin:26px 0;padding:20px}.copy blockquote p:last-child{margin:0}
-.table{overflow:auto;margin:24px 0}.copy table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5}.copy th,.copy td{padding:12px;text-align:left;border-bottom:1px solid var(--line)}.copy th{background:var(--ink);color:var(--paper)}
-.copy .try{display:block;background:var(--ink);color:var(--paper);padding:18px;margin:28px 0}
-@media(max-width:880px){.lesson-layout{display:block;padding:24px 0}.contents{position:static;max-height:none;margin-bottom:28px}.lead{padding:30px 0}.lead img{display:none}.copy td,.copy th{padding:7px;font-size:13px}body.note{font-size:16px}}
-@media print{.bar,.contents,.try,.lead img{display:none!important}.lesson-layout{display:block}.copy table,blockquote{break-inside:avoid}.copy h2,.copy h3{break-after:avoid}}
-</style><link rel="stylesheet" href="kareler.css"><script defer src="kareler.js"></script><style>.lead>img{aspect-ratio:3/2;object-fit:cover}
-.copy .opening{font:400 clamp(23px,2.1vw,30px)/1.35 var(--serif)}
-.copy .by{font:500 14px/1.55 var(--sans);color:#625e56}
-.read-light{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
-.read-light button,.quiz button{cursor:pointer;min-height:44px;color:var(--ink);background:transparent;border:1px solid #928f83;padding:9px 14px;font:500 15px/1.35 var(--sans)}
-.read-light button:hover,.quiz button:hover{background:#e6e4da}
-.read-light [aria-pressed=true],.quiz [aria-pressed=true],.quiz [aria-pressed=true]:hover{background:#252923;color:#fff;border-color:#252923}
-.panes{padding:20px;background:#eae8df}
-.panes .kare{margin:0;padding:0;border:0}
-.panes .cizim{margin:0}.panes .cizim img,.panes .kare img{height:clamp(215px,30vw,352px);background:#181a18}
-.panes .cizim figcaption{font-size:14px}
-.panes .twin{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.panes .twin .cizim img,.panes .twin .kare img{height:clamp(205px,26vw,330px)}
-.panes h3{margin:0 0 8px}.panes figcaption{margin-bottom:0}
-.panes .kare .soru{font-size:21px}
-.quiz{padding:22px 0;border-top:1px solid var(--line)}.quiz .buyut{margin:0 auto 15px;display:block;width:100%;border:0;padding:0;position:relative;cursor:zoom-in}
-.quiz img{max-height:400px;background:#171815}
-.quiz .answers{display:grid;gap:7px}.quiz .answers button{text-align:left}.quiz h3{margin:10px 0 15px}.quiz .result:not(:empty){padding:14px;border-left:3px solid #974433;background:var(--cream);margin:12px 0}
-.quiz .result.good{border-color:#346452;background:#e2ece2}
-.quiz details{margin-top:12px;font-size:15px}.quiz summary{cursor:pointer;color:#8a392a}
-.quiz-score{font-weight:600;color:#31513d}.copy #reset{margin-top:12px}
-@media(max-width:950px){.panes .twin{grid-template-columns:1fr}.panes .twin img{height:auto!important;max-height:390px}.panes{padding:14px}.read-light button{font-size:14px;padding:9px 10px;flex:auto}}
-@media print{.panes [hidden]{display:block}.panes .twin{break-inside:avoid}.read-light,#reset{display:none}}
-</style><style>.lead h1{font-size:clamp(38px,5vw,78px);overflow-wrap:anywhere}.lead>img{object-fit:contain;aspect-ratio:auto}.copy,.lead>div{min-width:0}.folder,.tasks{padding:20px;background:#eceae2;font:16px/1.5 var(--sans);margin:24px 0}.folder label,.tasks label{display:block;padding:9px 0;border-bottom:1px solid #0002;cursor:pointer}.tasks input{width:18px;height:18px;accent-color:#385044;vertical-align:middle}.tasks label:has(:checked){color:#386449}.tasks button,.folder input{font:inherit;padding:9px;color:inherit;border:1px solid #99978b;background:#fffcf5;cursor:pointer}.folder input{display:block;width:100%;min-width:0}.folder output{display:block;overflow-wrap:anywhere;padding-top:15px;font-weight:600}.preview{position:relative;overflow:hidden}.preview img{width:100%;display:block;margin:0;max-height:none;height:auto}.preview #crop{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border:2px solid white;box-shadow:0 0 0 800px #111c}.copy .ikili .cizim{margin:0}.copy .ikili img{object-fit:contain;height:300px}.copy .cizim img{object-fit:contain}.tasks button{min-height:44px}
-@media print{.panes article[hidden]{display:block!important}.read-light,.tasks button{display:none}.tasks label{break-inside:avoid}}
-.folder select{display:block;padding:9px;width:100%;font:inherit;background:white;color:#222}.folder input[type=range]{accent-color:#863c30;padding:0}.lead h1{font-size:clamp(32px,4.4vw,68px)}
-</style><style>.ug-name{display:inline-block;white-space:nowrap;color:#d9bd92;font:italic 400 24px/1.2 'Iowan Old Style','Baskerville','Palatino Linotype',Georgia,serif;letter-spacing:-.025em;text-transform:none}
-header .mark,.note .bar a:first-child{text-decoration:none}
-@media(max-width:850px){.ug-name{font-size:20px}header.ugbar .modules{width:auto;flex:1;min-width:140px}header.ugbar .modules h1{font-size:18px}header.ugbar aside{left:auto;right:0;max-width:78vw}}
-@media(max-width:850px){header.ugbar .modules{position:static}header.ugbar .modules aside{left:3%;right:auto;top:100%;width:min(350px,94vw);max-width:none}}
-body.note{font-size:15.5px;line-height:1.62}
-.note .bar{padding:10px 5vw;font-size:13px}
-.note .wrap{max-width:1090px}
-.note .lead{padding:25px 0;gap:20px}
-.note .lead img{width:32%;max-height:194px;object-fit:contain}
-.note .lead h1{font-size:clamp(34px,3.45vw,51px);line-height:1.04;letter-spacing:-.036em}
-.note .kicker{font-size:10px;letter-spacing:.13em;margin:0 0 12px}
-.note .lesson-layout{grid-template-columns:224px minmax(0,740px);gap:6%;padding:26px 0}
-.note .contents{font-size:13px;line-height:1.4}.note .contents a{padding:6px 0}
-.note .copy .opening{font-size:20px;line-height:1.36}
-.note .copy p{margin:0 0 .86em}
-.note .copy h2{font-size:clamp(24px,2.1vw,31px);margin:30px 0 14px;padding-top:19px;line-height:1.16}
-.note .copy h2 small{display:inline-block;font-size:12px;margin:0 8px 0 0;vertical-align:middle}
-.note .copy h3,.note .kare .soru{font-size:20px;margin:17px 0 9px}
-.note .copy :is(ul,ol,blockquote,.table,.saha,.kare,.cizim,.akarsu,.folder,.tasks){margin:17px 0}
-.note .copy :is(blockquote,.saha,.panes,.tasks,.folder,.try){padding:14px}
-.note .copy .try{margin:16px 0}
-.note .copy :is(.quiz,.kare){padding:12px 0}
-.note .copy :is(.kare details p,.saha p,.tasks,.folder,.quiz button,.read-light button){font-size:15px;line-height:1.55}
-.note .copy :is(.exif,.kare summary,.by,figcaption){font-size:13.5px}
-.note .copy :is(td,th){padding:8px;font-size:14px}
-.note .copy .buyut img{max-height:465px}
-.note .quiz h3{margin:6px 0 12px}
-@media(max-width:880px){.note .lead{padding:20px 0}.note .lead h1{font-size:clamp(31px,7vw,40px)}.note .kicker{font-size:9px}.note .contents{margin:0 0 15px}.note .lesson-layout{padding:16px 0}.note .copy .opening{font-size:18px}.note .copy h2{margin-top:24px}.note .copy :is(td,th){padding:6px;font-size:13px}.note .bar{gap:10px;font-size:12px}.note .copy .kare .soru{font-size:18px}}
-@media(max-width:880px){.note .contents summary{cursor:pointer;min-height:32px;display:list-item;margin-bottom:0}.note .contents a{padding:9px 0}}
-</style><style>.note .steps44{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:36px 0 20px;padding-top:18px;border-top:1px solid #84766155}
-.note .steps44 a{display:flex;flex-direction:column;justify-content:center;gap:5px;border:1px solid #84766165;border-radius:9px;padding:15px;text-decoration:none;font:500 14px/1.4 system-ui;color:#242520;min-width:0}
-.note .steps44 a:last-child{text-align:right;background:#171916;color:#fffaf2}
-.note .steps44 a span{font:600 12px/1.35 system-ui;color:#89502e}
-.note .steps44 a:last-child span{color:#ebc893}
-.note .steps44 a:is(:hover,:focus-visible){box-shadow:0 0 0 2px #b89061}
-#ugTop .ugMenu a{display:flex;gap:10px;align-items:baseline}
-#ugTop .ugMenu a span{font:500 12px/1.3 system-ui;color:#dabc8c;font-variant-numeric:tabular-nums}
-.lab44{margin:20px 0;background:#171916;color:#f9f6ed;border-radius:10px;overflow:hidden;padding:12px}
-.lab44 .plate{position:relative;margin:auto;width:fit-content}
-.lab44 .plate img{display:block;width:auto;max-width:100%;height:auto;max-height:54vh;margin:auto}
-.lab44 .plate svg{width:100%;height:100%;position:absolute;inset:0;pointer-events:none;filter:drop-shadow(0 0 2px #000)}
-.lab44 .opts{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:12px 0 4px}
-.lab44 button{border-radius:6px;padding:9px 13px;background:#292b27;border:1px solid #ffffff38;color:#faf6ec;font:500 13px system-ui;cursor:pointer}
-.lab44 button[aria-pressed=true]{color:#171916;background:#ebca94}
-.lab44 output{display:block;text-align:center;font:14px/1.55 system-ui;margin:12px auto 6px;color:#f5dfbf}
-@media(max-width:520px){.note .steps44{grid-template-columns:1fr;gap:8px}.note .steps44 a{padding:11px 13px}}
-@media print{.steps44,.lab44 .opts{display:none!important}}
-#ugTop details.modules .ugMenu a{display:flex;align-items:baseline;gap:12px}
-#ugTop details.modules .ugMenu a span{min-width:2ch}
-#ugTop .ugMenu{overscroll-behavior:contain;scrollbar-color:#ac926e #202320}
-</style></head><body class="note" id="bas"><style>#ugTop{position:relative;isolation:isolate;z-index:45;box-sizing:border-box;display:block;flex:none;width:100%;height:auto;min-height:0;max-width:none;margin:0;padding:0;background:#141614;color:#faf8f3;border:0;border-bottom:1px solid #ffffff1c;overflow:visible;letter-spacing:normal;text-transform:none;font:14px/1.3 system-ui,sans-serif}
-#ugTop *{box-sizing:border-box}
-#ugTop .ugHead{display:grid;grid-template-columns:1fr minmax(0,auto) 1fr;align-items:center;gap:15px;width:100%;max-width:1600px;min-height:72px;padding:11px clamp(16px,3vw,50px);margin:auto}
-#ugTop .ugHome,#ugTop .ugBack{margin:0;border:0;background:none;display:flex;align-items:center;padding:4px 0;text-decoration:none;white-space:nowrap;min-height:34px;width:auto}
-#ugTop .ugHome{justify-self:end}
-#ugTop .ug-name{color:#ddbf91;font:italic 400 clamp(20px,1.85vw,27px)/1.2 'Iowan Old Style',Baskerville,Georgia,serif;letter-spacing:-.02em}
-#ugTop .ugBack{justify-self:start;gap:10px;font:500 14px/1.3 system-ui,sans-serif;color:#cccac5}
-#ugTop .ugBack svg{display:block;flex:none;width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.6}
-#ugTop .ugBack:hover,#ugTop .ugHome:hover .ug-name{color:#ffe1ac}
-#ugTop .modules{display:block;position:relative;min-width:0;max-width:50vw;width:fit-content;justify-self:center;text-align:center;padding:0;border:0;margin:0;background:none;overflow:visible}
-#ugTop summary{display:flex;align-items:center;justify-content:center;padding:3px 0;gap:11px;list-style:none;cursor:pointer;border:0;background:none;color:#faf8f3}
-#ugTop summary::-webkit-details-marker{display:none}
-#ugTop summary:after{content:'';display:block;width:9px;height:9px;border:solid #dbbb88;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);flex:none;margin:0}
-#ugTop details[open] summary:after{transform:translateY(3px) rotate(225deg)}
-#ugTop .ugTitle{display:inline;margin:0;padding:0;border:0;font:500 clamp(25px,2.65vw,39px)/1.13 'Iowan Old Style',Baskerville,Georgia,serif;letter-spacing:-.026em;text-transform:none;color:inherit;text-wrap:balance}
-#ugTop .ugTitle:after{content:none}
-#ugTop .ugTitle em{font:inherit;font-style:italic;color:#debf90}
-#ugTop .ugMenu{position:absolute;z-index:5;top:calc(100% + 7px);left:50%;transform:translateX(-50%);width:min(350px,92vw);max-height:65dvh;overflow:auto;padding:6px;background:#202320;border:1px solid #ffffff2b;box-shadow:0 16px 40px #0007;border-radius:10px}
-#ugTop .ugMenu a{display:block;text-align:left;font:14px/1.35 system-ui;color:#f2efe8;padding:10px 12px;text-decoration:none;border:0;border-radius:5px;margin:0;background:none;white-space:normal}
-#ugTop .ugMenu a:is(:hover,:focus,[aria-current]){color:#efcd98;background:#ffffff0e}
-#ugTop .ugTools{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;width:100%;margin:0;padding:6px 10px;background:#1a1c1a;border-top:1px solid #ffffff12}
-#ugTop .ugTools button{margin:0;width:auto;min-height:31px;padding:6px 12px;font:500 12px/1.3 system-ui;border-radius:6px}
-#ugTop button:not(.primary):not(#multiSave:enabled){background:#ffffff06;color:#f2eee7;border:1px solid #ffffff30}
-#ugTop button:enabled:hover{background:#e1c291!important;color:#121412!important}
-#ugTop :focus-visible{outline:2px solid #edca93;outline-offset:2px}
-@media(max-width:900px){
-#ugTop .ugHead{gap:9px;padding:10px 14px;min-height:62px}
-#ugTop .ugBack{font-size:12px;gap:5px}
-#ugTop .ugTitle{font-size:23px}
-}
-@media(max-width:760px){
-#ugTop .ugHead{grid-template-columns:1fr 1fr;gap:0 6px;padding:4px 15px 9px}
-#ugTop .ugHome{grid-area:1/2}
-#ugTop .ug-name{font-size:18px}
-#ugTop .modules{grid-area:2/1/3/3;max-width:100%}
-#ugTop .ugTitle{font-size:clamp(21px,5.9vw,26px)}
-#ugTop .ugBack svg{width:17px;height:17px}
-#ugTop .ugTools{gap:5px;padding:6px}
-#ugTop .ugTools button{font-size:11px;padding:6px 8px}
-#ugTop summary:after{width:7px;height:7px}
-}
-@media(max-width:365px){#ugTop .ugBack{font-size:11px}#ugTop .ugHead{padding-inline:9px}}
-@media print{#ugTop{display:none!important}}
-#ugTop .ugBack svg{background:none;padding:0;border:0;box-shadow:none;border-radius:0}
-@media print{
-body.note #ugTop{display:block!important;background:white;color:black;border:none}
-body.note #ugTop .ugHead{display:block}
-body.note #ugTop .modules{margin:auto;max-width:100%}
-body.note #ugTop :is(.ugBack,.ugHome,.ugMenu,summary:after){display:none!important}
-body.note #ugTop :is(summary,.ugTitle em){color:black}
-}
-</style><header id="ugTop" class=""><div class="ugHead">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="../styles.css" rel="stylesheet">
+<link rel="stylesheet" href="kareler.css?v=2">
+<link rel="stylesheet" href="ders-kit.css?v=2">
+<script defer src="kareler.js?v=2"></script>
+<script defer src="ders-kit.js?v=2"></script>
+<style>
+/* Ders 28 · Canlı Mini Develop Stüdyosu */
+.dev-stage{position:relative;background:#0e100e;border:1px solid #2e332c;border-radius:8px;padding:12px;margin:12px 0;text-align:center}
+.dev-stage img{display:block;max-width:100%;max-height:430px;width:auto;height:auto;margin:auto;border-radius:6px;transition:filter .12s ease}
+.dev-badge{position:absolute;top:20px;left:20px;padding:4px 10px;border-radius:999px;background:#171916d9;border:1px solid #ebca9480;color:#ebca94;font:600 11.5px/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase;pointer-events:none}
+.dev-badge.is-orig{background:#974433e6;border-color:#fff5;color:#fff}
+.dev-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 6px}
+.dev-hold{cursor:pointer;padding:9px 15px;border-radius:7px;border:1px solid #ebca94;background:#ebca94;color:#171916;font:600 13.5px var(--sans);user-select:none;-webkit-user-select:none}
+.dev-hold:hover{background:#f5dcb0}
+.dev-hold[aria-pressed="true"]{background:#974433;border-color:#974433;color:#fff}
+.dev-reset{cursor:pointer;padding:8px 13px;border-radius:7px;border:1px solid #ffffff35;background:#242823;color:#f4f0e7;font:500 13px var(--sans)}
+.dev-reset:hover{background:#343a33}
+.dev-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin-top:10px}
+.dev-grid .sim-slider-row{margin:4px 0}
+.dev-grid .sim-slider-row label{min-width:118px;font-size:13.5px}
+.dev-grid .sim-slider-row output{min-width:62px;font-size:13px}
+@media(max-width:720px){.dev-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="note" id="bas" data-lesson="28">
+<header id="ugTop"><div class="ugHead">
  <a class="ugBack" href="../index.html#temel"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg>Temel Fotoğrafçılık</a>
  <details class="modules"><summary><h1 class="ugTitle">Temel Fotoğraf <em>Düzenleme</em></h1></summary><div class="ugMenu"><a href="fotograf-nedir-ders-notu.html"><span>01</span> Fotoğraf Nedir?</a><a href="yolculuk-ders-notu.html"><span>02</span> Fotoğraf Makinesinin Yolculuğu</a><a href="kompozisyon-ders-notu.html"><span>03</span> Kompozisyon</a><a href="makine-ders-notu.html"><span>04</span> Fotoğraf Makinesini Tanıyalım</a><a href="hazirlik-ders-notu.html"><span>05</span> Çekime Hazırlık</a><a href="kamera-ayarlari-ders-notu.html"><span>06</span> Kamera Ayarları</a><a href="dosya-yonetimi-ders-notu.html"><span>07</span> Dosya Yönetimi</a><a href="isik-ders-notu.html"><span>08</span> Işığı Tanımak ve Okumak</a><a href="diyafram-ders-notu.html"><span>09</span> Diyafram ve Alan Derinliği</a><a href="enstantane-ders-notu.html"><span>10</span> Enstantane ve Hareket</a><a href="iso-ders-notu.html"><span>11</span> ISO ve Görüntü Gürültüsü</a><a href="pozlama-ders-notu.html"><span>12</span> Pozlama Üçgeni</a><a href="objektif-ders-notu.html"><span>13</span> Objektifler ve Odak Uzaklığı</a><a href="perspektif-ders-notu.html"><span>14</span> Perspektif ve Çekim Noktası</a><a href="sensor-ders-notu.html"><span>15</span> Sensör Boyutları ve Çarpan Faktörü</a><a href="optik-ders-notu.html"><span>16</span> Optik Kusurlar ve Filtreler</a><a href="olcum-ders-notu.html"><span>17</span> Işık Ölçümü ve Histogram</a><a href="cekim-modlari-ders-notu.html"><span>18</span> Çekim Modları</a><a href="netleme-ders-notu.html"><span>19</span> Netleme ve Konu Takibi</a><a href="beyaz-ayari-ders-notu.html"><span>20</span> Beyaz Ayarı ve Kelvin</a><a href="renk-kontrast-ders-notu.html"><span>21</span> Renk ve Kontrast</a><a href="flas-ders-notu.html"><span>22</span> Yapay Işık ve Flaş</a><a href="sahada-ders-notu.html"><span>23</span> Çekim Sırasında Karar Verme</a><a href="portre-ders-notu.html"><span>24</span> Portre Fotoğrafçılığı</a><a href="manzara-ders-notu.html"><span>25</span> Manzara ve Doğa Fotoğrafçılığı</a><a href="sokak-ders-notu.html"><span>26</span> Sokak ve Belgesel Fotoğrafçılık</a><a href="kavramsal-ders-notu.html"><span>27</span> Kavramsal Fotoğraf</a><a href="duzenleme-ders-notu.html" aria-current="page"><span>28</span> Temel Fotoğraf Düzenleme</a><a href="sorun-cozme-ders-notu.html"><span>29</span> Çekim Hataları ve Sorun Çözme</a><a href="okuma-ders-notu.html"><span>30</span> Fotoğraf Okuma ve Eleştiri</a></div></details>
- <a class="ugHome" href="../index.html" aria-label="Uygar Güzel · Ana sayfa"><span class="ug-name">Uygar Güzel</span></a></div></header>
- <script>(()=>{const m=document.querySelector('#ugTop details');document.addEventListener('click',e=>{if(!m.contains(e.target)||e.target.closest('.ugMenu a'))m.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}})})()</script>
-<div class="wrap"><div class="lead"><div><p class="kicker">TEMEL FOTOĞRAFÇILIK</p><div style="font:italic 34px Georgia,serif">Ders 28</div></div><img src="kareler/559-0.webp" alt=""></div>
-<div style="margin:0 0 15px"><a class="try" href="testler.html#test/54/0">Ders başlangıcı · 6 soru →</a></div><div class="lesson-layout"><details open class="contents"><summary class="kicker">İÇİNDEKİLER</summary><a href="#konu-1">01. Orijinali koru</a><a href="#konu-2">02. Önce kadraj ve temel tonlar</a><a href="#konu-3">03. Renk ve yerel müdahale</a><a href="#konu-4">04. Ayrıntı ve çıktı</a><a href="#konu-5">05. Uygulama</a><a href="#konu-6">06. Kendini dene</a></details><main class="copy"><p class="opening">Güneşin çevresini koyulaştırdığında yansımalar daha belirgin olabilir. Peki kıyıdaki insanlar ve taşlar hâlâ seçiliyor mu?</p><p class="by">Uygar Güzel · Temel Fotoğrafçılık</p><h2 id="konu-1"><small>01 /</small> Orijinali koru</h2><p>Kartı güvenli bir klasöre kopyala, yedeği doğrula ve seçim yap. Lightroom Classic’te katalog fotoğrafların konumunu ve düzenleme kararlarını izler. Kataloğun yedeği tek başına fotoğraf dosyalarını korumaz. Develop bölümünde tonları düzenleyebilir, ayrıntılı katman çalışması gerektiğinde Photoshop’a geçebilirsin. Bu alıştırmayı Kadraj Lab’da da yapabilirsin.</p><h2 id="konu-2"><small>02 /</small> Önce kadraj ve temel tonlar</h2><p>Ufku ve kenarları incele. Lens düzeltmesi uyguluyorsan kırpmayı son kez kontrol et. Beyaz ayarından sonra pozlamayı ana konuya göre kur. Parlak alanlarla gölgeleri ayrı düzenle, beyaz ve siyah uçları histogramla denetle. Bir hazır ayarı kullandığında hangi sürgülerin değiştiğine bak.</p><figure class="kare"><div class="lab44" data-scene="559"><div class="plate"><img src="kareler/559-0.webp" alt="Pamukkale’de alçalan güneş ve yansımalar"><svg aria-hidden="true" viewBox="0 0 300 300" preserveAspectRatio="none"><path d="" fill="none" stroke="#fff0b4" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg></div><div class="opts"><button type="button" data-src="kareler/559-0.webp" data-tip="Parlak alanların çevresindeki geçişleri izle." aria-pressed="true">Yumuşak tonlar</button><button type="button" data-src="kareler/559-1.webp" data-tip="Ön plandaki koyu çizgileri karşılaştır." aria-pressed="false">Güçlü kontrast</button></div><output>Parlak alanların çevresindeki geçişleri izle.</output></div><figcaption><span class="yer">Uygar Güzel</span><strong class="soru">Güneşin etrafındaki turuncu ile yerdeki yansıma nasıl değişiyor?</strong><details><summary>Çekim bilgileri ve yorum</summary><div class="exif"><span>Fujifilm X-H2</span><span>43,8 mm</span><span>f/22</span><span>1/100 sn</span><span>ISO 640</span></div><p>İki yorumu sırayla aç. Parlaklıktaki farkı yalnızca gökyüzünde arama. Zemindeki açık şeritlerin çevresindeki koyuluk da bakışın yönünü değiştirir.</p></details></figcaption></figure><h2 id="konu-3"><small>03 /</small> Renk ve yerel müdahale</h2><p>Doygunluk renkleri genel olarak etkiler. Canlılık çoğu araçta daha soluk renkleri öne çıkarır. Karıştırıcıda tek bir renk aralığını dene. Gökyüzüne doğrusal, yüze yumuşak dairesel maske uygula. Fırçayla taşan yerleri düzelt. Ufukta parlak bir şerit görürsen maskenin sınırına bak.</p><h2 id="konu-4"><small>04 /</small> Ayrıntı ve çıktı</h2><p>Yüzde 100 görünümde gürültüyü azalt, sonra keskinliği incele. Doku, netlik ve sis giderme ayarlarını ayrı ayrı dene. Kenarlarda hale oluşursa geri çek. Sensör lekesini temizlerken sahnenin anlamını değiştirme. Önce ve sonrayı karşılaştır. Paylaşım için JPEG, ileri işlem için 16 bit TIFF seçebilirsin.</p><h2 id="konu-5"><small>05 /</small> Uygulama</h2><aside class="saha"><span class="yer">Saha ödevi</span><p>Bir RAW dosyasının doğal ve yüksek kontrastlı iki yorumunu hazırla. Uzun kenarı 2048 piksel olan JPEG kopyalarını yan yana aç. Gökyüzünde renk geçişlerine, koyu alanlarda dokuya bak. Tercihini gerekçelendir.</p></aside><a class="try" href="../kadraj-lab.html" target="_blank" rel="noopener">Kadraj Lab’ı aç ↗</a><h2 id="konu-6"><small>06 /</small> Kendini dene</h2><article class="quiz" data-key="0"><h3>Katalog yedeğine ek olarak neyi saklarsın?</h3><div class="answers"><button type="button" aria-pressed="false" data-why="Katalogdaki kayıtların karşılık geldiği görüntü dosyaları gerekir.">Orijinal dosyaları</button><button type="button" aria-pressed="false" data-why="Katalogdaki kayıtların karşılık geldiği görüntü dosyaları gerekir.">Sadece kapak görselini</button><button type="button" aria-pressed="false" data-why="Katalogdaki kayıtların karşılık geldiği görüntü dosyaları gerekir.">Sadece önayarı</button></div><div class="result" role="status"></div></article><article class="quiz" data-key="2"><h3>Yalnızca gökyüzü fazla açık. Ne denersin?</h3><div class="answers"><button type="button" aria-pressed="false" data-why="Maske düzenlemeyi seçilen bölgeyle sınırlar.">Keskinlik</button><button type="button" aria-pressed="false" data-why="Maske düzenlemeyi seçilen bölgeyle sınırlar.">Tüm kareye gren</button><button type="button" aria-pressed="false" data-why="Maske düzenlemeyi seçilen bölgeyle sınırlar.">Yerel maske</button></div><div class="result" role="status"></div></article><article class="quiz" data-key="1"><h3>Fazla keskinleştirmeyi nerede fark edersin?</h3><div class="answers"><button type="button" aria-pressed="false" data-why="Yüksek büyütmede açık ve koyu kenar izlerini ara.">Dosya adında</button><button type="button" aria-pressed="false" data-why="Yüksek büyütmede açık ve koyu kenar izlerini ara.">Kontrastlı kenarlardaki halelerde</button><button type="button" aria-pressed="false" data-why="Yüksek büyütmede açık ve koyu kenar izlerini ara.">Çekim tarihinde</button></div><div class="result" role="status"></div></article><div class="quiz"><div class="quiz-score" role="status"></div><button id="reset">Yeniden dene</button></div><a class="try" href="testler.html#test/55/0">Ders sonu testine geç →</a><nav class="steps44" aria-label="Dersler arasında geçiş"><a rel="prev" href="kavramsal-ders-notu.html"><span>← Önceki ders</span>27 · Kavramsal Fotoğraf</a><a rel="next" href="sorun-cozme-ders-notu.html"><span>Sonraki ders →</span>29 · Çekim Hataları ve Sorun Çözme</a></nav><a href="#bas">Başa dön</a></main></div></div><script>if(matchMedia('(max-width:880px)').matches)document.querySelector('.contents').open=false</script><script>(()=>{
- const controls=document.querySelector('.read-light:not(#ratios)'),panels=[...document.querySelectorAll('.panes article')];
- function choose(id){
-  panels.forEach(p=>p.hidden=p.id!==id);
-  [...controls.children].forEach(b=>b.setAttribute('aria-pressed',b.getAttribute('aria-controls')===id));
- }
- panels.forEach(p=>{
-  const b=document.createElement('button');b.type='button';b.setAttribute('aria-controls',p.id);b.textContent=p.dataset.name;b.onclick=()=>choose(p.id);controls.append(b)
- });
- if(panels.length)choose(panels[0].id);
- const tests=[...document.querySelectorAll('.quiz[data-key]')],score=document.querySelector('.quiz-score');
- function update(){const done=tests.filter(q=>q.dataset.done==='yes').length;
- score.textContent=done===tests.length?'Üç soruyu da doğru yanıtladın.':'Doğru yanıt · '+done+' / '+tests.length}
- tests.forEach(q=>{
- const options=[...q.querySelectorAll('.answers button')],result=q.querySelector('.result');
- options.forEach((b,i)=>b.onclick=()=>{
- const correct=i===Number(q.dataset.key);
- options.forEach(x=>x.setAttribute('aria-pressed',x===b));
- q.dataset.done=correct?'yes':'no';result.textContent=(correct?'Doğru. ':'Tekrar bak. ')+b.dataset.why;
- result.classList.toggle('good',correct);update()
- })
- });
- document.getElementById('reset').onclick=()=>{
- for(const q of tests){q.dataset.done='';q.querySelector('.result').textContent='';q.querySelectorAll('.answers button').forEach(b=>b.setAttribute('aria-pressed','false'))}
- update();document.getElementById('konu-6').scrollIntoView()
- };
- update()
+ <a class="ugHome" href="../index.html" aria-label="Uygar Güzel · Ana sayfa"><span class="ug-name">Uygar Güzel</span></a>
+</div></header>
+
+<div class="wrap">
+ <div class="lead">
+  <div>
+   <p class="kicker">TEMEL FOTOĞRAFÇILIK · TRAFOK</p>
+   <div class="lead-sub">Ders 28 · Temel Fotoğraf Düzenleme</div>
+   <div class="meta-strip">
+    <span class="meta-pill">⏱ Yaklaşık 9 dk</span>
+    <span class="meta-pill">🎛 Canlı Develop Stüdyosu</span>
+    <span class="meta-pill">💻 RAW &amp; Lightroom akışı</span>
+    <span class="meta-pill" id="progressPill">Durum · İnceleniyor</span>
+   </div>
+  </div>
+  <img src="kareler/559-0.webp" alt="Pamukkale’de alçalan güneş ve yansımalar · Temel fotoğraf düzenleme örneği" width="1000" height="1500">
+ </div>
+
+ <div class="lesson-layout">
+  <details open class="contents">
+   <summary class="kicker">İÇİNDEKİLER</summary>
+   <a href="#isinma">00. Başlamadan: Önce tahmin et</a>
+   <a href="#konu-1">01. Orijinali koru: Lightroom ve katalog</a>
+   <a href="#konu-2">02. Canlı Develop &amp; Önce/Sonra</a>
+   <a href="#konu-3">03. Renk, doku ve yerel maskeleme</a>
+   <a href="#konu-4">04. Ayrıntı, etik sınırı ve çıktı</a>
+   <a href="#konu-5">05. 5 adımlı düzenleme pratiği</a>
+   <a href="#konu-6">06. Kendini dene (4 kavram sorusu)</a>
+  </details>
+
+  <main class="copy">
+   <p class="opening">Fotoğraf çekimde başlar, düzenlemede tamamlanır. İyi bir düzenleme fotoğrafın önüne geçmez; çekim anında kurduğun ışık ve anlamı daha anlaşılır, dengeli ve güçlü kılar.</p>
+   <p class="by">Uygar Güzel · Görselleri büyütmek için üzerlerine, altı çizili terimleri görmek için kelimelere dokun.</p>
+
+   <a class="try" href="testler.html#test/54/0">
+    <span>Ders başlangıcı kavram testi · 6 soru<small>Derse başlamadan temel düzenleme ve iş akışı sezgini yokla.</small></span>
+    <span aria-hidden="true">→</span>
+   </a>
+
+   <!-- 00 / ISINMA -->
+   <section class="ed-card" id="isinma" aria-labelledby="isinma-baslik">
+    <span class="ed-label">00 / Derse başlamadan · Isınma</span>
+    <h3 id="isinma-baslik">Önce tahmin et: Düzenleme iş akışını nasıl kurarız?</h3>
+    <p>Puan yok. Aşağıdaki iki günlük senaryoda ilk aklına geleni seç ve nedenini hemen gör.</p>
+    <div class="warmup-grid">
+     <div class="warmup-item">
+      <p class="warmup-q">1) Lightroom Classic’te kataloğunu düzenli olarak yedekliyorsun. Harici diskindeki fotoğraf klasörü bozulursa yalnızca katalog yedeğiyle fotoğraflarını geri getirebilir misin?</p>
+      <div class="warmup-opts">
+       <button type="button" data-ok="no" data-msg="Katalog yalnızca fotoğrafların diskteki konumunu, puanlarını ve düzenleme kararlarını tutan bir veri tabanıdır. Orijinal RAW/JPEG dosyalarını ayrıca yedeklemeden görüntülere ulaşamazsın.">Evet, katalog tüm fotoğrafları içine kopyalar</button>
+       <button type="button" data-ok="yes" data-msg="Tam isabet! Katalog sadece bir harita ve tarif defteridir. Asıl malzeme olan orijinal fotoğraf klasörlerini her zaman ayrı bir diskte yedeklemelisin.">Hayır, orijinal fotoğraf dosyaları da ayrı yedeklenmeli</button>
+      </div>
+      <div class="warmup-fb" hidden role="status"></div>
+     </div>
+     <div class="warmup-item">
+      <p class="warmup-q">2) Bir portrede arka plandaki soluk renkleri canlandırmak ama yüzdeki ten tonlarının turuncuya kaymasını önlemek istiyorsun. İlk hangi sürgüyü denersin?</p>
+      <div class="warmup-opts">
+       <button type="button" data-ok="yes" data-msg="Doğru sezgi! Vibrance (Canlılık) düşük doygunluktaki renkleri öncelikli olarak güçlendirirken ten tonlarını ve zaten yoğun renkleri görece daha kontrollü korur.">Vibrance (Canlılık)</button>
+       <button type="button" data-ok="no" data-msg="Saturation (Doygunluk) karedeki tüm renkleri eşit oranda artırır; portrede ten tonları çabucak yapaylaşabilir. 03. bölümde iki sürgüyü karşılaştıracağız.">Saturation (Doygunluk)</button>
+      </div>
+      <div class="warmup-fb" hidden role="status"></div>
+     </div>
+    </div>
+   </section>
+
+   <!-- 01 / ORİJİNALİ KORU & LIGHTROOM VS PHOTOSHOP -->
+   <h2 id="konu-1"><small>01 /</small> Orijinali koru: Lightroom Classic, katalog ve iş akışı</h2>
+   <p>Fotoğraf düzenleme; çekim hatalarını azaltmak, ışık ve renk dengesini iyileştirmek, ana konuyu güçlendirmek ve kareyi paylaşılacağı ortama hazırlamak için yapılır. Unutma: Düzenleme zayıf bir fotoğrafı mucizevi biçimde iyi bir fotoğrafa dönüştürmez; ama doğru çekilmiş bir karenin anlatım gücünü belirgin biçimde artırır.</p>
+
+   <p>İşe her zaman hafıza kartını güvenli bir klasöre kopyalayıp yedeği doğrulayarak başla. Lightroom Classic gibi araçlar <button type="button" class="term-btn" data-term="Tahribatsız (Non-destructive) Düzenleme" data-def="Yapılan pozlama, renk ve kırpma değişikliklerinin orijinal RAW/JPEG dosyasının piksellerini bozmadan ayrı bir tarif kaydı olarak saklanmasıdır. İstediğin an ilk hâline dönebilirsin.">tahribatsız düzenleme</button> mantığıyla çalışır: <button type="button" class="term-btn" data-term="Katalog (Catalog)" data-def="Lightroom Classic’in fotoğrafların diskteki yerini, verdiğin yıldız/renk etiketlerini ve tüm Develop ayarlarını sakladığı veri tabanıdır. Fotoğrafların kendisi klasörlerde durur.">katalog</button>, dosyaların kendisini değil diskteki adreslerini ve verdiğin kararları izler. Bu yüzden fotoğraf dosyalarını Lightroom dışından taşırsan veya adını değiştirirsen katalog bağlantısı kopar.</p>
+
+   <div class="ikili">
+    <figure class="cizim">
+     <button class="buyut" type="button" aria-label="Büyüt · Lightroom Classic ve Photoshop arasındaki fark"><img loading="lazy" src="kareler/665-0.jpg" width="1280" height="853" alt="Lightroom Classic iş akışı ile Photoshop katmanlı düzenleme karşılaştırması"></button>
+     <figcaption>Lightroom fotoğraf iş akışını yönetir; Photoshop piksel düzeyinde katmanlı müdahaleler sağlar.</figcaption>
+    </figure>
+    <figure class="cizim">
+     <button class="buyut" type="button" aria-label="Büyüt · Lightroom Classic Develop modülü çalışma alanı"><img loading="lazy" src="kareler/668-0.jpg" width="1280" height="720" alt="Lightroom Classic Develop modülü sol, orta, sağ paneller ve film şeridi"></button>
+     <figcaption>Develop modülü: Solda hazır ayarlar ve geçmiş, ortada fotoğraf, sağda düzenleme panelleri, altta film şeridi.</figcaption>
+    </figure>
+   </div>
+
+   <div class="table">
+    <table>
+     <thead><tr><th>Konu</th><th>Lightroom Classic</th><th>Photoshop</th></tr></thead>
+     <tbody>
+      <tr><td><strong>Temel rolü</strong></td><td>Arşivleme, eleme, toplu RAW geliştirme, genel ve bölgesel ton/renk düzenleme.</td><td>Piksel düzeyinde rötuş, katmanlı çalışma, karmaşık nesne temizleme ve birleştirme.</td></tr>
+      <tr><td><strong>Dosya ilişkisi</strong></td><td>Orijinal dosyaya dokunmaz; tüm ayarları katalogda metin kaydı gibi saklar.</td><td>Katmanlı yeni bir çalışma dosyası (PSD / TIFF) üreterek pikseller üzerinde işlem yapar.</td></tr>
+      <tr><td><strong>Ne zaman seçilir?</strong></td><td>Çekim sonrası fotoğrafların %90’ında günlük temel düzenleme iş akışı için.</td><td>İleri düzey temizlik, montaj, grafik metin veya hassas katman maskesi gerektiğinde.</td></tr>
+     </tbody>
+    </table>
+   </div>
+
+   <!-- İnteraktif: 7 Adımlı Develop Akışı -->
+   <div class="ed-card dark" id="devFlow">
+    <span class="ed-label">Etkileşimli Akış · Yukarıdan aşağıya Develop sırası</span>
+    <h3>7 adımda düzenli bir Develop akışı</h3>
+    <p style="font-size:14px;color:#d6d0c2;margin:0 0 8px">Her paneli kullanmak zorunda değilsin; ancak adımları sırayla izlemek aynı ayarı iki kez bozup düzeltmeni önler.</p>
+    <div class="step-tabs" role="group" aria-label="Develop adımları">
+     <button type="button" data-step="0" aria-pressed="true"><b>01</b>Profil &amp; WB</button>
+     <button type="button" data-step="1" aria-pressed="false"><b>02</b>Pozlama</button>
+     <button type="button" data-step="2" aria-pressed="false"><b>03</b>Renkler</button>
+     <button type="button" data-step="3" aria-pressed="false"><b>04</b>Kadraj</button>
+     <button type="button" data-step="4" aria-pressed="false"><b>05</b>Lens</button>
+     <button type="button" data-step="5" aria-pressed="false"><b>06</b>Maske</button>
+     <button type="button" data-step="6" aria-pressed="false"><b>07</b>Ayrıntı</button>
+    </div>
+    <div class="step-detail" aria-live="polite">
+     <div class="step-box"><small>Bu adımda ne yapılır?</small><p id="dfWhat"></p></div>
+     <div class="step-box"><small>Neden bu sırada?</small><p id="dfWhy"></p></div>
+     <div class="step-box"><small>Sık yapılan hata</small><p id="dfTrap"></p></div>
+    </div>
+    <div class="step-nav">
+     <button type="button" id="dfPrev">← Önceki adım</button>
+     <span id="dfCount">Adım 1 / 7</span>
+     <button type="button" id="dfNext">Sonraki adım →</button>
+    </div>
+   </div>
+
+   <blockquote>
+    <p><strong>Hazır ayarlar (Preset) hakkında:</strong> Bir <button type="button" class="term-btn" data-term="Preset (Hazır Ayar)" data-def="Pozlama, kontrast, renk ve ton eğrisi gibi önceden kaydedilmiş ayar grubunu tek tıkla uygulayan şablondur. Başlangıç noktası olarak kullanılır, fotoğrafın ışığına göre mutlaka incelenmelidir.">preset</button> düzenlemeye hızlı bir başlangıç sunar ve bir fotoğraf serisinde ortak dil kurmana yardım eder. Ancak her fotoğrafın ışığı farklıdır: Preset uyguladıktan sonra mutlaka <em>Amount / Miktar</em> sürgüsüne ve değişen temel ayarlara göz at.</p>
+   </blockquote>
+
+   <!-- 02 / CANLI DEVELOP & ÖNCE/SONRA -->
+   <h2 id="konu-2"><small>02 /</small> Pozlama, temel tonlar ve Önce/Sonra karşılaştırması</h2>
+   <p>Temel ton sürgüleri fotoğrafın ışık omurgasını kurar. <strong>Exposure</strong> genel parlaklığı, <strong>Contrast</strong> açık ve koyu alanlar arasındaki farkı yönetir. <strong>Highlights</strong> parlak bölgelerdeki ayrıntıyı kurtarır, <strong>Shadows</strong> karanlık bölgeleri görünür kılar; <strong>Whites</strong> ve <strong>Blacks</strong> ise <button type="button" class="term-btn" data-term="Histogram" data-def="Karedeki en koyu (sol), orta ve en parlak (sağ) tonların dağılımını gösteren ışık grafiğidir. Kenarlara dayanması ayrıntı kaybı (clipping) uyarısı verir.">histogramın</button> iki ucunu belirler. <strong>Temperature</strong> (sarı–mavi) ve <strong>Tint</strong> (yeşil–magenta) ise atmosferin renk sıcaklığını kurar — gün batımının sıcaklığı ya da mavi saatin serinliği her zaman nötrleştirilmek zorunda değildir.</p>
+
+   <figure class="cizim">
+    <button class="buyut" type="button" aria-label="Büyüt · Pozlama ve temel ton ayarları diyagramı"><img loading="lazy" src="kareler/673-0.jpg" width="1280" height="720" alt="Exposure, Contrast, Highlights, Shadows, Whites ve Blacks sürgülerinin fotoğrafa etkisi"></button>
+    <figcaption>Temel ton ayarları tek tek değil, birbirleriyle ilişkisi ve histogram üzerinden birlikte değerlendirilir.</figcaption>
+   </figure>
+
+   <!-- BESPOKE FLAGSHIP LAB: Canlı Mini Develop Stüdyosu -->
+   <div class="ed-card dark" id="devStudio">
+    <span class="ed-label">Etkileşimli Stüdyo · Canlı Mini Develop &amp; Önce/Sonra</span>
+    <h3>Pamukkale karesini kendin düzenle, orijinaliyle karşılaştır</h3>
+    <p style="font-size:14px;color:#d6d0c2;margin:0 0 10px">Önce iki farklı temel yorum arasında geçiş yap, sonra sürgülerle kendi ton dengeni kur. Değişikliklerin fotoğrafı gerçekten güçlendirip güçlendirmediğini görmek için <strong>Orijinali Gör</strong> düğmesine basılı tut.</p>
+
+    <div class="sim-bar" role="group" aria-label="Temel fotoğraf yorumu">
+     <button type="button" class="dev-base" data-src="kareler/559-0.webp" data-label="Yumuşak tonlu başlangıç" aria-pressed="true">1. Yumuşak tonlar (559-0)</button>
+     <button type="button" class="dev-base" data-src="kareler/559-1.webp" data-label="Güçlü kontrastlı yorum" aria-pressed="false">2. Güçlü kontrast (559-1)</button>
+     <button type="button" class="dev-preset" data-preset="natural">Hazır: Doğal Denge</button>
+     <button type="button" class="dev-preset" data-preset="sunset">Hazır: Sıcak Gün Batımı</button>
+     <button type="button" class="dev-preset" data-preset="moody">Hazır: Dramatik</button>
+    </div>
+
+    <div class="dev-stage">
+     <span class="dev-badge" id="devBadge">Düzenlenmiş</span>
+     <img id="devImg" src="kareler/559-0.webp" width="1000" height="1500" alt="Pamukkale’de alçalan güneş ve yansımalar · Canlı Develop önizleme">
+    </div>
+
+    <div class="dev-grid">
+     <div class="sim-slider-row">
+      <label for="slExp">Pozlama (EV)</label>
+      <input id="slExp" type="range" min="-40" max="40" step="2" value="0">
+      <output id="outExp">0.00</output>
+     </div>
+     <div class="sim-slider-row">
+      <label for="slCon">Kontrast</label>
+      <input id="slCon" type="range" min="-35" max="45" step="5" value="0">
+      <output id="outCon">0</output>
+     </div>
+     <div class="sim-slider-row">
+      <label for="slSat">Doygunluk</label>
+      <input id="slSat" type="range" min="-50" max="50" step="5" value="0">
+      <output id="outSat">0</output>
+     </div>
+     <div class="sim-slider-row">
+      <label for="slTmp">Sıcaklık (WB)</label>
+      <input id="slTmp" type="range" min="-30" max="30" step="5" value="0">
+      <output id="outTmp">Nötr</output>
+     </div>
+    </div>
+
+    <div class="dev-actions">
+     <button type="button" class="dev-hold" id="devCompare" aria-pressed="false">👁 Basılı Tut: Orijinali Gör (Önce / Sonra)</button>
+     <button type="button" class="dev-reset" id="devReset">Sürgüleri Sıfırla</button>
+    </div>
+
+    <p class="sim-readout" id="devReadout" role="status">Yumuşak tonlu başlangıç karesindesin. Güneşin etrafındaki turuncu geçişler ve kıyıdaki koyu figürlerin seçilebilirliği henüz dengede; sürgüleri oynatıp farkı izle.</p>
+   </div>
+
+   <figure class="kare">
+    <div class="ikili">
+     <button class="buyut" type="button" aria-label="Büyüt · Pamukkale · Yumuşak tonlar"><img loading="lazy" src="kareler/559-0.webp" width="1000" height="1500" alt="Pamukkale’de alçalan güneş ve yansımalar · yumuşak tonlu yorum"></button>
+     <button class="buyut" type="button" aria-label="Büyüt · Pamukkale · Güçlü kontrast"><img loading="lazy" src="kareler/559-1.webp" width="1000" height="1500" alt="Pamukkale’de alçalan güneş ve yansımalar · güçlü kontrastlı yorum"></button>
+    </div>
+    <figcaption>
+     <span class="yer">Uygar Güzel · Pamukkale</span>
+     <strong class="soru">Güneşin çevresini koyulaştırdığında yansımalar daha belirgin oluyor; peki kıyıdaki insanlar ve taşlar hâlâ seçiliyor mu?</strong>
+     <details>
+      <summary>Çekim bilgileri ve eğitmen yorumu</summary>
+      <div class="exif"><span>Fujifilm X-H2</span><span>43,8 mm</span><span>f/22</span><span>1/100 sn</span><span>ISO 640</span></div>
+      <p>İki yorumu yan yana incele. Parlaklıktaki farkı yalnızca gökyüzünde arama: Zemindeki açık yansıma şeritlerinin çevresindeki koyuluk da izleyicinin bakış yönünü değiştirir. Kontrastı artırırken gölge dokusunun tamamen kaybolmadığından emin ol.</p>
+     </details>
+    </figcaption>
+   </figure>
+
+   <!-- 03 / RENK, DOKU VE YEREL MASKELEME -->
+   <h2 id="konu-3"><small>03 /</small> Renk, doku ve yerel maskeleme</h2>
+   <p>Temel tonları oturttuktan sonra sıra renge ve bölgesel dengeye gelir. Tüm kareyi aynı anda değiştirmek yerine hangi aracın <em>genel</em>, hangisinin <em>seçici</em> çalıştığını bilmek fotoğrafın doğallığını korur. Aşağıdaki 4 sekmeden her aracı görselleriyle incele:</p>
+
+   <div class="read-light" role="tablist" aria-label="Renk ve maskeleme araçları"></div>
+   <div class="panes">
+    <article id="renk0" data-name="Vibrance vs. Saturation">
+     <figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Vibrance ve Saturation karşılaştırması"><img loading="lazy" src="kareler/675-0.jpg" width="1280" height="853" alt="Vibrance ve Saturation sürgülerinin renk yoğunluğu ve ten tonlarına etkisi"></button><figcaption>Vibrance düşük doygunluktaki renkleri öncelikli güçlendirir; Saturation bütün renkleri eşit artırır.</figcaption></figure>
+     <p><strong>Saturation (Doygunluk)</strong> fazla artırıldığında ten tonları çabucak turuncuya kaçar ve yoğun renkler dokusunu kaybeder. <strong>Vibrance (Canlılık)</strong> ise zaten doygun alanları ve ten rengini görece koruyarak mat bölgeleri canlandırır. Çoğu karede küçük bir Vibrance artışı çok daha doğal sonuç verir.</p>
+    </article>
+    <article id="renk1" data-name="Renk Karıştırıcı (HSL)">
+     <figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Renk Karıştırıcı (Color Mixer / HSL)"><img loading="lazy" src="kareler/676-0.jpg" width="1280" height="853" alt="Color Mixer panelinde Hue, Saturation ve Luminance ile tek bir renk grubunun düzenlenmesi"></button><figcaption>Renk Karıştırıcı: Hue (renk tonu), Saturation (yoğunluk) ve Luminance (parlaklık).</figcaption></figure>
+     <p><button type="button" class="term-btn" data-term="Color Mixer (HSL)" data-def="Fotoğraftaki kırmızı, turuncu, sarı, yeşil, mavi gibi renk gruplarının tonunu (Hue), yoğunluğunu (Saturation) ve parlaklığını (Luminance) birbirinden bağımsız ayarlayan paneldir.">Renk Karıştırıcı</button> gökyüzü mavisini koyulaştırmak, bitkilerin sarıya kaçan yeşilini dengelemek ya da dikkat dağıtan bir rengi geri çekmek için idealdir. Ancak aynı renk karenin başka bir yerinde de (örneğin bir kıyafette veya yüzde) bulunabileceği için tüm kareyi kontrol et.</p>
+    </article>
+    <article id="renk2" data-name="Maskeleme Mantığı">
+     <figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Maskeleme ile bölgesel düzenleme"><img loading="lazy" src="kareler/682-0.jpg" width="1280" height="720" alt="Konu, arka plan veya seçili bölgeye maske uygulanarak ışık dengesi kurulması"></button><figcaption>Maskeleme, temel ayarların aksine yalnızca seçtiğin bölgeyi etkiler.</figcaption></figure>
+     <p><strong>Select Subject</strong> (Konuyu Seç) ana özneyi ayırıp yüzü aydınlatmana veya arka plan doygunluğunu hafifçe azaltmana yardım eder. <strong>Doğrusal maske</strong> ufuk ve pencere ışığında yumuşak geçiş sağlar; <strong>dairesel maske</strong> ise bir yüzü ya da odak noktasını nazikçe öne çıkarır. Taşan bölgeleri fırça (Subtract) ile temizle.</p>
+    </article>
+    <article id="renk3" data-name="Gökyüzü Maskesi">
+     <figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Select Sky (Gökyüzü Maskesi) ve ufuk kontrolü"><img loading="lazy" src="kareler/684-0.jpg" width="1280" height="720" alt="Gökyüzü maskesi uygulanmış manzara fotoğrafında bulut dokusu ve ufuk çizgisi"></button><figcaption>Gökyüzünü gereğinden fazla koyulaştırmak yeryüzüyle olan gerçek ışık ilişkisini bozar.</figcaption></figure>
+     <p><strong>Select Sky</strong> ile gökyüzünü seçip parlaklığı azaltabilir, bulut dokusunu belirginleştirebilirsin. Altın kontrol: Ufuk boyunca ağaç, dağ ve bina kenarlarına yakınlaş; orada yapay bir parlak şerit (<button type="button" class="term-btn" data-term="Hale (Halo)" data-def="Aşırı maskeleme, yüksek Clarity/Dehaze veya fazla keskinleştirme sonucunda açık ve koyu bölgelerin sınırında oluşan yapay parlak veya koyu şerittir.">hale</button>) görüyorsan maskenin geçişini yumuşat ve müdahaleyi geri çek.</p>
+    </article>
+   </div>
+
+   <h3>Doku, netlik, kadraj ve lens düzeltmeleri</h3>
+   <div class="table">
+    <table>
+     <thead><tr><th>Araç</th><th>Ne yapar?</th><th>Fazlası neye yol açar?</th></tr></thead>
+     <tbody>
+      <tr><td><strong>Texture (Doku)</strong></td><td>Saç, kumaş, taş, yaprak gibi ince ayrıntıları belirginleştirir veya yumuşatır.</td><td>Ciltte sert, pütürlü ve yorucu doku.</td></tr>
+      <tr><td><strong>Clarity (Netlik)</strong></td><td>Orta tonlarda yerel kontrastı artırır veya azaltır.</td><td>Kirli gölgeler, yapay kenar haleleri, sert yüz hatları.</td></tr>
+      <tr><td><strong>Dehaze (Pus Giderme)</strong></td><td>Sis ve düşük kontrast pusunu azaltır; ters yönde yumuşak atmosfer katar.</td><td>Aşırı koyu gölgeler, yapay mavi/mor gökyüzü ve gürültü.</td></tr>
+      <tr><td><strong>Crop &amp; Lens Düzeltme</strong></td><td>Ufku düzeltir, kenarları temizler; <button type="button" class="term-btn" data-term="Kromatik Sapma" data-def="Yüksek kontrastlı kenarlarda (örneğin parlak gökyüzü önündeki ağaç dallarında) beliren mor veya yeşil optik renk saçılmasıdır.">kromatik sapma</button>, distorsiyon ve vinyeti azaltır.</td><td>Aşırı kırpma çözünürlüğü ve mekân duygusunu zayıflatır.</td></tr>
+     </tbody>
+    </table>
+   </div>
+
+   <div class="hand-box">
+    <strong>🔎 Düzenlerken 10 saniyelik kenar kontrolü</strong>
+    <p>Gökyüzü maskesi, Clarity veya keskinlik uyguladıktan sonra fotoğrafı <strong>%100 büyüt</strong> ve en yüksek kontrastlı sınır çizgisine (ağaç dalları, bina çatısı, omuz hattı) bak. Orada ince parlak bir çizgi (hale) belirdiyse ayarı hemen %30–40 geri çek.</p>
+   </div>
+
+   <!-- 04 / AYRINTI, TEMİZLİK ETİĞİ VE ÇIKTI -->
+   <h2 id="konu-4"><small>04 /</small> Keskinlik, gürültü, temizlik etiği ve dışa aktarma</h2>
+   <p>Görüntünün son rötuşları mutlaka <strong>%100 büyütme</strong> görünümünde kontrol edilir. Önce gürültüyü dengele, sonra keskinliği ver:</p>
+   <ul>
+    <li><strong>Gürültü azaltma (Noise Reduction):</strong> <em>Color Noise</em> renkli lekeleri, <em>Luminance Noise</em> ise tanecikli yapıyı yumuşatır. Fazla uygulanırsa ten plastikleşir, ince doku kaybolur.</li>
+    <li><strong>Keskinlik (Sharpening):</strong> <em>Amount</em> gücü, <em>Radius</em> etki genişliğini, <em>Detail</em> ince ayrıntıyı belirler. <em>Masking</em> sürgüsünü artırarak keskinliğin yalnızca belirgin kenarlara uygulanmasını, düz gökyüzünün ve tenin gürültülenmemesini sağlayabilirsin.</li>
+    <li><strong>Remove (Kaldırma) ve etik sınırı:</strong> Sensör lekesi, duvardaki küçük bir çöp veya geçici bir kusur temizlenebilir. Ancak <strong>belgesel ve haber fotoğrafçılığında</strong> sahnenin gerçeğini ve anlamını değiştirecek nesne ekleme/çıkarma müdahalelerinden kesinlikle kaçınılır.</li>
+   </ul>
+
+   <figure class="cizim">
+    <button class="buyut" type="button" aria-label="Büyüt · Önce ve Sonra karşılaştırması"><img loading="lazy" src="kareler/689-0.jpg" width="1280" height="720" alt="Fotoğraf düzenlemede Önce ve Sonra bölünmüş ekran karşılaştırması"></button>
+    <figcaption>Uzun süre aynı kareye bakmak gözünü abartılı renklere alıştırır. Düzenli olarak Önce/Sonra (Lightroom’da <code>\</code> tuşu) kontrolü yap.</figcaption>
+   </figure>
+
+   <h3>Paylaşım ve arşiv için dışa aktarma (Export)</h3>
+   <p>Lightroom’da yaptığın düzenlemeler dışa aktarma (Export) yapana kadar yeni bir görüntü dosyası oluşturmaz. Kullanım amacına göre formatını bilinçli seç:</p>
+   <ul>
+    <li><strong>Web ve sosyal medya paylaşımı:</strong> Format <strong>JPEG</strong>, renk uzayı <button type="button" class="term-btn" data-term="sRGB Renk Uzayı" data-def="Web tarayıcıları, telefonlar ve standart ekranların neredeyse tamamıyla uyumlu olan renk uzayıdır. Paylaşımda renk kaymasını önler.">sRGB</button>, uzun kenar genellikle <strong>2048 piksel</strong>, kalite %80–90 arası.</li>
+    <li><strong>Baskı veya ileri katmanlı işleme:</strong> Sıkıştırmasız <strong>16 bit TIFF</strong> (gerekirse Adobe RGB / ProPhoto RGB) formatında yüksek çözünürlüklü çıktı al.</li>
+   </ul>
+
+   <a class="try" href="../kadraj-lab.html" target="_blank" rel="noopener">
+    <span>Kadraj Lab’da kırpma ve en-boy oranı pratiği yap<small>Önerilen görev: Bir kareyi 3:2, 4:5 ve 16:9 oranlarında kırp; ufkun ve kenar boşluklarının fotoğrafın dengesini nasıl değiştirdiğini karşılaştır.</small></span>
+    <span aria-hidden="true">↗</span>
+   </a>
+
+   <!-- 05 / 5 ADIMLI PRATİK -->
+   <h2 id="konu-5"><small>05 /</small> 5 adımlı düzenleme pratiği</h2>
+   <p>Kendi çektiğin bir RAW (veya yüksek kaliteli JPEG) dosyayı aç ve aşağıdaki 5 adımı sırayla uygulayıp işaretle:</p>
+
+   <div class="tasks" id="practiceTasks">
+    <label><input type="checkbox" data-task="t1"><span><strong>1. Güvenli yedek:</strong> Orijinal dosyanın bilgisayarında ve harici diskinde/bulutta en az iki kopyası olduğunu doğrula; dosyayı düzenleyici dışında taşımadan aç.</span></label>
+    <label><input type="checkbox" data-task="t2"><span><strong>2. Kadraj ve temel tonlar:</strong> Önce ufku düzelt, sonra Beyaz Ayarı, Exposure, Highlights ve Shadows sürgüleriyle histogramın iki ucunu kontrol ederek dengeli bir temel kur.</span></label>
+    <label><input type="checkbox" data-task="t3"><span><strong>3. İki farklı yorum hazırla:</strong> Aynı kareden biri doğal dengeli, diğeri daha güçlü kontrastlı iki ayrı yorum (Virtual Copy / kopya) üret.</span></label>
+    <label><input type="checkbox" data-task="t4"><span><strong>4. %100 kenar ve Önce/Sonra denetimi:</strong> Bir yerel maske (gökyüzü veya konu) uyguladıktan sonra %100 büyütmede ufuk/kenar halelerini ve Önce/Sonra farkını kontrol et.</span></label>
+    <label><input type="checkbox" data-task="t5"><span><strong>5. Doğru Export:</strong> İki yorumu uzun kenarı 2048 px, <strong>sRGB JPEG</strong> olarak dışa aktar; yan yana açıp hangisinin fotoğrafın hikâyesini daha iyi desteklediğini gerekçelendir.</span></label>
+    <div class="tasks-foot">
+     <p role="status">0 / 5 adım tamamlandı</p>
+     <button type="button">İşaretleri sıfırla</button>
+    </div>
+   </div>
+
+   <!-- 06 / KENDİNİ DENE (4 KAVRAM SORUSU) -->
+   <h2 id="konu-6"><small>06 /</small> Kendini dene: Düzenleme mantığını oturttuk mu?</h2>
+   <p>Her soru sahada ve bilgisayar başında gerçek bir karar anını test eder. Yanlış şıkkı seçsen bile nedenini okuyarak devam et.</p>
+
+   <article class="quiz" data-key="1" data-back="#konu-1">
+    <div class="quiz-pic"><figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Lightroom ve Photoshop farkı"><img loading="lazy" src="kareler/665-0.jpg" width="1280" height="853" alt="Lightroom Classic katalog yapısı ve Photoshop karşılaştırması"></button></figure></div>
+    <h3>1. Lightroom Classic’te kataloğunu her hafta yedekliyorsun. Fotoğraflarını gerçekten güvenceye almak için buna ek olarak neyi mutlaka yedeklemelisin?</h3>
+    <div class="answers">
+     <button type="button" aria-pressed="false" data-why="Önayarlar (preset) yalnızca sürgü tariflerini içerir; orijinal görüntü dosyaları olmadan tek başına fotoğraflarını geri getirmez.">Yalnızca kullandığın hazır ayar (preset) klasörünü</button>
+     <button type="button" aria-pressed="false" data-why="Doğru! Katalog yalnızca düzenleme kararlarını ve dosya adreslerini tutar; asıl orijinal RAW/JPEG dosyalarının bulunduğu klasörler mutlaka ayrı yedeklenmelidir.">Orijinal RAW / JPEG fotoğraf dosyalarının bulunduğu klasörleri</button>
+     <button type="button" aria-pressed="false" data-why="Önizleme önbelleği düşük çözünürlüklü geçici dosyalardır ve kataloğun yeniden oluşturabileceği verilerdir; orijinal dosyaların yerini tutmaz.">Sadece küçük ekran önizleme önbelleğini</button>
+    </div>
+    <div class="result" role="status"></div>
+   </article>
+
+   <article class="quiz" data-key="2" data-back="#konu-3">
+    <div class="quiz-pic"><figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Vibrance ve Saturation karşılaştırması"><img loading="lazy" src="kareler/675-0.jpg" width="1280" height="853" alt="Vibrance ve Saturation karşılaştırması"></button></figure></div>
+    <h3>2. Gün ışığında çekilmiş bir portrede arka plandaki renkler biraz soluk kalmış, ama yüzdeki ten rengi gayet doğal. Ten tonunu bozmadan renkleri canlandırmak için hangi yaklaşım daha güvenlidir?</h3>
+    <div class="answers">
+     <button type="button" aria-pressed="false" data-why="Saturation tüm renkleri eşit oranda yükselttiği için ten rengini hızla aşırı turuncuya ve yapay bir görünüme itebilir.">Saturation sürgüsünü yüksek oranda artırmak</button>
+     <button type="button" aria-pressed="false" data-why="Dehaze kontrastı ve doygunluğu sertçe yükselterek cilt dokusunu ağırlaştırır ve gölgeleri koyulaştırır.">Dehaze sürgüsünü güçlü biçimde artırmak</button>
+     <button type="button" aria-pressed="false" data-why="Doğru! Vibrance düşük doygunluktaki renkleri öncelikli olarak güçlendirir, ten tonlarını ve zaten yoğun renkleri görece daha kontrollü korur.">Ölçülü Vibrance uygulamak ve gerekirse Renk Karıştırıcı ile turuncu tonu denetlemek</button>
+    </div>
+    <div class="result" role="status"></div>
+   </article>
+
+   <article class="quiz" data-key="0" data-back="#konu-3">
+    <div class="quiz-pic"><figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Gökyüzü maskesi örneği"><img loading="lazy" src="kareler/684-0.jpg" width="1280" height="720" alt="Gökyüzü maskesi uygulanmış manzara örneği"></button></figure></div>
+    <h3>3. Bir manzara karesinde ön plandaki evler ve ağaçlar tam doğru parlaklıkta, ama yalnızca gökyüzü fazla aydınlık görünüyor. En doğru düzenleme adımı hangisidir?</h3>
+    <div class="answers">
+     <button type="button" aria-pressed="false" data-why="Doğru! Gökyüzü maskesi veya doğrusal maske düzenlemeyi yalnızca gökyüzüyle sınırlar; ufuk kenarlarındaki geçişleri kontrol ederek doğal denge kurarsın.">Gökyüzü veya doğrusal maske ile yalnızca gökyüzünün pozlamasını/parlak alanlarını düşürmek</button>
+     <button type="button" aria-pressed="false" data-why="Genel Exposure sürgüsünü düşürmek gökyüzünü koyulaştırırken zaten dengeli olan ön plandaki evleri ve ağaçları gereksiz yere karartır.">Tüm karenin genel Exposure değerini sertçe düşürmek</button>
+     <button type="button" aria-pressed="false" data-why="Keskinlik ayarı yalnızca kenar kontrastını etkiler; parlak gökyüzünün pozlama dengesini düzeltmez.">Sharpening (Keskinlik) değerini artırmak</button>
+    </div>
+    <div class="result" role="status"></div>
+   </article>
+
+   <article class="quiz" data-key="2" data-back="#konu-4">
+    <div class="quiz-pic"><figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Önce ve Sonra karşılaştırması"><img loading="lazy" src="kareler/689-0.jpg" width="1280" height="720" alt="Önce ve Sonra karşılaştırma ekranı"></button></figure></div>
+    <h3>4. Bir fotoğrafı 20 dakikadır düzenliyorsun ve ekranda çok çarpıcı görünüyor. Ayarları abartıp abartmadığını ve kenarlarda yapay hale oluşup oluşmadığını nasıl güvenle kontrol edersin?</h3>
+    <div class="answers">
+     <button type="button" aria-pressed="false" data-why="Ekran parlaklığını yükseltmek gerçek ton dengesini veya keskinlik halelerini ölçmez; aksine görüntüyü yanlış yorumlamana yol açabilir.">Bilgisayar ekranının parlaklığını en yüksek seviyeye çıkararak</button>
+     <button type="button" aria-pressed="false" data-why="Küçük önizlemede parlak kenar haleleri, gürültü ve cilt dokusu bozulmaları gizlenir; ayrıntı hataları küçültülmüş ekranda anlaşılmaz.">Fotoğrafı küçük film şeridi görünümüne indirip uzaktan bakarak</button>
+     <button type="button" aria-pressed="false" data-why="Doğru! Göz uzun sürede abartılı renklere alışır. Önce/Sonra karşılaştırması doğallığı, %100 büyütme ise kenar halelerini ve gürültüyü netçe ortaya çıkarır.">Önce/Sonra karşılaştırması yapıp kontrastlı kenarları %100 büyütmede inceleyerek</button>
+    </div>
+    <div class="result" role="status"></div>
+   </article>
+
+   <div class="quiz-summary">
+    <div class="quiz-score" id="quizScore" role="status">Doğru yanıt · 0 / 4</div>
+    <button type="button" id="resetQuiz">Soruları sıfırla</button>
+   </div>
+
+   <a class="try" href="testler.html#test/55/0">
+    <span>Ders sonu kavram testine geç · 10 soru<small>Düzenleme iş akışını pekiştirdin; şimdi bitiş testinde tüm kavramları sına.</small></span>
+    <span aria-hidden="true">→</span>
+   </a>
+
+   <nav class="steps44" aria-label="Dersler arasında geçiş">
+    <a rel="prev" href="kavramsal-ders-notu.html"><span>← Önceki ders</span>27 · Kavramsal Fotoğraf</a>
+    <a rel="next" href="sorun-cozme-ders-notu.html"><span>Sonraki ders →</span>29 · Çekim Hataları ve Sorun Çözme</a>
+   </nav>
+   <a href="#bas">↑ Başa dön</a>
+  </main>
+ </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  /* 01 / 7 Adımlı Develop İş Akışı Gezgini */
+  const flowSteps = [
+    {
+      what: 'Fotoğrafın temel renk profilini ve Beyaz Ayarını (Temperature / Tint) belirleyerek doğru bir renk zemini kurarsın.',
+      why: 'Renk sıcaklığı yanlışken yapılan kontrast ve doygunluk kararları, sonradan beyaz ayarı değiştiğinde tamamen boşa düşer.',
+      trap: 'Gün batımı ya da mavi saat atmosferini zorla nötr griye çekip sahnenin gerçek duygusunu silmek.'
+    },
+    {
+      what: 'Exposure, Contrast, Highlights, Shadows, Whites ve Blacks sürgüleriyle histogramın iki ucunu denetleyerek ışık dengesini kurarsın.',
+      why: 'Işık omurgası oturmadan yapılan renk ve yerel maske müdahaleleri dengesiz görünür.',
+      trap: 'Shadows sürgüsünü sonuna kadar açıp fotoğrafın derinliğini ve gölge karakterini yok etmek.'
+    },
+    {
+      what: 'Vibrance/Saturation ile genel canlılığı ayarlar, Color Mixer (HSL) ile tek tek renk gruplarını dengelersin.',
+      why: 'Temel pozlama ve kontrast zaten renk algısını etkiler; renk ayarı ışık oturduktan sonra çok daha ölçülü yapılır.',
+      trap: 'Saturation’ı fazla yükseltip portrede ten tonlarını yapay turuncuya çevirmek.'
+    },
+    {
+      what: 'Crop aracıyla eğik ufku düzeltir, dikkat dağıtan kenarları temizler ve kullanım amacına uygun en-boy oranını seçersin.',
+      why: 'Kadraj kenarından çıkacak parlak bir nesne için gereksiz yere maske uğraşı vermemiş olursun.',
+      trap: 'Aşırı kırpma yaparak hem çözünürlüğü düşürmek hem de konunun çevreyle ilişkisini koparmak.'
+    },
+    {
+      what: 'Objektif profilini etkinleştirip geniş açı distorsiyonunu, köşe kararmasını (vinyet) ve kromatik sapmaları azaltırsın.',
+      why: 'Lens profili kenarları hafifçe esnettiği için kırpmayla birlikte son kontrolünü yapmak temiz kadraj sağlar.',
+      trap: 'Yaratıcı amaçla sevdiğin hafif vinyeti fark etmeden profille tamamen silmek veya kırpmayı profil sonrası kontrol etmemek.'
+    },
+    {
+      what: 'Select Subject, Select Sky, doğrusal veya dairesel maskelerle yalnızca belirli bölgelerin ışık ve rengini dengelersin.',
+      why: 'Tüm kare dengelendikten sonra sadece gerçekten ihtiyaç duyan bölgeye küçük dokunuşlar yapmak doğallığı korur.',
+      trap: 'Gökyüzünü yeryüzünden kopacak kadar karartıp ufuk çizgisinde parlak bir hale (halo) bırakmak.'
+    },
+    {
+      what: '%100 büyütmede önce gürültüyü (Luminance/Color Noise) yumuşatır, ardından Masking destekli ölçülü keskinlik uygularsın.',
+      why: 'Gürültü azaltmadan keskinlik vermek, görüntüdeki kumlanmayı daha da belirginleştirir.',
+      trap: 'Ekranı büyütmeden yüksek keskinlik verip kenarlarda yapay çizgiler ve sert cilt dokusu oluşturmak.'
+    }
+  ];
+  let dfIdx = 0;
+  const dfBtns = [...document.querySelectorAll('#devFlow .step-tabs button')];
+  const dfWhat = document.getElementById('dfWhat');
+  const dfWhy = document.getElementById('dfWhy');
+  const dfTrap = document.getElementById('dfTrap');
+  const dfCount = document.getElementById('dfCount');
+  const showFlow = i => {
+    dfIdx = (i + flowSteps.length) % flowSteps.length;
+    const s = flowSteps[dfIdx];
+    dfBtns.forEach((b, k) => b.setAttribute('aria-pressed', String(k === dfIdx)));
+    dfWhat.textContent = s.what;
+    dfWhy.textContent = s.why;
+    dfTrap.textContent = s.trap;
+    dfCount.textContent = 'Adım ' + (dfIdx + 1) + ' / ' + flowSteps.length;
+  };
+  dfBtns.forEach((b, k) => b.addEventListener('click', () => showFlow(k)));
+  document.getElementById('dfPrev')?.addEventListener('click', () => showFlow(dfIdx - 1));
+  document.getElementById('dfNext')?.addEventListener('click', () => showFlow(dfIdx + 1));
+  showFlow(0);
+
+  /* 02 / Canlı Mini Develop Stüdyosu & Önce/Sonra */
+  const devImg = document.getElementById('devImg');
+  const devBadge = document.getElementById('devBadge');
+  const devReadout = document.getElementById('devReadout');
+  const slExp = document.getElementById('slExp');
+  const slCon = document.getElementById('slCon');
+  const slSat = document.getElementById('slSat');
+  const slTmp = document.getElementById('slTmp');
+  const outExp = document.getElementById('outExp');
+  const outCon = document.getElementById('outCon');
+  const outSat = document.getElementById('outSat');
+  const outTmp = document.getElementById('outTmp');
+  const devCompare = document.getElementById('devCompare');
+  const baseBtns = [...document.querySelectorAll('.dev-base')];
+  const presetBtns = [...document.querySelectorAll('.dev-preset')];
+
+  let baseSrc = 'kareler/559-0.webp';
+  let baseLabel = 'Yumuşak tonlu başlangıç';
+  let showingOrig = false;
+
+  const updateDevelop = () => {
+    const exp = Number(slExp.value);
+    const con = Number(slCon.value);
+    const sat = Number(slSat.value);
+    const tmp = Number(slTmp.value);
+
+    const ev = (exp / 25).toFixed(2);
+    outExp.textContent = (exp > 0 ? '+' : '') + ev;
+    outCon.textContent = (con > 0 ? '+' : '') + con;
+    outSat.textContent = (sat > 0 ? '+' : '') + sat;
+    outTmp.textContent = tmp === 0 ? 'Nötr' : (tmp > 0 ? '+' + tmp + ' Sıcak' : tmp + ' Soğuk');
+
+    if (showingOrig) {
+      devImg.src = 'kareler/559-0.webp';
+      devImg.style.filter = 'none';
+      devBadge.textContent = 'Orijinal (Önce)';
+      devBadge.classList.add('is-orig');
+      devCompare.setAttribute('aria-pressed', 'true');
+      devReadout.textContent = 'Şu an ham başlangıç yorumunu (Önce) görüyorsun. Bıraktığında kendi düzenlediğin sürüme dönüp gökyüzü ve kıyı dokusundaki farkı kıyasla.';
+      return;
+    }
+
+    devImg.src = baseSrc;
+    const bright = (1 + exp / 100).toFixed(2);
+    const contr = (1 + con / 100).toFixed(2);
+    const satur = Math.max(0, 1 + sat / 100).toFixed(2);
+    const warmCss = tmp > 0
+      ? ' sepia(' + (tmp * 0.0085).toFixed(3) + ') hue-rotate(' + (-tmp * 0.18).toFixed(1) + 'deg)'
+      : (tmp < 0 ? ' hue-rotate(' + (tmp * 0.55).toFixed(1) + 'deg)' : '');
+    devImg.style.filter = 'brightness(' + bright + ') contrast(' + contr + ') saturate(' + satur + ')' + warmCss;
+    devBadge.textContent = 'Düzenlenmiş (Sonra)';
+    devBadge.classList.remove('is-orig');
+    devCompare.setAttribute('aria-pressed', 'false');
+
+    const notes = [];
+    if (exp >= 26) notes.push('Pozlama yüksek: Güneş çevresindeki açık alanlarda ayrıntı kaybı (clipping) riskini kontrol et.');
+    else if (exp <= -24) notes.push('Pozlama düşük: Kıyıdaki insanlar ve taşlar karanlığa gömülmeye başlıyor.');
+    if (con >= 30) notes.push('Kontrast güçlü: Yansımalar belirginleşti ama koyu şeritlerde doku kaybolmamasına dikkat et.');
+    if (sat >= 30) notes.push('Doygunluk yüksek: Turuncu geçişler yapaylaşabilir; gerçek düzenlemede Vibrance daha yumuşak kalır.');
+    else if (sat <= -35) notes.push('Doygunluk düşük: Daha sakin, pastel/monokroma yaklaşan bir ton oluştu.');
+    if (tmp >= 15) notes.push('Sıcak beyaz ayarı gün batımı atmosferini güçlendiriyor.');
+    else if (tmp <= -15) notes.push('Soğuk beyaz ayarı sahneye daha serin, mavi saat benzeri bir ton veriyor.');
+
+    devReadout.textContent = notes.length
+      ? notes.join(' ')
+      : baseLabel + ' üzerinde dengeli bir ton aralığındasın. Orijinali Gör düğmesine basılı tutarak değişimin fotoğrafa gerçekten katkı verip vermediğini kontrol et.';
+  };
+
+  baseBtns.forEach(btn => btn.addEventListener('click', () => {
+    baseSrc = btn.dataset.src;
+    baseLabel = btn.dataset.label;
+    baseBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    showingOrig = false;
+    updateDevelop();
+  }));
+
+  const presets = {
+    natural: { exp: 4, con: 10, sat: 10, tmp: 5 },
+    sunset: { exp: -4, con: 15, sat: 20, tmp: 20 },
+    moody: { exp: -14, con: 30, sat: -10, tmp: -10 }
+  };
+  presetBtns.forEach(btn => btn.addEventListener('click', () => {
+    const p = presets[btn.dataset.preset];
+    if (!p) return;
+    slExp.value = p.exp;
+    slCon.value = p.con;
+    slSat.value = p.sat;
+    slTmp.value = p.tmp;
+    showingOrig = false;
+    updateDevelop();
+  }));
+
+  [slExp, slCon, slSat, slTmp].forEach(sl => sl.addEventListener('input', () => {
+    showingOrig = false;
+    updateDevelop();
+  }));
+
+  document.getElementById('devReset')?.addEventListener('click', () => {
+    slExp.value = 0; slCon.value = 0; slSat.value = 0; slTmp.value = 0;
+    showingOrig = false;
+    updateDevelop();
+  });
+
+  // Basılı tut (fare/dokunmatik) + klavye erişilebilirliği
+  let pointerHeld = false;
+  devCompare.addEventListener('pointerdown', e => {
+    pointerHeld = true;
+    showingOrig = true;
+    updateDevelop();
+    devCompare.setPointerCapture?.(e.pointerId);
+  });
+  const endHold = () => {
+    if (!pointerHeld) return;
+    pointerHeld = false;
+    showingOrig = false;
+    updateDevelop();
+  };
+  devCompare.addEventListener('pointerup', endHold);
+  devCompare.addEventListener('pointercancel', endHold);
+  devCompare.addEventListener('keydown', e => {
+    if (e.key === ' ' || e.key === 'Enter') {
+      e.preventDefault();
+      showingOrig = !showingOrig;
+      updateDevelop();
+    }
+  });
+
+  updateDevelop();
 })();
-</script><script>document.querySelectorAll('.lab44').forEach(box=>{
- const pic=box.querySelector('img'),list=box.querySelectorAll('button');
- list.forEach((btn,i)=>btn.onclick=()=>{
- list.forEach(b=>b.setAttribute('aria-pressed',b===btn));
- if(box.dataset.scene==='486')box.querySelector('path').setAttribute('d',['','M100 0V300M200 0V300M0 100H300M0 200H300','M0 150H300M150 0V300','M0 0L300 300M0 300L300 0'][i]);
- else if(box.dataset.scene==='545')pic.style.filter=i?'grayscale(1)':'none';
- else pic.src=btn.dataset.src;
- box.querySelector('output').textContent=btn.dataset.tip
- })
-})</script><script>(()=>{const m=document.querySelector('#ugTop details'),list=m.querySelector('.ugMenu'),current=list.querySelector('[aria-current]');m.addEventListener('toggle',()=>{if(m.open)list.scrollTop=current.offsetTop-(list.clientHeight-current.offsetHeight)/2})})()</script></body></html>
+</script>
+</body>
+</html>

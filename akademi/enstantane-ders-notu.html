@@ -1,138 +1,459 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Enstantane ve Hareket · Uygar Güzel Fotoğraf Akademisi</title>
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enstantane ve Hareket · Uygar Güzel Fotoğraf Akademisi</title>
 <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/g-192.png">
 <link rel="icon" type="image/png" sizes="48x48" href="../assets/icons/g-48.png">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/g-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/g-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<link href="../styles.css" rel="stylesheet"><style>
-body.note{background:var(--paper);color:var(--ink);font:17px/1.8 var(--sans)}
-.bar{background:var(--ink);color:var(--paper);padding:11px 5vw;display:flex;align-items:center;justify-content:space-between;font-size:14px}
-.bar img{width:128px;display:block}.note a{color:inherit;text-decoration:none}.note a:hover{text-decoration:underline}
-.wrap{max-width:1170px;width:90%;margin:auto}
-.lead{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:60px 0;border-bottom:1px solid var(--line)}
-.lead img{width:38%}.lead h1{font:400 clamp(44px,5.6vw,86px)/1 var(--serif);letter-spacing:-.05em;margin:0}.lead em{color:#984538}
-.lesson-layout{display:grid;grid-template-columns:260px minmax(0,720px);gap:8%;padding:45px 0}
-.contents{position:sticky;top:24px;align-self:start;max-height:90vh;overflow:auto;font-size:14px;line-height:1.45}
-.contents a{display:block;border-top:1px solid var(--line);padding:8px 0}
-.copy{min-width:0;overflow-wrap:anywhere}.copy p{margin:0 0 1.1em}.copy h2{font:400 clamp(32px,3vw,45px)/1.12 var(--serif);letter-spacing:-.03em;border-top:1px solid var(--line);padding-top:30px;margin:55px 0 24px}
-.copy h2 small{color:#974433;font:600 14px var(--sans);display:block;margin-bottom:12px}
-.copy h3{font:500 25px/1.3 var(--serif);margin:34px 0 15px}.copy ul,.copy ol{padding-left:1.4em;margin:20px 0;list-style:revert}.copy li{margin:6px 0}
-.copy blockquote{background:var(--cream);border-left:3px solid #974433;margin:26px 0;padding:20px}.copy blockquote p:last-child{margin:0}
-.table{overflow:auto;margin:24px 0}.copy table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5}.copy th,.copy td{padding:12px;text-align:left;border-bottom:1px solid var(--line)}.copy th{background:var(--ink);color:var(--paper)}
-.copy .try{display:block;background:var(--ink);color:var(--paper);padding:18px;margin:28px 0}
-@media(max-width:880px){.lesson-layout{display:block;padding:24px 0}.contents{position:static;max-height:none;margin-bottom:28px}.lead{padding:30px 0}.lead img{display:none}.copy td,.copy th{padding:7px;font-size:13px}body.note{font-size:16px}}
-@media print{.bar,.contents,.try,.lead img{display:none!important}.lesson-layout{display:block}.copy table,blockquote{break-inside:avoid}.copy h2,.copy h3{break-after:avoid}}
-</style><link rel="stylesheet" href="kareler.css"><script defer src="kareler.js"></script><style>.ug-name{display:inline-block;white-space:nowrap;color:#d9bd92;font:italic 400 24px/1.2 'Iowan Old Style','Baskerville','Palatino Linotype',Georgia,serif;letter-spacing:-.025em;text-transform:none}
-header .mark,.note .bar a:first-child{text-decoration:none}
-@media(max-width:850px){.ug-name{font-size:20px}header.ugbar .modules{width:auto;flex:1;min-width:140px}header.ugbar .modules h1{font-size:18px}header.ugbar aside{left:auto;right:0;max-width:78vw}}
-@media(max-width:850px){header.ugbar .modules{position:static}header.ugbar .modules aside{left:3%;right:auto;top:100%;width:min(350px,94vw);max-width:none}}
-body.note{font-size:15.5px;line-height:1.62}
-.note .bar{padding:10px 5vw;font-size:13px}
-.note .wrap{max-width:1090px}
-.note .lead{padding:25px 0;gap:20px}
-.note .lead img{width:32%;max-height:194px;object-fit:contain}
-.note .lead h1{font-size:clamp(34px,3.45vw,51px);line-height:1.04;letter-spacing:-.036em}
-.note .kicker{font-size:10px;letter-spacing:.13em;margin:0 0 12px}
-.note .lesson-layout{grid-template-columns:224px minmax(0,740px);gap:6%;padding:26px 0}
-.note .contents{font-size:13px;line-height:1.4}.note .contents a{padding:6px 0}
-.note .copy .opening{font-size:20px;line-height:1.36}
-.note .copy p{margin:0 0 .86em}
-.note .copy h2{font-size:clamp(24px,2.1vw,31px);margin:30px 0 14px;padding-top:19px;line-height:1.16}
-.note .copy h2 small{display:inline-block;font-size:12px;margin:0 8px 0 0;vertical-align:middle}
-.note .copy h3,.note .kare .soru{font-size:20px;margin:17px 0 9px}
-.note .copy :is(ul,ol,blockquote,.table,.saha,.kare,.cizim,.akarsu,.folder,.tasks){margin:17px 0}
-.note .copy :is(blockquote,.saha,.panes,.tasks,.folder,.try){padding:14px}
-.note .copy .try{margin:16px 0}
-.note .copy :is(.quiz,.kare){padding:12px 0}
-.note .copy :is(.kare details p,.saha p,.tasks,.folder,.quiz button,.read-light button){font-size:15px;line-height:1.55}
-.note .copy :is(.exif,.kare summary,.by,figcaption){font-size:13.5px}
-.note .copy :is(td,th){padding:8px;font-size:14px}
-.note .copy .buyut img{max-height:465px}
-.note .quiz h3{margin:6px 0 12px}
-@media(max-width:880px){.note .lead{padding:20px 0}.note .lead h1{font-size:clamp(31px,7vw,40px)}.note .kicker{font-size:9px}.note .contents{margin:0 0 15px}.note .lesson-layout{padding:16px 0}.note .copy .opening{font-size:18px}.note .copy h2{margin-top:24px}.note .copy :is(td,th){padding:6px;font-size:13px}.note .bar{gap:10px;font-size:12px}.note .copy .kare .soru{font-size:18px}}
-@media(max-width:880px){.note .contents summary{cursor:pointer;min-height:32px;display:list-item;margin-bottom:0}.note .contents a{padding:9px 0}}
-</style><style>.note .steps44{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:36px 0 20px;padding-top:18px;border-top:1px solid #84766155}
-.note .steps44 a{display:flex;flex-direction:column;justify-content:center;gap:5px;border:1px solid #84766165;border-radius:9px;padding:15px;text-decoration:none;font:500 14px/1.4 system-ui;color:#242520;min-width:0}
-.note .steps44 a:last-child{text-align:right;background:#171916;color:#fffaf2}
-.note .steps44 a span{font:600 12px/1.35 system-ui;color:#89502e}
-.note .steps44 a:last-child span{color:#ebc893}
-.note .steps44 a:is(:hover,:focus-visible){box-shadow:0 0 0 2px #b89061}
-#ugTop .ugMenu a{display:flex;gap:10px;align-items:baseline}
-#ugTop .ugMenu a span{font:500 12px/1.3 system-ui;color:#dabc8c;font-variant-numeric:tabular-nums}
-.lab44{margin:20px 0;background:#171916;color:#f9f6ed;border-radius:10px;overflow:hidden;padding:12px}
-.lab44 .plate{position:relative;margin:auto;width:fit-content}
-.lab44 .plate img{display:block;width:auto;max-width:100%;height:auto;max-height:54vh;margin:auto}
-.lab44 .plate svg{width:100%;height:100%;position:absolute;inset:0;pointer-events:none;filter:drop-shadow(0 0 2px #000)}
-.lab44 .opts{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:12px 0 4px}
-.lab44 button{border-radius:6px;padding:9px 13px;background:#292b27;border:1px solid #ffffff38;color:#faf6ec;font:500 13px system-ui;cursor:pointer}
-.lab44 button[aria-pressed=true]{color:#171916;background:#ebca94}
-.lab44 output{display:block;text-align:center;font:14px/1.55 system-ui;margin:12px auto 6px;color:#f5dfbf}
-@media(max-width:520px){.note .steps44{grid-template-columns:1fr;gap:8px}.note .steps44 a{padding:11px 13px}}
-@media print{.steps44,.lab44 .opts{display:none!important}}
-#ugTop details.modules .ugMenu a{display:flex;align-items:baseline;gap:12px}
-#ugTop details.modules .ugMenu a span{min-width:2ch}
-#ugTop .ugMenu{overscroll-behavior:contain;scrollbar-color:#ac926e #202320}
-</style></head><body class="note" id="bas"><style>#ugTop{position:relative;isolation:isolate;z-index:45;box-sizing:border-box;display:block;flex:none;width:100%;height:auto;min-height:0;max-width:none;margin:0;padding:0;background:#141614;color:#faf8f3;border:0;border-bottom:1px solid #ffffff1c;overflow:visible;letter-spacing:normal;text-transform:none;font:14px/1.3 system-ui,sans-serif}
-#ugTop *{box-sizing:border-box}
-#ugTop .ugHead{display:grid;grid-template-columns:1fr minmax(0,auto) 1fr;align-items:center;gap:15px;width:100%;max-width:1600px;min-height:72px;padding:11px clamp(16px,3vw,50px);margin:auto}
-#ugTop .ugHome,#ugTop .ugBack{margin:0;border:0;background:none;display:flex;align-items:center;padding:4px 0;text-decoration:none;white-space:nowrap;min-height:34px;width:auto}
-#ugTop .ugHome{justify-self:end}
-#ugTop .ug-name{color:#ddbf91;font:italic 400 clamp(20px,1.85vw,27px)/1.2 'Iowan Old Style',Baskerville,Georgia,serif;letter-spacing:-.02em}
-#ugTop .ugBack{justify-self:start;gap:10px;font:500 14px/1.3 system-ui,sans-serif;color:#cccac5}
-#ugTop .ugBack svg{display:block;flex:none;width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.6}
-#ugTop .ugBack:hover,#ugTop .ugHome:hover .ug-name{color:#ffe1ac}
-#ugTop .modules{display:block;position:relative;min-width:0;max-width:50vw;width:fit-content;justify-self:center;text-align:center;padding:0;border:0;margin:0;background:none;overflow:visible}
-#ugTop summary{display:flex;align-items:center;justify-content:center;padding:3px 0;gap:11px;list-style:none;cursor:pointer;border:0;background:none;color:#faf8f3}
-#ugTop summary::-webkit-details-marker{display:none}
-#ugTop summary:after{content:'';display:block;width:9px;height:9px;border:solid #dbbb88;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);flex:none;margin:0}
-#ugTop details[open] summary:after{transform:translateY(3px) rotate(225deg)}
-#ugTop .ugTitle{display:inline;margin:0;padding:0;border:0;font:500 clamp(25px,2.65vw,39px)/1.13 'Iowan Old Style',Baskerville,Georgia,serif;letter-spacing:-.026em;text-transform:none;color:inherit;text-wrap:balance}
-#ugTop .ugTitle:after{content:none}
-#ugTop .ugTitle em{font:inherit;font-style:italic;color:#debf90}
-#ugTop .ugMenu{position:absolute;z-index:5;top:calc(100% + 7px);left:50%;transform:translateX(-50%);width:min(350px,92vw);max-height:65dvh;overflow:auto;padding:6px;background:#202320;border:1px solid #ffffff2b;box-shadow:0 16px 40px #0007;border-radius:10px}
-#ugTop .ugMenu a{display:block;text-align:left;font:14px/1.35 system-ui;color:#f2efe8;padding:10px 12px;text-decoration:none;border:0;border-radius:5px;margin:0;background:none;white-space:normal}
-#ugTop .ugMenu a:is(:hover,:focus,[aria-current]){color:#efcd98;background:#ffffff0e}
-#ugTop .ugTools{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;width:100%;margin:0;padding:6px 10px;background:#1a1c1a;border-top:1px solid #ffffff12}
-#ugTop .ugTools button{margin:0;width:auto;min-height:31px;padding:6px 12px;font:500 12px/1.3 system-ui;border-radius:6px}
-#ugTop button:not(.primary):not(#multiSave:enabled){background:#ffffff06;color:#f2eee7;border:1px solid #ffffff30}
-#ugTop button:enabled:hover{background:#e1c291!important;color:#121412!important}
-#ugTop :focus-visible{outline:2px solid #edca93;outline-offset:2px}
-@media(max-width:900px){
-#ugTop .ugHead{gap:9px;padding:10px 14px;min-height:62px}
-#ugTop .ugBack{font-size:12px;gap:5px}
-#ugTop .ugTitle{font-size:23px}
-}
-@media(max-width:760px){
-#ugTop .ugHead{grid-template-columns:1fr 1fr;gap:0 6px;padding:4px 15px 9px}
-#ugTop .ugHome{grid-area:1/2}
-#ugTop .ug-name{font-size:18px}
-#ugTop .modules{grid-area:2/1/3/3;max-width:100%}
-#ugTop .ugTitle{font-size:clamp(21px,5.9vw,26px)}
-#ugTop .ugBack svg{width:17px;height:17px}
-#ugTop .ugTools{gap:5px;padding:6px}
-#ugTop .ugTools button{font-size:11px;padding:6px 8px}
-#ugTop summary:after{width:7px;height:7px}
-}
-@media(max-width:365px){#ugTop .ugBack{font-size:11px}#ugTop .ugHead{padding-inline:9px}}
-@media print{#ugTop{display:none!important}}
-#ugTop .ugBack svg{background:none;padding:0;border:0;box-shadow:none;border-radius:0}
-@media print{
-body.note #ugTop{display:block!important;background:white;color:black;border:none}
-body.note #ugTop .ugHead{display:block}
-body.note #ugTop .modules{margin:auto;max-width:100%}
-body.note #ugTop :is(.ugBack,.ugHome,.ugMenu,summary:after){display:none!important}
-body.note #ugTop :is(summary,.ugTitle em){color:black}
-}
-</style><header id="ugTop" class=""><div class="ugHead">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="../styles.css" rel="stylesheet">
+<link rel="stylesheet" href="kareler.css?v=2">
+<link rel="stylesheet" href="ders-kit.css?v=2">
+<script defer src="kareler.js?v=2"></script>
+<script defer src="ders-kit.js?v=2"></script>
+<style>
+.akarsu{border-radius:10px}
+.safe-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.safe-box{background:#222521;border:1px solid #ffffff1a;border-radius:8px;padding:12px}
+.safe-box small{display:block;color:#ebca94;font:600 11px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.safe-box strong{display:block;font:600 clamp(18px,2.2vw,24px)/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;color:#faf7ef}
+.safe-box span{display:block;font-size:12.5px;color:#cfc8b8;margin-top:4px}
+.panes h3{margin:0 0 8px}
+@media(max-width:650px){.safe-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="note" id="bas" data-lesson="10-enstantane">
+<header id="ugTop"><div class="ugHead">
  <a class="ugBack" href="../index.html#temel"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg>Temel Fotoğrafçılık</a>
  <details class="modules"><summary><h1 class="ugTitle">Enstantane <em>ve Hareket</em></h1></summary><div class="ugMenu"><a href="fotograf-nedir-ders-notu.html"><span>01</span> Fotoğraf Nedir?</a><a href="yolculuk-ders-notu.html"><span>02</span> Fotoğraf Makinesinin Yolculuğu</a><a href="kompozisyon-ders-notu.html"><span>03</span> Kompozisyon</a><a href="makine-ders-notu.html"><span>04</span> Fotoğraf Makinesini Tanıyalım</a><a href="hazirlik-ders-notu.html"><span>05</span> Çekime Hazırlık</a><a href="kamera-ayarlari-ders-notu.html"><span>06</span> Kamera Ayarları</a><a href="dosya-yonetimi-ders-notu.html"><span>07</span> Dosya Yönetimi</a><a href="isik-ders-notu.html"><span>08</span> Işığı Tanımak ve Okumak</a><a href="diyafram-ders-notu.html"><span>09</span> Diyafram ve Alan Derinliği</a><a href="enstantane-ders-notu.html" aria-current="page"><span>10</span> Enstantane ve Hareket</a><a href="iso-ders-notu.html"><span>11</span> ISO ve Görüntü Gürültüsü</a><a href="pozlama-ders-notu.html"><span>12</span> Pozlama Üçgeni</a><a href="objektif-ders-notu.html"><span>13</span> Objektifler ve Odak Uzaklığı</a><a href="perspektif-ders-notu.html"><span>14</span> Perspektif ve Çekim Noktası</a><a href="sensor-ders-notu.html"><span>15</span> Sensör Boyutları ve Çarpan Faktörü</a><a href="optik-ders-notu.html"><span>16</span> Optik Kusurlar ve Filtreler</a><a href="olcum-ders-notu.html"><span>17</span> Işık Ölçümü ve Histogram</a><a href="cekim-modlari-ders-notu.html"><span>18</span> Çekim Modları</a><a href="netleme-ders-notu.html"><span>19</span> Netleme ve Konu Takibi</a><a href="beyaz-ayari-ders-notu.html"><span>20</span> Beyaz Ayarı ve Kelvin</a><a href="renk-kontrast-ders-notu.html"><span>21</span> Renk ve Kontrast</a><a href="flas-ders-notu.html"><span>22</span> Yapay Işık ve Flaş</a><a href="sahada-ders-notu.html"><span>23</span> Çekim Sırasında Karar Verme</a><a href="portre-ders-notu.html"><span>24</span> Portre Fotoğrafçılığı</a><a href="manzara-ders-notu.html"><span>25</span> Manzara ve Doğa Fotoğrafçılığı</a><a href="sokak-ders-notu.html"><span>26</span> Sokak ve Belgesel Fotoğrafçılık</a><a href="kavramsal-ders-notu.html"><span>27</span> Kavramsal Fotoğraf</a><a href="duzenleme-ders-notu.html"><span>28</span> Temel Fotoğraf Düzenleme</a><a href="sorun-cozme-ders-notu.html"><span>29</span> Çekim Hataları ve Sorun Çözme</a><a href="okuma-ders-notu.html"><span>30</span> Fotoğraf Okuma ve Eleştiri</a></div></details>
- <a class="ugHome" href="../index.html" aria-label="Uygar Güzel · Ana sayfa"><span class="ug-name">Uygar Güzel</span></a></div></header>
- <script>(()=>{const m=document.querySelector('#ugTop details');document.addEventListener('click',e=>{if(!m.contains(e.target)||e.target.closest('.ugMenu a'))m.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}})})()</script>
-<div class="wrap"><div class="lead"><div><p class="kicker">TEMEL FOTOĞRAFÇILIK</p><div style="font:italic 34px Georgia,serif">Ders 10</div></div><img src="hareket.webp" alt="Pedal"></div>
-<div style="margin:0 0 15px"><a class="try" href="testler.html#test/2/0">Ders başlangıcı · 6 soru →</a></div><div class="lesson-layout"><details open class="contents"><summary class="kicker">İÇİNDEKİLER</summary><a href="#konu-1">01. Süreyi okumak</a><a href="#konu-2">02. Bir durak ne değiştirir?</a><a href="#konu-3">03. Hareketi dondurmak</a><a href="#konu-4">04. Makine mi, konu mu hareket etti?</a><a href="#konu-5">05. Pan ile konuyu takip etmek</a><a href="#konu-6">06. Uzun pozlama ve Bulb</a><a href="#konu-7">07. Kendini dene</a><a href="#selale">Şelale · 11 karede hareket</a></details><main class="copy"><p>Aynı şelaleyi iki farklı biçimde anlatabilirsin. Birinde havadaki damlalar tek tek seçilir, diğerinde su kayaların üzerinden kesintisiz bir çizgi gibi akar. Çekimden önce kendine sor. Bu hareketin hangi hâlini göstermek istiyorum?</p><h2 id="konu-1"><small>01 /</small> Süreyi okumak</h2><p>Enstantane, sensörün ışık topladığı süredir. 1/250 sn, bir saniyenin 250’de biridir. Payda büyüdükçe süre kısalır. 1/1000 sn, 1/250 sn’nin dörtte biri kadar sürer.</p><p>Makinenin ekranında 125 çoğunlukla 1/125 saniyeyi, 2″ ise iki tam saniyeyi ifade eder. Uzun pozlamada saniye işaretini kontrol et.</p><h2 id="konu-2"><small>02 /</small> Bir durak ne değiştirir?</h2><p>Aynı ışıkta ve aynı diyaframda süreyi iki katına çıkardığında sensöre iki kat ışık ulaşır. Buna bir durak artış deriz. ISO da sabitse görüntü genellikle daha aydınlık görünür.</p><p>1/500 → 1/250 → 1/125 sn dizisinde iki durak ilerledin. Bu süre içinde sabit hızla ilerleyen bir bisikletli de dört kat yol alır.</p><h2 id="konu-3"><small>03 /</small> Hareketi dondurmak</h2><p>Koşan bir at için 1/1000 sn ile başla. Gövde netken ayaklarda hâlâ iz varsa 1/2000 sn dene. Aynı parlaklığı korumak için diyaframı bir durak açabilir veya ISO’yu iki katına çıkarabilirsin.</p><p>Hız tek başına yeterli bilgi vermez. Önünden geçen bir konu, aynı hızla doğrudan sana yaklaşan konuya göre görüntü düzleminde daha hızlı yer değiştirir. Yakınlık ve uzun odak uzaklığı da hareket izini büyütebilir.</p><div class="ikili"><figure class="kare"><button class="buyut" type="button" aria-label="Büyüt · Sudan geçen atlar ve havadaki damlalar"><img loading="lazy" src="kareler/267-0.webp" width="1500" height="1000" alt="Sudan geçen atlar ve havadaki damlalar"></button><figcaption><span class="yer">Hürmetçi · Kayseri</span><strong class="soru">Atların hızını hangi ayrıntı anlatıyor?</strong><details><summary>Fotoğrafı incele</summary><p>Öndeki atın göğsünden sıçrayan suya bak. Kısa pozlama, damlaları tek tek göstererek hareketin en yoğun anını görünür kılmış.</p></details></figcaption></figure><figure class="kare"><button class="buyut" type="button" aria-label="Büyüt · Şaha kalkmış at ve binici"><img loading="lazy" src="kareler/269-0.webp" width="1000" height="1500" alt="Şaha kalkmış at ve binici"></button><figcaption><span class="yer">Gölbaşı · Ankara</span><strong class="soru">Deklanşöre hangi anda basardın?</strong><details><summary>Çekim bilgileri ve yorum</summary><div class="exif"><span>Fujifilm X-H2</span><span>71,5 mm</span><span>f/2,8</span><span>1/3200 sn</span><span>ISO 160</span></div><p>1/3200 sn, atın havadaki ayaklarını ve dizginleri belirgin tutmuş. Hareketin tepe noktasını öngörmek için binicinin duruşunu izle.</p></details></figcaption></figure></div><h2 id="konu-4"><small>04 /</small> Makine mi, konu mu hareket etti?</h2><p>Binanın kenarları keskin, önünden geçen insanlar fluysa önce konu hareketini düşün. Sabit ayrıntılarda da aynı yönde izler görüyorsan makine sarsıntısını kontrol et.</p><p>Elde çekimde başlangıç için tam kare eşdeğer odak uzaklığının tersini deneyebilirsin. APS-C’de 50 mm ve 1,5 çarpan yaklaşık 75 mm eder. 1/80 sn ile başlayıp sonucu büyüt. Sensör çözünürlüğü, tutuş ve sabitleme bu sınırı değiştirir. Sabitleme, yürüyen insanı dondurmaz.</p><figure class="kare"><button class="buyut" type="button" aria-label="Büyüt · Gece kemerlerin önünden geçen insanlar"><img loading="lazy" src="kareler/273-0.webp" width="1500" height="1000" alt="Gece kemerlerin önünden geçen insanlar"></button><figcaption><span class="yer">Beyşehir · Konya</span><strong class="soru">Kemerler netken insanlar neden silik?</strong><details><summary>Çekim bilgileri ve yorum</summary><div class="exif"><span>Fujifilm X-H2</span><span>12,7 mm</span><span>f/5,6</span><span>1/8 sn</span><span>ISO 320</span></div><p>1/8 saniye boyunca yürüyenler kadrajda yer değiştirmiş. Kemerlerin ve korkulukların kenarları belirgin kaldığı için hareketin kaynağını anlayabiliyoruz.</p></details></figcaption></figure><h2 id="konu-5"><small>05 /</small> Pan ile konuyu takip etmek</h2><p>Bisikletli kadraja girmeden gövdeni dönüşe hazırla. 1/30 sn ile başla. Bisikletlinin yüzünü kadrajda aynı noktada tutmaya çalış. Deklanşöre bastıktan sonra da takibi sürdür.</p><p>1/60 sn’de yüzü belirgin tutmak kolaylaşabilir. 1/15 sn’de arka plan çizgileri uzar, takip hataları da daha belirgin olur.</p><figure class="kare"><button class="buyut" type="button" aria-label="Büyüt · Yatay çizgiler önünde bisikletli"><img loading="lazy" src="kareler/296-0.webp" width="1500" height="1000" alt="Yatay çizgiler önünde bisikletli"></button><figcaption><span class="yer">İzmir</span><strong class="soru">Yüzü takip edince arka plan nasıl değişmiş?</strong><details><summary>Çekim bilgileri ve yorum</summary><div class="exif"><span>Fujifilm X-H2</span><span>48,2 mm</span><span>f/18</span><span>1/30 sn</span><span>ISO 100</span></div><p>Makine 1/30 saniye boyunca bisikletle birlikte dönmüş. Bisikletli kadrajda yaklaşık aynı yerde kalırken ağaçlar ve yol yatay çizgilere dönüşmüş.</p></details></figcaption></figure><h2 id="konu-6"><small>06 /</small> Uzun pozlama ve Bulb</h2><p>Şelalede makineyi tripoda yerleştir. 1/4 sn ve 1 sn ile iki kare çek. Kayaların keskinliğini ve sudaki dokuyu karşılaştır. Gündüz istediğin süreye inemiyorsan ND filtreyle gelen ışığı azaltabilirsin.</p><p>Makinenin zamanlı çekim sınırını aşan sürelerde Bulb modunu kullanabilirsin. Birçok gövdede deklanşör basılı kaldığı sürece pozlama devam eder. Uyumlu kumanda, zamanlayıcı veya T modu varsa titreşimi azaltmak için kullan.</p><section class="akarsu" id="selale" aria-labelledby="baslik-selale"><span class="yer">11 karede hareket</span><h3 id="baslik-selale">Su ne zaman tül gibi görünüyor?</h3>
-<div class="selale-govde"><button class="buyut" type="button" aria-label="Büyüt · Şelale · 1/2500 sn"><img loading="lazy" src="kareler/303-0.webp" width="1000" height="1500" alt="Şelale · 1/2500 sn"></button><div><span class="yer" id="sira">Kare 1 / 11</span><div aria-live="polite" aria-atomic="true"><output for="sureler" id="sure">1/2500 sn</output><div class="exif"><span id="fnum">f/2,8</span><span id="isoDegeri">ISO 5000</span></div></div><p id="gozlem">Suyun tepe noktasına bak. Tek tek sıçramaları seçebiliyor musun?</p></div></div>
-<label for="sureler">Pozlama süresini değiştir</label><input type="range" id="sureler" min="0" max="10" step="1" value="0" aria-valuetext="1/2500 saniye"><div class="sec"><button type="button" data-step="0" aria-pressed="true">1/2500 sn</button><button type="button" data-step="4" aria-pressed="false">1/250 sn</button><button type="button" data-step="6" aria-pressed="false">1/30 sn</button><button type="button" data-step="9" aria-pressed="false">1 sn</button><button type="button" data-step="10" aria-pressed="false">3 sn</button></div>
-<small>Fujifilm X-H2 · 16 mm · Uygar Güzel<br>Her adım ayrı bir fotoğraf. Çekimler boyunca diyafram ve ISO da değişiyor. Suyun bıraktığı izi aynı kaya parçasını referans alarak karşılaştır.</small>
-<script type="application/json" id="adimlar">[{"src": "kareler/303-0.webp", "time": "1/2500", "f": "f/2,8", "iso": "ISO 5000", "tip": "Suyun tepe noktasına bak. Tek tek sıçramaları seçebiliyor musun?"}, {"src": "kareler/303-1.webp", "time": "1/1600", "f": "f/2,8", "iso": "ISO 3200", "tip": "Suyun kayadan ayrıldığı yerdeki küçük damlaları takip et."}, {"src": "kareler/304-0.webp", "time": "1/800", "f": "f/2,8", "iso": "ISO 1600", "tip": "Akışın alt kısmındaki beyaz noktaları önceki kareyle karşılaştır."}, {"src": "kareler/304-1.webp", "time": "1/400", "f": "f/2,8", "iso": "ISO 800", "tip": "En hızlı akan bölümde kısa çizgiler aramaya başla."}, {"src": "kareler/305-0.webp", "time": "1/250", "f": "f/2,8", "iso": "ISO 500", "tip": "Köpüklerin kenarını sabit kayanın kenarıyla karşılaştır."}, {"src": "kareler/305-1.webp", "time": "1/100", "f": "f/2,8", "iso": "ISO 200", "tip": "Hareketin yönünü hangi çizgiler belli ediyor?"}, {"src": "kareler/306-0.webp", "time": "1/30", "f": "f/2,8", "iso": "ISO 64", "tip": "Damlalar birleşmeye başlıyor. Kaya yüzeyindeki ayrıntılara da bak."}, {"src": "kareler/306-1.webp", "time": "1/15", "f": "f/5", "iso": "ISO 100", "tip": "Düşen suyun ince çizgileri uzuyor. Bu adımda diyafram da değişti."}, {"src": "kareler/307-0.webp", "time": "0,2", "f": "f/9", "iso": "ISO 100", "tip": "Su tül gibi görünmeye başlıyor. Akış yönü hâlâ seçiliyor mu?"}, {"src": "kareler/307-1.webp", "time": "1", "f": "f/18", "iso": "ISO 100", "tip": "Bir saniyelik akış tek karede üst üste biniyor."}, {"src": "kareler/308-0.webp", "time": "3", "f": "f/22", "iso": "ISO 64", "tip": "Üç saniyede suyun dokusunu ilk kareyle karşılaştır. Hangi yorum sana daha güçlü geliyor?"}]</script></section><figure class="kare"><button class="buyut" type="button" aria-label="Büyüt · Kayalar arasında ipeksi akan şelale"><img loading="lazy" src="kareler/275-0.webp" width="1500" height="1000" alt="Kayalar arasında ipeksi akan şelale"></button><figcaption><span class="yer">Girlevik Şelalesi · Erzincan</span><strong class="soru">Burada suyun hangi ayrıntısı korunmuş?</strong><details><summary>Çekim bilgileri ve yorum</summary><div class="exif"><span>Fujifilm X-H2</span><span>63,4 mm</span><span>f/6,4</span><span>0,8 sn</span><span>ISO 64</span></div><p>0,8 sn kısa damla izlerini birleştirmiş. Ayrı kollardan akan suyun yönünü hâlâ okuyabiliyoruz. Üstteki dizide 1 sn seçerek iki farklı akışın görünümünü karşılaştır.</p></details></figcaption></figure><h3>Elektronik perde ve eğilen pervane</h3><p>Bazı makinelerde sensörün satırları farklı anlarda okunur. Hızla dönen pervanenin her satırı başka bir konumda kaydedilince kanatlar eğri görünebilir. Buna rolling shutter denir. Poz süresini kısaltmak tek başına bu etkiyi her zaman gidermez.</p><figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Soldaki düz kanatları sağdaki eğilmiş pervane görüntüsüyle karşılaştır."><img loading="lazy" src="kareler/291-0.webp" width="750" height="350" alt="Soldaki düz kanatları sağdaki eğilmiş pervane görüntüsüyle karşılaştır."></button><figcaption>Soldaki düz kanatları sağdaki eğilmiş pervane görüntüsüyle karşılaştır.</figcaption></figure><aside class="saha"><span class="yer">Saha ödevi</span><p>Bir çeşmeyi sabit bir noktadan 1/500, 1/60 ve 1/8 sn ile çek. Kadrajda sabit bir taş bırak. Taşın kenarına ve suyun izine ayrı ayrı bak. En uzun sürede makineyi destekle.</p></aside><h2 id="konu-7"><small>07 /</small> Kendini dene</h2><p>Simülatörde bisiklet sahnesini aç. Aynı hızda 1/30 ve 1/500 sn’yi karşılaştır. Sonra yalnız hareket yönünü değiştir. Hangi durumda iki süre arasındaki farkı daha kolay görüyorsun?</p><a class="try" href="enstantane-ve-hareket.html" target="_blank" rel="noopener">Simülatörde dene ↗</a><a class="try" href="testler.html#test/3/0">Ders sonu testine geç →</a><p><em>Uygar Güzel</em></p><nav class="steps44" aria-label="Dersler arasında geçiş"><a rel="prev" href="diyafram-ders-notu.html"><span>← Önceki ders</span>09 · Diyafram ve Alan Derinliği</a><a rel="next" href="iso-ders-notu.html"><span>Sonraki ders →</span>11 · ISO ve Görüntü Gürültüsü</a></nav><a href="#bas">↑ Başa dön</a></main></div></div><script>if(matchMedia('(max-width:880px)').matches)document.querySelector('.contents').open=false</script><script>(()=>{const m=document.querySelector('#ugTop details'),list=m.querySelector('.ugMenu'),current=list.querySelector('[aria-current]');m.addEventListener('toggle',()=>{if(m.open)list.scrollTop=current.offsetTop-(list.clientHeight-current.offsetHeight)/2})})()</script></body></html>
+ <a class="ugHome" href="../index.html" aria-label="Uygar Güzel · Ana sayfa"><span class="ug-name">Uygar Güzel</span></a>
+</div></header>
+
+<div class="wrap">
+ <div class="lead">
+  <div>
+   <p class="kicker">TEMEL FOTOĞRAFÇILIK · TRAFOK</p>
+   <div class="lead-sub">Ders 10 · Enstantane ve Hareket</div>
+   <div class="meta-strip">
+    <span class="meta-pill">⏱ Yaklaşık 11 dk</span>
+    <span class="meta-pill">🎛 11 kare şelale + 2 araç</span>
+    <span class="meta-pill">📷 Gerçek kareler &amp; şemalar</span>
+    <span class="meta-pill" id="progressPill">Durum · İnceleniyor</span>
+   </div>
+  </div>
+  <img src="hareket.webp" width="960" height="540" alt="Hareket izi ve enstantane etkisini gösteren bisiklet pedalı">
+ </div>
+
+ <div class="lesson-layout">
+  <details open class="contents">
+   <summary class="kicker">İÇİNDEKİLER</summary>
+   <a href="#isinma">00. Başlamadan: Önce tahmin et</a>
+   <a href="#konu-1">01. Süreyi okumak</a>
+   <a href="#konu-2">02. Bir durak ne değiştirir?</a>
+   <a href="#konu-3">03. Hareketi dondurmak</a>
+   <a href="#konu-4">04. Güvenli elde çekim hızı</a>
+   <a href="#konu-5">05. Pan ile konuyu takip</a>
+   <a href="#konu-6">06. Uzun pozlama, Bulb ve Şelale</a>
+   <a href="#konu-7">07. Mekanik vs. Elektronik perde</a>
+   <a href="#konu-8">08. Saha ödevi ve 5 adımlık pratik</a>
+   <a href="#konu-9">09. Kendini dene (4 kavram sorusu)</a>
+  </details>
+
+  <main class="copy">
+   <p class="opening">Aynı şelaleyi iki farklı biçimde anlatabilirsin. Birinde havadaki damlalar tek tek seçilir, diğerinde su kayaların üzerinden kesintisiz bir tül gibi akar. Çekimden önce kendine sor: Bu hareketin hangi hâlini göstermek istiyorum?</p>
+   <p class="by">Uygar Güzel · Görselleri büyütmek için üzerlerine, altı çizili terimleri görmek için kelimelere dokun.</p>
+
+   <a class="try" href="testler.html#test/2/0">
+    <span>Ders başlangıcı kavram testi · 6 soru<small>Başlamadan enstantane süreleri ve hareket kontrolü sezgini ölç.</small></span>
+    <span aria-hidden="true">→</span>
+   </a>
+
+   <!-- 00 / ISINMA -->
+   <section class="ed-card" id="isinma" aria-labelledby="isinma-baslik">
+    <span class="ed-label">00 / Derse başlamadan · Isınma</span>
+    <h3 id="isinma-baslik">Önce tahmin et: Süre, ışık ve hareket</h3>
+    <p>Puan yok; ilk aklına geleni seç ve nedenini gör.</p>
+    <div class="warmup-grid">
+     <div class="warmup-item">
+      <p class="warmup-q">1) 1/1000 sn ile 1/60 sn arasında hangisi sensöre daha fazla ışık alır ve hangisi hareketi daha iyi dondurur?</p>
+      <div class="warmup-opts">
+       <button type="button" data-ok="yes" data-msg="Doğru! Payda büyüdükçe süre kısalır: 1/60 sn çok daha uzun süre açık kaldığı için daha fazla ışık alır; 1/1000 sn ise saniyenin binde biri olduğu için hareketi keskin biçimde dondurur.">1/60 sn daha fazla ışık alır · 1/1000 sn hareketi dondurur</button>
+       <button type="button" data-ok="no" data-msg="Tersi! 1/1000 sn bir kesirdir — saniyenin binde biri. Süre çok kısa olduğu için daha az ışık girer ama hareket havada donar.">1/1000 sn daha fazla ışık alır · 1/60 sn hareketi dondurur</button>
+      </div>
+      <div class="warmup-fb" hidden role="status"></div>
+     </div>
+     <div class="warmup-item">
+      <p class="warmup-q">2) Gövdende güçlü bir görüntü sabitleme (IBIS/OIS) açık. 1/15 sn ile sokakta yürüyen insanları çekersen insanlar net çıkar mı?</p>
+      <div class="warmup-opts">
+       <button type="button" data-ok="no" data-msg="Çok önemli ayrım: Görüntü sabitleme yalnızca senin elindeki makine titreşimini azaltır; kadrajın içinde yürüyen insanı donduramaz! Sabit binalar net, yürüyenler flu çıkacaktır.">Evet, görüntü sabitleme yürüyen insanları da dondurur</button>
+       <button type="button" data-ok="yes" data-msg="Tam isabet! Sabitleme el titreşimini telafi ederek binaları net tutabilir, ama hareket eden konuyu dondurmanın tek yolu daha hızlı bir enstantanedir.">Hayır, binalar net kalır ama yürüyenler hareket izi bırakır</button>
+      </div>
+      <div class="warmup-fb" hidden role="status"></div>
+     </div>
+    </div>
+   </section>
+
+   <!-- 01 / SÜREYİ OKUMAK -->
+   <h2 id="konu-1"><small>01 /</small> Süreyi okumak</h2>
+   <p><button type="button" class="term-btn" data-term="Enstantane (Perde Hızı)" data-def="Sensörün ışığa ne kadar süre maruz kalacağını belirleyen zaman dilimidir. Saniye (1″, 5″) veya saniyenin kesirleri (1/250, 1/1000 sn) ile ifade edilir.">Enstantane</button>, sensörün ışık topladığı süredir. 1/250 sn, bir saniyenin 250’de biridir. Burada temel kural şudur: <strong>Payda büyüdükçe süre kısalır.</strong> 1/1000 sn, 1/250 sn’nin dörtte biri kadar sürer.</p>
+   <p>Makinenin ekranında <code>125</code> çoğunlukla <strong>1/125 saniyeyi</strong>, <code>2″</code> ise <strong>iki tam saniyeyi</strong> ifade eder. Uzun pozlamada saniye tırnağını (<code>″</code>) mutlaka kontrol et.</p>
+   <div class="table">
+    <table>
+     <thead><tr><th>Değer</th><th>Süre</th><th>Tipik etki</th></tr></thead>
+     <tbody>
+      <tr><td><strong>1/2000 – 1/1000 sn</strong></td><td>Çok kısa</td><td>Uçan kuş, sıçrayan su damlası, koşan sporcu havada donar</td></tr>
+      <tr><td><strong>1/250 – 1/125 sn</strong></td><td>Kısa / Dengeli</td><td>Günlük yürüyüş, sokak, elde çekim için güvenli başlangıç</td></tr>
+      <tr><td><strong>1/30 – 1/15 sn</strong></td><td>Yavaş</td><td>Pan tekniği, kalabalıkta hafif akış; elde çekimde titreşim riski</td></tr>
+      <tr><td><strong>1″ – 30″ ve Bulb</strong></td><td>Uzun pozlama</td><td>Tül gibi akan su, gece ışık izleri, bulut hareketi (tripod şart)</td></tr>
+     </tbody>
+    </table>
+   </div>
+
+   <!-- 02 / BİR DURAK NE DEĞİŞTİRİR -->
+   <h2 id="konu-2"><small>02 /</small> Bir durak ne değiştirir?</h2>
+   <p>Aynı ışıkta ve aynı diyaframda süreyi iki katına çıkardığında sensöre iki kat ışık ulaşır; buna <strong>bir durak (+1 stop)</strong> artış deriz. ISO da sabitse görüntü daha aydınlık görünür. Süreyi yarıya indirdiğinde ise ışık yarıya düşer (−1 durak).</p>
+   <p><code>1/500 → 1/250 → 1/125 sn</code> dizisinde iki durak (4 kat ışık) ilerledin. Aynı zamanda bu süre içinde sabit hızla ilerleyen bir bisikletli de kadrajda dört kat fazla yol alır.</p>
+
+   <!-- 03 / HAREKETİ DONDURMAK -->
+   <h2 id="konu-3"><small>03 /</small> Hareketi dondurmak</h2>
+   <p>Hızlı enstantane değerleri (1/500, 1/1000, 1/2000 sn) spor, kuş, yaban hayatı, çocuk, sıçrayan su ve hareketli sokak anları için idealdir. Koşan bir at için 1/1000 sn ile başla; gövde netken ayaklarda hâlâ iz varsa 1/2000 sn dene. Hızlı enstantane sensöre daha az ışık aldığı için aynı parlaklığı korumak adına diyaframı bir durak açabilir veya ISO’yu iki katına çıkarabilirsin.</p>
+   <p>Hız tek başına yeterli bilgi vermez. <strong>Hareketin yönü ve mesafe de belirleyicidir:</strong> Önünden yatay geçen bir konu, aynı hızla doğrudan sana yaklaşan konuya göre görüntü düzleminde çok daha hızlı yer değiştirir. Yakınlık ve uzun odak uzaklığı da hareket izini büyütür.</p>
+
+   <div class="ikili">
+    <figure class="kare">
+     <button class="buyut" type="button" aria-label="Büyüt · Sudan geçen atlar ve havadaki damlalar"><img loading="lazy" src="kareler/267-0.webp" width="1500" height="1000" alt="Sudan geçen atlar ve havadaki damlalar"></button>
+     <figcaption>
+      <span class="yer">Hürmetçi · Kayseri</span>
+      <strong class="soru">Atların hızını hangi ayrıntı anlatıyor?</strong>
+      <details>
+       <summary>Fotoğrafı incele</summary>
+       <p>Öndeki atın göğsünden sıçrayan suya bak. Kısa pozlama, damlaları tek tek göstererek hareketin en yoğun anını görünür kılmış.</p>
+      </details>
+     </figcaption>
+    </figure>
+    <figure class="kare">
+     <button class="buyut" type="button" aria-label="Büyüt · Şaha kalkmış at ve binici"><img loading="lazy" src="kareler/269-0.webp" width="1000" height="1500" alt="Şaha kalkmış at ve binici"></button>
+     <figcaption>
+      <span class="yer">Gölbaşı · Ankara</span>
+      <strong class="soru">Deklanşöre hangi anda basardın?</strong>
+      <details>
+       <summary>Çekim bilgileri ve yorum</summary>
+       <div class="exif"><span>Fujifilm X-H2</span><span>71,5 mm</span><span>f/2,8</span><span>1/3200 sn</span><span>ISO 160</span></div>
+       <p>1/3200 sn, atın havadaki ayaklarını ve dizginleri belirgin tutmuş. Hareketin tepe noktasını öngörmek için binicinin duruşunu izle.</p>
+      </details>
+     </figcaption>
+    </figure>
+   </div>
+
+   <!-- 04 / MAKİNE Mİ KONU MU + GÜVENLİ ELDE ÇEKİM HESAPLAYICISI -->
+   <h2 id="konu-4"><small>04 /</small> Makine mi, konu mu hareket etti? Güvenli elde çekim hızı</h2>
+   <p>Binanın kenarları keskin, önünden geçen insanlar fluysa önce <strong>konu hareketini</strong> düşün. Sabit ayrıntılarda da aynı yönde izler görüyorsan <strong>makine sarsıntısını</strong> (el titreşimini) kontrol et.</p>
+
+   <figure class="cizim">
+    <button class="buyut" type="button" aria-label="Büyüt · Elde çekimde güvenli enstantane: 50 mm 1/50 s, 100 mm 1/100 s, 200 mm 1/200 s"><img loading="lazy" src="kareler/285-0.jpg" width="1280" height="720" alt="Odak uzaklığı arttıkça elde çekimde güvenli enstantane hızlanmalıdır: 50 mm 1/50 sn, 100 mm 1/100 sn, 200 mm 1/200 sn"></button>
+    <figcaption>Genel pratik kural: Elde çekimde güvenli enstantane, eşdeğer odak uzaklığının tersinden (1 / (f × çarpan)) daha hızlı olmalıdır.</figcaption>
+   </figure>
+
+   <!-- İnteraktif Güvenli Elde Çekim Enstantanesi Hesaplayıcı -->
+   <div class="ed-card dark" id="safeCalc">
+    <span class="ed-label">Etkileşimli Hesaplayıcı · 1 / (Odak × Çarpan)</span>
+    <h3>Güvenli elde çekim enstantanesi hesaplayıcı</h3>
+    <p style="font-size:14px;color:#d6d0c2;margin:0 0 10px">Sensör tipini ve objektif odak uzaklığını seç; el titreşiminden kaçınmak için başlangıç enstantane sınırını hemen gör.</p>
+    <div class="sim-bar" role="group" aria-label="Sensör boyutu seç">
+     <button type="button" data-crop="1.0" data-sname="Full Frame (1,0×)" aria-pressed="false">Full Frame (1,0×)</button>
+     <button type="button" data-crop="1.5" data-sname="APS-C Fuji/Sony/Nikon (1,5×)" aria-pressed="true">APS-C · 1,5×</button>
+     <button type="button" data-crop="1.6" data-sname="APS-C Canon (1,6×)" aria-pressed="false">APS-C Canon · 1,6×</button>
+     <button type="button" data-crop="2.0" data-sname="Micro Four Thirds (2,0×)" aria-pressed="false">MFT · 2,0×</button>
+    </div>
+    <div class="sim-slider-row">
+     <label for="safeFl">Odak uzaklığı:</label>
+     <input id="safeFl" type="range" min="16" max="300" step="1" value="50">
+     <output id="safeFlOut" for="safeFl">50 mm</output>
+    </div>
+    <div class="sim-bar" role="group" aria-label="Hızlı odak seçenekleri">
+     <button type="button" data-preset="24">24 mm</button>
+     <button type="button" data-preset="35">35 mm</button>
+     <button type="button" data-preset="50">50 mm</button>
+     <button type="button" data-preset="85">85 mm</button>
+     <button type="button" data-preset="135">135 mm</button>
+     <button type="button" data-preset="200">200 mm</button>
+    </div>
+    <div class="sim-bar" role="group" aria-label="Görüntü sabitleme durumu">
+     <button type="button" data-is="0" aria-pressed="true">Sabitleme: Kapalı (temel kural)</button>
+     <button type="button" data-is="2" aria-pressed="false">Sabitleme: Açık (~2 durak destek)</button>
+    </div>
+    <div class="safe-grid" aria-live="polite">
+     <div class="safe-box"><small>FF eşdeğer odak</small><strong id="safeEq">75 mm</strong><span id="safeSensorLbl">APS-C Fuji/Sony/Nikon (1,5×)</span></div>
+     <div class="safe-box"><small>En yavaş güvenli hız</small><strong id="safeSpeed">1/80 sn</strong><span id="safeRaw">Kural alt sınırı: 1/75 sn</span></div>
+     <div class="safe-box"><small>Hareketli konu için</small><strong id="safeMove">1/250+ sn</strong><span>Sabitleme yürüyeni dondurmaz!</span></div>
+    </div>
+    <p class="sim-readout" id="safeNote"></p>
+   </div>
+
+   <div class="hand-box">
+    <strong>📷 Elde titreşimi azaltan 5 fiziksel alışkanlık</strong>
+    <p>Makineyi iki elle (sol el objektifin altında) sağlam tut · dirseklerini gövdene yasla · vizöre bakarak üçüncü destek noktası oluştur · nefesini yavaşça verirken deklanşöre yumuşakça bas · gerektiğinde bir duvara yaslan ya da tripod kullan.</p>
+   </div>
+
+   <figure class="kare">
+    <button class="buyut" type="button" aria-label="Büyüt · Gece kemerlerin önünden geçen insanlar"><img loading="lazy" src="kareler/273-0.webp" width="1500" height="1000" alt="Gece kemerlerin önünden geçen insanlar"></button>
+    <figcaption>
+     <span class="yer">Beyşehir · Konya</span>
+     <strong class="soru">Kemerler netken insanlar neden silik?</strong>
+     <details>
+      <summary>Çekim bilgileri ve yorum</summary>
+      <div class="exif"><span>Fujifilm X-H2</span><span>12,7 mm</span><span>f/5,6</span><span>1/8 sn</span><span>ISO 320</span></div>
+      <p>1/8 saniye boyunca yürüyenler kadrajda yer değiştirmiş. Kemerlerin ve korkulukların kenarları belirgin kaldığı için hareketin kaynağını anlayabiliyoruz.</p>
+     </details>
+    </figcaption>
+   </figure>
+
+   <!-- 05 / PAN TEKNİĞİ -->
+   <h2 id="konu-5"><small>05 /</small> Pan ile konuyu takip etmek</h2>
+   <p><button type="button" class="term-btn" data-term="Pan (Panning)" data-def="Hareketli bir konuyu enstantane boyunca makineyle aynı hızda takip ederek konuyu olabildiğince net, sabit arka planı ise hız çizgileri hâlinde akıcı kaydetme tekniğidir.">Pan tekniğinde</button> bisikletli kadraja girmeden gövdeni dönüşe hazırla. <strong>1/30 sn</strong> ile başla; bisikletlinin yüzünü kadrajda aynı noktada tutmaya çalış ve deklanşöre bastıktan sonra da takibi sürdür.</p>
+   <p><strong>1/60 sn’de</strong> yüzü belirgin tutmak kolaylaşabilir. <strong>1/15 sn’de</strong> arka plan çizgileri uzar, hız duygusu artar ama takip hataları da daha belirgin olur.</p>
+
+   <figure class="kare">
+    <button class="buyut" type="button" aria-label="Büyüt · Yatay çizgiler önünde bisikletli"><img loading="lazy" src="kareler/296-0.webp" width="1500" height="1000" alt="Yatay çizgiler önünde bisikletli"></button>
+    <figcaption>
+     <span class="yer">İzmir</span>
+     <strong class="soru">Yüzü takip edince arka plan nasıl değişmiş?</strong>
+     <details>
+      <summary>Çekim bilgileri ve yorum</summary>
+      <div class="exif"><span>Fujifilm X-H2</span><span>48,2 mm</span><span>f/18</span><span>1/30 sn</span><span>ISO 100</span></div>
+      <p>Makine 1/30 saniye boyunca bisikletle birlikte dönmüş. Bisikletli kadrajda yaklaşık aynı yerde kalırken ağaçlar ve yol yatay çizgilere dönüşmüş.</p>
+     </details>
+    </figcaption>
+   </figure>
+
+   <!-- 06 / UZUN POZLAMA, BULB VE 11 KARELİK ŞELALE -->
+   <h2 id="konu-6"><small>06 /</small> Uzun pozlama, 30 sn+ Bulb ve 11 karede şelale</h2>
+   <p>Şelale, gece trafik ışık izleri, akıcı bulutlar veya ICM (bilinçli kamera hareketi) gibi çekimlerde yavaş enstantane kullanılır. Şelalede makineyi tripoda yerleştir; 1/4 sn ve 1 sn ile iki kare çekip kayaların keskinliğini ve sudaki dokuyu karşılaştır. Gündüz istediğin yavaş süreye inemiyorsan <button type="button" class="term-btn" data-term="ND Filtre" data-def="Neutral Density (Nötr Yoğunluk) filtresi; objektifin önüne takılarak sahnenin rengini değiştirmeden içeri giren ışığı azaltır ve gündüz bile uzun pozlama yapılmasını sağlar.">ND filtreyle</button> gelen ışığı azaltabilirsin.</p>
+
+   <h3>30 saniyeden uzun pozlama nasıl yapılır?</h3>
+   <ul>
+    <li><strong><button type="button" class="term-btn" data-term="Bulb Modu" data-def="Çoğu makinedeki 30 saniyelik standart enstantane sınırını aşarak deklanşöre basılı kaldığı (veya kumandayla kilitlendiği) süre boyunca perdeyi açık bırakan çekim modudur.">Bulb modu</button> (veya T modu):</strong> Çoğu makinede standart süre sınırı 30 saniyedir. Bulb modunda deklanşör basılı tutulduğu sürece perde açık kalır (1 dk, 5 dk veya daha uzun).</li>
+    <li><strong>Kablolu / kablosuz kumanda &amp; telefon uygulaması:</strong> Makineye elle basılı tutmak titreşim oluşturur; kumanda ya da makinenin telefon uygulamasıyla çekimi makineye dokunmadan başlatıp durdurabilirsin.</li>
+    <li><strong>2 saniye zamanlayıcı alışkanlığı:</strong> Tripod kullansan bile parmağının deklanşöre basma anındaki ufak sarsıntıyı sıfırlamak için 2 sn zamanlayıcı açmak en güvenli yoldur.</li>
+   </ul>
+
+   <!-- KORUNAN 11 KARELİK ŞELALE SÜRÜGÜSÜ (kareler.js ile tam uyumlu) -->
+   <section class="akarsu" id="selale" aria-labelledby="baslik-selale"><span class="yer">11 karede hareket</span><h3 id="baslik-selale">Su ne zaman tül gibi görünüyor?</h3>
+   <div class="selale-govde"><button class="buyut" type="button" aria-label="Büyüt · Şelale · 1/2500 sn"><img loading="lazy" src="kareler/303-0.webp" width="1000" height="1500" alt="Şelale · 1/2500 sn"></button><div><span class="yer" id="sira">Kare 1 / 11</span><div aria-live="polite" aria-atomic="true"><output for="sureler" id="sure">1/2500 sn</output><div class="exif"><span id="fnum">f/2,8</span><span id="isoDegeri">ISO 5000</span></div></div><p id="gozlem">Suyun tepe noktasına bak. Tek tek sıçramaları seçebiliyor musun?</p></div></div>
+   <label for="sureler">Pozlama süresini değiştir</label><input type="range" id="sureler" min="0" max="10" step="1" value="0" aria-valuetext="1/2500 saniye"><div class="sec"><button type="button" data-step="0" aria-pressed="true">1/2500 sn</button><button type="button" data-step="4" aria-pressed="false">1/250 sn</button><button type="button" data-step="6" aria-pressed="false">1/30 sn</button><button type="button" data-step="9" aria-pressed="false">1 sn</button><button type="button" data-step="10" aria-pressed="false">3 sn</button></div>
+   <small>Fujifilm X-H2 · 16 mm · Uygar Güzel<br>Her adım ayrı bir fotoğraf. Çekimler boyunca diyafram ve ISO da değişiyor. Suyun bıraktığı izi aynı kaya parçasını referans alarak karşılaştır.</small>
+   <script type="application/json" id="adimlar">[{"src": "kareler/303-0.webp", "time": "1/2500", "f": "f/2,8", "iso": "ISO 5000", "tip": "Suyun tepe noktasına bak. Tek tek sıçramaları seçebiliyor musun?"}, {"src": "kareler/303-1.webp", "time": "1/1600", "f": "f/2,8", "iso": "ISO 3200", "tip": "Suyun kayadan ayrıldığı yerdeki küçük damlaları takip et."}, {"src": "kareler/304-0.webp", "time": "1/800", "f": "f/2,8", "iso": "ISO 1600", "tip": "Akışın alt kısmındaki beyaz noktaları önceki kareyle karşılaştır."}, {"src": "kareler/304-1.webp", "time": "1/400", "f": "f/2,8", "iso": "ISO 800", "tip": "En hızlı akan bölümde kısa çizgiler aramaya başla."}, {"src": "kareler/305-0.webp", "time": "1/250", "f": "f/2,8", "iso": "ISO 500", "tip": "Köpüklerin kenarını sabit kayanın kenarıyla karşılaştır."}, {"src": "kareler/305-1.webp", "time": "1/100", "f": "f/2,8", "iso": "ISO 200", "tip": "Hareketin yönünü hangi çizgiler belli ediyor?"}, {"src": "kareler/306-0.webp", "time": "1/30", "f": "f/2,8", "iso": "ISO 64", "tip": "Damlalar birleşmeye başlıyor. Kaya yüzeyindeki ayrıntılara da bak."}, {"src": "kareler/306-1.webp", "time": "1/15", "f": "f/5", "iso": "ISO 100", "tip": "Düşen suyun ince çizgileri uzuyor. Bu adımda diyafram da değişti."}, {"src": "kareler/307-0.webp", "time": "0,2", "f": "f/9", "iso": "ISO 100", "tip": "Su tül gibi görünmeye başlıyor. Akış yönü hâlâ seçiliyor mu?"}, {"src": "kareler/307-1.webp", "time": "1", "f": "f/18", "iso": "ISO 100", "tip": "Bir saniyelik akış tek karede üst üste biniyor."}, {"src": "kareler/308-0.webp", "time": "3", "f": "f/22", "iso": "ISO 64", "tip": "Üç saniyede suyun dokusunu ilk kareyle karşılaştır. Hangi yorum sana daha güçlü geliyor?"}]</script></section>
+
+   <figure class="kare">
+    <button class="buyut" type="button" aria-label="Büyüt · Kayalar arasında ipeksi akan şelale"><img loading="lazy" src="kareler/275-0.webp" width="1500" height="1000" alt="Kayalar arasında ipeksi akan şelale"></button>
+    <figcaption>
+     <span class="yer">Girlevik Şelalesi · Erzincan</span>
+     <strong class="soru">Burada suyun hangi ayrıntısı korunmuş?</strong>
+     <details>
+      <summary>Çekim bilgileri ve yorum</summary>
+      <div class="exif"><span>Fujifilm X-H2</span><span>63,4 mm</span><span>f/6,4</span><span>0,8 sn</span><span>ISO 64</span></div>
+      <p>0,8 sn kısa damla izlerini birleştirmiş. Ayrı kollardan akan suyun yönünü hâlâ okuyabiliyoruz. Üstteki dizide 1 sn seçerek iki farklı akışın görünümünü karşılaştır.</p>
+     </details>
+    </figcaption>
+   </figure>
+
+   <!-- 07 / MEKANİK VS ELEKTRONİK PERDE & ROLLING SHUTTER -->
+   <h2 id="konu-7"><small>07 /</small> Mekanik perde, elektronik perde ve rolling shutter</h2>
+   <p>Enstantane süresi sensörün önünde fiziksel bir perdeyle ya da sensörü elektronik olarak okuyarak kontrol edilebilir. Aşağıdaki sekmelerden her iki sistemin avantajlarını ve <button type="button" class="term-btn" data-term="Rolling Shutter" data-def="Sensörün görüntüyü tek anda değil satır satır okuması nedeniyle hızlı hareket eden nesnelerde (pervane, golf sopası, geçen araçlar, pan sırasında direkler) oluşan eğilme veya yamulma bozulmasıdır.">rolling shutter</button> etkisini incele:</p>
+
+   <div class="read-light" role="tablist" aria-label="Perde türleri ve rolling shutter"></div>
+   <div class="panes">
+    <article id="perde-mekanik" data-name="Mekanik Perde">
+     <h3>Mekanik perde · Klasik ve güvenli</h3>
+     <p>Fiziksel perde bıçaklarının açılıp kapanmasıyla sensörün ışık almasını kontrol eder.</p>
+     <ul>
+      <li><strong>Avantajları:</strong> Hızlı hareketlerde doğal okuma, flaşla yüksek uyumluluk, rolling shutter riskinin çok daha düşük olması ve yapay ışıkta bantlanmaya karşı daha dirençli çalışması.</li>
+      <li><strong>Dikkat edilecekler:</strong> Perde sesi çıkarır, mekanik ömür/aşınma vardır ve çok yüksek enstantane hızlarında (genellikle 1/4000 – 1/8000 sn) sınıra ulaşır.</li>
+     </ul>
+    </article>
+
+    <article id="perde-elektronik" data-name="Elektronik Perde">
+     <h3>Elektronik perde · Sessiz ve çok hızlı</h3>
+     <figure class="cizim">
+      <button class="buyut" type="button" aria-label="Büyüt · Elektronik perde nasıl çalışır? Mekanik perde ile karşılaştırma"><img loading="lazy" src="kareler/290-0.jpg" width="1280" height="853" alt="Elektronik perdenin satır satır sensör okuması, avantajları, dikkat edilmesi gerekenler ve mekanik perdeyle karşılaştırması"></button>
+      <figcaption>Elektronik perde sessiz ve titreşimsizdir; ancak hızlı hareket, yapay LED/floresan ışık ve flaş çekimlerinde dikkat ister.</figcaption>
+     </figure>
+     <ul>
+      <li><strong>Avantajları:</strong> Tamamen sessiz çekim (konser, tören, yaban hayatı), mekanik titreşimsizlik ve 1/32000 sn gibi çok yüksek enstantane hızlarına çıkabilme.</li>
+      <li><strong>Dikkat edilecekler:</strong> Hızlı hareketlerde şekil bozulması (rolling shutter), LED/floresan ışık altında yatay <strong>bantlanma (banding)</strong> ve birçok gövdede flaş senkronizasyon sınırlaması görülebilir.</li>
+     </ul>
+    </article>
+
+    <article id="perde-rolling" data-name="Rolling Shutter">
+     <h3>Rolling shutter · Bulanıklık değil, şekil bozulması</h3>
+     <p>Sensörün satırları aynı anda değil, yukarıdan aşağıya sırayla okunur. Bu okuma süresi boyunca hızla dönen bir pervanenin, savrulan golf sopasının ya da pan yaparken geçen direklerin her satırı farklı konumda kaydedilir ve düz çizgiler eğilir. Poz süresini kısaltmak tek başına bu etkiyi her zaman gidermez — çözüm çoğu zaman mekanik perdeye geçmektir.</p>
+     <figure class="cizim">
+      <button class="buyut" type="button" aria-label="Büyüt · Soldaki düz kanatları sağdaki eğilmiş pervane görüntüsüyle karşılaştır."><img loading="lazy" src="kareler/291-0.webp" width="750" height="350" alt="Soldaki düz pervane kanatları ile sağdaki rolling shutter nedeniyle eğilmiş pervane görüntüsü"></button>
+      <figcaption>Soldaki düz kanatları sağdaki eğilmiş pervane görüntüsüyle karşılaştır: Konu flu değil, şekil olarak bozulmuş.</figcaption>
+     </figure>
+    </article>
+   </div>
+
+   <a class="try" href="enstantane-ve-hareket.html" target="_blank" rel="noopener">
+    <span>Enstantane ve Hareket simülatöründe 30 saniyelik deney<small>Önerilen görev: Bisiklet sahnesinde aynı hızda 1/30 ve 1/500 sn’yi karşılaştır; sonra yalnız hareket yönünü değiştir.</small></span>
+    <span aria-hidden="true">↗</span>
+   </a>
+
+   <!-- 08 / SAHA ÖDEVİ VE PRATİK -->
+   <h2 id="konu-8"><small>08 /</small> Saha ödevi ve 5 adımlık pratik</h2>
+   <aside class="saha">
+    <span class="yer">Saha ödevi</span>
+    <p>Bir çeşmeyi sabit bir noktadan 1/500, 1/60 ve 1/8 sn ile çek. Kadrajda sabit bir taş bırak. Taşın kenarına ve suyun izine ayrı ayrı bak. En uzun sürede makineyi mutlaka bir yere destekle.</p>
+   </aside>
+
+   <p>Aşağıdaki 5 adımı S (veya Tv) modunda uygulayıp tamamladıkça işaretle:</p>
+   <div class="tasks">
+    <label><input type="checkbox" data-task="t1"><span><strong>1. Akan su üçlüsü:</strong> Bir çeşmeyi veya musluk akışını 1/500, 1/60 ve 1/8 sn ile çek; sabit taşın keskinliğini ve suyun dokusunu karşılaştır.</span></label>
+    <label><input type="checkbox" data-task="t2"><span><strong>2. Kendi elde çekim sınırını bul:</strong> Sabit bir tabelayı (ör. 50 mm ile) 1/125, 1/60, 1/30 ve 1/15 sn’de elde çek; %100 büyütüp hangi hızda el sarsıntısının başladığını gör.</span></label>
+    <label><input type="checkbox" data-task="t3"><span><strong>3. Pan (takip) denemesi:</strong> 1/30 sn’de önünden geçen bir bisikletliyi ya da aracı gövdenle takip ederek 5–6 deneme çek; konunun en net kaldığı kareyi seç.</span></label>
+    <label><input type="checkbox" data-task="t4"><span><strong>4. 2 sn zamanlayıcı + uzun pozlama:</strong> Akşam saatinde makineyi tripod ya da sabit bir duvara koyup 2 sn zamanlayıcıyla 2–4 saniyelik bir ışık izi karesi al.</span></label>
+    <label><input type="checkbox" data-task="t5"><span><strong>5. Perde sesini ve türünü tanı:</strong> Makinendeki menüden mekanik ve elektronik (sessiz) perde seçeneğinin yerini bul; LED ışık altında ikisiyle birer test karesi çekip bantlanma olup olmadığını incele.</span></label>
+    <div class="tasks-foot">
+     <p role="status">0 / 5 adım tamamlandı</p>
+     <button type="button">İşaretleri sıfırla</button>
+    </div>
+   </div>
+
+   <!-- 09 / KENDİNİ DENE (4 KAVRAM SORUSU) -->
+   <h2 id="konu-9"><small>09 /</small> Kendini dene: Hareketi yönetebiliyor musun?</h2>
+   <p>Her soruda fotoğraftaki ipucuna bak ve sahadaki doğru kararı seç.</p>
+
+   <article class="quiz" data-key="0" data-back="#konu-3">
+    <div class="quiz-pic"><button class="buyut" type="button" aria-label="Büyüt · Şaha kalkmış at ve binici · 1/3200 sn"><img loading="lazy" src="kareler/269-0.webp" width="1000" height="1500" alt="1/3200 sn ile havada dondurulmuş şaha kalkmış at ve binici"></button></div>
+    <h3>1. Koşan bir atı 1/500 sn ile çektin; gövdesi net ama ayak uçları hâlâ bulanık. Hareketi tamamen dondurmak için enstantaneyi 1/2000 sn’ye çıkardığında pozlamayı korumak için hangisini yaparsın?</h3>
+    <div class="answers">
+     <button type="button" aria-pressed="false" data-why="1/500 → 1/2000 sn sensöre gelen ışığı 2 durak (dörtte bire) azaltır; diyaframı 2 durak açmak ya da ISO’yu 4 katına çıkarmak (veya ikisini 1’er durak paylaşmak) parlaklığı dengeler.">Diyaframı açarım veya ISO’yu yükseltirim (toplam +2 durak destek).</button>
+     <button type="button" aria-pressed="false" data-why="Diyaframı kısmak ışığı daha da azaltır; 1/2000 sn zaten 2 durak ışık kaybettiği için kare iyice karanlık çıkar.">Diyaframı 2 durak kısarım (ör. f/4’ten f/8’e).</button>
+     <button type="button" aria-pressed="false" data-why="ISO’yu düşürmek görüntüyü daha da karartır; hızlı enstantanenin kaybettiği ışığı dengelemek için ISO’yu artırmak veya diyaframı açmak gerekir.">ISO’yu mümkün olan en düşük değere indiririm.</button>
+    </div>
+    <div class="result" role="status"></div>
+   </article>
+
+   <article class="quiz" data-key="1" data-back="#konu-4">
+    <div class="quiz-pic"><button class="buyut" type="button" aria-label="Büyüt · Gece kemerlerin önünden geçen insanlar · 1/8 sn"><img loading="lazy" src="kareler/273-0.webp" width="1500" height="1000" alt="1/8 sn ile çekilmiş net kemerler ve silik yürüyen insanlar"></button></div>
+    <h3>2. Bu gece karesinde taş kemerler ve korkuluklar son derece keskin, ama önünden geçen insanlar silik çıkmış. Bu durum bize neyi kanıtlar?</h3>
+    <div class="answers">
+     <button type="button" aria-pressed="false" data-why="Netleme hatalı olsaydı sabit taş kemerler ve korkuluklar da bulanık görünürdü; oysa sabit mimari detaylar oldukça keskin.">Objektifin netleme sistemi yanlış yere odaklanmış.</button>
+     <button type="button" aria-pressed="false" data-why="Sabit yapıların keskin kalması makinenin sarsılmadığını gösterir; yalnızca 1/8 saniye boyunca yer değiştiren insanlar hareket izi bırakmıştır.">Makine sabit kalmış, bulanıklık yürüyen konuların hareketinden kaynaklanmış.</button>
+     <button type="button" aria-pressed="false" data-why="f/5,6 bu geniş açıda (12,7 mm) oldukça geniş bir alan derinliği sunar; siliklik alan derinliğinden değil, 1/8 saniyelik pozlama süresinden geliyor.">Diyafram f/5,6 olduğu için insanlar alan derinliğinin dışında kalmış.</button>
+    </div>
+    <div class="result" role="status"></div>
+   </article>
+
+   <article class="quiz" data-key="2" data-back="#konu-5">
+    <div class="quiz-pic"><button class="buyut" type="button" aria-label="Büyüt · Yatay çizgiler önünde bisikletli · Pan tekniği"><img loading="lazy" src="kareler/296-0.webp" width="1500" height="1000" alt="1/30 sn pan tekniğiyle çekilmiş net bisikletli ve akıcı arka plan"></button></div>
+    <h3>3. APS-C (1,5× çarpanlı) makinede 100 mm objektifle sabit bir heykeli elde çekerken el titreşimini önlemek için başlangıç güvenli enstantanesi hangisine en yakındır?</h3>
+    <div class="answers">
+     <button type="button" aria-pressed="false" data-why="1/30 sn bu bisikletli karesindeki gibi bilinçli pan çekimi için harikadır ama 100 mm APS-C (150 mm eşdeğer) ile elde sabit konu çekerken el titreşimi riski çok yüksektir.">1/30 sn</button>
+     <button type="button" aria-pressed="false" data-why="1/60 sn 150 mm eşdeğer odak uzaklığı için fazla yavaştır; sabitleme yoksa elde sarsıntı çıkma ihtimali yüksektir.">1/60 sn</button>
+     <button type="button" aria-pressed="false" data-why="100 mm × 1,5 çarpan = 150 mm eşdeğer odak uzaklığı eder; 1/150 sn ve üzeri (makinede 1/160 sn veya 1/200 sn) elde çekimde güvenli başlangıçtır.">1/160 sn veya daha hızlı</button>
+    </div>
+    <div class="result" role="status"></div>
+   </article>
+
+   <article class="quiz" data-key="1" data-back="#konu-7">
+    <div class="quiz-pic"><button class="buyut" type="button" aria-label="Büyüt · Rolling shutter nedeniyle eğilen pervane"><img loading="lazy" src="kareler/291-0.webp" width="750" height="350" alt="Düz pervane ile rolling shutter nedeniyle eğilmiş pervane karşılaştırması"></button></div>
+    <h3>4. Elektronik (sessiz) perdede 1/4000 sn ile çektiğin hâlde hızlı dönen pervane kanatları fotoğrafta eğri görünüyor. Bunun nedeni ve pratik çözümü nedir?</h3>
+    <div class="answers">
+     <button type="button" aria-pressed="false" data-why="Enstantane 1/4000 sn ile zaten çok hızlı ve kanatlar bulanık değil, keskin ama eğri! Sorun poz süresinin uzunluğu değil, sensörün satır satır okuma hızıdır.">Enstantane hâlâ yavaştır; 1/8000 sn’ye çıkınca eğrilik tamamen kaybolur.</button>
+     <button type="button" aria-pressed="false" data-why="Elektronik perdede sensör satır satır okunduğu için hızlı cisimler şekil bozulmasına (rolling shutter) uğrar; mekanik perdeye geçmek bu etkiyi büyük ölçüde ortadan kaldırır.">Rolling shutter (satır satır okuma) etkisidir; mekanik perdeye geçmek gerekir.</button>
+     <button type="button" aria-pressed="false" data-why="Diyaframı kısmak alan derinliğini artırır ama sensörün satırları okuma biçimini değiştirmediği için eğri kanat sorununu çözmez.">Diyafram çok açıktır; f/11’e kısınca kanatlar düzelir.</button>
+    </div>
+    <div class="result" role="status"></div>
+   </article>
+
+   <div class="quiz-summary">
+    <div class="quiz-score" id="quizScore" role="status">Doğru yanıt · 0 / 4</div>
+    <button type="button" id="resetQuiz">Soruları sıfırla</button>
+   </div>
+
+   <p><em>Uygar Güzel</em></p>
+
+   <a class="try" href="testler.html#test/3/0">
+    <span>Ders sonu kavram testine geç · 10 soru<small>Enstantane, pan, güvenli elde çekim hızı ve uzun pozlama bilginle bitiş testini tamamla.</small></span>
+    <span aria-hidden="true">→</span>
+   </a>
+
+   <nav class="steps44" aria-label="Dersler arasında geçiş">
+    <a rel="prev" href="diyafram-ders-notu.html"><span>← Önceki ders</span>09 · Diyafram ve Alan Derinliği</a>
+    <a rel="next" href="iso-ders-notu.html"><span>Sonraki ders →</span>11 · ISO ve Görüntü Gürültüsü</a>
+   </nav>
+   <a href="#bas">↑ Başa dön</a>
+  </main>
+ </div>
+</div>
+
+<script>
+(() => {
+ const stdSpeeds = [4, 8, 15, 20, 30, 40, 50, 60, 80, 100, 125, 160, 200, 250, 320, 400, 500, 640, 800, 1000, 1250, 1600, 2000];
+ const cropBtns = [...document.querySelectorAll('#safeCalc [data-crop]')];
+ const presetBtns = [...document.querySelectorAll('#safeCalc [data-preset]')];
+ const isBtns = [...document.querySelectorAll('#safeCalc [data-is]')];
+ const flSlider = document.getElementById('safeFl');
+ const flOut = document.getElementById('safeFlOut');
+ const eqOut = document.getElementById('safeEq');
+ const sLbl = document.getElementById('safeSensorLbl');
+ const speedOut = document.getElementById('safeSpeed');
+ const rawOut = document.getElementById('safeRaw');
+ const moveOut = document.getElementById('safeMove');
+ const noteOut = document.getElementById('safeNote');
+ let crop = 1.5, sName = 'APS-C Fuji/Sony/Nikon (1,5×)', isStops = 0;
+
+ function snapSpeed(minDenom) {
+  for (const s of stdSpeeds) if (s >= minDenom) return s;
+  return stdSpeeds[stdSpeeds.length - 1];
+ }
+ function renderSafe() {
+  const fl = Number(flSlider.value);
+  const eq = Math.round(fl * crop);
+  const baseMin = eq;
+  const effMin = Math.max(8, Math.round(baseMin / Math.pow(2, isStops)));
+  const snapped = snapSpeed(effMin);
+  flOut.textContent = fl + ' mm';
+  eqOut.textContent = eq + ' mm';
+  sLbl.textContent = sName;
+  speedOut.textContent = '1/' + snapped + ' sn';
+  rawOut.textContent = isStops > 0
+   ? 'Sabitlemesiz alt sınır: 1/' + baseMin + ' sn (−' + isStops + ' durak destek)'
+   : 'Kural alt sınırı: 1/' + baseMin + ' sn';
+  moveOut.textContent = eq >= 150 ? '1/500+ sn' : '1/250+ sn';
+
+  if (isStops > 0) {
+   noteOut.textContent = 'Görüntü sabitleme açıkken sabit mimari veya manzarada 1/' + snapped + ' sn’ye kadar inebilirsin; ancak yürüyen bir insan veya koşan bir hayvan varsa sabitleme konuyu dondurmaz — en az ' + moveOut.textContent + ' kullan.';
+  } else if (eq >= 150) {
+   noteOut.textContent = eq + ' mm eşdeğer tele odak titreşime çok hassastır! Elde net kareler için 1/' + snapped + ' sn veya daha hızlı bir enstantane ile başla, dirseklerini gövdene yasla ve çekim sonrası %100 büyütüp kontrol et.';
+  } else {
+   noteOut.textContent = fl + ' mm objektifin ' + sName + ' gövdede ' + eq + ' mm görüş açısı verir. Sabit konularda elde 1/' + snapped + ' sn iyi bir başlangıçtır; yürüyen veya hareketli konularda hızı 1/250 sn ve üzerine çıkar.';
+  }
+ }
+ cropBtns.forEach(b => b.addEventListener('click', () => {
+  crop = Number(b.dataset.crop);
+  sName = b.dataset.sname;
+  cropBtns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  renderSafe();
+ }));
+ presetBtns.forEach(b => b.addEventListener('click', () => {
+  flSlider.value = b.dataset.preset;
+  renderSafe();
+ }));
+ isBtns.forEach(b => b.addEventListener('click', () => {
+  isStops = Number(b.dataset.is);
+  isBtns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  renderSafe();
+ }));
+ flSlider.addEventListener('input', renderSafe);
+ renderSafe();
+})();
+</script>
+</body>
+</html>

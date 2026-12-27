@@ -1,190 +1,503 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Işığı Tanımak ve Okumak · Uygar Güzel Fotoğraf Akademisi</title>
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Işığı Tanımak ve Okumak · Uygar Güzel Fotoğraf Akademisi</title>
 <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/g-192.png">
 <link rel="icon" type="image/png" sizes="48x48" href="../assets/icons/g-48.png">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/g-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/g-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<link href="../styles.css" rel="stylesheet"><style>
-body.note{background:var(--paper);color:var(--ink);font:17px/1.8 var(--sans)}
-.bar{background:var(--ink);color:var(--paper);padding:11px 5vw;display:flex;align-items:center;justify-content:space-between;font-size:14px}
-.bar img{width:128px;display:block}.note a{color:inherit;text-decoration:none}.note a:hover{text-decoration:underline}
-.wrap{max-width:1170px;width:90%;margin:auto}
-.lead{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:60px 0;border-bottom:1px solid var(--line)}
-.lead img{width:38%}.lead h1{font:400 clamp(44px,5.6vw,86px)/1 var(--serif);letter-spacing:-.05em;margin:0}.lead em{color:#984538}
-.lesson-layout{display:grid;grid-template-columns:260px minmax(0,720px);gap:8%;padding:45px 0}
-.contents{position:sticky;top:24px;align-self:start;max-height:90vh;overflow:auto;font-size:14px;line-height:1.45}
-.contents a{display:block;border-top:1px solid var(--line);padding:8px 0}
-.copy{min-width:0;overflow-wrap:anywhere}.copy p{margin:0 0 1.1em}.copy h2{font:400 clamp(32px,3vw,45px)/1.12 var(--serif);letter-spacing:-.03em;border-top:1px solid var(--line);padding-top:30px;margin:55px 0 24px}
-.copy h2 small{color:#974433;font:600 14px var(--sans);display:block;margin-bottom:12px}
-.copy h3{font:500 25px/1.3 var(--serif);margin:34px 0 15px}.copy ul,.copy ol{padding-left:1.4em;margin:20px 0;list-style:revert}.copy li{margin:6px 0}
-.copy blockquote{background:var(--cream);border-left:3px solid #974433;margin:26px 0;padding:20px}.copy blockquote p:last-child{margin:0}
-.table{overflow:auto;margin:24px 0}.copy table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5}.copy th,.copy td{padding:12px;text-align:left;border-bottom:1px solid var(--line)}.copy th{background:var(--ink);color:var(--paper)}
-.copy .try{display:block;background:var(--ink);color:var(--paper);padding:18px;margin:28px 0}
-@media(max-width:880px){.lesson-layout{display:block;padding:24px 0}.contents{position:static;max-height:none;margin-bottom:28px}.lead{padding:30px 0}.lead img{display:none}.copy td,.copy th{padding:7px;font-size:13px}body.note{font-size:16px}}
-@media print{.bar,.contents,.try,.lead img{display:none!important}.lesson-layout{display:block}.copy table,blockquote{break-inside:avoid}.copy h2,.copy h3{break-after:avoid}}
-</style><link rel="stylesheet" href="kareler.css"><script defer src="kareler.js"></script><style>.lead>img{aspect-ratio:3/2;object-fit:cover}
-.copy .opening{font:400 clamp(23px,2.1vw,30px)/1.35 var(--serif)}
-.copy .by{font:500 14px/1.55 var(--sans);color:#625e56}
-.read-light{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
-.read-light button,.quiz button{cursor:pointer;min-height:44px;color:var(--ink);background:transparent;border:1px solid #928f83;padding:9px 14px;font:500 15px/1.35 var(--sans)}
-.read-light button:hover,.quiz button:hover{background:#e6e4da}
-.read-light [aria-pressed=true],.quiz [aria-pressed=true],.quiz [aria-pressed=true]:hover{background:#252923;color:#fff;border-color:#252923}
-.panes{padding:20px;background:#eae8df}
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="../styles.css" rel="stylesheet">
+<link rel="stylesheet" href="kareler.css?v=2">
+<link rel="stylesheet" href="ders-kit.css?v=2">
+<script defer src="kareler.js?v=2"></script>
+<script defer src="ders-kit.js?v=2"></script>
+<style>
 .panes .kare{margin:0;padding:0;border:0}
-.panes .cizim{margin:0}.panes .cizim img,.panes .kare img{height:clamp(215px,30vw,352px);background:#181a18}
-.panes .cizim figcaption{font-size:14px}
-.panes .twin{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.panes .twin .cizim img,.panes .twin .kare img{height:clamp(205px,26vw,330px)}
-.panes h3{margin:0 0 8px}.panes figcaption{margin-bottom:0}
-.panes .kare .soru{font-size:21px}
-.quiz{padding:22px 0;border-top:1px solid var(--line)}.quiz .buyut{margin:0 auto 15px;display:block;width:100%;border:0;padding:0;position:relative;cursor:zoom-in}
-.quiz img{max-height:400px;background:#171815}
-.quiz .answers{display:grid;gap:7px}.quiz .answers button{text-align:left}.quiz h3{margin:10px 0 15px}.quiz .result:not(:empty){padding:14px;border-left:3px solid #974433;background:var(--cream);margin:12px 0}
-.quiz .result.good{border-color:#346452;background:#e2ece2}
-.quiz details{margin-top:12px;font-size:15px}.quiz summary{cursor:pointer;color:#8a392a}
-.quiz-score{font-weight:600;color:#31513d}.copy #reset{margin-top:12px}
-@media(max-width:950px){.panes .twin{grid-template-columns:1fr}.panes .twin img{height:auto!important;max-height:390px}.panes{padding:14px}.read-light button{font-size:14px;padding:9px 10px;flex:auto}}
-@media print{.panes [hidden]{display:block}.panes .twin{break-inside:avoid}.read-light,#reset{display:none}}
-</style><style>.ug-name{display:inline-block;white-space:nowrap;color:#d9bd92;font:italic 400 24px/1.2 'Iowan Old Style','Baskerville','Palatino Linotype',Georgia,serif;letter-spacing:-.025em;text-transform:none}
-header .mark,.note .bar a:first-child{text-decoration:none}
-@media(max-width:850px){.ug-name{font-size:20px}header.ugbar .modules{width:auto;flex:1;min-width:140px}header.ugbar .modules h1{font-size:18px}header.ugbar aside{left:auto;right:0;max-width:78vw}}
-@media(max-width:850px){header.ugbar .modules{position:static}header.ugbar .modules aside{left:3%;right:auto;top:100%;width:min(350px,94vw);max-width:none}}
-body.note{font-size:15.5px;line-height:1.62}
-.note .bar{padding:10px 5vw;font-size:13px}
-.note .wrap{max-width:1090px}
-.note .lead{padding:25px 0;gap:20px}
-.note .lead img{width:32%;max-height:194px;object-fit:contain}
-.note .lead h1{font-size:clamp(34px,3.45vw,51px);line-height:1.04;letter-spacing:-.036em}
-.note .kicker{font-size:10px;letter-spacing:.13em;margin:0 0 12px}
-.note .lesson-layout{grid-template-columns:224px minmax(0,740px);gap:6%;padding:26px 0}
-.note .contents{font-size:13px;line-height:1.4}.note .contents a{padding:6px 0}
-.note .copy .opening{font-size:20px;line-height:1.36}
-.note .copy p{margin:0 0 .86em}
-.note .copy h2{font-size:clamp(24px,2.1vw,31px);margin:30px 0 14px;padding-top:19px;line-height:1.16}
-.note .copy h2 small{display:inline-block;font-size:12px;margin:0 8px 0 0;vertical-align:middle}
-.note .copy h3,.note .kare .soru{font-size:20px;margin:17px 0 9px}
-.note .copy :is(ul,ol,blockquote,.table,.saha,.kare,.cizim,.akarsu,.folder,.tasks){margin:17px 0}
-.note .copy :is(blockquote,.saha,.panes,.tasks,.folder,.try){padding:14px}
-.note .copy .try{margin:16px 0}
-.note .copy :is(.quiz,.kare){padding:12px 0}
-.note .copy :is(.kare details p,.saha p,.tasks,.folder,.quiz button,.read-light button){font-size:15px;line-height:1.55}
-.note .copy :is(.exif,.kare summary,.by,figcaption){font-size:13.5px}
-.note .copy :is(td,th){padding:8px;font-size:14px}
-.note .copy .buyut img{max-height:465px}
-.note .quiz h3{margin:6px 0 12px}
-@media(max-width:880px){.note .lead{padding:20px 0}.note .lead h1{font-size:clamp(31px,7vw,40px)}.note .kicker{font-size:9px}.note .contents{margin:0 0 15px}.note .lesson-layout{padding:16px 0}.note .copy .opening{font-size:18px}.note .copy h2{margin-top:24px}.note .copy :is(td,th){padding:6px;font-size:13px}.note .bar{gap:10px;font-size:12px}.note .copy .kare .soru{font-size:18px}}
-@media(max-width:880px){.note .contents summary{cursor:pointer;min-height:32px;display:list-item;margin-bottom:0}.note .contents a{padding:9px 0}}
-</style><style>.note .steps44{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:36px 0 20px;padding-top:18px;border-top:1px solid #84766155}
-.note .steps44 a{display:flex;flex-direction:column;justify-content:center;gap:5px;border:1px solid #84766165;border-radius:9px;padding:15px;text-decoration:none;font:500 14px/1.4 system-ui;color:#242520;min-width:0}
-.note .steps44 a:last-child{text-align:right;background:#171916;color:#fffaf2}
-.note .steps44 a span{font:600 12px/1.35 system-ui;color:#89502e}
-.note .steps44 a:last-child span{color:#ebc893}
-.note .steps44 a:is(:hover,:focus-visible){box-shadow:0 0 0 2px #b89061}
-#ugTop .ugMenu a{display:flex;gap:10px;align-items:baseline}
-#ugTop .ugMenu a span{font:500 12px/1.3 system-ui;color:#dabc8c;font-variant-numeric:tabular-nums}
-.lab44{margin:20px 0;background:#171916;color:#f9f6ed;border-radius:10px;overflow:hidden;padding:12px}
-.lab44 .plate{position:relative;margin:auto;width:fit-content}
-.lab44 .plate img{display:block;width:auto;max-width:100%;height:auto;max-height:54vh;margin:auto}
-.lab44 .plate svg{width:100%;height:100%;position:absolute;inset:0;pointer-events:none;filter:drop-shadow(0 0 2px #000)}
-.lab44 .opts{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:12px 0 4px}
-.lab44 button{border-radius:6px;padding:9px 13px;background:#292b27;border:1px solid #ffffff38;color:#faf6ec;font:500 13px system-ui;cursor:pointer}
-.lab44 button[aria-pressed=true]{color:#171916;background:#ebca94}
-.lab44 output{display:block;text-align:center;font:14px/1.55 system-ui;margin:12px auto 6px;color:#f5dfbf}
-@media(max-width:520px){.note .steps44{grid-template-columns:1fr;gap:8px}.note .steps44 a{padding:11px 13px}}
-@media print{.steps44,.lab44 .opts{display:none!important}}
-#ugTop details.modules .ugMenu a{display:flex;align-items:baseline;gap:12px}
-#ugTop details.modules .ugMenu a span{min-width:2ch}
-#ugTop .ugMenu{overscroll-behavior:contain;scrollbar-color:#ac926e #202320}
-</style></head><body class="note" id="bas"><style>#ugTop{position:relative;isolation:isolate;z-index:45;box-sizing:border-box;display:block;flex:none;width:100%;height:auto;min-height:0;max-width:none;margin:0;padding:0;background:#141614;color:#faf8f3;border:0;border-bottom:1px solid #ffffff1c;overflow:visible;letter-spacing:normal;text-transform:none;font:14px/1.3 system-ui,sans-serif}
-#ugTop *{box-sizing:border-box}
-#ugTop .ugHead{display:grid;grid-template-columns:1fr minmax(0,auto) 1fr;align-items:center;gap:15px;width:100%;max-width:1600px;min-height:72px;padding:11px clamp(16px,3vw,50px);margin:auto}
-#ugTop .ugHome,#ugTop .ugBack{margin:0;border:0;background:none;display:flex;align-items:center;padding:4px 0;text-decoration:none;white-space:nowrap;min-height:34px;width:auto}
-#ugTop .ugHome{justify-self:end}
-#ugTop .ug-name{color:#ddbf91;font:italic 400 clamp(20px,1.85vw,27px)/1.2 'Iowan Old Style',Baskerville,Georgia,serif;letter-spacing:-.02em}
-#ugTop .ugBack{justify-self:start;gap:10px;font:500 14px/1.3 system-ui,sans-serif;color:#cccac5}
-#ugTop .ugBack svg{display:block;flex:none;width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.6}
-#ugTop .ugBack:hover,#ugTop .ugHome:hover .ug-name{color:#ffe1ac}
-#ugTop .modules{display:block;position:relative;min-width:0;max-width:50vw;width:fit-content;justify-self:center;text-align:center;padding:0;border:0;margin:0;background:none;overflow:visible}
-#ugTop summary{display:flex;align-items:center;justify-content:center;padding:3px 0;gap:11px;list-style:none;cursor:pointer;border:0;background:none;color:#faf8f3}
-#ugTop summary::-webkit-details-marker{display:none}
-#ugTop summary:after{content:'';display:block;width:9px;height:9px;border:solid #dbbb88;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);flex:none;margin:0}
-#ugTop details[open] summary:after{transform:translateY(3px) rotate(225deg)}
-#ugTop .ugTitle{display:inline;margin:0;padding:0;border:0;font:500 clamp(25px,2.65vw,39px)/1.13 'Iowan Old Style',Baskerville,Georgia,serif;letter-spacing:-.026em;text-transform:none;color:inherit;text-wrap:balance}
-#ugTop .ugTitle:after{content:none}
-#ugTop .ugTitle em{font:inherit;font-style:italic;color:#debf90}
-#ugTop .ugMenu{position:absolute;z-index:5;top:calc(100% + 7px);left:50%;transform:translateX(-50%);width:min(350px,92vw);max-height:65dvh;overflow:auto;padding:6px;background:#202320;border:1px solid #ffffff2b;box-shadow:0 16px 40px #0007;border-radius:10px}
-#ugTop .ugMenu a{display:block;text-align:left;font:14px/1.35 system-ui;color:#f2efe8;padding:10px 12px;text-decoration:none;border:0;border-radius:5px;margin:0;background:none;white-space:normal}
-#ugTop .ugMenu a:is(:hover,:focus,[aria-current]){color:#efcd98;background:#ffffff0e}
-#ugTop .ugTools{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;width:100%;margin:0;padding:6px 10px;background:#1a1c1a;border-top:1px solid #ffffff12}
-#ugTop .ugTools button{margin:0;width:auto;min-height:31px;padding:6px 12px;font:500 12px/1.3 system-ui;border-radius:6px}
-#ugTop button:not(.primary):not(#multiSave:enabled){background:#ffffff06;color:#f2eee7;border:1px solid #ffffff30}
-#ugTop button:enabled:hover{background:#e1c291!important;color:#121412!important}
-#ugTop :focus-visible{outline:2px solid #edca93;outline-offset:2px}
-@media(max-width:900px){
-#ugTop .ugHead{gap:9px;padding:10px 14px;min-height:62px}
-#ugTop .ugBack{font-size:12px;gap:5px}
-#ugTop .ugTitle{font-size:23px}
-}
-@media(max-width:760px){
-#ugTop .ugHead{grid-template-columns:1fr 1fr;gap:0 6px;padding:4px 15px 9px}
-#ugTop .ugHome{grid-area:1/2}
-#ugTop .ug-name{font-size:18px}
-#ugTop .modules{grid-area:2/1/3/3;max-width:100%}
-#ugTop .ugTitle{font-size:clamp(21px,5.9vw,26px)}
-#ugTop .ugBack svg{width:17px;height:17px}
-#ugTop .ugTools{gap:5px;padding:6px}
-#ugTop .ugTools button{font-size:11px;padding:6px 8px}
-#ugTop summary:after{width:7px;height:7px}
-}
-@media(max-width:365px){#ugTop .ugBack{font-size:11px}#ugTop .ugHead{padding-inline:9px}}
-@media print{#ugTop{display:none!important}}
-#ugTop .ugBack svg{background:none;padding:0;border:0;box-shadow:none;border-radius:0}
-@media print{
-body.note #ugTop{display:block!important;background:white;color:black;border:none}
-body.note #ugTop .ugHead{display:block}
-body.note #ugTop .modules{margin:auto;max-width:100%}
-body.note #ugTop :is(.ugBack,.ugHome,.ugMenu,summary:after){display:none!important}
-body.note #ugTop :is(summary,.ugTitle em){color:black}
-}
-</style><header id="ugTop" class=""><div class="ugHead">
+.panes .kare img,.panes .cizim img{max-height:340px;background:#141614;border-radius:6px}
+.panes .kare .soru{font-size:19px}
+.panes h3{margin:0 0 8px}
+.quiz details{margin-top:10px;font-size:13.5px;color:#555148}
+.quiz details summary{cursor:pointer;color:#8a392a;font-weight:600}
+.hour-band{height:10px;border-radius:999px;margin:10px 0 12px;transition:background .3s}
+</style>
+</head>
+<body class="note" id="bas" data-lesson="08-isik">
+<header id="ugTop"><div class="ugHead">
  <a class="ugBack" href="../index.html#temel"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg>Temel Fotoğrafçılık</a>
  <details class="modules"><summary><h1 class="ugTitle">Işığı Tanımak <em>ve Okumak</em></h1></summary><div class="ugMenu"><a href="fotograf-nedir-ders-notu.html"><span>01</span> Fotoğraf Nedir?</a><a href="yolculuk-ders-notu.html"><span>02</span> Fotoğraf Makinesinin Yolculuğu</a><a href="kompozisyon-ders-notu.html"><span>03</span> Kompozisyon</a><a href="makine-ders-notu.html"><span>04</span> Fotoğraf Makinesini Tanıyalım</a><a href="hazirlik-ders-notu.html"><span>05</span> Çekime Hazırlık</a><a href="kamera-ayarlari-ders-notu.html"><span>06</span> Kamera Ayarları</a><a href="dosya-yonetimi-ders-notu.html"><span>07</span> Dosya Yönetimi</a><a href="isik-ders-notu.html" aria-current="page"><span>08</span> Işığı Tanımak ve Okumak</a><a href="diyafram-ders-notu.html"><span>09</span> Diyafram ve Alan Derinliği</a><a href="enstantane-ders-notu.html"><span>10</span> Enstantane ve Hareket</a><a href="iso-ders-notu.html"><span>11</span> ISO ve Görüntü Gürültüsü</a><a href="pozlama-ders-notu.html"><span>12</span> Pozlama Üçgeni</a><a href="objektif-ders-notu.html"><span>13</span> Objektifler ve Odak Uzaklığı</a><a href="perspektif-ders-notu.html"><span>14</span> Perspektif ve Çekim Noktası</a><a href="sensor-ders-notu.html"><span>15</span> Sensör Boyutları ve Çarpan Faktörü</a><a href="optik-ders-notu.html"><span>16</span> Optik Kusurlar ve Filtreler</a><a href="olcum-ders-notu.html"><span>17</span> Işık Ölçümü ve Histogram</a><a href="cekim-modlari-ders-notu.html"><span>18</span> Çekim Modları</a><a href="netleme-ders-notu.html"><span>19</span> Netleme ve Konu Takibi</a><a href="beyaz-ayari-ders-notu.html"><span>20</span> Beyaz Ayarı ve Kelvin</a><a href="renk-kontrast-ders-notu.html"><span>21</span> Renk ve Kontrast</a><a href="flas-ders-notu.html"><span>22</span> Yapay Işık ve Flaş</a><a href="sahada-ders-notu.html"><span>23</span> Çekim Sırasında Karar Verme</a><a href="portre-ders-notu.html"><span>24</span> Portre Fotoğrafçılığı</a><a href="manzara-ders-notu.html"><span>25</span> Manzara ve Doğa Fotoğrafçılığı</a><a href="sokak-ders-notu.html"><span>26</span> Sokak ve Belgesel Fotoğrafçılık</a><a href="kavramsal-ders-notu.html"><span>27</span> Kavramsal Fotoğraf</a><a href="duzenleme-ders-notu.html"><span>28</span> Temel Fotoğraf Düzenleme</a><a href="sorun-cozme-ders-notu.html"><span>29</span> Çekim Hataları ve Sorun Çözme</a><a href="okuma-ders-notu.html"><span>30</span> Fotoğraf Okuma ve Eleştiri</a></div></details>
- <a class="ugHome" href="../index.html" aria-label="Uygar Güzel · Ana sayfa"><span class="ug-name">Uygar Güzel</span></a></div></header>
- <script>(()=>{const m=document.querySelector('#ugTop details');document.addEventListener('click',e=>{if(!m.contains(e.target)||e.target.closest('.ugMenu a'))m.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}})})()</script>
-<div class="wrap"><div class="lead"><div><p class="kicker">TEMEL FOTOĞRAFÇILIK</p><div style="font:italic 34px Georgia,serif">Ders 08</div></div><img src="kareler/198-0.webp" alt="Ağın’da ocak başındaki kadının yüzüne düşen ışık"></div>
-<div style="margin:0 0 15px"><a class="try" href="testler.html#test/22/0">Ders başlangıcı · 6 soru →</a></div><div class="lesson-layout"><details open class="contents"><summary class="kicker">İÇİNDEKİLER</summary><a href="#konu-1">01. Işığı nereden okumalı?</a><a href="#konu-2">02. Sert ve yumuşak ışık</a><a href="#konu-3">03. Işığın yönü</a><a href="#konu-4">04. Altın saat ve mavi saat</a><a href="#konu-5">05. Işığa göre yer seçmek</a><a href="#konu-6">06. Saha ödevi</a><a href="#konu-7">07. Kendini dene</a></details><main class="copy"><p class="opening">Bir odaya girdiğinde makineyi kaldırmadan önce bir an dur. Gözün ilk nereye gidiyor? Pencereden gelen ışık nerede bitiyor?</p>
-<p>Bu derste gölgelerden ışığın yönünü bulacak, bir yüzeydeki dokunun neden belirginleştiğini okuyacak ve aynı konuyu farklı bir ışıkta çekmek için nerede duracağına karar vereceksin.</p>
-<p class="by">Fotoğraflar · Uygar Güzel<br>Bir kareye dokunarak büyütebilir, soruyu düşündükten sonra çekim bilgilerini ve yorumu açabilirsin.</p><h2 id="konu-1"><small>01 /</small> Işığı nereden okumalı?</h2><p>Baksı Müzesi’ndeki bu kareye gözlerini hafifçe kısarak bak. Ayrıntılar kaybolunca geriye birkaç açık leke kalıyor. Bakışının bu lekeler arasında nasıl gezindiğini izle.</p><figure class="kare"><button class="buyut" type="button" aria-label="Büyüt · Karanlık salonda aydınlanan figür ve zemindeki ışık lekeleri"><img loading="lazy" src="kareler/171-0.webp" width="1000" height="1500" alt="Karanlık salonda aydınlanan figür ve zemindeki ışık lekeleri"></button><figcaption><span class="yer">Baksı Müzesi · Bayburt</span><strong class="soru">Zemindeki ışığı kapatırsan bakışının izlediği yol nasıl değişiyor?</strong><details><summary>Çekim bilgileri ve yorum</summary><div class="exif"><span>Fujifilm X-H2</span><span>34 mm</span><span>f/2,8</span><span>1/125 sn</span><span>ISO 250</span></div><p>Sağdaki figürün yüzü ve giysisi, sol taraftaki aydınlık biçim ve zemindeki lekeler karanlık içinde birbirini izliyor. Zemini kadrajdan çıkardığında figürle mekân arasındaki bağ zayıflıyor. Gölgeleri açmadan önce hangi ayrıntıları gerçekten görmek istediğine karar ver.</p></details></figcaption></figure><h3>Çekimden önce dört soru</h3><ul><li><strong>Kaynak nerede?</strong> Güneş, bir lamba veya pencereyi ara. Açık renkli duvarlar da ışığı konuna geri yansıtabilir.</li><li><strong>Işık hangi yönden geliyor?</strong> Aydınlık yüzeye ve gölgenin uzandığı yöne birlikte bak.</li><li><strong>Gölgenin kenarı nasıl?</strong> Keskin bir sınır mı görüyorsun, yoksa ışık yavaş yavaş mı azalıyor?</li><li><strong>Renk ve parlaklık nasıl dağılıyor?</strong> En parlak bölge anlatmak istediğin konu mu? Hangi yüzeyde ayrıntı kaybetmek istemezsin?</li></ul>
-<p>Gün ışığı, doğrudan güneşin yanında gökyüzünden ve çevreden yansıyan ışığı da içerir. Bir sokak lambası veya flaş ise yapay bir kaynaktır. Aynı karede birkaç kaynak varsa her birinin aydınlattığı bölgeyi ayrı incele.</p><h2 id="konu-2"><small>02 /</small> Sert ve yumuşak ışık</h2><p>Bir kalemi kâğıdın birkaç santimetre üzerinde tut. Önce doğrudan güneşte, sonra açık gölgede kalemin gölgesine bak. Sınır ne kadar dar bir alanda aydınlıktan karanlığa geçiyor?</p><p><strong>Sert ışıkta</strong> gölge sınırı keskindir. <strong>Yumuşak ışıkta</strong> geçiş geniş bir alana yayılır. Burada belirleyici olan, kaynağın konudan bakıldığında ne kadar büyük göründüğüdür. Bulutların arasından görünen güneş küçük, ışığı dağıtan kapalı bir gökyüzü ise geniş bir kaynak gibi davranır.</p><div class="ikili"><figure class="kare"><button class="buyut" type="button" aria-label="Büyüt · Güneş altında makinesini ayarlayan fotoğrafçı"><img loading="lazy" src="kareler/185-0.webp" width="1500" height="1000" alt="Güneş altında makinesini ayarlayan fotoğrafçı"></button><figcaption><span class="yer">Suuçtu · Bursa</span><strong class="soru">Elin ve montun üzerindeki parlaklık nerede kesiliyor?</strong><details><summary>Çekim bilgileri ve yorum</summary><div class="exif"><span>Fujifilm X-H2</span><span>33 mm</span><span>f/1,4</span><span>1/1600 sn</span><span>ISO 320</span></div><p>Güneş alan eldeki açık tonlarla kolun gölgede kalan yüzü arasında belirgin bir sınır var. Aydınlık elde ayrıntı istiyorsan çekimden sonra parlak alan uyarısını kontrol et.</p></details></figcaption></figure><figure class="kare"><button class="buyut" type="button" aria-label="Büyüt · Ahşap yapının yanında fotoğraf çeken çocuk"><img loading="lazy" src="kareler/187-0.webp" width="1500" height="1000" alt="Ahşap yapının yanında fotoğraf çeken çocuk"></button><figcaption><span class="yer">Göynük · Bolu</span><strong class="soru">Montun kıvrımlarında gölgeye geçiş nasıl?</strong><details><summary>Çekim bilgileri ve yorum</summary><div class="exif"><span>Fujifilm X-H2</span><span>94,5 mm</span><span>f/3,6</span><span>1/250 sn</span><span>ISO 250</span></div><p>Monttaki ton değişimleri daha kademeli. Açık renkli kumaşın kıvrımlarını izlemek kolaylaşıyor. İki karedeki farklı makine ayarlarından önce gölgelerin kenarına bak.</p></details></figcaption></figure></div><blockquote>Parlaklık ve sertlik ayrı özelliklerdir. Işığın gücünü azaltınca görüntü kararabilir. Kaynağın görünen boyutu aynı kaldığında gölge kenarı hâlâ keskin olabilir.</blockquote><h2 id="konu-3"><small>03 /</small> Işığın yönü</h2><p>Kamera, konu ve ışık kaynağını bir üçgen gibi düşün. Aynı bankın çevresinde birkaç adım yürüdüğünde, ışık sabit kalsa bile kadrajında göreceğin aydınlık ve gölgeli yüzeyler değişir.</p><figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Aynı yüzde farklı aydınlatmalar. Burun gölgesini, göz çukurlarını ve yüzün dış çizgisini karşılaştır."><img loading="lazy" src="kareler/188-0.webp" width="1500" height="844" alt="Aynı yüzde farklı aydınlatmalar. Burun gölgesini, göz çukurlarını ve yüzün dış çizgisini karşılaştır."></button><figcaption>Aynı yüzde farklı aydınlatmalar. Burun gölgesini, göz çukurlarını ve yüzün dış çizgisini karşılaştır.</figcaption></figure><p>Bir ışık seç. Sunumdaki örnekle sahada çekilen fotoğrafı karşılaştır. İlk dört seçenek yönü anlatıyor. Pencere örneğinde ise hem yönü hem ışığın ne kadar dağıldığını incele.</p><div class="read-light" role="group" aria-label="Işık örneğini seç"></div><div class="panes"><article id="yon-190" data-name="Önden"><h3>Önden ışık</h3><p>Kaynak kameranın arkasına yakınsa konunun bize dönük yüzü aydınlanır. Gölgelerin çoğu konunun ardına düşer. Renkleri ve desenleri kolayca okuyabilirsin.</p><div class="twin"><figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Yüzün iki yanındaki parlaklık farkı küçük."><img loading="lazy" src="kareler/189-1.webp" width="1402" height="1122" alt="Yüzün iki yanındaki parlaklık farkı küçük."></button><figcaption>Yüzün iki yanındaki parlaklık farkı küçük.</figcaption></figure><figure class="kare"><button class="buyut" type="button" aria-label="Büyüt · Öne bakan tekir kedinin yüzü"><img loading="lazy" src="kareler/190-0.webp" width="1000" height="1500" alt="Öne bakan tekir kedinin yüzü"></button><figcaption><span class="yer">Dikmen Vadisi · Ankara</span><strong class="soru">Kedinin iki gözündeki ayrıntıları karşılaştır.</strong><details><summary>Çekim bilgileri ve yorum</summary><div class="exif"><span>Fujifilm X-H2</span><span>55 mm</span><span>f/2,8</span><span>1/30 sn</span><span>ISO 64</span></div><p>Yüzün iki yanında da tüy desenleri seçiliyor. Burun gölgesi kısa. Başını biraz yana çevirdiğinde yüzün bir tarafında daha koyu tonlar görmeyi beklersin.</p></details></figcaption></figure></div></article><article id="yon-192" data-name="Yandan"><h3>Yandan ışık</h3><p>Işık sağdan veya soldan geldiğinde çıkıntıların bir yanı aydınlanır, diğer yanı gölgede kalır. Kumaş kıvrımlarını ve taş dokusunu bu şekilde belirginleştirebilirsin.</p><div class="twin"><figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Kafedeki duvarın dokusunu ve masadaki yüzleri izle."><img loading="lazy" src="kareler/191-1.webp" width="1448" height="1086" alt="Kafedeki duvarın dokusunu ve masadaki yüzleri izle."></button><figcaption>Kafedeki duvarın dokusunu ve masadaki yüzleri izle.</figcaption></figure><figure class="kare"><button class="buyut" type="button" aria-label="Büyüt · Sokakta başörtülü kadının yüzündeki aydınlık ve gölge"><img loading="lazy" src="kareler/192-0.webp" width="1000" height="1500" alt="Sokakta başörtülü kadının yüzündeki aydınlık ve gölge"></button><figcaption><span class="yer">Trabzon</span><strong class="soru">Kadını kalabalıktan ayıran ışık nerede?</strong><details><summary>Çekim bilgileri ve yorum</summary><div class="exif"><span>Fujifilm X-H2</span><span>55 mm</span><span>f/4</span><span>1/1000 sn</span><span>ISO 125</span></div><p>Başörtüsünün kıvrımları ve eli, arkadaki koyu alanın önünde parlıyor. Yüzündeki geçişler hacim hissini artırıyor. Kadrajı kurarken konunun arkasındaki tonu da seç.</p></details></figcaption></figure></div></article><article id="yon-194" data-name="Ters"><h3>Ters ışık</h3><p>Kaynak konunun arkasındadır. Parlak fonun ayrıntılarını koruduğunda konu silüete dönüşebilir. Koyu bir fon önünde ise saçlarda veya omuzlarda ince bir ışık çizgisi görebilirsin.</p><div class="twin"><figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Sokakta figürün dış çizgisi gökyüzünden ayrılıyor."><img loading="lazy" src="kareler/193-1.webp" width="1448" height="1086" alt="Sokakta figürün dış çizgisi gökyüzünden ayrılıyor."></button><figcaption>Sokakta figürün dış çizgisi gökyüzünden ayrılıyor.</figcaption></figure><figure class="kare"><button class="buyut" type="button" aria-label="Büyüt · Aydınlık kemerli pencere önündeki silüet"><img loading="lazy" src="kareler/194-0.webp" width="1000" height="1500" alt="Aydınlık kemerli pencere önündeki silüet"></button><figcaption><span class="yer">Polatlı · Ankara</span><strong class="soru">Figürün duruşunu yüzünü görmeden okuyabiliyor musun?</strong><details><summary>Çekim bilgileri ve yorum</summary><div class="exif"><span>Fujifilm X-H2</span><span>13,4 mm</span><span>f/10</span><span>1/80 sn</span><span>ISO 1000</span></div><p>Kollar ve bacaklar aydınlık pencereyle kesiştiği için biçim okunuyor. Kişi bir adım yana, karanlık duvarın önüne geçse silüetin bir kısmı kaybolurdu.</p></details></figcaption></figure></div></article><article id="yon-196" data-name="Üstten"><h3>Üstten ışık</h3><p>Güneş yükseldikçe gölgeler kısalır ve konunun altına yaklaşır. Portrede göz çukurları kararabilir. Yüksekten baktığında ise gölgeler zeminde güçlü şekiller oluşturabilir.</p><div class="twin"><figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Çocukların ellerinin ve yüzlerinin altındaki gölgelere bak."><img loading="lazy" src="kareler/195-1.webp" width="1448" height="1086" alt="Çocukların ellerinin ve yüzlerinin altındaki gölgelere bak."></button><figcaption>Çocukların ellerinin ve yüzlerinin altındaki gölgelere bak.</figcaption></figure><figure class="kare"><button class="buyut" type="button" aria-label="Büyüt · Güneş altında dinlenen develer"><img loading="lazy" src="kareler/196-0.webp" width="1500" height="1000" alt="Güneş altında dinlenen develer"></button><figcaption><span class="yer">Kahire · Mısır</span><strong class="soru">Gölgeler develerin neresinde toplanmış?</strong><details><summary>Çekim bilgileri ve yorum</summary><div class="exif"><span>Fujifilm X-H2</span><span>38,6 mm</span><span>f/9</span><span>1/160 sn</span><span>ISO 100</span></div><p>Sırtlar ve örtülerin üstü aydınlık. Koyu alanlar gövdelerin altında kalıyor. Açık zemin de ışığı geri yansıtarak bazı gölgeleri hafifletiyor.</p></details></figcaption></figure></div></article><article id="yon-198" data-name="Pencere"><h3>Pencere ışığı</h3><p>Pencereden doğrudan güneş giriyorsa keskin bir gölge oluşabilir. Işığı ince bir tülle dağıtabilir, konuyu pencereye yaklaştırarak kaynağın daha geniş görünmesini sağlayabilirsin.</p><div class="twin"><figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Örgü ören kadının yüzüyle elleri arasındaki ışık bağını izle."><img loading="lazy" src="kareler/197-1.webp" width="1448" height="1086" alt="Örgü ören kadının yüzüyle elleri arasındaki ışık bağını izle."></button><figcaption>Örgü ören kadının yüzüyle elleri arasındaki ışık bağını izle.</figcaption></figure><figure class="kare"><button class="buyut" type="button" aria-label="Büyüt · Ocak başında ekmek pişiren kadının yüzü ve kolu"><img loading="lazy" src="kareler/198-0.webp" width="1500" height="1000" alt="Ocak başında ekmek pişiren kadının yüzü ve kolu"></button><figcaption><span class="yer">Ağın · Elazığ</span><strong class="soru">Ateşle pencere ışığı bakışı nasıl yönlendiriyor?</strong><details><summary>Çekim bilgileri ve yorum</summary><div class="exif"><span>Fujifilm X-T4</span><span>37,6 mm</span><span>f/4</span><span>1/250 sn</span><span>ISO 4000</span></div><p>Yüz, kol ve eldeki aydınlık çizgi bakışı ocağa taşıyor. Sağ alttaki sıcak alev ikinci bir odak oluşturuyor. Pencere yönünden gelen ışık yüzün ve kumaşın dokusunu koruyor.</p></details></figcaption></figure></div></article></div><p>Işığı sol çapraza yerleştir. Aynı uzaklıkta sadece kaynağın çapını değiştir. Burun gölgesinin kenarı hangi karede daha belirgin?</p><a class="try" href="portre-isigi.html" target="_blank" rel="noopener">Portre Işığı simülatöründe dene ↗</a><h2 id="konu-4"><small>04 /</small> Altın saat ve mavi saat</h2><figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Günün farklı saatlerini anlatan temsili çizim. Gölgelerin uzunluğunu, yönünü ve duvarlardaki renk değişimini izle."><img loading="lazy" src="kareler/179-1.webp" width="1500" height="844" alt="Günün farklı saatlerini anlatan temsili çizim. Gölgelerin uzunluğunu, yönünü ve duvarlardaki renk değişimini izle."></button><figcaption>Günün farklı saatlerini anlatan temsili çizim. Gölgelerin uzunluğunu, yönünü ve duvarlardaki renk değişimini izle.</figcaption></figure><p><strong>Altın saat</strong> güneşin ufka yakın olduğu, doğuşun hemen sonrası ve batışın hemen öncesindeki dönemdir. Işık ısınabilir ve gölgeler uzar. Alçaktaki güneş açık havada hâlâ keskin gölge verebilir.</p><p><strong>Mavi saat</strong> gün doğumundan önce veya gün batımından sonra gökyüzünün serin tonlara büründüğü dönemdir. Şehir ışıklarını gökyüzünde hâlâ renk varken fotoğraflamak için iyi bir fırsattır. Bu süreler mevsim, konum, hava ve yerel ufka göre değişir.</p><div class="ikili"><figure class="kare"><button class="buyut" type="button" aria-label="Büyüt · Turuncu gün batımında deniz üzerindeki küçük tekne"><img loading="lazy" src="kareler/181-0.webp" width="1000" height="1500" alt="Turuncu gün batımında deniz üzerindeki küçük tekne"></button><figcaption><span class="yer">Akçakoca · Düzce</span><strong class="soru">Tekneyi görmeni sağlayan ton farkı nerede?</strong><details><summary>Çekim bilgileri ve yorum</summary><div class="exif"><span>Fujifilm X-H2</span><span>55 mm</span><span>f/6,4</span><span>1/250 sn</span><span>ISO 100</span></div><p>Tekne, denize düşen parlak yansımanın üzerinde koyu bir leke gibi görünüyor. Teknenin gövdesini açık tonda bir arka planla çakıştırmak, onu bu geniş renk alanında görünür tutuyor.</p></details></figcaption></figure><figure class="kare"><button class="buyut" type="button" aria-label="Büyüt · Akşamın mavi tonları içinde tekneler ve kıyı ışıkları"><img loading="lazy" src="kareler/183-0.webp" width="1500" height="1000" alt="Akşamın mavi tonları içinde tekneler ve kıyı ışıkları"></button><figcaption><span class="yer">İstanbul</span><strong class="soru">Ufkun rengi ile şehir ışıkları nasıl dengelenmiş?</strong><details><summary>Çekim bilgileri ve yorum</summary><div class="exif"><span>Fujifilm X-T4</span><span>16 mm</span><span>f/5,6</span><span>1/60 sn</span><span>ISO 3200</span></div><p>Gökyüzünde kalan sıcak çizgi, suyun soğuk tonları ve kıyıdaki ışıklar birlikte okunuyor. Gökyüzü karardıkça bu denge değişir. Aynı kadrajı birkaç dakika arayla çekip karşılaştır.</p></details></figcaption></figure></div><p>Geceye kalırsan Ay’ı da hesaba kat. Ay ışığı Güneş’ten yansır. Evresi, yönü ve ufuk üzerindeki yüksekliği manzaranın aydınlanmasını etkiler. Kadraj Plan’da çekim yerini seçip Ay’ın doğuşunu ve batışını kontrol edebilirsin.</p><h2 id="konu-5"><small>05 /</small> Işığa göre yer seçmek</h2><p>Bir sokakta önce ışığın düştüğü yüzeyi bul. Sonra gölge sınırında dur ve kadrajın içinden geçen insanları izle. Deklanşöre ne zaman basacağına, kişinin arka plandan nerede ayrıldığına bakarak karar ver.</p><figure class="kare"><button class="buyut" type="button" aria-label="Büyüt · Mor evin gölgesindeki adam ve güneşli sokaktan geçen kişi"><img loading="lazy" src="kareler/200-0.webp" width="1000" height="1500" alt="Mor evin gölgesindeki adam ve güneşli sokaktan geçen kişi"></button><figcaption><span class="yer">Kula · Manisa</span><strong class="soru">İki insanı birden fark etmeni sağlayan şey ne?</strong><details><summary>Çekim bilgileri ve yorum</summary><div class="exif"><span>Fujifilm X-H2</span><span>21,2 mm</span><span>f/2,8</span><span>1/250 sn</span><span>ISO 80</span></div><p>Öndeki adam gölgede, arkadaki kişi aydınlık bölümde. Zemindeki çapraz sınır bakışı birinden diğerine taşıyor. Sağ alttaki mor renk de duvarı tekrar ederek kadrajı bir arada tutuyor.</p></details></figcaption></figure><p>Konu düşündüğünden daha koyu çıktıysa önce ışığın yönünü kontrol et. Portrede konuyu pencereye döndürebilir, açık renkli bir duvarın yansımasından yararlanabilir veya yüzü aydınlık bir arka plandan ayırmak için yerini değiştirebilirsin. Ardından pozlamayı ayarla.</p><h2 id="konu-6"><small>06 /</small> Saha ödevi</h2><aside class="saha"><span class="yer">Saha ödevi</span><p>Bir fincanı pencere kenarına koy. Önce pencere arkanda, sonra yanında, son olarak fincanın arkasında olacak şekilde üç kare çek. Aynı odak uzaklığını, yaklaşık aynı mesafeyi ve aynı beyaz ayarını kullan. Her karede fincanın üzerindeki yazıyı, biçimini ve gölgesini karşılaştır.</p></aside><p>İkinci turda yandan aydınlatılan kadraja dön. Işığı ince bir perdeyle dağıt. Bu kez sadece gölge kenarını incele. Dört kareden hangisi fincanın biçimini en iyi anlatıyor? Seçimini tek cümleyle gerekçelendir.</p><p>Dışarıda denemek için yakınındaki bir yapıyı seç. Çekim gününü belirleyip Işık Haritası’nda cepheye gelen ilk ve son ışık saatlerini karşılaştır. Sahada gördüğün gölge sınırını tahminle karşılaştır.</p><a class="try" href="../kadraj-plan.html" target="_blank" rel="noopener">Kadraj Plan’da çekim saatini seç</a><h2 id="konu-7"><small>07 /</small> Kendini dene</h2><p>Her karede kararına dayanak olacak bir iz bul. Seçeneğe dokununca açıklamayı görebilir, cevabını değiştirebilirsin.</p><article class="quiz" data-key="1"><button class="buyut" type="button" aria-label="Büyüt · Tenis kortunda file gölgesinin düştüğü portre"><img loading="lazy" src="kareler/173-0.webp" width="1000" height="1500" alt="Tenis kortunda file gölgesinin düştüğü portre"></button><span class="by">İncek · Ankara</span><h3>File deseninin bu kadar belirgin olması ışık hakkında ne söylüyor?</h3><div class="answers"><button type="button" aria-pressed="false" data-why="Gölge çizgilerinin kenarı çok dar bir bölgede değişiyor. Dağılmış ışıkta geçiş daha geniş olurdu.">Işık yumuşak.</button><button type="button" aria-pressed="false" data-why="File çizgilerinin sınırı keskin. Doğrudan gelen ışık, fileyi portrenin bir parçasına dönüştürmüş.">Işık sert.</button><button type="button" aria-pressed="false" data-why="ISO, gölge kenarının sertliğini belirlemez. Koldaki çizgileri incele.">Bunu yalnızca ISO’dan anlayabiliriz.</button></div><div class="result" role="status"></div><details><summary>Çekim bilgileri</summary>Fujifilm X-T4 · 30,8 mm · f/4 · 1/1000 sn · ISO 200</details></article><article class="quiz" data-key="2"><button class="buyut" type="button" aria-label="Büyüt · Güneşin önünde ahşap tekerlekli araç ve uzayan gölgeler"><img loading="lazy" src="kareler/175-0.webp" width="1500" height="1000" alt="Güneşin önünde ahşap tekerlekli araç ve uzayan gölgeler"></button><span class="by">Polatlı · Ankara</span><h3>Kameraya doğru uzanan gölgeler hangi ışık yönüne işaret ediyor?</h3><div class="answers"><button type="button" aria-pressed="false" data-why="Güneş fotoğrafçının arkasında olsaydı aracın gölgesi uzağa doğru uzanırdı.">Önden ışık</button><button type="button" aria-pressed="false" data-why="Güneş tam tepede olsaydı gölge aracın altında toplanırdı.">Tam üstten ışık</button><button type="button" aria-pressed="false" data-why="Kaynak konunun gerisinde. Güneşi kadraj dışında bıraksan bile zemindeki gölgeler yönü ele veriyor.">Ters ışık</button></div><div class="result" role="status"></div><details><summary>Çekim bilgileri</summary>Fujifilm X-H2 · 8,1 mm · f/22 · 1/80 sn · ISO 200</details></article><article class="quiz" data-key="0"><button class="buyut" type="button" aria-label="Büyüt · Yürüyenlerin su birikintisine yansıyan renkli giysileri"><img loading="lazy" src="kareler/176-0.webp" width="1000" height="1500" alt="Yürüyenlerin su birikintisine yansıyan renkli giysileri"></button><span class="by">Karagöl Yaylası · Sakarya</span><h3>Yansımanın kadrajda daha fazla yer kaplaması için ilk neyi denersin?</h3><div class="answers"><button type="button" aria-pressed="false" data-why="Kamera yüksekliğini değiştirerek suyun hangi bölgeyi yansıttığını ve kadrajda ne kadar yer tuttuğunu değiştirebilirsin. Giysilerin yansımasını izleyerek açını ayarla.">Çömelip suya daha yakın bir açıdan bakarım.</button><button type="button" aria-pressed="false" data-why="ISO görüntünün parlaklığını etkiler. Yansımanın kadraj içindeki yerini belirlemek için bakış açını değiştir.">ISO’yu yükseltirim.</button><button type="button" aria-pressed="false" data-why="Bu hareketi dondurabilir. Yansımanın kapladığı alan için kameranın konumunu düşün.">Enstantaneyi kısaltırım.</button></div><div class="result" role="status"></div><details><summary>Çekim bilgileri</summary>Fujifilm X-H2 · 38,6 mm · f/5,6 · 1/250 sn · ISO 100</details></article><div class="quiz"><div class="quiz-score" role="status">Doğru yorumlanan kare sayısı · 0 / 3</div><button type="button" id="reset">Yeniden dene</button></div>
-<h3>Işığı gördükten sonra</h3><p>Şimdi sıra hangi ayrıntıyı net tutacağına, hareketi nasıl göstereceğine ve ne kadar ışık kaydedeceğine karar vermekte.</p>
-<p><em>Uygar Güzel</em></p><a class="try" href="testler.html#test/23/0">Ders sonu testine geç →</a><nav class="steps44" aria-label="Dersler arasında geçiş"><a rel="prev" href="dosya-yonetimi-ders-notu.html"><span>← Önceki ders</span>07 · Dosya Yönetimi</a><a rel="next" href="diyafram-ders-notu.html"><span>Sonraki ders →</span>09 · Diyafram ve Alan Derinliği</a></nav><a href="#bas">Başa dön</a></main></div></div><script>if(matchMedia('(max-width:880px)').matches)document.querySelector('.contents').open=false</script><script>(()=>{
- const controls=document.querySelector('.read-light'),panels=[...document.querySelectorAll('.panes article')];
- function choose(id){
-  panels.forEach(p=>p.hidden=p.id!==id);
-  [...controls.children].forEach(b=>b.setAttribute('aria-pressed',b.getAttribute('aria-controls')===id));
- }
- panels.forEach(p=>{
-  const b=document.createElement('button');b.type='button';b.setAttribute('aria-controls',p.id);b.textContent=p.dataset.name;b.onclick=()=>choose(p.id);controls.append(b)
- });
- choose(panels[0].id);
- const tests=[...document.querySelectorAll('.quiz[data-key]')],score=document.querySelector('.quiz-score');
- function update(){const done=tests.filter(q=>q.dataset.done==='yes').length;
- score.textContent=done===tests.length?'Üç kareyi de doğru yorumladın. Şimdi kendi çekiminde dene.':'Doğru yorumlanan kare sayısı · '+done+' / '+tests.length}
- tests.forEach(q=>{
- const options=[...q.querySelectorAll('.answers button')],result=q.querySelector('.result');
- options.forEach((b,i)=>b.onclick=()=>{
- const correct=i===Number(q.dataset.key);
- options.forEach(x=>x.setAttribute('aria-pressed',x===b));
- q.dataset.done=correct?'yes':'no';result.textContent=(correct?'Doğru. ':'Tekrar bak. ')+b.dataset.why;
- result.classList.toggle('good',correct);update()
- })
- });
- document.getElementById('reset').onclick=()=>{
- for(const q of tests){q.dataset.done='';q.querySelector('.result').textContent='';q.querySelector('details').open=false;q.querySelectorAll('.answers button').forEach(b=>b.setAttribute('aria-pressed','false'))}
- update();document.getElementById('konu-7').scrollIntoView()
+ <a class="ugHome" href="../index.html" aria-label="Uygar Güzel · Ana sayfa"><span class="ug-name">Uygar Güzel</span></a>
+</div></header>
+
+<div class="wrap">
+ <div class="lead">
+  <div>
+   <p class="kicker">TEMEL FOTOĞRAFÇILIK · TRAFOK</p>
+   <div class="lead-sub">Ders 08 · Işığı Tanımak ve Okumak</div>
+   <div class="meta-strip">
+    <span class="meta-pill">⏱ Yaklaşık 10 dk</span>
+    <span class="meta-pill">🎛 3 interaktif araç</span>
+    <span class="meta-pill">📷 22 gerçek kare &amp; şema</span>
+    <span class="meta-pill" id="progressPill">Durum · İnceleniyor</span>
+   </div>
+  </div>
+  <img src="kareler/198-0.webp" width="1500" height="1000" alt="Ağın’da ocak başındaki kadının yüzüne düşen ışık">
+ </div>
+
+ <div class="lesson-layout">
+  <details open class="contents">
+   <summary class="kicker">İÇİNDEKİLER</summary>
+   <a href="#isinma">00. Başlamadan: Önce tahmin et</a>
+   <a href="#konu-1">01. Işığı nereden okumalı?</a>
+   <a href="#konu-2">02. Sert ve yumuşak ışık</a>
+   <a href="#konu-3">03. Işığın yönü (5 örnek)</a>
+   <a href="#konu-4">04. Günün saati, altın/mavi saat ve Ay</a>
+   <a href="#konu-5">05. Işığa göre yer seçmek</a>
+   <a href="#konu-6">06. Saha ödevi ve 5 adımlık pratik</a>
+   <a href="#konu-7">07. Kendini dene (4 kavram sorusu)</a>
+  </details>
+
+  <main class="copy">
+   <p class="opening">Bir odaya girdiğinde makineyi kaldırmadan önce bir an dur. Gözün ilk nereye gidiyor? Pencereden gelen ışık nerede bitiyor?</p>
+   <p>Kelime olarak <button type="button" class="term-btn" data-term="Fotoğraf (Photography)" data-def="Yunanca photos (ışık) ve graphein (yazmak) sözcüklerinden gelir; kelimenin tam anlamıyla 'ışıkla yazmak' demektir. Kamera kendi başına görüntü üretmez, yalnızca yansıyan ışığı kaydeder.">ışıkla yazmak</button> anlamına gelen fotoğrafta ışık yalnızca aydınlatma aracı değildir; hikâyeyi, duyguyu, dokuyu ve atmosferi kuran asıl malzemedir. Bu derste gölgelerden ışığın yönünü bulacak, bir yüzeydeki dokunun neden belirginleştiğini okuyacak ve aynı konuyu farklı bir ışıkta çekmek için nerede duracağına karar vereceksin.</p>
+   <p class="by">Fotoğraflar · Uygar Güzel · Görselleri büyütmek için üzerlerine, altı çizili terimleri görmek için kelimelere dokun; soruları düşündükten sonra çekim bilgilerini ve yorumu aç.</p>
+
+   <a class="try" href="testler.html#test/22/0">
+    <span>Ders başlangıcı kavram testi · 6 soru<small>Derse başlamadan ışığı okuma sezgini ölç; hangi detaylara dikkat etmen gerektiğini hemen gör.</small></span>
+    <span aria-hidden="true">→</span>
+   </a>
+
+   <!-- 00 / ISINMA -->
+   <section class="ed-card" id="isinma" aria-labelledby="isinma-baslik">
+    <span class="ed-label">00 / Derse başlamadan · Isınma</span>
+    <h3 id="isinma-baslik">Önce tahmin et: Işığı ne kadar okuyoruz?</h3>
+    <p>Puan yok, ilk sezgini seç ve arkasındaki mantığı gör.</p>
+    <div class="warmup-grid">
+     <div class="warmup-item">
+      <p class="warmup-q">1) Öğle güneşinde bir kâğıda tutulan kalemin gölgesi çok keskin düşüyor. Bu gölgeyi yumuşatmak için hangisi asıl sonucu değiştirir?</p>
+      <div class="warmup-opts">
+       <button type="button" data-ok="no" data-msg="Işığın şiddeti azalsa bile kaynak konudan bakıldığında hâlâ küçük görünüyorsa gölge kenarı keskin kalır. Parlaklık ile sertlik ayrı özelliklerdir; 02. bölümde bunu iki gerçek kareyle karşılaştıracağız.">Pozlamayı kısarak fotoğrafı biraz karartmak</button>
+       <button type="button" data-ok="yes" data-msg="Tam isabet! Gölge kenarının yumuşaması, ışık kaynağının konuya göre görünen boyutunun büyümesine bağlıdır — örneğin gölgeye geçmek, bulutlu gökyüzünü beklemek ya da ışığı ince bir tülle dağıtmak.">Işığı bir tül/bulutla dağıtmak ya da açık gölgeye geçmek</button>
+      </div>
+      <div class="warmup-fb" hidden role="status"></div>
+     </div>
+     <div class="warmup-item">
+      <p class="warmup-q">2) Gün batımından hemen sonra, gökyüzü henüz zifiri karanlığa dönmemişken hem gökyüzünün serin tonunu hem de şehir ışıklarını dengeli görmek istiyorsun. Hangi zaman dilimini beklersin?</p>
+      <div class="warmup-opts">
+       <button type="button" data-ok="no" data-msg="Altın saat güneş ufka yakınken (batıştan hemen önce) yaşanır; ışık sıcak ve yataydır ama şehir lambaları henüz gökyüzüyle dengeli yanmaz. 04. bölümde iki saati yan yana göreceğiz.">Altın saat (Golden Hour)</button>
+       <button type="button" data-ok="yes" data-msg="Doğru! Mavi saatte gökyüzünde hâlâ derin mavi bir parıltı vardır; bu sayede sokak ve kıyı ışıkları simsiyah bir gökyüzünde kaybolmadan dengeli biçimde okunur.">Mavi saat (Blue Hour)</button>
+       <button type="button" data-ok="no" data-msg="Gece yarısı gökyüzü tamamen kararır; şehir ışıkları ile gökyüzü arasındaki parlaklık farkı çok açılır. Gökyüzünde renk varken çekmek çok daha dengeli sonuç verir.">Gece yarısı tam karanlık</button>
+      </div>
+      <div class="warmup-fb" hidden role="status"></div>
+     </div>
+    </div>
+   </section>
+
+   <!-- 01 / IŞIĞI NEREDEN OKUMALI -->
+   <h2 id="konu-1"><small>01 /</small> Işığı nereden okumalı?</h2>
+   <p>Aynı konu, farklı ışıkta bambaşka bir fotoğrafa dönüşebilir; ışık değişirse fotoğrafın dili de değişir. Baksı Müzesi’ndeki bu kareye gözlerini hafifçe kısarak bak. Ayrıntılar kaybolunca geriye birkaç açık leke kalıyor. Bakışının bu lekeler arasında nasıl gezindiğini izle.</p>
+
+   <figure class="kare">
+    <button class="buyut" type="button" aria-label="Büyüt · Karanlık salonda aydınlanan figür ve zemindeki ışık lekeleri"><img loading="lazy" src="kareler/171-0.webp" width="1000" height="1500" alt="Karanlık salonda aydınlanan figür ve zemindeki ışık lekeleri"></button>
+    <figcaption>
+     <span class="yer">Baksı Müzesi · Bayburt</span>
+     <strong class="soru">Zemindeki ışığı kapatırsan bakışının izlediği yol nasıl değişiyor?</strong>
+     <details>
+      <summary>Çekim bilgileri ve yorum</summary>
+      <div class="exif"><span>Fujifilm X-H2</span><span>34 mm</span><span>f/2,8</span><span>1/125 sn</span><span>ISO 250</span></div>
+      <p>Sağdaki figürün yüzü ve giysisi, sol taraftaki aydınlık biçim ve zemindeki lekeler karanlık içinde birbirini izliyor. Zemini kadrajdan çıkardığında figürle mekân arasındaki bağ zayıflıyor. Gölgeleri açmadan önce hangi ayrıntıları gerçekten görmek istediğine karar ver.</p>
+     </details>
+    </figcaption>
+   </figure>
+
+   <h3>Çekimden önce dört soru</h3>
+   <ul>
+    <li><strong>Kaynak nerede?</strong> Güneş, bir lamba veya pencereyi ara. Açık renkli duvarlar da ışığı konuna geri yansıtabilir.</li>
+    <li><strong>Işık hangi yönden geliyor?</strong> Aydınlık yüzeye ve gölgenin uzandığı yöne birlikte bak.</li>
+    <li><strong>Gölgenin kenarı nasıl?</strong> Keskin bir sınır mı görüyorsun, yoksa ışık yavaş yavaş mı azalıyor?</li>
+    <li><strong>Renk ve parlaklık nasıl dağılıyor?</strong> En parlak bölge anlatmak istediğin konu mu? Hangi yüzeyde ayrıntı kaybetmek istemezsin?</li>
+   </ul>
+   <p><strong>Doğal ışık</strong> güneşten gelen ve ortam tarafından şekillenen ışıktır; doğrudan güneşin yanında gökyüzünden, pencereden, bulutlu havadan, gölgeden ve çevreden yansıyan ışığı da içerir — üstelik saat, hava ve yöne göre sürekli değişir. Bir sokak lambası veya flaş ise <strong>yapay bir kaynaktır</strong>. Aynı karede birkaç kaynak varsa her birinin aydınlattığı bölgeyi ayrı incele.</p>
+
+   <!-- 02 / SERT VE YUMUŞAK IŞIK -->
+   <h2 id="konu-2"><small>02 /</small> Sert ve yumuşak ışık</h2>
+   <p>Bir kalemi kâğıdın birkaç santimetre üzerinde tut. Önce doğrudan güneşte, sonra açık gölgede kalemin gölgesine bak. Sınır ne kadar dar bir alanda aydınlıktan karanlığa geçiyor?</p>
+   <p><button type="button" class="term-btn" data-term="Sert Işık" data-def="Doğrudan güneş ya da çıplak flaş gibi konuya göre küçük görünen bir kaynaktan gelen ışıktır. Gölge kenarları keskindir, kontrast yüksektir; zorlayıcıdır ama dramatik ve grafik kareler için çok güçlüdür.">Sert ışıkta</button> gölge sınırı keskindir ve kontrast artar. <button type="button" class="term-btn" data-term="Yumuşak Işık" data-def="Bulutlu gökyüzü, gölge, pencere ya da difüzör gibi konuya göre geniş görünen kaynaklardan dağılarak gelen ışıktır. Gölgeler yumuşak geçişlidir; portre, ürün ve detay çekimlerinde kontrollü sonuç verir.">Yumuşak ışıkta</button> geçiş geniş bir alana yayılır. Burada belirleyici olan, kaynağın konudan bakıldığında ne kadar büyük göründüğüdür. Bulutların arasından görünen güneş küçük, ışığı dağıtan kapalı bir gökyüzü ise geniş bir kaynak gibi davranır.</p>
+
+   <div class="ikili">
+    <figure class="kare">
+     <button class="buyut" type="button" aria-label="Büyüt · Güneş altında makinesini ayarlayan fotoğrafçı"><img loading="lazy" src="kareler/185-0.webp" width="1500" height="1000" alt="Güneş altında makinesini ayarlayan fotoğrafçı"></button>
+     <figcaption>
+      <span class="yer">Suuçtu · Bursa</span>
+      <strong class="soru">Elin ve montun üzerindeki parlaklık nerede kesiliyor?</strong>
+      <details>
+       <summary>Çekim bilgileri ve yorum</summary>
+       <div class="exif"><span>Fujifilm X-H2</span><span>33 mm</span><span>f/1,4</span><span>1/1600 sn</span><span>ISO 320</span></div>
+       <p>Güneş alan eldeki açık tonlarla kolun gölgede kalan yüzü arasında belirgin bir sınır var. Aydınlık elde ayrıntı istiyorsan çekimden sonra parlak alan uyarısını kontrol et.</p>
+      </details>
+     </figcaption>
+    </figure>
+    <figure class="kare">
+     <button class="buyut" type="button" aria-label="Büyüt · Ahşap yapının yanında fotoğraf çeken çocuk"><img loading="lazy" src="kareler/187-0.webp" width="1500" height="1000" alt="Ahşap yapının yanında fotoğraf çeken çocuk"></button>
+     <figcaption>
+      <span class="yer">Göynük · Bolu</span>
+      <strong class="soru">Montun kıvrımlarında gölgeye geçiş nasıl?</strong>
+      <details>
+       <summary>Çekim bilgileri ve yorum</summary>
+       <div class="exif"><span>Fujifilm X-H2</span><span>94,5 mm</span><span>f/3,6</span><span>1/250 sn</span><span>ISO 250</span></div>
+       <p>Monttaki ton değişimleri daha kademeli. Açık renkli kumaşın kıvrımlarını izlemek kolaylaşıyor. İki karedeki farklı makine ayarlarından önce gölgelerin kenarına bak.</p>
+      </details>
+     </figcaption>
+    </figure>
+   </div>
+
+   <blockquote><p>Parlaklık ve sertlik ayrı özelliklerdir. Işığın gücünü azaltınca görüntü kararabilir; ama kaynağın görünen boyutu aynı kaldığında gölge kenarı hâlâ keskin olabilir.</p></blockquote>
+
+   <!-- 03 / IŞIĞIN YÖNÜ -->
+   <h2 id="konu-3"><small>03 /</small> Işığın yönü</h2>
+   <p>Kamera, konu ve ışık kaynağını bir üçgen gibi düşün. Aynı bankın çevresinde birkaç adım yürüdüğünde, ışık sabit kalsa bile kadrajında göreceğin aydınlık ve gölgeli yüzeyler değişir. Işık yönü, fotoğraftaki formu, dokuyu ve vurguyu belirler.</p>
+
+   <figure class="cizim">
+    <button class="buyut" type="button" aria-label="Büyüt · Aynı yüzde farklı aydınlatmalar. Burun gölgesini, göz çukurlarını ve yüzün dış çizgisini karşılaştır."><img loading="lazy" src="kareler/188-0.webp" width="1500" height="844" alt="Aynı yüzde farklı aydınlatmalar. Burun gölgesini, göz çukurlarını ve yüzün dış çizgisini karşılaştır."></button>
+    <figcaption>Aynı yüzde farklı aydınlatmalar. Burun gölgesini, göz çukurlarını ve yüzün dış çizgisini karşılaştır.</figcaption>
+   </figure>
+
+   <p>Aşağıdan bir ışık yönü seç. Sunumdaki örnekle sahada çekilen gerçek fotoğrafı yan yana karşılaştır. İlk dört seçenek yönü anlatıyor; pencere örneğinde ise hem yönü hem ışığın ne kadar dağıldığını incele.</p>
+
+   <div class="read-light" role="tablist" aria-label="Işık örneğini seç"></div>
+   <div class="panes">
+    <article id="yon-190" data-name="Önden">
+     <h3>Önden ışık</h3>
+     <p>Kaynak kameranın arkasına yakınsa konunun bize dönük yüzü eşit biçimde aydınlanır. Gölgelerin çoğu konunun ardına düşer. Renkleri ve desenleri kolayca okuyabilirsin; ancak derinlik hissi zayıflayabilir.</p>
+     <div class="twin">
+      <figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Yüzün iki yanındaki parlaklık farkı küçük."><img loading="lazy" src="kareler/189-1.webp" width="1402" height="1122" alt="Yüzün iki yanındaki parlaklık farkı küçük."></button><figcaption>Yüzün iki yanındaki parlaklık farkı küçük.</figcaption></figure>
+      <figure class="kare"><button class="buyut" type="button" aria-label="Büyüt · Öne bakan tekir kedinin yüzü"><img loading="lazy" src="kareler/190-0.webp" width="1000" height="1500" alt="Öne bakan tekir kedinin yüzü"></button><figcaption><span class="yer">Dikmen Vadisi · Ankara</span><strong class="soru">Kedinin iki gözündeki ayrıntıları karşılaştır.</strong><details><summary>Çekim bilgileri ve yorum</summary><div class="exif"><span>Fujifilm X-H2</span><span>55 mm</span><span>f/2,8</span><span>1/30 sn</span><span>ISO 64</span></div><p>Yüzün iki yanında da tüy desenleri seçiliyor. Burun gölgesi kısa. Başını biraz yana çevirdiğinde yüzün bir tarafında daha koyu tonlar görmeyi beklersin.</p></details></figcaption></figure>
+     </div>
+    </article>
+
+    <article id="yon-192" data-name="Yandan">
+     <h3>Yandan ışık</h3>
+     <p>Işık sağdan veya soldan geldiğinde çıkıntıların bir yanı aydınlanır, diğer yanı gölgede kalır. Kumaş kıvrımlarını, yüz hacmini ve taş dokusunu bu şekilde belirginleştirebilirsin.</p>
+     <div class="twin">
+      <figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Kafedeki duvarın dokusunu ve masadaki yüzleri izle."><img loading="lazy" src="kareler/191-1.webp" width="1448" height="1086" alt="Kafedeki duvarın dokusunu ve masadaki yüzleri izle."></button><figcaption>Kafedeki duvarın dokusunu ve masadaki yüzleri izle.</figcaption></figure>
+      <figure class="kare"><button class="buyut" type="button" aria-label="Büyüt · Sokakta başörtülü kadının yüzündeki aydınlık ve gölge"><img loading="lazy" src="kareler/192-0.webp" width="1000" height="1500" alt="Sokakta başörtülü kadının yüzündeki aydınlık ve gölge"></button><figcaption><span class="yer">Trabzon</span><strong class="soru">Kadını kalabalıktan ayıran ışık nerede?</strong><details><summary>Çekim bilgileri ve yorum</summary><div class="exif"><span>Fujifilm X-H2</span><span>55 mm</span><span>f/4</span><span>1/1000 sn</span><span>ISO 125</span></div><p>Başörtüsünün kıvrımları ve eli, arkadaki koyu alanın önünde parlıyor. Yüzündeki geçişler hacim hissini artırıyor. Kadrajı kurarken konunun arkasındaki tonu da seç.</p></details></figcaption></figure>
+     </div>
+    </article>
+
+    <article id="yon-194" data-name="Ters">
+     <h3>Ters ışık</h3>
+     <p>Kaynak konunun arkasındadır. Parlak fonun ayrıntılarını koruduğunda konu <button type="button" class="term-btn" data-term="Silüet" data-def="Konunun arkasından güçlü ışık geldiğinde ve pozlama parlak arka plana göre yapıldığında konunun yalnızca koyu bir dış hat biçiminde görünmesidir.">silüete</button> dönüşebilir. Koyu bir fon önünde ise saçlarda veya omuzlarda ince bir ışık çizgisi görebilirsin.</p>
+     <div class="twin">
+      <figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Sokakta figürün dış çizgisi gökyüzünden ayrılıyor."><img loading="lazy" src="kareler/193-1.webp" width="1448" height="1086" alt="Sokakta figürün dış çizgisi gökyüzünden ayrılıyor."></button><figcaption>Sokakta figürün dış çizgisi gökyüzünden ayrılıyor.</figcaption></figure>
+      <figure class="kare"><button class="buyut" type="button" aria-label="Büyüt · Aydınlık kemerli pencere önündeki silüet"><img loading="lazy" src="kareler/194-0.webp" width="1000" height="1500" alt="Aydınlık kemerli pencere önündeki silüet"></button><figcaption><span class="yer">Polatlı · Ankara</span><strong class="soru">Figürün duruşunu yüzünü görmeden okuyabiliyor musun?</strong><details><summary>Çekim bilgileri ve yorum</summary><div class="exif"><span>Fujifilm X-H2</span><span>13,4 mm</span><span>f/10</span><span>1/80 sn</span><span>ISO 1000</span></div><p>Kollar ve bacaklar aydınlık pencereyle kesiştiği için biçim okunuyor. Kişi bir adım yana, karanlık duvarın önüne geçse silüetin bir kısmı kaybolurdu.</p></details></figcaption></figure>
+     </div>
+    </article>
+
+    <article id="yon-196" data-name="Üstten">
+     <h3>Üstten ışık</h3>
+     <p>Güneş yükseldikçe gölgeler kısalır ve konunun altına yaklaşır. Portrede göz çukurları kararabilir. Yüksekten baktığında ise gölgeler zeminde güçlü ve grafik şekiller oluşturabilir.</p>
+     <div class="twin">
+      <figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Çocukların ellerinin ve yüzlerinin altındaki gölgelere bak."><img loading="lazy" src="kareler/195-1.webp" width="1448" height="1086" alt="Çocukların ellerinin ve yüzlerinin altındaki gölgelere bak."></button><figcaption>Çocukların ellerinin ve yüzlerinin altındaki gölgelere bak.</figcaption></figure>
+      <figure class="kare"><button class="buyut" type="button" aria-label="Büyüt · Güneş altında dinlenen develer"><img loading="lazy" src="kareler/196-0.webp" width="1500" height="1000" alt="Güneş altında dinlenen develer"></button><figcaption><span class="yer">Kahire · Mısır</span><strong class="soru">Gölgeler develerin neresinde toplanmış?</strong><details><summary>Çekim bilgileri ve yorum</summary><div class="exif"><span>Fujifilm X-H2</span><span>38,6 mm</span><span>f/9</span><span>1/160 sn</span><span>ISO 100</span></div><p>Sırtlar ve örtülerin üstü aydınlık. Koyu alanlar gövdelerin altında kalıyor. Açık zemin de ışığı geri yansıtarak bazı gölgeleri hafifletiyor.</p></details></figcaption></figure>
+     </div>
+    </article>
+
+    <article id="yon-198" data-name="Pencere">
+     <h3>Pencere ışığı</h3>
+     <p>Pencere ışığı, iç mekânda doğal ışığın en kontrollü hâlidir. Pencereden doğrudan güneş giriyorsa keskin bir gölge oluşabilir; ışığı ince bir tülle dağıtabilir, konuyu pencereye yaklaştırarak kaynağın daha geniş görünmesini sağlayabilirsin.</p>
+     <div class="twin">
+      <figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Örgü ören kadının yüzüyle elleri arasındaki ışık bağını izle."><img loading="lazy" src="kareler/197-1.webp" width="1448" height="1086" alt="Örgü ören kadının yüzüyle elleri arasındaki ışık bağını izle."></button><figcaption>Örgü ören kadının yüzüyle elleri arasındaki ışık bağını izle.</figcaption></figure>
+      <figure class="kare"><button class="buyut" type="button" aria-label="Büyüt · Ocak başında ekmek pişiren kadının yüzü ve kolu"><img loading="lazy" src="kareler/198-0.webp" width="1500" height="1000" alt="Ocak başında ekmek pişiren kadının yüzü ve kolu"></button><figcaption><span class="yer">Ağın · Elazığ</span><strong class="soru">Ateşle pencere ışığı bakışı nasıl yönlendiriyor?</strong><details><summary>Çekim bilgileri ve yorum</summary><div class="exif"><span>Fujifilm X-T4</span><span>37,6 mm</span><span>f/4</span><span>1/250 sn</span><span>ISO 4000</span></div><p>Yüz, kol ve eldeki aydınlık çizgi bakışı ocağa taşıyor. Sağ alttaki sıcak alev ikinci bir odak oluşturuyor. Pencere yönünden gelen ışık yüzün ve kumaşın dokusunu koruyor.</p></details></figcaption></figure>
+     </div>
+    </article>
+   </div>
+
+   <a class="try" href="portre-isigi.html" target="_blank" rel="noopener">
+    <span>Portre Işığı simülatöründe 30 saniyelik deney<small>Önerilen görev: Işığı sol çapraza yerleştir; aynı uzaklıkta yalnız kaynağın çapını büyütüp küçült ve burun gölgesinin kenarını izle.</small></span>
+    <span aria-hidden="true">↗</span>
+   </a>
+
+   <!-- 04 / GÜNÜN SAATİ, ALTIN SAAT, MAVİ SAAT VE AY IŞIĞI -->
+   <h2 id="konu-4"><small>04 /</small> Günün saati, altın saat, mavi saat ve Ay ışığı</h2>
+   <p>Aynı yer, günün farklı saatlerinde bambaşka görünür. Işığın saati değiştiğinde gölgenin boyu, ışığın renk sıcaklığı ve sahnenin duygusu da değişir.</p>
+
+   <figure class="cizim">
+    <button class="buyut" type="button" aria-label="Büyüt · Günün farklı saatlerini anlatan temsili çizim. Gölgelerin uzunluğunu, yönünü ve duvarlardaki renk değişimini izle."><img loading="lazy" src="kareler/179-1.webp" width="1500" height="844" alt="Günün farklı saatlerini anlatan temsili çizim. Gölgelerin uzunluğunu, yönünü ve duvarlardaki renk değişimini izle."></button>
+    <figcaption>Günün farklı saatlerini anlatan temsili çizim. Gölgelerin uzunluğunu, yönünü ve duvarlardaki renk değişimini izle.</figcaption>
+   </figure>
+
+   <!-- İnteraktif: Günün Saati & Ay Işığı Seçicisi (Keynote S177, S179, S180, S182) -->
+   <div class="ed-card dark" id="hourLab">
+    <span class="ed-label">Etkileşimli Işık Saati Rehberi · Zaman dilimini seç</span>
+    <h3>Aynı mekân günün farklı saatlerinde nasıl değişir?</h3>
+    <div class="step-tabs" role="group" aria-label="Günün saatleri ve doğal ışık">
+     <button type="button" data-hour="sabah" aria-pressed="true"><b>01</b>Sabah</button>
+     <button type="button" data-hour="ogle" aria-pressed="false"><b>02</b>Öğle</button>
+     <button type="button" data-hour="altin" aria-pressed="false"><b>03</b>Altın Saat</button>
+     <button type="button" data-hour="mavi" aria-pressed="false"><b>04</b>Mavi Saat</button>
+     <button type="button" data-hour="ay" aria-pressed="false"><b>05</b>Ay Işığı</button>
+    </div>
+    <div class="hour-band" id="hourBand" aria-hidden="true"></div>
+    <div class="step-detail" aria-live="polite">
+     <div class="step-box"><small>Işık karakteri &amp; gölge</small><p id="hrChar"></p></div>
+     <div class="step-box"><small>Hangi konular parlar?</small><p id="hrBest"></p></div>
+     <div class="step-box"><small>Sahada dikkat ipucu</small><p id="hrTip"></p></div>
+    </div>
+   </div>
+
+   <p><button type="button" class="term-btn" data-term="Altın Saat (Golden Hour)" data-def="Gün doğumundan hemen sonra ve gün batımından hemen önce güneşin ufka yakın olduğu dönemdir. Işık ısınır, gölgeler uzar ve sahneye güçlü bir duygu katılır.">Altın saat</button> güneşin ufka yakın olduğu, doğuşun hemen sonrası ve batışın hemen öncesindeki dönemdir. Işık ısınabilir ve gölgeler uzar. Alçaktaki güneş açık havada hâlâ keskin gölge verebilir.</p>
+   <p><button type="button" class="term-btn" data-term="Mavi Saat (Blue Hour)" data-def="Gün doğumundan önce veya gün batımından sonra güneş ufuk altındayken oluşan serin, mavi atmosferdir. Gökyüzü tamamen kararmadığı için şehir ışıklarıyla dengeli ve sinematik kareler verir.">Mavi saat</button> gün doğumundan önce veya gün batımından sonra gökyüzünün serin tonlara büründüğü dönemdir. Şehir ışıklarını gökyüzünde hâlâ renk varken fotoğraflamak için iyi bir fırsattır. Bu süreler mevsim, konum, hava ve yerel ufka göre değişir.</p>
+
+   <div class="ikili">
+    <figure class="kare">
+     <button class="buyut" type="button" aria-label="Büyüt · Turuncu gün batımında deniz üzerindeki küçük tekne"><img loading="lazy" src="kareler/181-0.webp" width="1000" height="1500" alt="Turuncu gün batımında deniz üzerindeki küçük tekne"></button>
+     <figcaption>
+      <span class="yer">Akçakoca · Düzce</span>
+      <strong class="soru">Tekneyi görmeni sağlayan ton farkı nerede?</strong>
+      <details>
+       <summary>Çekim bilgileri ve yorum</summary>
+       <div class="exif"><span>Fujifilm X-H2</span><span>55 mm</span><span>f/6,4</span><span>1/250 sn</span><span>ISO 100</span></div>
+       <p>Tekne, denize düşen parlak yansımanın üzerinde koyu bir leke gibi görünüyor. Teknenin gövdesini açık tonda bir arka planla çakıştırmak, onu bu geniş renk alanında görünür tutuyor.</p>
+      </details>
+     </figcaption>
+    </figure>
+    <figure class="kare">
+     <button class="buyut" type="button" aria-label="Büyüt · Akşamın mavi tonları içinde tekneler ve kıyı ışıkları"><img loading="lazy" src="kareler/183-0.webp" width="1500" height="1000" alt="Akşamın mavi tonları içinde tekneler ve kıyı ışıkları"></button>
+     <figcaption>
+      <span class="yer">İstanbul</span>
+      <strong class="soru">Ufkun rengi ile şehir ışıkları nasıl dengelenmiş?</strong>
+      <details>
+       <summary>Çekim bilgileri ve yorum</summary>
+       <div class="exif"><span>Fujifilm X-T4</span><span>16 mm</span><span>f/5,6</span><span>1/60 sn</span><span>ISO 3200</span></div>
+       <p>Gökyüzünde kalan sıcak çizgi, suyun soğuk tonları ve kıyıdaki ışıklar birlikte okunuyor. Gökyüzü karardıkça bu denge değişir. Aynı kadrajı birkaç dakika arayla çekip karşılaştır.</p>
+      </details>
+     </figcaption>
+    </figure>
+   </div>
+
+   <p>Geceye kalırsan <strong>Ay ışığını</strong> da hesaba kat. Ay ışığı aslında Ay’ın kendi ışığı değil, Güneş ışığının Ay’dan yansımasıdır. Şiddeti çok düşüktür; uzun pozlama, yüksek ISO ya da açık diyafram gerektirebilir. Dolunayda manzarada gerçek gölgeler oluşur ve sahne gündüzü andıran ama çok daha gizemli bir karakter kazanır. Kadraj Plan’da çekim yerini seçip Güneş’in ve Ay’ın doğuş-batış saatlerini önceden kontrol edebilirsin.</p>
+
+   <!-- 05 / IŞIĞA GÖRE YER SEÇMEK -->
+   <h2 id="konu-5"><small>05 /</small> Işığa göre yer seçmek</h2>
+   <p>Doğal ışığı tamamen değiştiremeyiz; ama onu nasıl kullanacağımıza karar verebiliriz. Zamanı seçebilir, açımızı değiştirebilir, açık gölgeye geçebilir ya da konuyu ışığa göre yerleştirebiliriz. Bir sokakta önce ışığın düştüğü yüzeyi bul; sonra gölge sınırında dur ve kadrajın içinden geçen insanları izle. Deklanşöre ne zaman basacağına, kişinin arka plandan nerede ayrıldığına bakarak karar ver.</p>
+
+   <figure class="kare">
+    <button class="buyut" type="button" aria-label="Büyüt · Mor evin gölgesindeki adam ve güneşli sokaktan geçen kişi"><img loading="lazy" src="kareler/200-0.webp" width="1000" height="1500" alt="Mor evin gölgesindeki adam ve güneşli sokaktan geçen kişi"></button>
+    <figcaption>
+     <span class="yer">Kula · Manisa</span>
+     <strong class="soru">İki insanı birden fark etmeni sağlayan şey ne?</strong>
+     <details>
+      <summary>Çekim bilgileri ve yorum</summary>
+      <div class="exif"><span>Fujifilm X-H2</span><span>21,2 mm</span><span>f/2,8</span><span>1/250 sn</span><span>ISO 80</span></div>
+      <p>Öndeki adam gölgede, arkadaki kişi aydınlık bölümde. Zemindeki çapraz sınır bakışı birinden diğerine taşıyor. Sağ alttaki mor renk de duvarı tekrar ederek kadrajı bir arada tutuyor.</p>
+     </details>
+    </figcaption>
+   </figure>
+
+   <p>Konu düşündüğünden daha koyu çıktıysa önce ışığın yönünü kontrol et. Portrede konuyu pencereye döndürebilir, açık renkli bir duvarın yansımasından yararlanabilir veya yüzü aydınlık bir arka plandan ayırmak için yerini değiştirebilirsin. Ardından pozlamayı ayarla.</p>
+
+   <!-- İnteraktif: Sahada Işık Hamlesi (.sort-game) -->
+   <div class="ed-card sort-game" data-win="Harika! 4 sahnede de doğal ışığı doğru hamleyle okudun.">
+    <span class="ed-label">Etkileşimli Karar · Sahada ilk hamlen ne olur?</span>
+    <h3>Doğal ışığı kontrol et: En doğru hamleyi seç</h3>
+    <p>Doğal ışığı kapatıp açamazsın ama kendi konumunu ve zamanını seçebilirsin. Aşağıdaki 4 sahnede ilk ne yaparsın?</p>
+    <div class="sort-list">
+     <div class="sort-row" data-ans="yan">
+      <p>1. Eski bir taş duvarın yüzey dokusunu ve kabartmalarını olabildiğince belirgin göstermek istiyorsun.</p>
+      <div class="sort-btns">
+       <button type="button" data-pick="on" data-why="Önden ışık taş yüzeyini eşit aydınlattığı için girinti-çıkıntıların gölgelerini yok eder; doku düzleşir.">Önden ışıkta çek</button>
+       <button type="button" data-pick="yan" data-why="Yandan (sıyırıp geçen) ışık her çıkıntının yanında küçük gölgeler oluşturur; doku ve hacim hemen ortaya çıkar.">Yandan ışıkta çek</button>
+      </div>
+      <div class="sort-why" hidden></div>
+     </div>
+     <div class="sort-row" data-ans="golge">
+      <p>2. Öğle 13.00'te açık alanda arkadaşının portresini çekeceksin; göz altları simsiyah gölgede kalıyor.</p>
+      <div class="sort-btns">
+       <button type="button" data-pick="golge" data-why="Açık gölge (bina ya da ağaç gölgesi) gökyüzünü geniş ve yumuşak bir ışık kaynağına dönüştürür; göz çukurlarındaki sert gölgeler kaybolur.">Açık gölgeye geç</button>
+       <button type="button" data-pick="iso" data-why="ISO'yu yükseltmek gölgeyle aydınlık arasındaki sertlik farkını yumuşatmaz; yalnızca parlak alanları patlatma riski doğurur.">ISO'yu yükselt</button>
+      </div>
+      <div class="sort-why" hidden></div>
+     </div>
+     <div class="sort-row" data-ans="ters">
+      <p>3. Gün batımında sahilde yürüyen bir kişinin yalnızca güçlü dış hattını (silüetini) vurgulamak istiyorsun.</p>
+      <div class="sort-btns">
+       <button type="button" data-pick="on" data-why="Güneşi arkana alırsan kişinin giysileri ve yüzü aydınlanır; silüet oluşmaz.">Önden ışık (güneş arkanda)</button>
+       <button type="button" data-pick="ters" data-why="Kişiyi parlak gökyüzünün/denizin önüne yerleştirip ters ışıkta parlak fona göre pozladığında güçlü bir silüet elde edersin.">Ters ışık (parlak fon önünde)</button>
+      </div>
+      <div class="sort-why" hidden></div>
+     </div>
+     <div class="sort-row" data-ans="tul">
+      <p>4. Evde pencere kenarında portre çekiyorsun ama doğrudan öğle güneşi pencereden içeri sertçe vuruyor.</p>
+      <div class="sort-btns">
+       <button type="button" data-pick="tul" data-why="Beyaz tül perde ışığı geniş bir yüzeye yayarak dev bir softbox gibi davranır; gölge geçişleri anında yumuşar.">İnce beyaz tül çek</button>
+       <button type="button" data-pick="uzak" data-why="Konuyu doğrudan güneş alan pencereden uzaklaştırdıkça kaynak görece küçülür; gölge yumuşamak yerine daha da sertleşebilir.">Pencereden iyice uzaklaştır</button>
+      </div>
+      <div class="sort-why" hidden></div>
+     </div>
+    </div>
+    <div class="sort-score" role="status"></div>
+   </div>
+
+   <!-- 06 / SAHA ÖDEVİ VE 5 ADIMLIK PRATİK -->
+   <h2 id="konu-6"><small>06 /</small> Saha ödevi ve 5 adımlık pratik</h2>
+   <aside class="saha">
+    <span class="yer">Saha ödevi</span>
+    <p>Bir fincanı pencere kenarına koy. Önce pencere arkanda, sonra yanında, son olarak fincanın arkasında olacak şekilde üç kare çek. Aynı odak uzaklığını, yaklaşık aynı mesafeyi ve aynı beyaz ayarını kullan. Her karede fincanın üzerindeki yazıyı, biçimini ve gölgesini karşılaştır. İkinci turda yandan aydınlatılan kadraja dön, ışığı ince bir perdeyle dağıt ve bu kez sadece gölge kenarını incele.</p>
+   </aside>
+
+   <p>Aşağıdaki 5 adımı evinde veya dışarıda uygulayıp tamamladıkça işaretle:</p>
+   <div class="tasks">
+    <label><input type="checkbox" data-task="t1"><span><strong>1. Önden · Yandan · Ters üçlüsü:</strong> Pencere kenarındaki fincanı aynı mesafe ve aynı beyaz ayarında üç farklı yönden çekip gölge ve doku farkını karşılaştır.</span></label>
+    <label><input type="checkbox" data-task="t2"><span><strong>2. Sertten yumuşağa geçiş:</strong> Yandan ışık karesinde pencereye ince bir tül çek (ya da konuyu doğrudan güneşten açık gölgeye al) ve gölge kenarındaki yumuşamayı gözlemle.</span></label>
+    <label><input type="checkbox" data-task="t3"><span><strong>3. Gölge sınırında bekleme:</strong> Dışarıda yarısı güneşli yarısı gölgeli bir sokak köşesi bul; bir kişinin aydınlık alana girdiği anı yakala.</span></label>
+    <label><input type="checkbox" data-task="t4"><span><strong>4. Gün batımı → mavi saat serisi:</strong> Aynı pencereden ya da manzaradan güneş batmadan 15 dk önce ve battıktan 20 dk sonra iki kare çekip gökyüzü-lamba dengesini karşılaştır.</span></label>
+    <label><input type="checkbox" data-task="t5"><span><strong>5. Işık Haritası tahmini:</strong> Yakınındaki bir yapıyı Kadraj Plan’da işaretle, cepheye gelen ilk ve son ışık saatini kontrol edip sahadaki gerçek gölgeyle karşılaştır.</span></label>
+    <div class="tasks-foot">
+     <p role="status">0 / 5 adım tamamlandı</p>
+     <button type="button">İşaretleri sıfırla</button>
+    </div>
+   </div>
+
+   <a class="try" href="../kadraj-plan.html" target="_blank" rel="noopener">
+    <span>Kadraj Plan’da çekim saatini ve Ay/Güneş açısını incele<small>Gideceğin konumda altın saat, mavi saat ve güneş yönünü harita üzerinde önceden planla.</small></span>
+    <span aria-hidden="true">↗</span>
+   </a>
+
+   <!-- 07 / KENDİNİ DENE (4 KAVRAM SORUSU) -->
+   <h2 id="konu-7"><small>07 /</small> Kendini dene: Işığı okuyabiliyor musun?</h2>
+   <p>Her karede kararına dayanak olacak bir iz bul. Seçeneğe dokununca açıklamayı görebilir, cevabını değiştirebilirsin.</p>
+
+   <article class="quiz" data-key="1" data-back="#konu-2">
+    <div class="quiz-pic"><button class="buyut" type="button" aria-label="Büyüt · Tenis kortunda file gölgesinin düştüğü portre"><img loading="lazy" src="kareler/173-0.webp" width="1000" height="1500" alt="Tenis kortunda file gölgesinin düştüğü portre"></button></div>
+    <span class="by">İncek · Ankara</span>
+    <h3>1. File deseninin bu kadar belirgin olması ışık hakkında ne söylüyor?</h3>
+    <div class="answers">
+     <button type="button" aria-pressed="false" data-why="Gölge çizgilerinin kenarı çok dar bir bölgede keskin biçimde değişiyor. Dağılmış yumuşak ışıkta file gölgesi silikleşip geniş bir geçişe yayılırdı.">Işık yumuşak.</button>
+     <button type="button" aria-pressed="false" data-why="File çizgilerinin sınırı son derece keskin. Doğrudan gelen sert ışık, fileyi portrenin grafik bir parçasına dönüştürmüş.">Işık sert.</button>
+     <button type="button" aria-pressed="false" data-why="ISO yalnızca sinyalin elektronik parlaklık kazancını belirler; gölge kenarının keskinliğini ışık kaynağının görünen boyutu belirler.">Bunu yalnızca ISO’dan anlayabiliriz.</button>
+    </div>
+    <div class="result" role="status"></div>
+    <details><summary>Çekim bilgileri</summary>Fujifilm X-T4 · 30,8 mm · f/4 · 1/1000 sn · ISO 200</details>
+   </article>
+
+   <article class="quiz" data-key="2" data-back="#konu-3">
+    <div class="quiz-pic"><button class="buyut" type="button" aria-label="Büyüt · Güneşin önünde ahşap tekerlekli araç ve uzayan gölgeler"><img loading="lazy" src="kareler/175-0.webp" width="1500" height="1000" alt="Güneşin önünde ahşap tekerlekli araç ve uzayan gölgeler"></button></div>
+    <span class="by">Polatlı · Ankara</span>
+    <h3>2. Kameraya doğru uzanan gölgeler hangi ışık yönüne işaret ediyor?</h3>
+    <div class="answers">
+     <button type="button" aria-pressed="false" data-why="Güneş fotoğrafçının arkasında olsaydı aracın gölgesi kameraya doğru değil, kadrajın gerisine doğru uzanırdı.">Önden ışık</button>
+     <button type="button" aria-pressed="false" data-why="Güneş tam tepede olsaydı gölgeler uzun çizgiler hâlinde yayılmak yerine aracın tam altında toplanırdı.">Tam üstten ışık</button>
+     <button type="button" aria-pressed="false" data-why="Kaynak konunun gerisinde. Güneşi kadraj dışında bıraksan bile kameraya doğru uzanan gölgeler ters ışığı hemen ele veriyor.">Ters ışık</button>
+    </div>
+    <div class="result" role="status"></div>
+    <details><summary>Çekim bilgileri</summary>Fujifilm X-H2 · 8,1 mm · f/22 · 1/80 sn · ISO 200</details>
+   </article>
+
+   <article class="quiz" data-key="0" data-back="#konu-5">
+    <div class="quiz-pic"><button class="buyut" type="button" aria-label="Büyüt · Yürüyenlerin su birikintisine yansıyan renkli giysileri"><img loading="lazy" src="kareler/176-0.webp" width="1000" height="1500" alt="Yürüyenlerin su birikintisine yansıyan renkli giysileri"></button></div>
+    <span class="by">Karagöl Yaylası · Sakarya</span>
+    <h3>3. Yansımanın kadrajda daha fazla yer kaplaması için ilk neyi denersin?</h3>
+    <div class="answers">
+     <button type="button" aria-pressed="false" data-why="Kamera yüksekliğini ve açını değiştirmek, su yüzeyinin hangi bölgeyi yansıttığını ve kadrajda ne kadar yer kapladığını doğrudan belirler.">Çömelip suya daha yakın bir açıdan bakarım.</button>
+     <button type="button" aria-pressed="false" data-why="ISO yalnızca görüntünün parlaklık kazancını etkiler; suyun içindeki yansıma açısını ve oranını kamera konumu değiştirir.">ISO’yu yükseltirim.</button>
+     <button type="button" aria-pressed="false" data-why="Enstantaneyi kısaltmak yürüyenlerin hareketini dondurur ama yansımanın kadrajda kapladığı alanı büyütmez.">Enstantaneyi kısaltırım.</button>
+    </div>
+    <div class="result" role="status"></div>
+    <details><summary>Çekim bilgileri</summary>Fujifilm X-H2 · 38,6 mm · f/5,6 · 1/250 sn · ISO 100</details>
+   </article>
+
+   <article class="quiz" data-key="1" data-back="#konu-3">
+    <div class="quiz-pic"><button class="buyut" type="button" aria-label="Büyüt · Aydınlık kemerli pencere önündeki silüet"><img loading="lazy" src="kareler/194-0.webp" width="1000" height="1500" alt="Aydınlık kemerli pencere önündeki silüet"></button></div>
+    <span class="by">Polatlı · Ankara</span>
+    <h3>4. Ters ışıkta bu figürün silüetinin bir bakışta okunabilmesini sağlayan asıl karar nedir?</h3>
+    <div class="answers">
+     <button type="button" aria-pressed="false" data-why="Flaş kullanmak figürün ön yüzünü aydınlatır; bu da silüet etkisini güçlendirmek yerine tamamen ortadan kaldırır.">Flaş açıp figürün yüzünü önden aydınlatmak</button>
+     <button type="button" aria-pressed="false" data-why="Koyu figürü aydınlık kemerli pencereyle çakıştırmak, dış hattın (kolların ve bacakların) karanlık duvarlara karışmadan netçe okunmasını sağlıyor.">Figürü aydınlık pencere fonunun önüne yerleştirip dış hattı ayırmak</button>
+     <button type="button" aria-pressed="false" data-why="Gölgeyi açmak ve pozlamayı artırmak parlak pencereyi patlatırken figürü grileştirir; güçlü silüet için karanlık-aydınlık ayrımını korumak gerekir.">Pozlamayı +2 EV artırarak duvarın tüm ayrıntılarını aydınlatmak</button>
+    </div>
+    <div class="result" role="status"></div>
+    <details><summary>Çekim bilgileri</summary>Fujifilm X-H2 · 13,4 mm · f/10 · 1/80 sn · ISO 1000</details>
+   </article>
+
+   <div class="quiz-summary">
+    <div class="quiz-score" id="quizScore" role="status">Doğru yanıt · 0 / 4</div>
+    <button type="button" id="resetQuiz">Soruları sıfırla</button>
+   </div>
+
+   <h3>Işığı gördükten sonra</h3>
+   <p>Işığı görmek, fotoğrafı görmenin ilk adımıdır. Şimdi sıra hangi ayrıntıyı net tutacağına, hareketi nasıl göstereceğine ve ne kadar ışık kaydedeceğine karar vermekte.</p>
+   <p><em>Uygar Güzel</em></p>
+
+   <a class="try" href="testler.html#test/23/0">
+    <span>Ders sonu kavram testine geç · 10 soru<small>Işık yönü, sertlik ve gün saatleri bilginle 10 soruluk bitiş testini tamamla.</small></span>
+    <span aria-hidden="true">→</span>
+   </a>
+
+   <nav class="steps44" aria-label="Dersler arasında geçiş">
+    <a rel="prev" href="dosya-yonetimi-ders-notu.html"><span>← Önceki ders</span>07 · Dosya Yönetimi</a>
+    <a rel="next" href="diyafram-ders-notu.html"><span>Sonraki ders →</span>09 · Diyafram ve Alan Derinliği</a>
+   </nav>
+   <a href="#bas">↑ Başa dön</a>
+  </main>
+ </div>
+</div>
+
+<script>
+(() => {
+ const hours = {
+  sabah: {
+   band: 'linear-gradient(90deg,#f2cfa0,#fce7bd,#b8d5e8)',
+   char: 'Güneş henüz alçaktayken ışık daha yatay, nispeten yumuşak ve temiz sıcak tonlardadır. Gölgeler uzun ve belirgindir.',
+   best: 'Sokak yaşamı, sakin manzaralar, sisli vadiler ve kalabalıksız mimari cepheler.',
+   tip: 'Güneş hızla yükseldiği için ışığın yönü ve gölge boyu dakikalar içinde değişir; cepheye ilk ışığın vurduğu anı önceden planla.'
+  },
+  ogle: {
+   band: 'linear-gradient(90deg,#dceaf7,#ffffff,#dceaf7)',
+   char: 'Güneş tepededir; ışık sert, dik ve yüksek kontrastlıdır. Gölgeler kısalır ve konuların tam altında toplanır.',
+   best: 'Grafik gölge desenleri, yüksek kontrastlı siyah-beyaz sokak kareleri, mimari geometri.',
+   tip: 'Portrede göz çukurları kararabilir; yumuşak bir sonuç için konuyu açık gölgeye al ya da ışığı bir saçak altında yumuşat.'
+  },
+  altin: {
+   band: 'linear-gradient(90deg,#c96432,#eba14a,#f7d388)',
+   char: 'Gün doğumundan hemen sonra ve gün batımından hemen önce oluşur. Renkler ısınır, gölgeler uzar, sahneye güçlü bir derinlik ve duygu gelir.',
+   best: 'Portre, manzara, ters ışıkta saç parıltısı, seyahat ve atmosferik sokak kareleri.',
+   tip: 'Parlak gökyüzünü ve sıcak tonları korumak için makinenin pozlama uyarısına dikkat et; gerekirse küçük negatif poz telafisi (-0,3 / -0,7 EV) dene.'
+  },
+  mavi: {
+   band: 'linear-gradient(90deg,#122240,#254c82,#4c78a8)',
+   char: 'Gün doğumundan önce veya gün batımından sonra güneş ufuk altındayken oluşan serin, dingin mavi atmosfer. Gökyüzü henüz tam kararmamıştır.',
+   best: 'Şehir silüetleri, mimari, kıyı ve deniz manzaraları, sokak lambalarıyla uzun pozlama.',
+   tip: 'Gökyüzü ışığı ile şehir lambalarının dengelendiği pencere kısadır (genellikle 15–30 dk); tripodunu önceden kurup birkaç dakika arayla kare al.'
+  },
+  ay: {
+   band: 'linear-gradient(90deg,#0b101b,#22324c,#4f6482)',
+   char: 'Ay’ın kendi ışığı değil, Güneş ışığının Ay’dan yansımasıdır. Şiddeti çok düşüktür ama dolunayda manzarada gerçek gölgeler oluşturur.',
+   best: 'Gece manzaraları, dağ ve deniz silüetleri, yıldızlı gökyüzü ile aydınlatılmış ön planlar.',
+   tip: 'Tripod kullan; uzun pozlama, açık diyafram veya yüksek ISO gerekir. Ay’ın doğuş-batış saatini ve evresini Kadraj Plan’dan kontrol et.'
+  }
  };
- update()
+ const btns = [...document.querySelectorAll('#hourLab [data-hour]')];
+ const band = document.getElementById('hourBand');
+ const hrChar = document.getElementById('hrChar');
+ const hrBest = document.getElementById('hrBest');
+ const hrTip = document.getElementById('hrTip');
+ if (!btns.length || !band) return;
+ function showHour(key) {
+  const h = hours[key];
+  if (!h) return;
+  btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.hour === key)));
+  band.style.background = h.band;
+  hrChar.textContent = h.char;
+  hrBest.textContent = h.best;
+  hrTip.textContent = h.tip;
+ }
+ btns.forEach(b => b.addEventListener('click', () => showHour(b.dataset.hour)));
+ showHour('sabah');
 })();
-</script><script>(()=>{const m=document.querySelector('#ugTop details'),list=m.querySelector('.ugMenu'),current=list.querySelector('[aria-current]');m.addEventListener('toggle',()=>{if(m.open)list.scrollTop=current.offsetTop-(list.clientHeight-current.offsetHeight)/2})})()</script></body></html>
+</script>
+</body>
+</html>

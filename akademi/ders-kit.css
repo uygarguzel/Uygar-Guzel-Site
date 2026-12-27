@@ -1,0 +1,230 @@
+/* Uygar Güzel Fotoğraf Akademisi · Ortak Eğitim Kiti (ders-kit.css) */
+html{scroll-padding-top:88px}
+body.note{background:var(--paper);color:var(--ink);font:15.5px/1.66 var(--sans)}
+.note a{color:inherit;text-decoration:none}
+.note a:hover{text-decoration:underline}
+.wrap{max-width:1090px;width:90%;margin:auto}
+
+/* Üst Ders Başlığı ve Bilgi Şeridi */
+.lead{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px 0 24px;border-bottom:1px solid var(--line)}
+.lead>div{min-width:0}
+.lead img{width:36%;max-height:205px;object-fit:contain;border-radius:8px;background:#141614}
+.note .kicker{font-size:10.5px;letter-spacing:.13em;margin:0 0 10px;color:#89502e;font-weight:600}
+.lead-sub{font:italic 400 clamp(25px,2.7vw,35px)/1.12 Georgia,serif;margin:0 0 12px}
+.meta-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.meta-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:#ece9df;border:1px solid #d5cfc1;font:500 12.5px/1.3 var(--sans);color:#35332d}
+.meta-pill.is-done{background:#e1ede4;border-color:#8cb698;color:#1e4d33}
+
+/* Sayfa Düzeni ve İçindekiler */
+.lesson-layout{display:grid;grid-template-columns:228px minmax(0,750px);gap:6%;padding:26px 0 40px}
+.contents{position:sticky;top:90px;align-self:start;max-height:calc(100dvh - 106px);overflow:auto;font-size:13px;line-height:1.4}
+.contents summary{list-style:none;cursor:pointer;margin-bottom:6px}
+.contents summary::-webkit-details-marker{display:none}
+.contents a{display:block;border-top:1px solid var(--line);padding:7px 0;color:#413f3a}
+.contents a:hover,.contents a[aria-current="location"]{color:#974433;font-weight:600}
+
+/* Ana Metin Tipografisi */
+.copy{min-width:0;overflow-wrap:anywhere}
+.copy .opening{font:400 clamp(19px,1.9vw,24px)/1.38 var(--serif);margin:0 0 10px;color:var(--ink)}
+.copy .by{font:500 13.5px/1.55 var(--sans);color:#625e56;margin:0 0 18px}
+.copy p{margin:0 0 .92em}
+.copy h2{font:400 clamp(24px,2.2vw,32px)/1.15 var(--serif);letter-spacing:-.03em;border-top:1px solid var(--line);padding-top:24px;margin:38px 0 16px}
+.copy h2 small{color:#974433;font:600 12.5px var(--sans);display:inline-block;margin-right:8px;vertical-align:middle}
+.copy h3{font:500 19.5px/1.3 var(--serif);margin:22px 0 10px}
+.copy ul,.copy ol{padding-left:1.35em;margin:14px 0;list-style:revert}
+.copy li{margin:6px 0}
+.copy blockquote{background:var(--cream);border-left:3px solid #974433;margin:18px 0;padding:15px 17px;border-radius:0 8px 8px 0}
+.copy blockquote p:last-child{margin:0}
+.copy .try{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#171916;color:#faf8f3;padding:15px 18px;margin:18px 0;border-radius:8px;font-weight:500;text-decoration:none}
+.copy .try:hover{background:#252923;text-decoration:none}
+.copy .try small{display:block;font-weight:400;font-size:12.5px;color:#d9bd92;margin-top:2px}
+.table{overflow:auto;margin:18px 0;border-radius:8px;border:1px solid var(--line)}
+.copy table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5}
+.copy th,.copy td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)}
+.copy tr:last-child td{border-bottom:0}
+.copy th{background:#171916;color:#faf8f3;font-weight:600}
+
+/* Terim İpucu (Sözlük) */
+.term-btn{display:inline;padding:0 2px;margin:0;border:0;border-bottom:1.5px dashed #974433;background:none;color:inherit;font:inherit;font-weight:600;cursor:pointer}
+.term-btn:hover,.term-btn:focus-visible{color:#974433;background:#f4ece0;border-radius:3px}
+.ed-card.dark .term-btn{color:#ebca94;border-color:#ebca94}
+.ed-card.dark .term-btn:hover{background:#2b2f28}
+.term-box{margin:10px 0 16px;padding:12px 15px;border-radius:8px;background:#1d201c;color:#f5f1e8;font-size:14px;line-height:1.55;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.term-box[hidden],.warmup-fb[hidden],.sort-why[hidden],.panes article[hidden]{display:none!important}
+.term-box strong{color:#ebca94;display:block;margin-bottom:2px}
+.term-box button{flex:none;background:none;border:1px solid #ffffff40;color:#f5f1e8;border-radius:5px;padding:3px 9px;cursor:pointer;font-size:12px}
+
+/* Etkileşimli Eğitim Kartları */
+.ed-card{margin:20px 0;padding:18px;background:#efece3;border:1px solid #dbd5c7;border-radius:10px}
+.ed-card.dark{background:#171916;border-color:#2d312b;color:#f4f0e7}
+.ed-label{font:600 11px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#974433;margin-bottom:6px;display:block}
+.ed-card.dark .ed-label{color:#ebca94}
+.ed-card h3{margin:0 0 10px;font:500 20px/1.28 var(--serif)}
+.ed-card.dark h3{color:#faf7ef}
+
+/* 00 / Isınma Tahmin Kutuları */
+.warmup-grid{display:grid;gap:12px;margin-top:12px}
+.warmup-item{background:#faf8f2;border:1px solid #ddd6c7;border-radius:8px;padding:14px}
+.warmup-q{font-weight:600;margin:0 0 10px;font-size:15px}
+.warmup-opts{display:flex;flex-wrap:wrap;gap:8px}
+.warmup-opts button{cursor:pointer;min-height:40px;padding:8px 13px;border-radius:7px;border:1px solid #9c9689;background:#fffdf8;color:var(--ink);font:500 14px/1.3 var(--sans);text-align:left}
+.warmup-opts button:hover{background:#ece7da}
+.warmup-opts button[aria-pressed="true"]{background:#171916;color:#faf8f3;border-color:#171916}
+.warmup-fb{margin-top:10px;padding:10px 12px;border-radius:6px;background:#e6efe7;border-left:3px solid #2f684d;font-size:14px;line-height:1.5}
+.warmup-fb.hint{background:#f5ebe4;border-left-color:#974433}
+
+/* Adım Gezgini / Akış */
+.step-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:6px;margin:14px 0}
+.step-tabs button{cursor:pointer;padding:9px 7px;border-radius:7px;border:1px solid #ffffff2b;background:#242723;color:#ddd8cc;font:500 12.5px/1.25 var(--sans);text-align:center}
+.step-tabs button b{display:block;font-size:11px;color:#ebca94;margin-bottom:3px}
+.step-tabs button:hover{background:#31352f}
+.step-tabs button[aria-pressed="true"]{background:#ebca94;color:#171916;border-color:#ebca94}
+.step-tabs button[aria-pressed="true"] b{color:#5e3418}
+.step-detail{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:12px}
+.step-box{background:#222521;border:1px solid #ffffff1a;border-radius:8px;padding:12px}
+.step-box small{display:block;color:#ebca94;font:600 11px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px}
+.step-box p{margin:0;font-size:14px;line-height:1.5;color:#f1ede3}
+.step-nav{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px}
+.step-nav button{cursor:pointer;padding:7px 13px;border-radius:6px;border:1px solid #ffffff35;background:#242723;color:#faf6ec;font:500 13px var(--sans)}
+.step-nav button:hover{background:#ebca94;color:#171916}
+.step-nav span{font-size:13px;color:#cfc8b8}
+
+/* Sekmeli Görsel / Kavram Panelleri */
+.read-light{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 12px}
+.read-light button{cursor:pointer;min-height:42px;color:var(--ink);background:#faf8f2;border:1px solid #9c9689;border-radius:7px;padding:8px 14px;font:500 14.5px/1.3 var(--sans)}
+.read-light button:hover{background:#e6e2d5}
+.read-light button[aria-pressed="true"]{background:#171916;color:#faf8f3;border-color:#171916}
+.panes{padding:16px;background:#ece8de;border-radius:10px;border:1px solid #dbd5c7}
+.panes .cizim{margin:0 0 12px}
+.panes .cizim img{max-height:380px;background:#141614;border-radius:6px}
+.panes .twin{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.panes p:last-child{margin-bottom:0}
+
+/* İki Seçenekli Eşleştirme / Ayırt Etme Oyunu */
+.sort-list{display:grid;gap:10px;margin-top:12px}
+.sort-row{background:#faf8f2;border:1px solid #dbd5c7;border-radius:8px;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.sort-row p{margin:0;font-size:14.5px;font-weight:500}
+.sort-btns{display:flex;flex-wrap:wrap;gap:6px}
+.sort-btns button{cursor:pointer;padding:7px 12px;border-radius:6px;border:1px solid #9c9689;background:#fffdf8;color:var(--ink);font:500 13.5px var(--sans)}
+.sort-btns button:hover{background:#e7e2d4}
+.sort-btns button.ok{background:#24593f;border-color:#24593f;color:#fff}
+.sort-btns button.no{background:#974433;border-color:#974433;color:#fff}
+.sort-why{grid-column:1/-1;font-size:13.5px;line-height:1.48;padding-top:6px;border-top:1px dashed #d5cfc1;color:#3d3b36}
+.sort-score{margin-top:12px;font-weight:600;font-size:14px;color:#27533d}
+
+/* Marka / Kategori Seçici */
+.brand-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.brand-tabs button{cursor:pointer;padding:7px 14px;border-radius:999px;border:1px solid #9c9689;background:#faf8f2;color:var(--ink);font:600 13.5px var(--sans)}
+.brand-tabs button[aria-pressed="true"]{background:#974433;color:#fff;border-color:#974433}
+.brand-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.brand-item{background:#faf8f2;border:1px solid #ddd6c7;border-radius:8px;padding:11px 13px}
+.brand-item b{display:block;font-size:12.5px;color:#89502e;margin-bottom:3px}
+.brand-item span{font-size:14px;line-height:1.45}
+
+/* Koyu Deney Kutusu Araçları (Slider / Buton / Çıktı) */
+.sim-bar{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.sim-bar button{cursor:pointer;padding:8px 13px;border-radius:7px;border:1px solid #ffffff36;background:#252924;color:#f5f1e7;font:500 13.5px var(--sans)}
+.sim-bar button:hover{background:#343933}
+.sim-bar button[aria-pressed="true"]{background:#ebca94;color:#171916;border-color:#ebca94}
+.sim-slider-row{display:flex;align-items:center;gap:12px;margin:10px 0;font-size:14px}
+.sim-slider-row label{min-width:130px;color:#e7dfc8;font-weight:500}
+.sim-slider-row input[type=range]{flex:1;accent-color:#ebca94;cursor:ew-resize}
+.sim-slider-row output{min-width:85px;text-align:right;font:600 14px ui-monospace,SFMono-Regular,Menlo,monospace;color:#ebca94}
+.sim-stage{background:#0f1210;border:1px solid #2f332d;border-radius:8px;padding:14px;margin:12px 0}
+.sim-stage img{display:block;width:100%;max-height:360px;object-fit:contain;border-radius:5px;margin:auto}
+.sim-readout{margin:10px 0 0;padding:11px 13px;background:#222621;border-left:3px solid #ebca94;border-radius:0 7px 7px 0;font-size:14px;line-height:1.55;color:#f2ede2}
+
+/* "Şimdi kendi makinende bul" kutusu */
+.hand-box{margin:18px 0;padding:14px 16px;border-radius:8px;background:#f7f1e3;border-left:4px solid #b57b3b}
+.hand-box strong{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#7e4c1d;margin-bottom:4px}
+.hand-box p{margin:0;font-size:14.5px}
+
+/* Saha Ödevi Kontrol Listesi */
+.tasks{padding:18px;background:#ece9df;border:1px solid #d7d1c3;border-radius:10px;font:15px/1.55 var(--sans);margin:18px 0}
+.tasks label{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid #00000018;cursor:pointer}
+.tasks label:last-of-type{border-bottom:0}
+.tasks input{width:18px;height:18px;margin-top:3px;flex:none;accent-color:#2f684d}
+.tasks label:has(:checked){color:#255a40}
+.tasks-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap}
+.tasks-foot p{margin:0;font-weight:600;color:#27533d}
+.tasks-foot button{cursor:pointer;padding:7px 13px;border-radius:6px;border:1px solid #9c9689;background:#fffdf8;color:var(--ink);font:500 13.5px var(--sans)}
+
+/* Kavram Odaklı Konu Sonu Soruları */
+.quiz{padding:18px 0;border-top:1px solid var(--line)}
+.quiz-pic{margin:0 0 12px}
+.quiz-pic .buyut img{max-height:290px;background:#141614;border-radius:7px}
+.quiz h3{margin:4px 0 12px;font-size:19px}
+.quiz .answers{display:grid;gap:8px}
+.quiz .answers button{cursor:pointer;min-height:44px;color:var(--ink);background:#faf8f2;border:1px solid #9c9689;border-radius:7px;padding:10px 14px;font:500 14.5px/1.4 var(--sans);text-align:left}
+.quiz .answers button:hover{background:#eae5d8}
+.quiz .answers button[aria-pressed="true"]{background:#171916;color:#fff;border-color:#171916}
+.quiz .result:not(:empty){padding:13px 15px;border-left:3px solid #974433;background:#f7ece7;border-radius:0 7px 7px 0;margin:12px 0 0;font-size:14.5px;line-height:1.55}
+.quiz .result.good{border-color:#2f684d;background:#e4f0e7}
+.quiz .result a{display:inline-block;margin-top:6px;font-weight:600;color:#893e2e;text-decoration:underline}
+.quiz-summary{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:16px 0;border-top:1px solid var(--line)}
+.quiz-score{font-weight:600;color:#255a40;font-size:15px}
+.quiz-summary button{cursor:pointer;padding:8px 14px;border-radius:7px;border:1px solid #9c9689;background:#faf8f2;color:var(--ink);font:500 14px var(--sans)}
+
+/* Alt Ders Gezintisi */
+.note .steps44{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:34px 0 20px;padding-top:18px;border-top:1px solid #84766155}
+.note .steps44 a{display:flex;flex-direction:column;justify-content:center;gap:5px;border:1px solid #84766165;border-radius:9px;padding:15px;text-decoration:none;font:500 14px/1.4 system-ui;color:#242520;min-width:0}
+.note .steps44 a:last-child{text-align:right;background:#171916;color:#fffaf2}
+.note .steps44 a span{font:600 12px/1.35 system-ui;color:#89502e}
+.note .steps44 a:last-child span{color:#ebc893}
+.note .steps44 a:is(:hover,:focus-visible){box-shadow:0 0 0 2px #b89061}
+
+/* Üst Sabit Gezinti Çubuğu (#ugTop) */
+#ugTop{position:sticky;top:0;isolation:isolate;z-index:65;box-sizing:border-box;display:block;flex:none;width:100%;margin:0;padding:0;background:#141614;color:#faf8f3;border:0;border-bottom:1px solid #ffffff1c;box-shadow:0 6px 20px rgba(0,0,0,.18);overflow:visible;letter-spacing:normal;text-transform:none;font:14px/1.3 system-ui,sans-serif}
+#ugTop *{box-sizing:border-box}
+#ugTop .ugHead{display:grid;grid-template-columns:1fr minmax(0,auto) 1fr;align-items:center;gap:15px;width:100%;max-width:1600px;min-height:72px;padding:11px clamp(16px,3vw,50px);margin:auto}
+#ugTop .ugHome,#ugTop .ugBack{margin:0;border:0;background:none;display:flex;align-items:center;padding:4px 0;text-decoration:none;white-space:nowrap;min-height:34px;width:auto}
+#ugTop .ugHome{justify-self:end}
+#ugTop .ug-name{color:#ddbf91;font:italic 400 clamp(20px,1.85vw,27px)/1.2 'Iowan Old Style',Baskerville,Georgia,serif;letter-spacing:-.02em}
+#ugTop .ugBack{justify-self:start;gap:10px;font:500 14px/1.3 system-ui,sans-serif;color:#cccac5}
+#ugTop .ugBack svg{display:block;flex:none;width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.6}
+#ugTop .ugBack:hover,#ugTop .ugHome:hover .ug-name{color:#ffe1ac}
+#ugTop .modules{display:block;position:relative;min-width:0;max-width:50vw;width:fit-content;justify-self:center;text-align:center;padding:0;border:0;margin:0;background:none;overflow:visible}
+#ugTop summary{display:flex;align-items:center;justify-content:center;padding:3px 0;gap:11px;list-style:none;cursor:pointer;border:0;background:none;color:#faf8f3}
+#ugTop summary::-webkit-details-marker{display:none}
+#ugTop summary:after{content:'';display:block;width:9px;height:9px;border:solid #dbbb88;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);flex:none;margin:0}
+#ugTop details[open] summary:after{transform:translateY(3px) rotate(225deg)}
+#ugTop .ugTitle{display:inline;margin:0;padding:0;border:0;font:500 clamp(24px,2.5vw,38px)/1.13 'Iowan Old Style',Baskerville,Georgia,serif;letter-spacing:-.026em;text-transform:none;color:inherit;text-wrap:balance}
+#ugTop .ugTitle em{font:inherit;font-style:italic;color:#debf90}
+#ugTop .ugMenu{position:absolute;z-index:5;top:calc(100% + 7px);left:50%;transform:translateX(-50%);width:min(350px,92vw);max-height:65dvh;overflow:auto;padding:6px;background:#202320;border:1px solid #ffffff2b;box-shadow:0 16px 40px #0007;border-radius:10px;overscroll-behavior:contain;scrollbar-color:#ac926e #202320}
+#ugTop .ugMenu a{display:flex;align-items:baseline;gap:12px;text-align:left;font:14px/1.35 system-ui;color:#f2efe8;padding:10px 12px;text-decoration:none;border:0;border-radius:5px;margin:0;background:none;white-space:normal}
+#ugTop .ugMenu a span{min-width:2ch;font:500 12px/1.3 system-ui;color:#dabc8c;font-variant-numeric:tabular-nums}
+#ugTop .ugMenu a:is(:hover,:focus,[aria-current]){color:#efcd98;background:#ffffff0e}
+#ugTop :focus-visible{outline:2px solid #edca93;outline-offset:2px}
+
+@media(max-width:900px){
+ #ugTop .ugHead{gap:9px;padding:10px 14px;min-height:62px}
+ #ugTop .ugBack{font-size:12px;gap:5px}
+ #ugTop .ugTitle{font-size:22px}
+ .panes .twin{grid-template-columns:1fr}
+}
+@media(max-width:880px){
+ .lesson-layout{display:block;padding:18px 0}
+ .contents{position:static;max-height:none;margin-bottom:20px}
+ .lead{padding:20px 0}
+ .lead img{display:none}
+ .brand-grid{grid-template-columns:1fr}
+ .sort-row{grid-template-columns:1fr}
+ .sim-slider-row{flex-wrap:wrap}
+}
+@media(max-width:760px){
+ #ugTop .ugHead{grid-template-columns:1fr 1fr;gap:0 6px;padding:4px 15px 9px}
+ #ugTop .ugHome{grid-area:1/2}
+ #ugTop .ug-name{font-size:18px}
+ #ugTop .modules{grid-area:2/1/3/3;max-width:100%}
+ #ugTop .ugTitle{font-size:clamp(21px,5.9vw,26px)}
+ #ugTop .ugBack svg{width:17px;height:17px}
+ #ugTop summary:after{width:7px;height:7px}
+}
+@media(max-width:540px){
+ .note .steps44{grid-template-columns:1fr;gap:8px}
+}
+@media print{
+ #ugTop,.contents,.try,.lead img,.read-light,.warmup-opts,.step-nav,.tasks-foot button,.quiz-summary button,.steps44{display:none!important}
+ .lesson-layout{display:block}
+ .panes article[hidden]{display:block!important}
+}

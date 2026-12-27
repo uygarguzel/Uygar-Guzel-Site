@@ -1,197 +1,621 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Çekim Hataları ve Sorun Çözme · Uygar Güzel Fotoğraf Akademisi</title>
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Çekim Hataları ve Sorun Çözme · Uygar Güzel Fotoğraf Akademisi</title>
 <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/g-192.png">
 <link rel="icon" type="image/png" sizes="48x48" href="../assets/icons/g-48.png">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/g-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/g-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<link href="../styles.css" rel="stylesheet"><style>
-body.note{background:var(--paper);color:var(--ink);font:17px/1.8 var(--sans)}
-.bar{background:var(--ink);color:var(--paper);padding:11px 5vw;display:flex;align-items:center;justify-content:space-between;font-size:14px}
-.bar img{width:128px;display:block}.note a{color:inherit;text-decoration:none}.note a:hover{text-decoration:underline}
-.wrap{max-width:1170px;width:90%;margin:auto}
-.lead{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:60px 0;border-bottom:1px solid var(--line)}
-.lead img{width:38%}.lead h1{font:400 clamp(44px,5.6vw,86px)/1 var(--serif);letter-spacing:-.05em;margin:0}.lead em{color:#984538}
-.lesson-layout{display:grid;grid-template-columns:260px minmax(0,720px);gap:8%;padding:45px 0}
-.contents{position:sticky;top:24px;align-self:start;max-height:90vh;overflow:auto;font-size:14px;line-height:1.45}
-.contents a{display:block;border-top:1px solid var(--line);padding:8px 0}
-.copy{min-width:0;overflow-wrap:anywhere}.copy p{margin:0 0 1.1em}.copy h2{font:400 clamp(32px,3vw,45px)/1.12 var(--serif);letter-spacing:-.03em;border-top:1px solid var(--line);padding-top:30px;margin:55px 0 24px}
-.copy h2 small{color:#974433;font:600 14px var(--sans);display:block;margin-bottom:12px}
-.copy h3{font:500 25px/1.3 var(--serif);margin:34px 0 15px}.copy ul,.copy ol{padding-left:1.4em;margin:20px 0;list-style:revert}.copy li{margin:6px 0}
-.copy blockquote{background:var(--cream);border-left:3px solid #974433;margin:26px 0;padding:20px}.copy blockquote p:last-child{margin:0}
-.table{overflow:auto;margin:24px 0}.copy table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5}.copy th,.copy td{padding:12px;text-align:left;border-bottom:1px solid var(--line)}.copy th{background:var(--ink);color:var(--paper)}
-.copy .try{display:block;background:var(--ink);color:var(--paper);padding:18px;margin:28px 0}
-@media(max-width:880px){.lesson-layout{display:block;padding:24px 0}.contents{position:static;max-height:none;margin-bottom:28px}.lead{padding:30px 0}.lead img{display:none}.copy td,.copy th{padding:7px;font-size:13px}body.note{font-size:16px}}
-@media print{.bar,.contents,.try,.lead img{display:none!important}.lesson-layout{display:block}.copy table,blockquote{break-inside:avoid}.copy h2,.copy h3{break-after:avoid}}
-</style><link rel="stylesheet" href="kareler.css"><script defer src="kareler.js"></script><style>.lead>img{aspect-ratio:3/2;object-fit:cover}
-.copy .opening{font:400 clamp(23px,2.1vw,30px)/1.35 var(--serif)}
-.copy .by{font:500 14px/1.55 var(--sans);color:#625e56}
-.read-light{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
-.read-light button,.quiz button{cursor:pointer;min-height:44px;color:var(--ink);background:transparent;border:1px solid #928f83;padding:9px 14px;font:500 15px/1.35 var(--sans)}
-.read-light button:hover,.quiz button:hover{background:#e6e4da}
-.read-light [aria-pressed=true],.quiz [aria-pressed=true],.quiz [aria-pressed=true]:hover{background:#252923;color:#fff;border-color:#252923}
-.panes{padding:20px;background:#eae8df}
-.panes .kare{margin:0;padding:0;border:0}
-.panes .cizim{margin:0}.panes .cizim img,.panes .kare img{height:clamp(215px,30vw,352px);background:#181a18}
-.panes .cizim figcaption{font-size:14px}
-.panes .twin{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.panes .twin .cizim img,.panes .twin .kare img{height:clamp(205px,26vw,330px)}
-.panes h3{margin:0 0 8px}.panes figcaption{margin-bottom:0}
-.panes .kare .soru{font-size:21px}
-.quiz{padding:22px 0;border-top:1px solid var(--line)}.quiz .buyut{margin:0 auto 15px;display:block;width:100%;border:0;padding:0;position:relative;cursor:zoom-in}
-.quiz img{max-height:400px;background:#171815}
-.quiz .answers{display:grid;gap:7px}.quiz .answers button{text-align:left}.quiz h3{margin:10px 0 15px}.quiz .result:not(:empty){padding:14px;border-left:3px solid #974433;background:var(--cream);margin:12px 0}
-.quiz .result.good{border-color:#346452;background:#e2ece2}
-.quiz details{margin-top:12px;font-size:15px}.quiz summary{cursor:pointer;color:#8a392a}
-.quiz-score{font-weight:600;color:#31513d}.copy #reset{margin-top:12px}
-@media(max-width:950px){.panes .twin{grid-template-columns:1fr}.panes .twin img{height:auto!important;max-height:390px}.panes{padding:14px}.read-light button{font-size:14px;padding:9px 10px;flex:auto}}
-@media print{.panes [hidden]{display:block}.panes .twin{break-inside:avoid}.read-light,#reset{display:none}}
-</style><style>.lead h1{font-size:clamp(38px,5vw,78px);overflow-wrap:anywhere}.lead>img{object-fit:contain;aspect-ratio:auto}.copy,.lead>div{min-width:0}.folder,.tasks{padding:20px;background:#eceae2;font:16px/1.5 var(--sans);margin:24px 0}.folder label,.tasks label{display:block;padding:9px 0;border-bottom:1px solid #0002;cursor:pointer}.tasks input{width:18px;height:18px;accent-color:#385044;vertical-align:middle}.tasks label:has(:checked){color:#386449}.tasks button,.folder input{font:inherit;padding:9px;color:inherit;border:1px solid #99978b;background:#fffcf5;cursor:pointer}.folder input{display:block;width:100%;min-width:0}.folder output{display:block;overflow-wrap:anywhere;padding-top:15px;font-weight:600}.preview{position:relative;overflow:hidden}.preview img{width:100%;display:block;margin:0;max-height:none;height:auto}.preview #crop{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border:2px solid white;box-shadow:0 0 0 800px #111c}.copy .ikili .cizim{margin:0}.copy .ikili img{object-fit:contain;height:300px}.copy .cizim img{object-fit:contain}.tasks button{min-height:44px}
-@media print{.panes article[hidden]{display:block!important}.read-light,.tasks button{display:none}.tasks label{break-inside:avoid}}
-.folder select{display:block;padding:9px;width:100%;font:inherit;background:white;color:#222}.folder input[type=range]{accent-color:#863c30;padding:0}.lead h1{font-size:clamp(32px,4.4vw,68px)}
-</style><style>.ug-name{display:inline-block;white-space:nowrap;color:#d9bd92;font:italic 400 24px/1.2 'Iowan Old Style','Baskerville','Palatino Linotype',Georgia,serif;letter-spacing:-.025em;text-transform:none}
-header .mark,.note .bar a:first-child{text-decoration:none}
-@media(max-width:850px){.ug-name{font-size:20px}header.ugbar .modules{width:auto;flex:1;min-width:140px}header.ugbar .modules h1{font-size:18px}header.ugbar aside{left:auto;right:0;max-width:78vw}}
-@media(max-width:850px){header.ugbar .modules{position:static}header.ugbar .modules aside{left:3%;right:auto;top:100%;width:min(350px,94vw);max-width:none}}
-body.note{font-size:15.5px;line-height:1.62}
-.note .bar{padding:10px 5vw;font-size:13px}
-.note .wrap{max-width:1090px}
-.note .lead{padding:25px 0;gap:20px}
-.note .lead img{width:32%;max-height:194px;object-fit:contain}
-.note .lead h1{font-size:clamp(34px,3.45vw,51px);line-height:1.04;letter-spacing:-.036em}
-.note .kicker{font-size:10px;letter-spacing:.13em;margin:0 0 12px}
-.note .lesson-layout{grid-template-columns:224px minmax(0,740px);gap:6%;padding:26px 0}
-.note .contents{font-size:13px;line-height:1.4}.note .contents a{padding:6px 0}
-.note .copy .opening{font-size:20px;line-height:1.36}
-.note .copy p{margin:0 0 .86em}
-.note .copy h2{font-size:clamp(24px,2.1vw,31px);margin:30px 0 14px;padding-top:19px;line-height:1.16}
-.note .copy h2 small{display:inline-block;font-size:12px;margin:0 8px 0 0;vertical-align:middle}
-.note .copy h3,.note .kare .soru{font-size:20px;margin:17px 0 9px}
-.note .copy :is(ul,ol,blockquote,.table,.saha,.kare,.cizim,.akarsu,.folder,.tasks){margin:17px 0}
-.note .copy :is(blockquote,.saha,.panes,.tasks,.folder,.try){padding:14px}
-.note .copy .try{margin:16px 0}
-.note .copy :is(.quiz,.kare){padding:12px 0}
-.note .copy :is(.kare details p,.saha p,.tasks,.folder,.quiz button,.read-light button){font-size:15px;line-height:1.55}
-.note .copy :is(.exif,.kare summary,.by,figcaption){font-size:13.5px}
-.note .copy :is(td,th){padding:8px;font-size:14px}
-.note .copy .buyut img{max-height:465px}
-.note .quiz h3{margin:6px 0 12px}
-@media(max-width:880px){.note .lead{padding:20px 0}.note .lead h1{font-size:clamp(31px,7vw,40px)}.note .kicker{font-size:9px}.note .contents{margin:0 0 15px}.note .lesson-layout{padding:16px 0}.note .copy .opening{font-size:18px}.note .copy h2{margin-top:24px}.note .copy :is(td,th){padding:6px;font-size:13px}.note .bar{gap:10px;font-size:12px}.note .copy .kare .soru{font-size:18px}}
-@media(max-width:880px){.note .contents summary{cursor:pointer;min-height:32px;display:list-item;margin-bottom:0}.note .contents a{padding:9px 0}}
-</style><style>.note .steps44{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:36px 0 20px;padding-top:18px;border-top:1px solid #84766155}
-.note .steps44 a{display:flex;flex-direction:column;justify-content:center;gap:5px;border:1px solid #84766165;border-radius:9px;padding:15px;text-decoration:none;font:500 14px/1.4 system-ui;color:#242520;min-width:0}
-.note .steps44 a:last-child{text-align:right;background:#171916;color:#fffaf2}
-.note .steps44 a span{font:600 12px/1.35 system-ui;color:#89502e}
-.note .steps44 a:last-child span{color:#ebc893}
-.note .steps44 a:is(:hover,:focus-visible){box-shadow:0 0 0 2px #b89061}
-#ugTop .ugMenu a{display:flex;gap:10px;align-items:baseline}
-#ugTop .ugMenu a span{font:500 12px/1.3 system-ui;color:#dabc8c;font-variant-numeric:tabular-nums}
-.lab44{margin:20px 0;background:#171916;color:#f9f6ed;border-radius:10px;overflow:hidden;padding:12px}
-.lab44 .plate{position:relative;margin:auto;width:fit-content}
-.lab44 .plate img{display:block;width:auto;max-width:100%;height:auto;max-height:54vh;margin:auto}
-.lab44 .plate svg{width:100%;height:100%;position:absolute;inset:0;pointer-events:none;filter:drop-shadow(0 0 2px #000)}
-.lab44 .opts{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:12px 0 4px}
-.lab44 button{border-radius:6px;padding:9px 13px;background:#292b27;border:1px solid #ffffff38;color:#faf6ec;font:500 13px system-ui;cursor:pointer}
-.lab44 button[aria-pressed=true]{color:#171916;background:#ebca94}
-.lab44 output{display:block;text-align:center;font:14px/1.55 system-ui;margin:12px auto 6px;color:#f5dfbf}
-@media(max-width:520px){.note .steps44{grid-template-columns:1fr;gap:8px}.note .steps44 a{padding:11px 13px}}
-@media print{.steps44,.lab44 .opts{display:none!important}}
-#ugTop details.modules .ugMenu a{display:flex;align-items:baseline;gap:12px}
-#ugTop details.modules .ugMenu a span{min-width:2ch}
-#ugTop .ugMenu{overscroll-behavior:contain;scrollbar-color:#ac926e #202320}
-</style></head><body class="note" id="bas"><style>#ugTop{position:relative;isolation:isolate;z-index:45;box-sizing:border-box;display:block;flex:none;width:100%;height:auto;min-height:0;max-width:none;margin:0;padding:0;background:#141614;color:#faf8f3;border:0;border-bottom:1px solid #ffffff1c;overflow:visible;letter-spacing:normal;text-transform:none;font:14px/1.3 system-ui,sans-serif}
-#ugTop *{box-sizing:border-box}
-#ugTop .ugHead{display:grid;grid-template-columns:1fr minmax(0,auto) 1fr;align-items:center;gap:15px;width:100%;max-width:1600px;min-height:72px;padding:11px clamp(16px,3vw,50px);margin:auto}
-#ugTop .ugHome,#ugTop .ugBack{margin:0;border:0;background:none;display:flex;align-items:center;padding:4px 0;text-decoration:none;white-space:nowrap;min-height:34px;width:auto}
-#ugTop .ugHome{justify-self:end}
-#ugTop .ug-name{color:#ddbf91;font:italic 400 clamp(20px,1.85vw,27px)/1.2 'Iowan Old Style',Baskerville,Georgia,serif;letter-spacing:-.02em}
-#ugTop .ugBack{justify-self:start;gap:10px;font:500 14px/1.3 system-ui,sans-serif;color:#cccac5}
-#ugTop .ugBack svg{display:block;flex:none;width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.6}
-#ugTop .ugBack:hover,#ugTop .ugHome:hover .ug-name{color:#ffe1ac}
-#ugTop .modules{display:block;position:relative;min-width:0;max-width:50vw;width:fit-content;justify-self:center;text-align:center;padding:0;border:0;margin:0;background:none;overflow:visible}
-#ugTop summary{display:flex;align-items:center;justify-content:center;padding:3px 0;gap:11px;list-style:none;cursor:pointer;border:0;background:none;color:#faf8f3}
-#ugTop summary::-webkit-details-marker{display:none}
-#ugTop summary:after{content:'';display:block;width:9px;height:9px;border:solid #dbbb88;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);flex:none;margin:0}
-#ugTop details[open] summary:after{transform:translateY(3px) rotate(225deg)}
-#ugTop .ugTitle{display:inline;margin:0;padding:0;border:0;font:500 clamp(25px,2.65vw,39px)/1.13 'Iowan Old Style',Baskerville,Georgia,serif;letter-spacing:-.026em;text-transform:none;color:inherit;text-wrap:balance}
-#ugTop .ugTitle:after{content:none}
-#ugTop .ugTitle em{font:inherit;font-style:italic;color:#debf90}
-#ugTop .ugMenu{position:absolute;z-index:5;top:calc(100% + 7px);left:50%;transform:translateX(-50%);width:min(350px,92vw);max-height:65dvh;overflow:auto;padding:6px;background:#202320;border:1px solid #ffffff2b;box-shadow:0 16px 40px #0007;border-radius:10px}
-#ugTop .ugMenu a{display:block;text-align:left;font:14px/1.35 system-ui;color:#f2efe8;padding:10px 12px;text-decoration:none;border:0;border-radius:5px;margin:0;background:none;white-space:normal}
-#ugTop .ugMenu a:is(:hover,:focus,[aria-current]){color:#efcd98;background:#ffffff0e}
-#ugTop .ugTools{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;width:100%;margin:0;padding:6px 10px;background:#1a1c1a;border-top:1px solid #ffffff12}
-#ugTop .ugTools button{margin:0;width:auto;min-height:31px;padding:6px 12px;font:500 12px/1.3 system-ui;border-radius:6px}
-#ugTop button:not(.primary):not(#multiSave:enabled){background:#ffffff06;color:#f2eee7;border:1px solid #ffffff30}
-#ugTop button:enabled:hover{background:#e1c291!important;color:#121412!important}
-#ugTop :focus-visible{outline:2px solid #edca93;outline-offset:2px}
-@media(max-width:900px){
-#ugTop .ugHead{gap:9px;padding:10px 14px;min-height:62px}
-#ugTop .ugBack{font-size:12px;gap:5px}
-#ugTop .ugTitle{font-size:23px}
-}
-@media(max-width:760px){
-#ugTop .ugHead{grid-template-columns:1fr 1fr;gap:0 6px;padding:4px 15px 9px}
-#ugTop .ugHome{grid-area:1/2}
-#ugTop .ug-name{font-size:18px}
-#ugTop .modules{grid-area:2/1/3/3;max-width:100%}
-#ugTop .ugTitle{font-size:clamp(21px,5.9vw,26px)}
-#ugTop .ugBack svg{width:17px;height:17px}
-#ugTop .ugTools{gap:5px;padding:6px}
-#ugTop .ugTools button{font-size:11px;padding:6px 8px}
-#ugTop summary:after{width:7px;height:7px}
-}
-@media(max-width:365px){#ugTop .ugBack{font-size:11px}#ugTop .ugHead{padding-inline:9px}}
-@media print{#ugTop{display:none!important}}
-#ugTop .ugBack svg{background:none;padding:0;border:0;box-shadow:none;border-radius:0}
-@media print{
-body.note #ugTop{display:block!important;background:white;color:black;border:none}
-body.note #ugTop .ugHead{display:block}
-body.note #ugTop .modules{margin:auto;max-width:100%}
-body.note #ugTop :is(.ugBack,.ugHome,.ugMenu,summary:after){display:none!important}
-body.note #ugTop :is(summary,.ugTitle em){color:black}
-}
-</style><header id="ugTop" class=""><div class="ugHead">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="../styles.css" rel="stylesheet">
+<link rel="stylesheet" href="kareler.css?v=2">
+<link rel="stylesheet" href="ders-kit.css?v=2">
+<script defer src="kareler.js?v=2"></script>
+<script defer src="ders-kit.js?v=2"></script>
+<style>
+/* Ders 29 · Fotoğraf Doktoru Teşhis Ağacı */
+.doc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:7px;margin:12px 0 14px}
+.doc-grid button{cursor:pointer;padding:10px 11px;border-radius:8px;border:1px solid #ffffff2e;background:#242823;color:#f1ede4;font:500 13.5px/1.3 var(--sans);text-align:left;transition:background .15s,border-color .15s}
+.doc-grid button b{display:block;font-size:11px;color:#ebca94;margin-bottom:3px;letter-spacing:.04em}
+.doc-grid button:hover{background:#323730}
+.doc-grid button[aria-pressed="true"]{background:#ebca94;color:#171916;border-color:#ebca94}
+.doc-grid button[aria-pressed="true"] b{color:#6a3a18}
+.doc-sub{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;padding:10px 12px;background:#20241f;border:1px solid #ffffff1a;border-radius:8px;align-items:center}
+.doc-sub span{font-size:12.5px;color:#ebca94;font-weight:600;margin-right:4px}
+.doc-sub button{cursor:pointer;padding:6px 11px;border-radius:999px;border:1px solid #ffffff30;background:#171916;color:#f2ede3;font:500 12.5px var(--sans)}
+.doc-sub button[aria-pressed="true"]{background:#974433;border-color:#974433;color:#fff}
+.doc-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.doc-box{background:#222621;border:1px solid #ffffff1a;border-radius:8px;padding:13px}
+.doc-box small{display:block;color:#ebca94;font:600 11px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.doc-box ul,.doc-box ol{margin:0;padding-left:1.25em;font-size:14px;line-height:1.5;color:#f1ede3}
+.doc-box li{margin:4px 0}
+.doc-rule{margin:12px 0 0;padding:11px 13px;background:#26231d;border-left:3px solid #ebca94;border-radius:0 7px 7px 0;font-size:14px;color:#f5e6c8}
+@media(max-width:720px){.doc-cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="note" id="bas" data-lesson="29">
+<header id="ugTop"><div class="ugHead">
  <a class="ugBack" href="../index.html#temel"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg>Temel Fotoğrafçılık</a>
  <details class="modules"><summary><h1 class="ugTitle">Çekim Hataları ve <em>Sorun Çözme</em></h1></summary><div class="ugMenu"><a href="fotograf-nedir-ders-notu.html"><span>01</span> Fotoğraf Nedir?</a><a href="yolculuk-ders-notu.html"><span>02</span> Fotoğraf Makinesinin Yolculuğu</a><a href="kompozisyon-ders-notu.html"><span>03</span> Kompozisyon</a><a href="makine-ders-notu.html"><span>04</span> Fotoğraf Makinesini Tanıyalım</a><a href="hazirlik-ders-notu.html"><span>05</span> Çekime Hazırlık</a><a href="kamera-ayarlari-ders-notu.html"><span>06</span> Kamera Ayarları</a><a href="dosya-yonetimi-ders-notu.html"><span>07</span> Dosya Yönetimi</a><a href="isik-ders-notu.html"><span>08</span> Işığı Tanımak ve Okumak</a><a href="diyafram-ders-notu.html"><span>09</span> Diyafram ve Alan Derinliği</a><a href="enstantane-ders-notu.html"><span>10</span> Enstantane ve Hareket</a><a href="iso-ders-notu.html"><span>11</span> ISO ve Görüntü Gürültüsü</a><a href="pozlama-ders-notu.html"><span>12</span> Pozlama Üçgeni</a><a href="objektif-ders-notu.html"><span>13</span> Objektifler ve Odak Uzaklığı</a><a href="perspektif-ders-notu.html"><span>14</span> Perspektif ve Çekim Noktası</a><a href="sensor-ders-notu.html"><span>15</span> Sensör Boyutları ve Çarpan Faktörü</a><a href="optik-ders-notu.html"><span>16</span> Optik Kusurlar ve Filtreler</a><a href="olcum-ders-notu.html"><span>17</span> Işık Ölçümü ve Histogram</a><a href="cekim-modlari-ders-notu.html"><span>18</span> Çekim Modları</a><a href="netleme-ders-notu.html"><span>19</span> Netleme ve Konu Takibi</a><a href="beyaz-ayari-ders-notu.html"><span>20</span> Beyaz Ayarı ve Kelvin</a><a href="renk-kontrast-ders-notu.html"><span>21</span> Renk ve Kontrast</a><a href="flas-ders-notu.html"><span>22</span> Yapay Işık ve Flaş</a><a href="sahada-ders-notu.html"><span>23</span> Çekim Sırasında Karar Verme</a><a href="portre-ders-notu.html"><span>24</span> Portre Fotoğrafçılığı</a><a href="manzara-ders-notu.html"><span>25</span> Manzara ve Doğa Fotoğrafçılığı</a><a href="sokak-ders-notu.html"><span>26</span> Sokak ve Belgesel Fotoğrafçılık</a><a href="kavramsal-ders-notu.html"><span>27</span> Kavramsal Fotoğraf</a><a href="duzenleme-ders-notu.html"><span>28</span> Temel Fotoğraf Düzenleme</a><a href="sorun-cozme-ders-notu.html" aria-current="page"><span>29</span> Çekim Hataları ve Sorun Çözme</a><a href="okuma-ders-notu.html"><span>30</span> Fotoğraf Okuma ve Eleştiri</a></div></details>
- <a class="ugHome" href="../index.html" aria-label="Uygar Güzel · Ana sayfa"><span class="ug-name">Uygar Güzel</span></a></div></header>
- <script>(()=>{const m=document.querySelector('#ugTop details');document.addEventListener('click',e=>{if(!m.contains(e.target)||e.target.closest('.ugMenu a'))m.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}})})()</script>
-<div class="wrap"><div class="lead"><div><p class="kicker">TEMEL FOTOĞRAFÇILIK</p><div style="font:italic 34px Georgia,serif">Ders 29</div></div><img src="kareler/459-0.webp" alt=""></div>
-<div style="margin:0 0 15px"><a class="try" href="testler.html#test/56/0">Ders başlangıcı · 6 soru →</a></div><div class="lesson-layout"><details open class="contents"><summary class="kicker">İÇİNDEKİLER</summary><a href="#konu-1">01. Bulanıklığın izini sür</a><a href="#konu-2">02. Parlaklık ve gürültü</a><a href="#konu-3">03. Biçim ve renk</a><a href="#konu-4">04. Dosya görünmüyorsa</a><a href="#konu-5">05. Uygulama</a><a href="#konu-6">06. Kendini dene</a></details><main class="copy"><p class="opening">Bir spor fotoğrafı bulanık çıktığında otomatik olarak ISO’yu artırır mısın? Önce fotoğrafta neyin hâlâ net olduğunu bul.</p><p class="by">Uygar Güzel · Temel Fotoğrafçılık</p><h2 id="konu-1"><small>01 /</small> Bulanıklığın izini sür</h2><p>Sabit çizgiler de aynı yönde uzuyorsa kamera hareketinden şüphelen. Zemin net, sporcunun eli izliyse daha kısa enstantane dene. Arkadaki izleyiciler keskinse netleme hedefini kontrol et. Bir göz net, diğeri yumuşaksa alan derinliği yetersiz olabilir.</p><h2 id="konu-2"><small>02 /</small> Parlaklık ve gürültü</h2><p>Beklenmedik koyulukta telafiyi ve ölçüm noktasını kontrol et. Beyaz gökyüzünde uyarıları açıp daha düşük pozlama dene. ISO çok yükseliyorsa otomatik ISO’nun alt süre sınırına bak. Sabit konularda destek kullanıp süreyi uzatmak sensöre daha çok ışık ulaştırabilir.</p><figure class="kare"><button class="buyut" aria-label="Büyüt · Mavi minder üzerinde güreşçiler"><img loading="lazy" src="kareler/459-0.webp" width="1500" height="1000" alt="Mavi minder üzerinde güreşçiler"></button><figcaption><span class="yer">Uygar Güzel</span><strong class="soru">Ön plandaki kişinin bulanık olması bir hata mı?</strong><details><summary>Çekim bilgileri ve yorum</summary><div class="exif"><span>Fujifilm X-H2</span><span>134,4 mm</span><span>f/2,8</span><span>1/250 sn</span><span>ISO 2000</span></div><p>Netlik güreşçilerin üzerindeyse öndeki kişinin yumuşak görünmesi bir derinlik tercihi olabilir. Kararı ana konunun ayrıntılarına bakarak ver.</p></details></figcaption></figure><h2 id="konu-3"><small>03 /</small> Biçim ve renk</h2><p>Yüz oranları tuhafsa biraz uzaklaş. Binanın tepesi daralıyorsa gövdeyi dik tut. Arka plan yeterince ayrılmıyorsa konuyla fon arasındaki mesafeyi artır. Yüzün iki yanı farklı renkteyse ışık kaynaklarından birini kapat. Sert flaş gölgesinde sektirmeyi dene.</p><h2 id="konu-4"><small>04 /</small> Dosya görünmüyorsa</h2><p>Önce doğru kart yuvasına ve görüntüleme klasörüne baktığını doğrula. RAW ve JPEG farklı kartlara yazılmış olabilir. Dosyalar eksikse kartı biçimlendirme ve üstüne yeni çekim yapma. Var olan kopyaların açıldığını kontrol et.</p><h2 id="konu-5"><small>05 /</small> Uygulama</h2><aside class="saha"><span class="yer">Saha ödevi</span><p>Başarısız bulduğun bir kareyi seç. Gözlediğin belirtiyi, olası iki nedeni ve yalnızca birini sınayacak çekim değişikliğini yaz. İkinci karede aynı ayrıntıyı aynı büyütmeyle karşılaştır.</p></aside><a class="try" href="enstantane-ve-hareket.html" target="_blank" rel="noopener">Hareketi incele ↗</a><h2 id="konu-6"><small>06 /</small> Kendini dene</h2><article class="quiz" data-key="0"><h3>Zemin keskin, hızla sallanan el izli. İlk deneme?</h3><div class="answers"><button type="button" aria-pressed="false" data-why="Hareketli bölgenin izi daha kısa süreyle azalabilir.">Süreyi kısalt</button><button type="button" aria-pressed="false" data-why="Hareketli bölgenin izi daha kısa süreyle azalabilir.">Doygunluğu düşür</button><button type="button" aria-pressed="false" data-why="Hareketli bölgenin izi daha kısa süreyle azalabilir.">Kelvin’i artır</button></div><div class="result" role="status"></div></article><article class="quiz" data-key="0"><h3>Yüz yerine arkadaki tabela net. Önce neye bakarsın?</h3><div class="answers"><button type="button" aria-pressed="false" data-why="Netlik başka bir mesafeye kurulmuş olabilir.">Netleme alanına</button><button type="button" aria-pressed="false" data-why="Netlik başka bir mesafeye kurulmuş olabilir.">Pil yüzdesine</button><button type="button" aria-pressed="false" data-why="Netlik başka bir mesafeye kurulmuş olabilir.">JPEG kalitesine</button></div><div class="result" role="status"></div></article><article class="quiz" data-key="0"><h3>Kartta kareler eksik görünüyor. Ne yaparsın?</h3><div class="answers"><button type="button" aria-pressed="false" data-why="Yeni veriler eski kayıtların üzerine yazılabilir.">Yazmayı durdurup yuvaları kontrol ederim</button><button type="button" aria-pressed="false" data-why="Yeni veriler eski kayıtların üzerine yazılabilir.">Aynı karta seri çekerim</button><button type="button" aria-pressed="false" data-why="Yeni veriler eski kayıtların üzerine yazılabilir.">Kartı biçimlendiririm</button></div><div class="result" role="status"></div></article><div class="quiz"><div class="quiz-score" role="status"></div><button id="reset">Yeniden dene</button></div><a class="try" href="testler.html#test/57/0">Ders sonu testine geç →</a><nav class="steps44" aria-label="Dersler arasında geçiş"><a rel="prev" href="duzenleme-ders-notu.html"><span>← Önceki ders</span>28 · Temel Fotoğraf Düzenleme</a><a rel="next" href="okuma-ders-notu.html"><span>Sonraki ders →</span>30 · Fotoğraf Okuma ve Eleştiri</a></nav><a href="#bas">Başa dön</a></main></div></div><script>if(matchMedia('(max-width:880px)').matches)document.querySelector('.contents').open=false</script><script>(()=>{
- const controls=document.querySelector('.read-light:not(#ratios)'),panels=[...document.querySelectorAll('.panes article')];
- function choose(id){
-  panels.forEach(p=>p.hidden=p.id!==id);
-  [...controls.children].forEach(b=>b.setAttribute('aria-pressed',b.getAttribute('aria-controls')===id));
- }
- panels.forEach(p=>{
-  const b=document.createElement('button');b.type='button';b.setAttribute('aria-controls',p.id);b.textContent=p.dataset.name;b.onclick=()=>choose(p.id);controls.append(b)
- });
- if(panels.length)choose(panels[0].id);
- const tests=[...document.querySelectorAll('.quiz[data-key]')],score=document.querySelector('.quiz-score');
- function update(){const done=tests.filter(q=>q.dataset.done==='yes').length;
- score.textContent=done===tests.length?'Üç soruyu da doğru yanıtladın.':'Doğru yanıt · '+done+' / '+tests.length}
- tests.forEach(q=>{
- const options=[...q.querySelectorAll('.answers button')],result=q.querySelector('.result');
- options.forEach((b,i)=>b.onclick=()=>{
- const correct=i===Number(q.dataset.key);
- options.forEach(x=>x.setAttribute('aria-pressed',x===b));
- q.dataset.done=correct?'yes':'no';result.textContent=(correct?'Doğru. ':'Tekrar bak. ')+b.dataset.why;
- result.classList.toggle('good',correct);update()
- })
- });
- document.getElementById('reset').onclick=()=>{
- for(const q of tests){q.dataset.done='';q.querySelector('.result').textContent='';q.querySelectorAll('.answers button').forEach(b=>b.setAttribute('aria-pressed','false'))}
- update();document.getElementById('konu-6').scrollIntoView()
- };
- update()
+ <a class="ugHome" href="../index.html" aria-label="Uygar Güzel · Ana sayfa"><span class="ug-name">Uygar Güzel</span></a>
+</div></header>
+
+<div class="wrap">
+ <div class="lead">
+  <div>
+   <p class="kicker">TEMEL FOTOĞRAFÇILIK · TRAFOK</p>
+   <div class="lead-sub">Ders 29 · Çekim Hataları ve Sorun Çözme</div>
+   <div class="meta-strip">
+    <span class="meta-pill">⏱ Yaklaşık 9 dk</span>
+    <span class="meta-pill">🩺 Fotoğraf Doktoru Teşhis Ağacı</span>
+    <span class="meta-pill">✅ 5 Adımlı Kontrol Listesi</span>
+    <span class="meta-pill" id="progressPill">Durum · İnceleniyor</span>
+   </div>
+  </div>
+  <img src="kareler/459-0.webp" alt="Mavi minder üzerinde güreşçiler · Netlik ve sorun çözme örneği" width="1500" height="1000">
+ </div>
+
+ <div class="lesson-layout">
+  <details open class="contents">
+   <summary class="kicker">İÇİNDEKİLER</summary>
+   <a href="#isinma">00. Başlamadan: Önce tahmin et</a>
+   <a href="#konu-1">01. Fotoğraf Doktoru: Teşhis Ağacı</a>
+   <a href="#konu-2">02. Bulanıklığın 4 yüzünü ayırmak</a>
+   <a href="#konu-3">03. Pozlama, arka plan, renk ve kart</a>
+   <a href="#konu-4">04. 5 Adımlı Hızlı Kontrol Listesi</a>
+   <a href="#konu-5">05. 5 adımlı hata teşhis pratiği</a>
+   <a href="#konu-6">06. Kendini dene (4 kavram sorusu)</a>
+  </details>
+
+  <main class="copy">
+   <p class="opening">Her hata, bir sonraki kareyi öğretir. Bir fotoğraf istediğin gibi çıkmadığında tüm ayarları rastgele değiştirmek yerine önce doğru teşhisi koy: Fotoğrafta hâlâ neyin çalıştığını bul.</p>
+   <p class="by">Uygar Güzel · Görselleri büyütmek için üzerlerine, altı çizili terimleri görmek için kelimelere dokun.</p>
+
+   <a class="try" href="testler.html#test/56/0">
+    <span>Ders başlangıcı kavram testi · 6 soru<small>Hata belirtilerini ne kadar hızlı okuyabiliyorsun? Başlamadan ölç.</small></span>
+    <span aria-hidden="true">→</span>
+   </a>
+
+   <!-- 00 / ISINMA -->
+   <section class="ed-card" id="isinma" aria-labelledby="isinma-baslik">
+    <span class="ed-label">00 / Derse başlamadan · Isınma</span>
+    <h3 id="isinma-baslik">Önce tahmin et: İlk teşhisin ne olurdu?</h3>
+    <p>Sahada herkesin başına gelen iki klasik sorun. İlk aklına gelen nedeni seç ve teşhis mantığını gör.</p>
+    <div class="warmup-grid">
+     <div class="warmup-item">
+      <p class="warmup-q">1) Spor salonunda çektiğin kare bulanık çıktı. Otomatik olarak "Makine yanlış netledi" deyip lensi suçlar mısın, yoksa önce fotoğrafta başka neyin net olduğuna mı bakarsın?</p>
+      <div class="warmup-opts">
+       <button type="button" data-ok="no" data-msg="Her bulanıklık netleme hatası değildir! Kamera titreşimi, yavaş enstantane veya yetersiz alan derinliği de bulanıklık yaratır. Önce karenin herhangi bir yerinin net olup olmadığına bakmalısın.">Doğrudan netleme hatasıdır</button>
+       <button type="button" data-ok="yes" data-msg="Doğru teşhis! Arka plan netse odak kaçmıştır; zemin net ama kollar izliyse enstantane yavaştır; her şey aynı yönde kaymışsa makine titremiştir.">Önce karede neyin net kaldığına bakarım</button>
+      </div>
+      <div class="warmup-fb" hidden role="status"></div>
+     </div>
+     <div class="warmup-item">
+      <p class="warmup-q">2) Geniş açı (24 mm) bir objektifle arkadaşının yüzüne çok yaklaşıp portre çektin; burnu olduğundan büyük, kulakları küçük çıktı. Bunun asıl sorumlusu nedir?</p>
+      <div class="warmup-opts">
+       <button type="button" data-ok="no" data-msg="Geniş açı lensin kenar distorsiyonu olsa da yüz oranlarındaki bu abartıyı asıl yaratan şey konuya çok yakın durmandır. Birkaç adım geri çekildiğinde oranlar hemen düzelir.">Objektifin bozuk olması</button>
+       <button type="button" data-ok="yes" data-msg="Tam isabet! Yüz biçimini en çok çekim mesafesi etkiler. Yakın mesafe yüze yakın kısımları (burnu) büyütür, uzak kısımları küçültür.">Konuya çok yakın mesafeden çekim yapılması</button>
+      </div>
+      <div class="warmup-fb" hidden role="status"></div>
+     </div>
+    </div>
+   </section>
+
+   <!-- 01 / FOTOĞRAF DOKTORU (FLAGSHIP WIDGET) -->
+   <h2 id="konu-1"><small>01 /</small> "Fotoğraf Doktoru": İnteraktif teşhis ve çözüm ağacı</h2>
+   <p>Doğru çözüm, doğru teşhisle başlar. Aynı karede birden fazla sorun olabilir; bu yüzden belirtiyi tek tek ayırıp nedenini sınamalısın. Aşağıdaki <strong>8 temel belirtiden</strong> yaşadığın sorunu seç, olası nedenleri ve adım adım çözümü görsel rehberle incele:</p>
+
+   <div class="ed-card dark" id="photoDoctor">
+    <span class="ed-label">Etkileşimli Teşhis Ağacı · Belirtiyi seç</span>
+    <h3>🩺 Fotoğraf Doktoru: Sorunun ne?</h3>
+    <div class="doc-grid" role="group" aria-label="Çekim hatası belirtileri">
+     <button type="button" data-sym="blur" aria-pressed="true"><b>01 · Netlik</b>Fotoğraf bulanık</button>
+     <button type="button" data-sym="exp" aria-pressed="false"><b>02 · Pozlama</b>Çok karanlık veya aydınlık</button>
+     <button type="button" data-sym="sky" aria-pressed="false"><b>03 · Dinamik Aralık</b>Gökyüzü beyaz patladı</button>
+     <button type="button" data-sym="bokeh" aria-pressed="false"><b>04 · Alan Derinliği</b>Arka plan yeterince flu değil</button>
+     <button type="button" data-sym="color" aria-pressed="false"><b>05 · Beyaz Ayarı</b>Renkler sarı veya mavi</button>
+     <button type="button" data-sym="iso" aria-pressed="false"><b>06 · Auto ISO</b>ISO gereksiz yükseldi</button>
+     <button type="button" data-sym="flash" aria-pressed="false"><b>07 · Yapay Işık</b>Flaş yapay görünüyor</button>
+     <button type="button" data-sym="distort" aria-pressed="false"><b>08 · Perspektif</b>Yüzler / kenarlar bozuldu</button>
+    </div>
+
+    <div class="doc-sub" id="docSubRow">
+     <span>Yakından bak:</span>
+     <button type="button" data-sub="blur_all" aria-pressed="true">Genel bulanıklık</button>
+     <button type="button" data-sub="blur_diff" aria-pressed="false">Netleme mi, hareket mi?</button>
+     <button type="button" data-sub="blur_shake" aria-pressed="false">Kamera titreşimi</button>
+     <button type="button" data-sub="blur_dof" aria-pressed="false">Yetersiz alan derinliği</button>
+    </div>
+
+    <div class="sim-stage">
+     <img id="docImg" src="kareler/693-0.jpg" width="1280" height="720" alt="Fotoğraf neden bulanık çıkar teşhis görseli">
+    </div>
+
+    <p class="sim-readout" id="docSymptom" style="margin-top:10px"></p>
+
+    <div class="doc-cols" aria-live="polite">
+     <div class="doc-box">
+      <small>Olası Nedenler</small>
+      <ul id="docCauses"></ul>
+     </div>
+     <div class="doc-box">
+      <small>Adım Adım Çözüm</small>
+      <ol id="docFixes"></ol>
+     </div>
+    </div>
+
+    <p class="doc-rule" id="docRule"></p>
+   </div>
+
+   <!-- 02 / BULANIKLIĞIN 4 YÜZÜ -->
+   <h2 id="konu-2"><small>02 /</small> Bulanıklığın 4 yüzünü birbirinden ayırmak</h2>
+   <p>Bir kareyi %100 büyüttüğünde bulanıklığın parmak izi kendini hemen ele verir. Sabit çizgiler de aynı yönde uzuyorsa <strong>kamera titreşimi</strong>; zemin keskin ama hareketli el iz bırakıyorsa <strong>hareket bulanıklığı</strong>; konu yerine arkadaki tabela netse <strong>netleme hatası</strong>; portrede bir göz net ama kulak ya da gruptaki ikinci kişi yumuşaksa <strong>yetersiz <button type="button" class="term-btn" data-term="Alan Derinliği" data-def="Netleme yaptığın mesafenin önünde ve arkasında net görünen bölge genişliğidir. Açık diyafram, uzun odak ve yakın mesafe bu alanı daraltır.">alan derinliği</button></strong> söz konusudur.</p>
+
+   <div class="read-light" role="tablist" aria-label="Bulanıklık türleri"></div>
+   <div class="panes">
+    <article id="bul0" data-name="Bulanıklık Nedenleri">
+     <figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Fotoğraf neden bulanık çıkar?"><img loading="lazy" src="kareler/693-0.jpg" width="1280" height="720" alt="Fotoğrafın bulanık çıkmasının başlıca nedenleri şeması"></button><figcaption>Önce bulanıklığın türünü ayır, sonra yalnızca ilgili ayarı değiştir.</figcaption></figure>
+     <p>Unutulan bir neden de <strong>minimum netleme mesafesi</strong>dir: Objektif konuya odaklayabileceğinden daha yakınsa netleme hiç kilitlenmez. Ayrıca düşük kontrastlı karanlık yüzeylerde <button type="button" class="term-btn" data-term="AF-C (Sürekli Netleme)" data-def="Deklanşöre yarım basılı tuttuğun sürece hareket eden konunun mesafesini sürekli yeniden hesaplayıp netliği güncelleyen odaklama modudur.">AF-C</button> yerine AF-S seçili kalmışsa hareketli konu anında netlik düzleminden çıkar.</p>
+    </article>
+    <article id="bul1" data-name="Netleme vs. Hareket">
+     <figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Netleme hatası ve hareket bulanıklığı farkı"><img loading="lazy" src="kareler/694-0.jpg" width="1280" height="853" alt="Netleme hatası ile hareket bulanıklığını ayırt etme görseli"></button><figcaption>Netleme hatasında başka bir düzlem net kalır; hareket bulanıklığında hareket yönünde iz oluşur.</figcaption></figure>
+     <p>Arka plan keskin ama yürüyen kişi bulanıksa sorun netlemede değil enstantanededir — süreyi kısalt. Tersine arka plandaki izleyiciler veya duvar cam gibi net, sabit duran ana konun yumuşaksa netleme noktası yanlış yere gitmiştir — AF alanını küçültüp konunun üzerine getir.</p>
+    </article>
+    <article id="bul2" data-name="Gerçek Kare: Hata mı, Tercih mi?">
+     <figure class="kare">
+      <button class="buyut" type="button" aria-label="Büyüt · Mavi minder üzerinde güreşçiler"><img loading="lazy" src="kareler/459-0.webp" width="1500" height="1000" alt="Mavi minder üzerinde güreşçiler · ön planda flu figür, ortada net güreşçiler"></button>
+      <figcaption>
+       <span class="yer">Uygar Güzel</span>
+       <strong class="soru">Ön plandaki kişinin bulanık olması bir çekim hatası mı?</strong>
+       <details>
+        <summary>Çekim bilgileri ve eğitmen yorumu</summary>
+        <div class="exif"><span>Fujifilm X-H2</span><span>134,4 mm</span><span>f/2,8</span><span>1/250 sn</span><span>ISO 2000</span></div>
+        <p>Hayır! Netlik güreşçilerin üzerindeyse öndeki kişinin yumuşak görünmesi bilinçli bir derinlik ve çerçeveleme tercihidir. Bir karenin netlik başarısına her zaman <strong>ana konunun ayrıntılarına</strong> büyütüp bakarak karar ver.</p>
+       </details>
+      </figcaption>
+     </figure>
+    </article>
+   </div>
+
+   <a class="try" href="enstantane-ve-hareket.html" target="_blank" rel="noopener">
+    <span>Enstantane ve Hareket simülatöründe test et<small>Önerilen görev: 1/30 sn ile 1/1000 sn arasında geçiş yap; hareket izinin ne zaman başlayıp ne zaman tamamen donduğunu canlı izle.</small></span>
+    <span aria-hidden="true">↗</span>
+   </a>
+
+   <!-- 03 / POZLAMA, ARKA PLAN, RENK, FLAŞ VE KART GÜVENLİĞİ -->
+   <h2 id="konu-3"><small>03 /</small> Pozlama, arka plan, renk ve dosya güvenliği</h2>
+   <p>Netliği çözdükten sonra sahada en sık karşılaşılan dört grup sorun daha vardır: dinamik aralık (patlayan gökyüzü / ezilen gölgeler), arka plan ve perspektif, renk kayması / karışık ışık, ve yapay flaş. Aşağıdaki sekmelerde her birinin görsel karşılığını incele:</p>
+
+   <div class="read-light" role="tablist" aria-label="Pozlama, arka plan, renk ve flaş sorunları"></div>
+   <div class="panes">
+    <article id="sor0" data-name="Gökyüzü &amp; Pozlama">
+     <div class="twin">
+      <figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Fotoğraf neden karanlık çıkar"><img loading="lazy" src="kareler/698-0.jpg" width="1280" height="720" alt="Karanlık çıkan fotoğrafın pozlama ve ölçüm nedenleri"></button><figcaption>Karanlık kare her zaman az ışık demek değildir; eksi pozlama telafisi veya parlak fon ölçümü yanıltabilir.</figcaption></figure>
+      <figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Gökyüzü neden beyazlaştı"><img loading="lazy" src="kareler/700-0.jpg" width="1280" height="720" alt="Dinamik aralık aşımı nedeniyle beyaz patlayan gökyüzü"></button><figcaption>Kaybolan parlak alan (clipping) çoğu zaman geri getirilmez; parlak alanları koruyup RAW çek.</figcaption></figure>
+     </div>
+     <p>Ekran parlaklığı güneşte seni yanıltır — <button type="button" class="term-btn" data-term="Clipping (Kırpılma / Patlama)" data-def="Parlak alanların tamamen beyaza (sağ uç) veya koyu alanların tamamen siyaha (sol uç) dayanarak tüm doku bilgisini kaybetmesidir.">clipping</button> uyarılarına ve histograma güven. Auto ISO beklenmedik biçimde yükseliyorsa önce <strong>minimum enstantane</strong> sınırını ve diyafram açıklığını kontrol et.</p>
+    </article>
+    <article id="sor1" data-name="Arka Plan &amp; Perspektif">
+     <div class="twin">
+      <figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Arka plan neden flu değil"><img loading="lazy" src="kareler/703-0.jpg" width="1280" height="720" alt="Konu-arka plan mesafesi ve odak uzaklığının fluluğa etkisi"></button><figcaption>Arka planı flulaştırmanın en etkili yollarından biri konuyu fondan uzaklaştırmaktır.</figcaption></figure>
+      <figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Geniş açıda yüz bozulması"><img loading="lazy" src="kareler/704-0.jpg" width="1280" height="720" alt="Geniş açıyla yakın çekimde yüz oranlarının bozulması"></button><figcaption>Geniş açıda yakından çekilen portrede yüz bozulur; birkaç adım geri çekilip daha uzun odak kullan.</figcaption></figure>
+     </div>
+     <p>Mimaride binaların tepesi geriye yatıyorsa bu çoğu zaman lens hatası değil, makineyi yukarı eğmendir. Gövdeyi mümkün olduğunca düz tut, gerekirse biraz geriden çekip alt kısmı sonradan kırp.</p>
+    </article>
+    <article id="sor2" data-name="Sarı / Mavi Renk &amp; Karışık Işık">
+     <figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Fotoğraf neden sarı veya mavi görünür"><img loading="lazy" src="kareler/706-0.jpg" width="1280" height="853" alt="Yanlış beyaz ayarı ve karışık ışık kaynaklarının renge etkisi"></button><figcaption>Renk hatası ile bilinçli atmosferi ayır; karışık ışıkta gereksiz lambalardan birini kapat.</figcaption></figure>
+     <p>Aynı odada hem pencereden gün ışığı hem tavandan sıcak tungsten lamba geliyorsa tek bir <button type="button" class="term-btn" data-term="Karışık Işık (Mixed Lighting)" data-def="Aynı sahnede farklı Kelvin değerlerine sahip iki ışık kaynağının (örneğin gün ışığı + sıcak ampul) birlikte bulunmasıdır. Tek bir beyaz ayarı ikisini aynı anda nötrleyemez.">beyaz ayarı</button> bütün sahneyi aynı anda düzeltemez. Baskın ışığı seç, gereksiz lambayı kapat veya konuyu pencereye yaklaştır; mutlaka RAW çek.</p>
+    </article>
+    <article id="sor3" data-name="Yapay Flaş">
+     <figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Flaşlı fotoğraf neden yapay görünür"><img loading="lazy" src="kareler/709-0.jpg" width="1280" height="853" alt="Doğrudan flaşın sert gölgeleri ile sektirilmiş yumuşak flaş farkı"></button><figcaption>Flaşın amacı ortam ışığını yok etmek değil, onu tamamlamaktır.</figcaption></figure>
+     <p>Doğrudan yüze patlatılan flaş sert gölgeler bırakır ve arka planı kapkaranlık gösterir. Flaşı beyaz tavandan veya yan duvardan sektir, flaş telafisini kıs ve ortam ışığını koruyacak kadar yavaş bir enstantane + dengeli ISO kullan.</p>
+    </article>
+   </div>
+
+   <blockquote>
+    <p><strong>Hafıza kartı ve dosya krizi:</strong> <em>Hafıza kartı arşiv değildir; geçici kayıt ortamıdır.</em> Çektiğin kareler kartta görünmüyorsa önce ikinci kart yuvasını ve görüntüleme klasörünü (RAW/JPEG ayrı kartta olabilir) kontrol et. Dosyalar gerçekten eksikse <strong>çekime devam etme ve kartı asla biçimlendirme</strong> — üzerine yazılan her yeni kare kurtarma şansını azaltır. En az iki ayrı kopyayı açıp doğrulamadan kartı formatlama.</p>
+   </blockquote>
+
+   <!-- 04 / 5 ADIMLI HIZLI SORUN ÇÖZME KONTROL LİSTESİ (Keynote S711) -->
+   <h2 id="konu-4"><small>04 /</small> 5 Adımlı Hızlı Sorun Çözme Kontrol Listesi</h2>
+   <p>Sahada panikleyip aynı anda üç ayarı birden değiştirirsen hangisinin işe yaradığını anlayamazsın. Bir kare beklediğin gibi çıkmadığında aşağıdaki <strong>5 adımı sırayla</strong> eleyerek ilerle:</p>
+
+   <div class="ed-card dark" id="quickCheck">
+    <span class="ed-label">Sahada 15 Saniyelik Sıra · Adımlara dokun</span>
+    <h3>Netlik → Pozlama → Renk → Kadraj → Kayıt</h3>
+    <div class="step-tabs" role="group" aria-label="5 adımlı kontrol listesi">
+     <button type="button" data-step="0" aria-pressed="true"><b>01</b>Netlik</button>
+     <button type="button" data-step="1" aria-pressed="false"><b>02</b>Pozlama</button>
+     <button type="button" data-step="2" aria-pressed="false"><b>03</b>Renk</button>
+     <button type="button" data-step="3" aria-pressed="false"><b>04</b>Kadraj</button>
+     <button type="button" data-step="4" aria-pressed="false"><b>05</b>Kayıt</button>
+    </div>
+    <div class="step-detail" aria-live="polite">
+     <div class="step-box"><small>Kendine sor</small><p id="qcAsk"></p></div>
+     <div class="step-box"><small>Ekranda neye bak?</small><p id="qcLook"></p></div>
+     <div class="step-box"><small>İlk düzeltme hamlesi</small><p id="qcAct"></p></div>
+    </div>
+    <div class="step-nav">
+     <button type="button" id="qcPrev">← Önceki adım</button>
+     <span id="qcCount">Adım 1 / 5</span>
+     <button type="button" id="qcNext">Sonraki adım →</button>
+    </div>
+   </div>
+
+   <div class="hand-box">
+    <strong>📷 Şimdi kendi makinende 3 gizli tuzağı kontrol et</strong>
+    <p>Makinene bak: (1) <strong>Pozlama telafisi (+/-)</strong> bir önceki çekimden +1 veya -1’de kalmış mı? (2) <strong>Auto ISO</strong> menüsündeki minimum enstantane ve üst ISO sınırı ne? (3) <strong>AF modu</strong> sabit konu için AF-S, hareketli konu için AF-C olarak doğru mu seçili?</p>
+   </div>
+
+   <!-- 05 / 5 ADIMLI PRATİK -->
+   <h2 id="konu-5"><small>05 /</small> 5 adımlı hata teşhis pratiği</h2>
+   <p>Son çekimlerinden memnun kalmadığın bir kareyi seç veya şimdi deneme çekimi yap; aşağıdaki 5 adımı uygulayıp işaretle:</p>
+
+   <div class="tasks" id="practiceTasks">
+    <label><input type="checkbox" data-task="t1"><span><strong>1. Belirtiyi adlandır:</strong> Beğenmediğin bir kareyi %100 büyüt; sorunun netlik mi, hareket mi, pozlama mı yoksa renk/kadraj mı olduğunu tek cümleyle yaz.</span></label>
+    <label><input type="checkbox" data-task="t2"><span><strong>2. Tek değişken testi:</strong> Aynı sahneyi yeniden kur ve yalnızca <em>tek bir</em> ayarı (örneğin sadece enstantaneyi ya da sadece konu-arka plan mesafesini) değiştirerek ikinci bir kare çek.</span></label>
+    <label><input type="checkbox" data-task="t3"><span><strong>3. Arka plan ayrışması deneyi:</strong> Aynı f değerinde konuyu duvara yakın ve duvardan 3 adım uzakta çekip arka plan fluluğundaki farkı karşılaştır.</span></label>
+    <label><input type="checkbox" data-task="t4"><span><strong>4. Histogram ve parlak alan uyarısı:</strong> Parlak bir pencere veya gökyüzü önünde iki kare çek: Birinde karanlık alana, diğerinde parlak alana göre pozla; histogram farkını incele.</span></label>
+    <label><input type="checkbox" data-task="t5"><span><strong>5. Güvenli aktarım rutini:</strong> Kartındaki denemeleri bilgisayara aktar, dosyaların açıldığını doğrula ve ikinci yedeği almadan kartı formatlamama alışkanlığını uygula.</span></label>
+    <div class="tasks-foot">
+     <p role="status">0 / 5 adım tamamlandı</p>
+     <button type="button">İşaretleri sıfırla</button>
+    </div>
+   </div>
+
+   <!-- 06 / KENDİNİ DENE (4 KAVRAM SORUSU) -->
+   <h2 id="konu-6"><small>06 /</small> Kendini dene: Doğru teşhisi koyabiliyor musun?</h2>
+   <p>Her soruda önce sahnedeki görsel ipucunu oku, sonra sorunu doğrudan çözecek ilk hamleyi seç.</p>
+
+   <article class="quiz" data-key="2" data-back="#konu-2">
+    <div class="quiz-pic"><figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Netleme hatası vs hareket bulanıklığı"><img loading="lazy" src="kareler/694-0.jpg" width="1280" height="853" alt="Netleme hatası ve hareket bulanıklığı ayrımı"></button></figure></div>
+    <h3>1. Sokakta yürüyen bir müzisyeni çektin: Kaldırım taşları ve arka duvar cam gibi keskin ama müzisyenin gitar çalan eli hareket yönünde iz bırakarak bulanık çıkmış. İlk hangi ayarı değiştirirsin?</h3>
+    <div class="answers">
+     <button type="button" aria-pressed="false" data-why="Arka duvarın ve kaldırımın keskin olması makinenin netleme yaptığını, elin hareket yönünde uzaması ise sürenin yavaş kaldığını gösterir. Beyaz ayarı hareketi dondurmaz.">Beyaz ayarını daha sıcak bir Kelvin değerine almak</button>
+     <button type="button" aria-pressed="false" data-why="Makine zaten sabit detayları keskin kaydetmiş; diyaframı kapatmak enstantaneyi daha da yavaşlatıp eldeki hareket izini artırabilir.">Diyaframı f/16’ya kadar kısarak alan derinliğini artırmak</button>
+     <button type="button" aria-pressed="false" data-why="Doğru! Sabit alanlar netken yalnızca hareketli bölge iz bırakıyorsa sorun hareket bulanıklığıdır; daha kısa (hızlı) bir enstantane seçerek eli dondurabilirsin.">Enstantaneyi hızlandırmak (gerekirse ISO veya diyaframla dengeleyerek)</button>
+    </div>
+    <div class="result" role="status"></div>
+   </article>
+
+   <article class="quiz" data-key="0" data-back="#konu-3">
+    <div class="quiz-pic"><figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Arka plan neden flu değil"><img loading="lazy" src="kareler/703-0.jpg" width="1280" height="720" alt="Arka plan bulanıklığını etkileyen mesafe ve diyafram ilişkisi"></button></figure></div>
+    <h3>2. Portre çekiminde elindeki objektifin en açık diyaframındasın ama arkadaşının arkasındaki duvar hâlâ çok belirgin görünüyor. Ekipman değiştirmeden arka planı en etkili nasıl flulaştırırsın?</h3>
+    <div class="answers">
+     <button type="button" aria-pressed="false" data-why="Doğru! Arka plan bulanıklığı yalnızca diyaframa bağlı değildir; konu ile arka plan arasındaki mesafeyi artırmak (ve mümkünse daha uzun odak uzaklığıyla çekmek) fluluğu dramatik biçimde güçlendirir.">Arkadaşını duvardan birkaç adım öne çıkararak konu–arka plan mesafesini artırmak</button>
+     <button type="button" aria-pressed="false" data-why="ISO sensör hassasiyetini ve gürültüyü etkiler; optik alan derinliğini veya arka plan bulanıklığını değiştirmez.">ISO değerini 100’den 3200’e yükseltmek</button>
+     <button type="button" aria-pressed="false" data-why="Enstantaneyi hızlandırmak yalnızca pozlama süresini ve hareketi etkiler; arka planın netlik ayrışmasını değiştirmez.">Enstantaneyi 1/2000 sn’ye çıkarmak</button>
+    </div>
+    <div class="result" role="status"></div>
+   </article>
+
+   <article class="quiz" data-key="1" data-back="#konu-3">
+    <div class="quiz-pic"><figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Geniş açıda yüz bozulması"><img loading="lazy" src="kareler/704-0.jpg" width="1280" height="720" alt="Geniş açıyla yakından çekimde yüz oranlarının bozulması"></button></figure></div>
+    <h3>3. 24 mm odak uzaklığında çok yakından çektiğin portrede yüz oranları abartılı, burun normalden büyük çıkmış. Bir sonraki karede doğal oranları nasıl elde edersin?</h3>
+    <div class="answers">
+     <button type="button" aria-pressed="false" data-why="Aynı yakın mesafede durduğun sürece diyaframı kapatmak perspektif oranlarını değiştirmez; burun yine abartılı büyük görünür.">Aynı mesafede kalıp diyaframı f/8’e kısmak</button>
+     <button type="button" aria-pressed="false" data-why="Doğru! Yüz oranlarını belirleyen asıl etken çekim mesafesidir. Konudan uzaklaşıp daha uzun bir odak uzaklığıyla kadraj kurduğunda perspektif doğal hâline döner.">Konudan uzaklaşıp daha uzun bir odak uzaklığıyla çekmek</button>
+     <button type="button" aria-pressed="false" data-why="Pozlama telafisi yalnızca fotoğrafın parlaklığını değiştirir; yakın mesafe kaynaklı perspektif abartısını düzeltmez.">Pozlama telafisini −1 EV’ye indirmek</button>
+    </div>
+    <div class="result" role="status"></div>
+   </article>
+
+   <article class="quiz" data-key="0" data-back="#konu-3">
+    <div class="quiz-pic"><figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Flaşlı fotoğraf neden yapay görünür"><img loading="lazy" src="kareler/709-0.jpg" width="1280" height="853" alt="Flaşlı fotoğrafın doğal görünmesi için sektirme ve ortam ışığı dengesi"></button></figure></div>
+    <h3>4. Akşam bir iç mekânda flaşla portre çektin: Kişinin yüzü sert parlamış, arkasındaki sıcak oda ise kapkaranlık çıkmış. Bu yapay görünümü nasıl düzeltirsin?</h3>
+    <div class="answers">
+     <button type="button" aria-pressed="false" data-why="Doğru! Flaş tavandan/duvardan sektirilince ışık büyüyüp yumuşar; ortam ışığını koruyan enstantane ve dengeli ISO ile arka plan da doğal biçimde görünür hâle gelir.">Flaşı tavandan/duvardan sektirip gücünü azaltmak, ortam ışığını koruyacak enstantane ve ISO kullanmak</button>
+     <button type="button" aria-pressed="false" data-why="Flaş gücünü daha da artırmak yüzdeki parlamayı ve sert gölgeleri büyütür, ortamla olan dengesizliği daha da keskinleştirir.">Flaş gücünü maksimuma çıkarıp konuya daha fazla yaklaşmak</button>
+     <button type="button" aria-pressed="false" data-why="Dosyayı yalnızca küçük JPEG olarak kaydetmek ışığın yönünü veya ortam pozlamasını değiştirmez; aksine düzenleme esnekliğini azaltır.">Kayıt biçimini RAW yerine küçük JPEG’e çevirmek</button>
+    </div>
+    <div class="result" role="status"></div>
+   </article>
+
+   <div class="quiz-summary">
+    <div class="quiz-score" id="quizScore" role="status">Doğru yanıt · 0 / 4</div>
+    <button type="button" id="resetQuiz">Soruları sıfırla</button>
+   </div>
+
+   <a class="try" href="testler.html#test/57/0">
+    <span>Ders sonu kavram testine geç · 10 soru<small>Teşhis refleksini geliştirdin; şimdi bitiş testinde tüm sorun çözme senaryolarını dene.</small></span>
+    <span aria-hidden="true">→</span>
+   </a>
+
+   <nav class="steps44" aria-label="Dersler arasında geçiş">
+    <a rel="prev" href="duzenleme-ders-notu.html"><span>← Önceki ders</span>28 · Temel Fotoğraf Düzenleme</a>
+    <a rel="next" href="okuma-ders-notu.html"><span>Sonraki ders →</span>30 · Fotoğraf Okuma ve Eleştiri</a>
+   </nav>
+   <a href="#bas">↑ Başa dön</a>
+  </main>
+ </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  /* 01 / Fotoğraf Doktoru Teşhis Verileri (Keynote S693–S709) */
+  const docData = {
+    blur: {
+      hasSub: true,
+      subs: {
+        blur_all: {
+          img: 'kareler/693-0.jpg',
+          alt: 'Fotoğraf neden bulanık çıkar · genel nedenler diyagramı',
+          symptom: 'Belirti: Kare genel olarak keskin değil veya ayrıntılar yumuşak görünüyor. Önce %100 büyütüp karenin herhangi bir noktasının net olup olmadığına bak.',
+          causes: [
+            'Yanlış noktaya netleme veya AF sisteminin konuyu algılayamaması',
+            'Konunun hareket etmesi veya enstantanenin fazla yavaş kalması',
+            'Fotoğraf makinesinin çekim anında titremesi',
+            'Alan derinliğinin yetersiz kalması veya minimum netleme mesafesinin aşılması'
+          ],
+          fixes: [
+            'Fotoğrafı büyütüp arka plan, zemin ve ana konuyu karşılaştırarak bulanıklık türünü ayır.',
+            'Objektifin konuya minimum netleme mesafesinden daha yakın olmadığından emin ol.',
+            'Yukarıdaki alt sekmelerden (Netleme / Titreşim / Alan Derinliği) uyan duruma geçip ilgili tek ayarı düzelt.'
+          ],
+          rule: 'Altın kural: Her bulanıklık netleme hatası değildir. Önce bulanıklığın türünü ayır, sonra ayarı değiştir.'
+        },
+        blur_diff: {
+          img: 'kareler/694-0.jpg',
+          alt: 'Netleme hatası ve hareket bulanıklığı farkı',
+          symptom: 'Belirti: Konu bulanık ama nedenini ayırmak istiyorsun. Arka plan netse netleme hatası; sabit zemin net ama hareketli kısım izliyse hareket bulanıklığı vardır.',
+          causes: [
+            'Netleme hatası: AF-S ile hareketli konu çekmek veya geniş AF alanının arka planı seçmesi',
+            'Netleme hatası: Portrede göz yerine burun, saç veya kulak düzlemine odaklamak',
+            'Hareket bulanıklığı: Yürüyen/koşan konu için enstantanenin yavaş kalması'
+          ],
+          fixes: [
+            'Netleme arka plana kaçtıysa AF alanını küçült ve konunun gözüne/merkezine yerleştir.',
+            'Hareketli konularda AF-C (sürekli netleme) ve konu takibini aç.',
+            'Hareket yönünde iz varsa enstantaneyi hızlandır (ör. yürüyen kişi için 1/250–1/500 sn ve üzeri).'
+          ],
+          rule: 'Altın kural: Hareketli konu için netleme sistemi sürekli güncellenmeli (AF-C), hareketi dondurmak için enstantane kısaltılmalıdır.'
+        },
+        blur_shake: {
+          img: 'kareler/693-0.jpg',
+          alt: 'Kamera titreşimi ve enstantane ilişkisi',
+          symptom: 'Belirti: Sabit duvarlar, zemin ve konu dâhil karenin tamamı aynı yönde hafifçe kaymış ve yumuşamış görünüyor.',
+          causes: [
+            'Odak uzaklığına göre enstantanenin fazla yavaş olması (tele objektifte risk artar)',
+            'Makinenin desteksiz tutulması veya deklanşöre sert basılması',
+            'Görüntü sabitlemenin (IS/VR/IBIS) kapalı olması veya rüzgârda zayıf tripod'
+          ],
+          fixes: [
+            'Enstantaneyi hızlandır; gerekirse güvenli süre için ISO’yu yükseltmekten çekinme.',
+            'Dirseklerini gövdeye yaklaştır, kamera kayışını gerginleştirerek destek al ve nefes verirken yumuşak bas.',
+            'Sabit sahnede uzun süre gerekiyorsa sağlam tripod ve 2 sn zamanlayıcı kullan.'
+          ],
+          rule: 'Altın kural: Odak uzaklığı arttıkça kamera titreşimi riski de artar; yüksek ISO’lu net bir kare, düşük ISO’lu titrek kareden iyidir.'
+        },
+        blur_dof: {
+          img: 'kareler/694-0.jpg',
+          alt: 'Alan derinliği yetersizliği teşhisi',
+          symptom: 'Belirti: Ana konunun yalnızca çok ince bir dilimi (ör. tek bir göz veya gruptaki tek kişi) keskin, geri kalanı bulanık.',
+          causes: [
+            'Diyaframın fazla açık olması (ör. f/1.4 – f/2)',
+            'Konuya fazla yaklaşılması veya uzun odak uzaklığı kullanılması',
+            'Grup çekiminde kişilerin farklı mesafe düzlemlerinde durması'
+          ],
+          fixes: [
+            'Diyaframı 1–2 durak kapat (ör. grup çekiminde f/4 – f/5.6 ve üzeri).',
+            'Konudan biraz uzaklaş veya daha kısa odak uzaklığı dene.',
+            'Grup üyelerini kameraya benzer mesafede tek düzleme yakın konumlandır.'
+          ],
+          rule: 'Altın kural: Tek bir gözün net olması tekli portrede yeterli olabilir; grup çekiminde ise herkesin netlik düzlemine girmesi gerekir.'
+        }
+      }
+    },
+    exp: {
+      img: 'kareler/698-0.jpg',
+      alt: 'Fotoğraf neden karanlık veya fazla aydınlık çıkar',
+      symptom: 'Belirti: Kare beklenenden çok karanlık (gölgeler ezilmiş) veya aşırı aydınlık (renkler soluklaşmış) çıktı.',
+      causes: [
+        'Pozlama telafisinin (+/-) önceki çekimden eksi veya artı değerde unutulması',
+        'Çok parlak (kar/gökyüzü) veya çok koyu arka planın makine ölçümünü yanıltması',
+        'Manuel modda ortam ışığının değişmesi veya enstantane/diyafram/ISO dengesizliği',
+        'Noktasal (Spot) ölçümün yanlış parlaklıktaki bir noktaya yapılması'
+      ],
+      fixes: [
+        'İlk olarak pozlama telafisinin sıfırda (0 EV) olduğunu kontrol et.',
+        'Ekran parlaklığına değil, histograma ve parlak alan uyarılarına bak.',
+        'Karanlıksa diyaframı aç, enstantaneyi yavaşlat veya ISO’yu yükselt; fazla aydınlıksa tersini uygula.',
+        'Ters ışıkta veya koyu/açık baskın fonlarda ölçüm modunu ve telafiyi bilinçli ayarla.'
+      ],
+      rule: 'Altın kural: Karanlık fotoğraf her zaman yetersiz ışık anlamına gelmez; çoğu zaman ölçüm veya telafi hatasıdır.'
+    },
+    sky: {
+      img: 'kareler/700-0.jpg',
+      alt: 'Gökyüzü neden beyazlaştı ve dinamik aralık yönetimi',
+      symptom: 'Belirti: Yeryüzü veya konu iyi görünürken gökyüzü tamamen beyaz, bulut dokusuz bir lekeye dönüştü.',
+      causes: [
+        'Sahnenin dinamik aralığının (gökyüzü–yer ışık farkının) sensör sınırını aşması',
+        'Pozlamanın gölgeli veya karanlık bölgeye göre yapılması',
+        'Güneşe doğru sert ışıkta çekim veya JPEG dosyanın sınırlı kurtarma esnekliği'
+      ],
+      fixes: [
+        'Pozlamayı parlak alanları koruyacak biçimde biraz düşür (histogram sağ duvara çarpmasın).',
+        'Gölgeleri düzenlemede güvenle açabilmek için mutlaka RAW çek.',
+        'Gerekirse pozlama basamaklama (HDR), dereceli ND filtre kullan veya ışığın yumuşadığı saati bekle.',
+        'Portrede ön plandaki konuyu reflektör veya yumuşak dolgu flaşıyla destekle.'
+      ],
+      rule: 'Altın kural: Kaybolan parlak alan (beyaz patlama) ayrıntısı çoğu zaman geri getirilemez; gölgeleri RAW’da açmak daha kolaydır.'
+    },
+    bokeh: {
+      img: 'kareler/703-0.jpg',
+      alt: 'Arka plan neden beklediğim kadar flu olmadı',
+      symptom: 'Belirti: Açık diyafram seçmene rağmen arka plan dikkat dağıtacak kadar belirgin ve konudan yeterince ayrışmıyor.',
+      causes: [
+        'Konunun arka plana (duvar, ağaç, kalabalık) çok yakın durması',
+        'Geniş açı (kısa odak uzaklığı) kullanılması veya konudan çok uzaktan çekim',
+        'Diyaframın yeterince açık olmaması veya arka planın çok karmaşık/parlak olması'
+      ],
+      fixes: [
+        'Konuyu arka plandan olabildiğince uzağa al (en etkili fiziksel hamle).',
+        'Daha uzun bir odak uzaklığı (ör. 50 mm, 85 mm+) kullan ve konuya yaklaş.',
+        'Diyaframı aç ve daha sade, koyu veya homojen bir arka plan açısı seç.'
+      ],
+      rule: 'Altın kural: Arka planı flulaştırmanın en etkili yollarından biri, konu ile arka plan arasındaki mesafeyi artırmaktır.'
+    },
+    color: {
+      img: 'kareler/706-0.jpg',
+      alt: 'Fotoğraf neden sarı veya mavi görünüyor · Beyaz ayarı ve karışık ışık',
+      symptom: 'Belirti: Beyaz yüzeyler ve ten tonları aşırı sarı-turuncu ya da soğuk mavi-yeşil bir renk örtüsü altında kalmış.',
+      causes: [
+        'Yanlış beyaz ayarı ön ayarı veya uygun olmayan manuel Kelvin değeri',
+        'Otomatik Beyaz Ayarı’nın (AWB) baskın renkli bir sahneyi yanlış yorumlaması',
+        'Aynı sahnede farklı renk sıcaklığına sahip karışık ışık kaynaklarının (gün ışığı + sıcak ampul) bulunması'
+      ],
+      fixes: [
+        'Ortam ışığına uygun beyaz ayarı ön ayarını veya manuel Kelvin değerini seç.',
+        'Karışık ışık varsa gereksiz lambalardan birini kapat veya konuyu tek baskın ışık kaynağına yaklaştır.',
+        'Düzenlemede kayıpsız renk düzeltmesi yapabilmek için RAW formatında çek.',
+        'Kritik renk doğruluğu gerekiyorsa gri kart ile özel beyaz ayarı (Custom WB) al.'
+      ],
+      rule: 'Altın kural: Renk hatası ile bilinçli renk atmosferini ayır; tek bir beyaz ayarı karışık ışığın tamamını aynı anda nötrleyemez.'
+    },
+    iso: {
+      img: 'kareler/698-0.jpg',
+      alt: 'Auto ISO neden gereksiz yükseldi ve gürültü kontrolü',
+      symptom: 'Belirti: Ortam o kadar karanlık olmadığı hâlde makine ISO 6400–12800 gibi gereksiz yüksek değerlere çıkıp görüntüyü gürültülü yaptı.',
+      causes: [
+        'Auto ISO menüsündeki minimum enstantane sınırının gereğinden hızlı bırakılması (ör. sabit konuda 1/1000 sn)',
+        'Diyaframın gereksiz yere fazla kapalı kalması (ör. iç mekânda f/11)',
+        'Pozlama telafisinin artı (+) değerde olması veya maksimum ISO sınırının çok yüksek bırakılması'
+      ],
+      fixes: [
+        'Auto ISO ayarlarından minimum enstantaneyi sahnenin hareket hızına göre düşür.',
+        'Diyaframı açarak sensöre daha fazla gerçek ışık ulaştır.',
+        'Konu sabitse destek/tripod kullanarak daha yavaş enstantaneyle düşük ISO’da çek.',
+        'Pozlama telafisini ve maksimum ISO üst sınırını kontrol et.'
+      ],
+      rule: 'Altın kural: Auto ISO yanlış değildir; yanlış alt/üst sınırlarla bırakıldığında beklenmedik sonuç verir.'
+    },
+    flash: {
+      img: 'kareler/709-0.jpg',
+      alt: 'Flaşlı fotoğraf neden yapay görünür · sektirme ve ortam dengesi',
+      symptom: 'Belirti: Konunun yüzü sert ve parlak, arkasında keskin siyah gölgeler var ve mekânın geri kalanı kapkaranlık çıkmış.',
+      causes: [
+        'Flaşın doğrudan konunun yüzüne yöneltilmesi (küçük, sert ışık kaynağı)',
+        'Flaş gücünün fazla yüksek olması ve konunun flaşa çok yakın durması',
+        'Çok hızlı enstantane veya düşük ISO nedeniyle ortam ışığının tamamen kaybolması'
+      ],
+      fixes: [
+        'Harici flaşın başlığını beyaz tavana veya yan duvara çevirip ışığı sektirerek yumuşat.',
+        'Flaş telafisini (FEC) biraz azaltarak konudaki sert parlamayı dengede tut.',
+        'Enstantaneyi bir miktar yavaşlatıp ISO’yu kontrollü artırarak arka plandaki ortam ışığını kareye dâhil et.',
+        'Gerekirse flaş ile ortam ışığının renk sıcaklığını dengele (jel veya uygun beyaz ayarı).'
+      ],
+      rule: 'Altın kural: Flaşın amacı her zaman ortam ışığını yok etmek değil, onu doğal biçimde tamamlamaktır.'
+    },
+    distort: {
+      img: 'kareler/704-0.jpg',
+      alt: 'Geniş açıda yüzler ve kadraj kenarları neden bozuldu',
+      symptom: 'Belirti: Portrede burun ve alın abartılı büyümüş, kadraj kenarındaki kişiler esnemiş veya binaların dikey çizgileri geriye yatmış.',
+      causes: [
+        'Geniş açıyla konuya çok yakın mesafeden portre çekilmesi (perspektif abartısı)',
+        'Kişilerin veya yuvarlak nesnelerin geniş açı kadrajın en köşelerine yerleştirilmesi',
+        'Mimari çekimde kameranın yukarı/aşağı eğilmesi ve lens profilinin uygulanmaması'
+      ],
+      fixes: [
+        'Portrede konudan birkaç adım uzaklaş ve daha uzun odak uzaklığı (50–85 mm ve üzeri) kullan.',
+        'Geniş açıda insanları mümkün olduğunca kadrajın en uç kenarlarından uzak tut.',
+        'Mimari yapılarda makineyi yere paralel (düz) tut; gerekiyorsa biraz geriden çekip sonradan kırp.',
+        'Düzenlemede lens profili ve ölçülü perspektif düzeltmesi uygula.'
+      ],
+      rule: 'Altın kural: Portrede yüz biçimini en çok çekim mesafesi etkiler; her eğik çizgi lens kusuru değil, kamera açısının sonucudur.'
+    }
+  };
+
+  const docBtns = [...document.querySelectorAll('#photoDoctor .doc-grid button')];
+  const docSubRow = document.getElementById('docSubRow');
+  const docSubBtns = [...docSubRow.querySelectorAll('button')];
+  const docImg = document.getElementById('docImg');
+  const docSymptom = document.getElementById('docSymptom');
+  const docCauses = document.getElementById('docCauses');
+  const docFixes = document.getElementById('docFixes');
+  const docRule = document.getElementById('docRule');
+
+  let activeSym = 'blur';
+  let activeSub = 'blur_all';
+
+  const renderDoc = () => {
+    const entry = docData[activeSym];
+    const item = entry.hasSub ? entry.subs[activeSub] : entry;
+    docSubRow.hidden = !entry.hasSub;
+    docBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sym === activeSym)));
+    if (entry.hasSub) {
+      docSubBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sub === activeSub)));
+    }
+    docImg.src = item.img;
+    docImg.alt = item.alt;
+    docSymptom.textContent = item.symptom;
+    docCauses.innerHTML = item.causes.map(c => '<li>' + c + '</li>').join('');
+    docFixes.innerHTML = item.fixes.map(f => '<li>' + f + '</li>').join('');
+    docRule.textContent = item.rule;
+  };
+
+  docBtns.forEach(b => b.addEventListener('click', () => {
+    activeSym = b.dataset.sym;
+    renderDoc();
+  }));
+  docSubBtns.forEach(b => b.addEventListener('click', () => {
+    activeSub = b.dataset.sub;
+    renderDoc();
+  }));
+  renderDoc();
+
+  /* 04 / 5 Adımlı Hızlı Kontrol Listesi (Keynote S711) */
+  const qcSteps = [
+    {
+      ask: 'Doğru AF modu (AF-S / AF-C) seçili mi? Netleme noktası gerçekten ana konunun üzerinde mi? Enstantane hareket ve odak uzaklığı için yeterince hızlı mı?',
+      look: 'Fotoğrafı %100 büyütüp ana konunun gözüne/ayrıntısına, sonra zemin ve arka plana bak.',
+      act: 'Hareketli konuda AF-C’ye geç, tek/küçük netleme alanı seç ve güvenli enstantane hızına çık.'
+    },
+    {
+      ask: 'Pozlama telafisi sıfırda mı? Histogram sağ veya sol kenara dayanmış (clipping) mı? Diyafram, enstantane ve ISO sahneye uygun mu?',
+      look: 'Arka ekran parlaklığına değil, histogram grafiğine ve yanıp sönen parlak alan uyarılarına bak.',
+      act: 'Unutulan pozlama telafisini sıfırla; parlak gökyüzü patlıyorsa 1/3–1 durak kıs.'
+    },
+    {
+      ask: 'Beyaz ayarı ortam ışığına uygun mu? Aynı sahnede gün ışığı ve sıcak ampul gibi karışık ışık kaynakları var mı?',
+      look: 'Karedeki beyaz/gri yüzeylere ve ten tonlarında doğal olmayan sarı, mavi ya da yeşil kaymasına bak.',
+      act: 'Uygun WB ön ayarını veya Kelvin değerini seç; karışık ışıktaysan gereksiz lambayı kapat ve RAW çek.'
+    },
+    {
+      ask: 'Arka planda kafadan çıkan direk veya parlak dikkat dağıtıcı var mı? Çekim mesafesi ve odak uzaklığı konuya uygun mu?',
+      look: 'Önce ana konuya değil, kadrajın dört köşesine ve arka plan kenarlarına göz gezdir.',
+      act: 'Bir adım yana kay, kamera yüksekliğini değiştir veya konuyu arka plandan uzaklaştır.'
+    },
+    {
+      ask: 'RAW / JPEG kayıt ayarı istediğin gibi mi? Doğru hafıza kartında yeterli boş alan ve pil seviyesi var mı?',
+      look: 'Üst bilgi ekranında kalan kare sayısını, dosya formatını ve pil simgesini doğrula.',
+      act: 'Önemli çekimlerde çift kart yedeği kullan; aktarım ve yedek doğrulamadan kartı asla formatlama.'
+    }
+  ];
+  let qcIdx = 0;
+  const qcBtns = [...document.querySelectorAll('#quickCheck .step-tabs button')];
+  const qcAsk = document.getElementById('qcAsk');
+  const qcLook = document.getElementById('qcLook');
+  const qcAct = document.getElementById('qcAct');
+  const qcCount = document.getElementById('qcCount');
+  const showQc = i => {
+    qcIdx = (i + qcSteps.length) % qcSteps.length;
+    const s = qcSteps[qcIdx];
+    qcBtns.forEach((b, k) => b.setAttribute('aria-pressed', String(k === qcIdx)));
+    qcAsk.textContent = s.ask;
+    qcLook.textContent = s.look;
+    qcAct.textContent = s.act;
+    qcCount.textContent = 'Adım ' + (qcIdx + 1) + ' / ' + qcSteps.length;
+  };
+  qcBtns.forEach((b, k) => b.addEventListener('click', () => showQc(k)));
+  document.getElementById('qcPrev')?.addEventListener('click', () => showQc(qcIdx - 1));
+  document.getElementById('qcNext')?.addEventListener('click', () => showQc(qcIdx + 1));
+  showQc(0);
 })();
-</script><script>document.querySelectorAll('.lab44').forEach(box=>{
- const pic=box.querySelector('img'),list=box.querySelectorAll('button');
- list.forEach((btn,i)=>btn.onclick=()=>{
- list.forEach(b=>b.setAttribute('aria-pressed',b===btn));
- if(box.dataset.scene==='486')box.querySelector('path').setAttribute('d',['','M100 0V300M200 0V300M0 100H300M0 200H300','M0 150H300M150 0V300','M0 0L300 300M0 300L300 0'][i]);
- else if(box.dataset.scene==='545')pic.style.filter=i?'grayscale(1)':'none';
- else pic.src=btn.dataset.src;
- box.querySelector('output').textContent=btn.dataset.tip
- })
-})</script><script>(()=>{const m=document.querySelector('#ugTop details'),list=m.querySelector('.ugMenu'),current=list.querySelector('[aria-current]');m.addEventListener('toggle',()=>{if(m.open)list.scrollTop=current.offsetTop-(list.clientHeight-current.offsetHeight)/2})})()</script></body></html>
+</script>
+</body>
+</html>

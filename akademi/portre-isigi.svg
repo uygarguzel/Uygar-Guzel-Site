@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+ <defs>
+  <radialGradient id="bgHalo" cx="50%" cy="46%" r="48%">
+   <stop offset="0%" stop-color="#4e5358"/>
+   <stop offset="55%" stop-color="#25282b"/>
+   <stop offset="100%" stop-color="#111315"/>
+  </radialGradient>
+  <linearGradient id="keyBeam" x1="0" y1="0" x2="1" y2="1">
+   <stop offset="0%" stop-color="#ffe09e" stop-opacity=".42"/>
+   <stop offset="100%" stop-color="#ffe09e" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="fillBeam" x1="1" y1="0" x2="0" y2="1">
+   <stop offset="0%" stop-color="#8cc8ff" stop-opacity=".26"/>
+   <stop offset="100%" stop-color="#8cc8ff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="faceGrad" x1="0" y1="0" x2="1" y2="0.2">
+   <stop offset="0%" stop-color="#f2cba4"/>
+   <stop offset="48%" stop-color="#c9956f"/>
+   <stop offset="86%" stop-color="#49372e"/>
+   <stop offset="100%" stop-color="#84e0aa"/>
+  </linearGradient>
+ </defs>
+
+ <!-- Kağıt Fon & Arka Plan Işık Halesi -->
+ <rect width="800" height="450" fill="url(#bgHalo)"/>
+ <!-- Üstte Stüdyo Kağıt Fon Rulosu -->
+ <rect x="130" y="0" width="540" height="10" fill="#2c3033"/>
+ <line x1="130" y1="10" x2="670" y2="10" stroke="#ffffff1e" stroke-width="1"/>
+
+ <!-- Işık Huzmeleri -->
+ <polygon points="102,92 430,196 365,335 76,158" fill="url(#keyBeam)"/>
+ <polygon points="698,118 440,210 475,325 718,176" fill="url(#fillBeam)"/>
+
+ <!-- Sol Stüdyo Anahtar Işığı (Softbox + Ayak) -->
+ <g stroke="#3f4549" stroke-width="4" stroke-linecap="round">
+  <line x1="74" y1="154" x2="74" y2="430"/>
+  <line x1="74" y1="395" x2="40" y2="444"/>
+  <line x1="74" y1="395" x2="108" y2="444"/>
+ </g>
+ <g transform="translate(88 122) rotate(22)">
+  <polygon points="-32,-16 4,-34 4,34 -32,16" fill="#25292c" stroke="#535a5f" stroke-width="2"/>
+  <rect x="4" y="-34" width="12" height="68" rx="3" fill="#ffebc0" stroke="#e8c288" stroke-width="2"/>
+ </g>
+
+ <!-- Sağ Stüdyo Dolgu Işığı (Şemsiye / Softbox + Ayak) -->
+ <g stroke="#3f4549" stroke-width="4" stroke-linecap="round">
+  <line x1="726" y1="172" x2="726" y2="430"/>
+  <line x1="726" y1="395" x2="692" y2="444"/>
+  <line x1="726" y1="395" x2="760" y2="444"/>
+ </g>
+ <g transform="translate(712 146) rotate(-18)">
+  <polygon points="30,-14 -4,-30 -4,30 30,14" fill="#25292c" stroke="#535a5f" stroke-width="2"/>
+  <rect x="-14" y="-30" width="10" height="60" rx="3" fill="#b7deff" stroke="#7ebcf5" stroke-width="2"/>
+ </g>
+
+ <!-- Kontur (Rim) Tepe/Arka Işığı -->
+ <g transform="translate(514 54) rotate(36)">
+  <rect x="-14" y="-10" width="28" height="20" rx="3" fill="#25292c" stroke="#6fd195" stroke-width="2"/>
+  <rect x="-14" y="10" width="28" height="6" rx="2" fill="#9ef0be"/>
+ </g>
+
+ <!-- Portre Modeli (Rembrandt + Sağ Kenarda Kontur Işığı!) -->
+ <g transform="translate(400 225)">
+  <!-- Omuzlar & Koyu Kazak + Sağ Kontur Parıltısı -->
+  <path d="M-135,225 Q-128,125 0,115 Q128,125 135,225 Z" fill="#181b1d"/>
+  <path d="M12,116 Q124,126 134,225" fill="none" stroke="#8de8b0" stroke-width="4" stroke-linecap="round" opacity=".82"/>
+  <!-- Boyun -->
+  <rect x="-28" y="64" width="56" height="62" rx="14" fill="#9d7257"/>
+  <!-- Saç Kütlesi + Kontur Parıltısı -->
+  <ellipse cx="0" cy="-24" rx="78" ry="90" fill="#1a1615"/>
+  <path d="M22,-112 Q80,-92 78,-14" fill="none" stroke="#96edb8" stroke-width="4.5" stroke-linecap="round" opacity=".85"/>
+  <!-- Yüz (Sol Aydınlık -> Sağ Gölge + Rembrandt Üçgeni) -->
+  <path d="M-64,-24 C-64,-84 64,-84 64,-24 C64,44 38,88 0,92 C-38,88 -64,44 -64,-24 Z" fill="url(#faceGrad)"/>
+  <!-- Gölge Tarafta İkonik Rembrandt Işık Üçgeni -->
+  <polygon points="18,-2 44,-2 28,24" fill="#e6b88e" opacity=".78"/>
+  <!-- Saç Ön Perçem -->
+  <path d="M-66,-30 Q-42,-88 0,-84 Q44,-88 66,-30 Q36,-54 0,-50 Q-38,-56 -66,-30 Z" fill="#1e1817"/>
+  <!-- Kaşlar, Gözler & Catchlights -->
+  <path d="M-40,-24 Q-25,-30 -12,-24" fill="none" stroke="#2a201c" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M12,-24 Q25,-30 40,-24" fill="none" stroke="#241b18" stroke-width="3.5" stroke-linecap="round"/>
+  <ellipse cx="-26" cy="-10" rx="10" ry="5.5" fill="#f3eee6"/>
+  <circle cx="-26" cy="-10" r="4.5" fill="#2c221c"/>
+  <circle cx="-28" cy="-11.5" r="1.7" fill="#fff7dc"/>
+  <ellipse cx="26" cy="-10" rx="10" ry="5.5" fill="#bfb7ae"/>
+  <circle cx="26" cy="-10" r="4.5" fill="#221a16"/>
+  <circle cx="24" cy="-11.5" r="1.5" fill="#fff7dc"/>
+  <!-- Burun & Gölgesi -->
+  <path d="M0,-14 L4,22 L-5,24" fill="none" stroke="#855a42" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Dudaklar -->
+  <path d="M-20,46 Q0,54 20,46 Q0,60 -20,46 Z" fill="#9c554c"/>
+ </g>
+
+ <!-- 4 Işık Etiket Rozetleri -->
+ <g font-family="ui-monospace,monospace" font-size="11" font-weight="700" text-anchor="middle">
+  <rect x="22" y="24" width="114" height="24" rx="5" fill="#101211cc" stroke="#f4cd7c" stroke-width="1.2"/>
+  <text x="79" y="40" fill="#fbe0a4">1. ANAHTAR</text>
+  <rect x="664" y="24" width="114" height="24" rx="5" fill="#101211cc" stroke="#80c4ff" stroke-width="1.2"/>
+  <text x="721" y="40" fill="#b0dcff">2. DOLGU</text>
+ </g>
+</svg>

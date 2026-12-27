@@ -49,6 +49,8 @@
   }
   const more = document.getElementById('moreWorks');
   const load = document.getElementById('loadWorks');
+  const workGrid = document.getElementById('workGrid');
+  const portfolioBar = document.querySelector('#portfoy .filter-bar');
   const filters = document.querySelectorAll('#portfoy .filter-button');
   let shown = 24;
   function renderWorks(category) {
@@ -59,6 +61,16 @@
     load.hidden = shown >= cards.length;
     document.getElementById('workCount').textContent = cards.length + ' fotoğraftan ' + shown + ' tanesi gösteriliyor';
   }
+  const updatePortfolioBar = () => {
+    if (!portfolioBar || !workGrid) return;
+    const barRect = portfolioBar.getBoundingClientRect();
+    const gridRect = workGrid.getBoundingClientRect();
+    portfolioBar.classList.toggle('is-stuck', barRect.top <= 1 && gridRect.top < barRect.bottom + 8);
+  };
+  window.addEventListener('scroll', updatePortfolioBar, {passive: true});
+  window.addEventListener('resize', updatePortfolioBar, {passive: true});
+  updatePortfolioBar();
+
   filters.forEach(button => button.addEventListener('click', () => {
     filters.forEach(b => {
       b.classList.toggle('is-active',b === button);
@@ -66,6 +78,14 @@
     });
     shown = 24;
     renderWorks(button.dataset.filter);
+    if (portfolioBar && workGrid) {
+      const barRect = portfolioBar.getBoundingClientRect();
+      const gridRect = workGrid.getBoundingClientRect();
+      if (gridRect.top < barRect.bottom) {
+        const targetY = window.scrollY + gridRect.top - portfolioBar.offsetHeight - 16;
+        window.scrollTo({top: Math.max(0, targetY), behavior: 'smooth'});
+      }
+    }
   }));
   load.addEventListener('click', () => {
     const start = shown;
@@ -110,7 +130,6 @@
     show(series[(index+change+series.length)%series.length]);
   };
   allLightboxCards.forEach(card => card.addEventListener('click',e=>{
-    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     e.preventDefault(); previousFocus=card;show(card);
   }));
   closeButton?.addEventListener('click',close);
@@ -169,4 +188,71 @@ document.querySelectorAll('.ug-play').forEach(link=>link.addEventListener('click
 }));
 modal.querySelector('button').onclick=()=>modal.close();
 modal.addEventListener('close',()=>screen.replaceChildren());
+})();
+
+;(()=>{
+const modBar=document.getElementById('temelFilters');
+const rows=Array.from(document.querySelectorAll('#lessonIndex .lesson-row'));
+if(modBar&&rows.length){
+ const btns=Array.from(modBar.querySelectorAll('button[data-mod]'));
+ btns.forEach(btn=>btn.addEventListener('click',()=>{
+  const mod=btn.dataset.mod;
+  btns.forEach(b=>{
+   const active=b===btn;
+   b.classList.toggle('is-active',active);
+   b.setAttribute('aria-pressed',String(active));
+  });
+  rows.forEach(r=>{r.hidden=mod!=='all'&&r.dataset.mod!==mod;});
+ }));
+ const extraKeys={'04':'ug_ders04_state_v1','08':'ug_akademi_08-isik','09':'ug_akademi_09-diyafram','10':'ug_akademi_10-enstantane'};
+ const syncDone=()=>{
+  rows.forEach(r=>{
+   const num=r.dataset.lessonNum;
+   if(!num)return;
+   try{
+    const raw=localStorage.getItem('ug_akademi_'+num)||(extraKeys[num]?localStorage.getItem(extraKeys[num]):null);
+    const st=raw?JSON.parse(raw):null;
+    const badge=r.querySelector('.lesson-done');
+    if(badge)badge.hidden=!(st&&Number(st.quizDone)>=4);
+   }catch(e){}
+  });
+ };
+ syncDone();
+ window.addEventListener('focus',syncDone);
+ window.addEventListener('storage',syncDone);
+}
+
+/* İlk ekran "Aşağı Kaydır" ipucu — kaydırma başlayınca gizlenir */
+const scrollCue=document.getElementById('scrollCue');
+if(scrollCue){
+ const syncCue=()=>{scrollCue.classList.toggle('is-hidden',window.scrollY>40);};
+ window.addEventListener('scroll',syncCue,{passive:true});
+ syncCue();
+}
+
+/* Yalnızca fotoğraflar üzerinde sağ tık & sürükleme koruması + nazik telif bildirimi */
+const protectSel='#workGrid .work-card, #workGrid img, #lightbox figure, #lightbox img, .project-photo-link, .project-photo-link img, .ug-face';
+const toast=document.getElementById('ugProtectToast');
+let toastTimer=0;
+const showProtectToast=()=>{
+ if(!toast)return;
+ clearTimeout(toastTimer);
+ toast.hidden=false;
+ requestAnimationFrame(()=>toast.classList.add('is-visible'));
+ toastTimer=setTimeout(()=>{
+  toast.classList.remove('is-visible');
+  setTimeout(()=>{if(!toast.classList.contains('is-visible'))toast.hidden=true;},240);
+ },2400);
+};
+document.addEventListener('contextmenu',e=>{
+ if(e.target&&e.target.closest&&e.target.closest(protectSel)){
+  e.preventDefault();
+  showProtectToast();
+ }
+});
+document.addEventListener('dragstart',e=>{
+ if(e.target&&e.target.closest&&e.target.closest(protectSel)){
+  e.preventDefault();
+ }
+});
 })();

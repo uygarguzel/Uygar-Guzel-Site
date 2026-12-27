@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Makine Rehberi · Düğme &amp; Menü Atölyesi · Uygar Güzel</title>
+<meta name="description" content="Sony, Canon, Nikon ve Fujifilm fotoğraf makinelerinde düğme konumları, temel çekim ayarları ve menü yollarını etkileşimli öğren.">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#111312;color:#f5f0e7;font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;overflow-x:clip;scroll-padding-top:86px;color-scheme:dark}
+:root{--bg:#111312;--card:#191c1a;--card2:#212522;--line:#2d322e;--gold:#e8c288;--ink:#f5f0e7;--muted:#b3b7b0;--brand:#e8c288}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* Sticky Üst Bar (#ugTop) */
+#ugTop{position:sticky;top:0;isolation:isolate;z-index:60;width:100%;background:rgba(18,20,19,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #ffffff1c;box-shadow:0 6px 22px rgba(0,0,0,.3);color:#faf8f3}
+#ugTop .ugHead{display:grid;grid-template-columns:1fr minmax(0,auto) 1fr;align-items:center;gap:14px;width:100%;max-width:1460px;min-height:68px;padding:10px clamp(16px,3vw,42px);margin:auto}
+#ugTop .ugBack,#ugTop .ugHome{display:flex;align-items:center;padding:4px 0;white-space:nowrap}
+#ugTop .ugBack{justify-self:start;gap:9px;font:500 14px/1.3 system-ui;color:#cccac5}
+#ugTop .ugBack svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6}
+#ugTop .ugHome{justify-self:end}
+#ugTop .ug-name{color:#ddbf91;font:italic 400 clamp(20px,1.8vw,26px)/1.2 'Iowan Old Style',Baskerville,Georgia,serif;letter-spacing:-.02em}
+#ugTop .ugBack:hover,#ugTop .ugHome:hover .ug-name{color:#ffe1ac}
+#ugTop .modules{position:relative;justify-self:center;text-align:center}
+#ugTop summary{display:flex;align-items:center;justify-content:center;gap:10px;list-style:none;cursor:pointer}
+#ugTop summary::-webkit-details-marker{display:none}
+#ugTop summary:after{content:'';width:8px;height:8px;border:solid #dbbb88;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);flex:none}
+#ugTop details[open] summary:after{transform:translateY(3px) rotate(225deg)}
+#ugTop .ugTitle{margin:0;font:500 clamp(22px,2.4vw,34px)/1.12 'Iowan Old Style',Baskerville,Georgia,serif;letter-spacing:-.025em}
+#ugTop .ugTitle em{font-style:italic;color:#debf90}
+#ugTop .ugMenu{position:absolute;z-index:10;top:calc(100% + 8px);left:50%;transform:translateX(-50%);width:min(320px,90vw);padding:6px;background:#202320;border:1px solid #ffffff2b;box-shadow:0 16px 40px #0008;border-radius:10px}
+#ugTop .ugMenu a{display:block;text-align:left;font:14px/1.35 system-ui;color:#f2efe8;padding:10px 12px;border-radius:6px}
+#ugTop .ugMenu a:is(:hover,:focus,[aria-current]){color:#efcd98;background:#ffffff10}
+
+.wrap{max-width:1360px;margin:0 auto;padding:22px clamp(14px,3vw,36px) 52px}
+
+/* Giriş & Marka Seçici */
+.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 28px;flex-wrap:wrap;margin-bottom:20px}
+.kicker{font:700 11px/1.2 system-ui;letter-spacing:.15em;color:var(--gold);text-transform:uppercase;margin:0 0 6px}
+.hero h2{margin:0 0 6px;font:400 clamp(25px,3vw,38px)/1.12 Georgia,serif;letter-spacing:-.02em;color:#faf6ee}
+.hero p{margin:0;color:var(--muted);max-width:66ch;font-size:14.5px}
+
+.brand-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.brand-card{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:13px 15px;border-radius:12px;border:1px solid var(--line);background:var(--card);text-align:left;transition:border-color .18s,background .18s,transform .18s;position:relative;overflow:hidden}
+.brand-card:before{content:'';position:absolute;left:0;top:0;bottom:0;width:3.5px;background:var(--b-accent);opacity:.45;transition:opacity .18s}
+.brand-card:hover{border-color:#5b5f58;transform:translateY(-1px)}
+.brand-card.is-on{background:#222623;border-color:var(--b-accent);box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.brand-card.is-on:before{opacity:1}
+.brand-card strong{font:600 16px/1.2 system-ui;color:#faf6ee}
+.brand-card small{font:400 12px/1.35 system-ui;color:var(--muted)}
+
+.model-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 15px;border-radius:12px;background:var(--card);border:1px solid var(--line);margin-bottom:20px}
+.model-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.model-pill{padding:7px 14px;border-radius:999px;border:1px solid var(--brand);background:rgba(232,194,136,.14);color:#fff;font:600 13.5px/1.2 system-ui}
+.model-sub{font-size:13px;color:var(--muted)}
+.model-specs{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.spec-tag{padding:4px 9px;border-radius:999px;background:#131514;border:1px solid #2e332f;color:#d0cdc4;font:500 11.5px/1.2 system-ui}
+
+/* "Hangi ayarı merak ediyorsunuz?" Bölümü */
+.ask-box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:20px}
+.ask-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.ask-top h3{margin:0;font:400 clamp(18px,1.7vw,22px)/1.2 Georgia,serif;color:#faf6ee}
+.ask-search{font:13.5px system-ui;width:250px;max-width:100%;padding:8px 13px;border-radius:999px;border:1px solid #404641;background:#131514;color:#f5f0e7}
+.ask-search:focus{outline:none;border-color:var(--gold)}
+.cat-tabs{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:12px}
+.cat-btn{position:relative;background:transparent;border:0;padding:5px 0 8px;color:#9da29b;font:600 13px/1.2 system-ui;transition:color .16s}
+.cat-btn:hover{color:#f5f0e7}
+.cat-btn.is-on{color:var(--gold)}
+.cat-btn.is-on:after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--gold)}
+.cat-btn sup{font-size:10px;margin-left:3px;opacity:.75}
+.setting-chips{display:flex;flex-wrap:wrap;gap:7px}
+.schip{padding:7px 12px;border-radius:8px;border:1px solid #353a36;background:#202421;color:#e4e0d7;font:500 13px/1.25 system-ui;transition:background .15s,border-color .15s,color .15s,transform .15s}
+.schip:hover{border-color:var(--gold);background:#2d2a22;color:#fff}
+.schip.is-on{background:var(--gold);border-color:var(--gold);color:#141614;font-weight:650}
+.schip[hidden]{display:none!important}
+
+/* Ana İnteraktif Sahne (Gövde + Rehber/Menü) */
+.stage{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(320px,.95fr);gap:18px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.panel-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 16px;background:#151816;border-bottom:1px solid var(--line)}
+.view-tabs{display:inline-flex;gap:5px;background:#101211;padding:3px;border-radius:9px;border:1px solid #2b2f2c}
+.vbtn{padding:6px 13px;border-radius:7px;border:0;background:transparent;color:#aeb2ab;font:600 12.5px/1.2 system-ui;transition:background .15s,color .15s}
+.vbtn:hover{color:#fff}
+.vbtn.is-on{background:#e8c288;color:#141614}
+.lbl-toggle{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:8px;border:1px solid #3a3f3b;background:#1e221f;color:#d6d3cb;font:500 12px/1.2 system-ui}
+.lbl-toggle[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:rgba(232,194,136,.12)}
+
+/* SVG Kamera Gövdesi */
+.cam-stage{position:relative;padding:14px 14px 10px;background:radial-gradient(ellipse at 50% 45%,#222723 0%,#121413 78%);perspective:1000px}
+.cam-svg-wrap{transition:transform .34s cubic-bezier(.22,.9,.32,1),opacity .22s ease;transform-style:preserve-3d}
+.cam-svg-wrap.is-flipping{opacity:.25;transform:rotateY(18deg) scale(.97)}
+.cam-svg{display:block;width:100%;height:auto;max-height:430px;user-select:none}
+.cam-hint{text-align:center;font-size:12px;color:#9da19a;padding:6px 10px 10px;margin:0}
+
+/* SVG Düğme Etkileşimleri */
+.cam-btn{cursor:pointer;transition:filter .18s}
+.cam-btn:hover .btn-shape{stroke:#f2d19b;stroke-width:2.2}
+.cam-btn .btn-lbl{font:700 9.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;fill:#d6d3ca;pointer-events:none;text-anchor:middle;dominant-baseline:central}
+.cam-btn.is-active .btn-shape{stroke:#ffe2a8!important;stroke-width:2.8!important;fill:#4a3c23!important}
+.cam-btn.is-active .btn-lbl{fill:#fff3d6!important}
+.cam-btn .pulse-ring{fill:none;stroke:#f0c784;stroke-width:2.4;opacity:0;pointer-events:none}
+.cam-btn.is-active .pulse-ring{opacity:1;animation:ugPulse 1.55s ease-out infinite}
+@keyframes ugPulse{0%{transform:scale(.92);opacity:.95}100%{transform:scale(1.48);opacity:0}}
+.cam-btn .step-pin{pointer-events:none}
+.cam-btn .float-tag{opacity:0;transition:opacity .15s;pointer-events:none}
+.show-all-labels .cam-btn .float-tag,.cam-btn:hover .float-tag,.cam-btn.is-active .float-tag{opacity:1}
+
+/* Sağ Taraf: Canlı LCD/Menü + Adım Adım Açıklama */
+.info-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:14px}
+.info-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.info-badge{display:inline-block;padding:3px 9px;border-radius:999px;background:rgba(232,194,136,.14);border:1px solid rgba(232,194,136,.38);color:var(--gold);font:700 10.5px/1.25 system-ui;letter-spacing:.09em;text-transform:uppercase;margin-bottom:6px}
+.info-head h3{margin:0;font:400 22px/1.2 Georgia,serif;color:#faf6ee}
+.info-desc{margin:0;font-size:14px;color:#cfd2cc;line-height:1.58}
+
+/* Canlı Marka Temalı Kamera LCD Simülatörü */
+.lcd-shell{border-radius:11px;padding:12px 14px;background:#0d0f0e;border:1px solid #303531;box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}
+.lcd-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:7px;margin-bottom:8px;border-bottom:1px solid #262a27;font:700 10.5px/1.2 ui-monospace,monospace;letter-spacing:.08em}
+.lcd-shell.theme-sony .lcd-top{color:#f59252}
+.lcd-shell.theme-canon .lcd-top{color:#f06c6c}
+.lcd-shell.theme-nikon .lcd-top{color:#f0d258}
+.lcd-shell.theme-fuji .lcd-top{color:#66cf93}
+.lcd-crumbs{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:9px;font:500 12px/1.35 system-ui;color:#c7cac3}
+.lcd-crumbs span{padding:3px 8px;border-radius:5px;background:#1a1e1c;border:1px solid #2e3430}
+.lcd-crumbs b{color:#777c76;font-weight:400}
+.lcd-items{display:flex;flex-wrap:wrap;gap:6px}
+.lcd-it{padding:5px 9px;border-radius:6px;background:#171a18;border:1px solid #2b302c;font:500 12px/1.25 ui-monospace,monospace;color:#b8bcb5}
+.lcd-it.is-hi{color:#121412;font-weight:700}
+.lcd-shell.theme-sony .lcd-it.is-hi{background:#ef7b38;border-color:#ef7b38}
+.lcd-shell.theme-canon .lcd-it.is-hi{background:#e05252;border-color:#e05252;color:#fff}
+.lcd-shell.theme-nikon .lcd-it.is-hi{background:#e7c547;border-color:#e7c547}
+.lcd-shell.theme-fuji .lcd-it.is-hi{background:#4db37a;border-color:#4db37a}
+
+.step-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.step-list li{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#e7e4dc;line-height:1.5}
+.step-list li i{flex:none;width:22px;height:22px;border-radius:50%;background:rgba(232,194,136,.16);border:1px solid rgba(232,194,136,.45);color:var(--gold);font:700 11.5px/20px ui-monospace,monospace;text-align:center;font-style:normal;margin-top:1px}
+
+.tip-box{padding:11px 13px;border-radius:9px;background:rgba(232,194,136,.08);border:1px solid rgba(232,194,136,.28);font-size:13px;color:#ead9bc;line-height:1.5}
+.tip-box strong{color:var(--gold)}
+.term-bar{padding:10px 12px;border-radius:9px;background:#141715;border:1px dashed #3d433e;font-size:12.5px;color:#c5c8c1;line-height:1.45}
+.term-bar strong{color:#9fd8be}
+
+.related-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.rel-btn{padding:6px 11px;border-radius:7px;border:1px solid #3c423d;background:#202421;color:#e8c288;font:500 12.5px/1.2 system-ui}
+.rel-btn:hover{background:#e8c288;color:#141614;border-color:#e8c288}
+
+/* 4 Marka Karşılaştırma Şeridi */
+.cmp-section{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.cmp-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.cmp-head h3{margin:0;font:400 19px/1.2 Georgia,serif;color:#faf6ee}
+.cmp-head small{font:600 11px/1.2 system-ui;letter-spacing:.12em;color:var(--gold);text-transform:uppercase}
+.cmp-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.cmp-card{padding:12px 13px;border-radius:10px;background:#141715;border:1px solid #2b302c;cursor:pointer;transition:border-color .16s,background .16s;text-align:left;display:flex;flex-direction:column;gap:6px}
+.cmp-card:hover{border-color:#696d66;background:#1a1e1b}
+.cmp-card.is-cur{border-color:var(--gold);background:#1f221d}
+.cmp-card strong{font:600 13.5px/1.2 system-ui;color:#faf6ee}
+.cmp-card code{font:600 11.5px/1.35 ui-monospace,monospace;color:var(--gold);background:rgba(232,194,136,.09);padding:3px 6px;border-radius:5px;white-space:normal}
+.cmp-card p{margin:0;font-size:12.5px;color:#b8bbb4;line-height:1.42}
+
+footer{max-width:1360px;margin:0 auto;padding:18px clamp(14px,3vw,36px) 32px;border-top:1px solid #252926;color:#939790;font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+.topbtn{position:fixed;right:20px;bottom:20px;z-index:70;padding:10px 15px;border-radius:999px;background:rgba(20,22,20,.92);border:1px solid rgba(232,194,136,.55);color:#f5efe4;font:600 12px/1 system-ui;letter-spacing:.1em;box-shadow:0 10px 24px rgba(0,0,0,.35);backdrop-filter:blur(8px)}
+.topbtn:hover{background:#e8c288;color:#141614}
+.topbtn[hidden]{display:none!important}
+
+@media(max-width:1040px){
+ .stage{grid-template-columns:1fr}
+ .cmp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ #ugTop .ugHead{grid-template-columns:1fr 1fr;gap:4px 8px;padding:6px 14px 9px}
+ #ugTop .ugHome{grid-area:1/2}
+ #ugTop .modules{grid-area:2/1/3/3}
+ #ugTop .ugTitle{font-size:22px}
+ #ugTop .ug-name{font-size:18px}
+ .brand-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cmp-grid{grid-template-columns:1fr}
+ .ask-search{width:100%}
+}
+</style>
+</head>
+<body>
+<header id="ugTop">
+ <div class="ugHead">
+  <a class="ugBack" href="../index.html#interaktif"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg>İnteraktif Atölyeler</a>
+  <details class="modules">
+   <summary><h1 class="ugTitle">Makine <em>Rehberi</em></h1></summary>
+   <div class="ugMenu">
+    <a href="../akademi/testler.html">Konuyu Öğrendik mi?</a>
+    <a href="../akademi/atolye.html">Sen Olsan Nasıl Çekerdin?</a>
+    <a href="../akademi/makine-rehberi.html" aria-current="page">Makine Rehberi</a>
+   </div>
+  </details>
+  <a class="ugHome" href="../index.html" aria-label="Uygar Güzel · Ana sayfa"><span class="ug-name">Uygar Güzel</span></a>
+ </div>
+</header>
+
+<main class="wrap">
+ <section class="hero">
+  <div>
+   <p class="kicker">İNTERAKTİF ATÖLYE · 4 MARKA · 22 ÇEKİM AYARI</p>
+   <h2>Gövde Düğmeleri &amp; Menü Rehberi</h2>
+   <p>Markanı seç, merak ettiğin ayara tıkla: makine otomatik ilgili açıya dönüp fiziksel düğmeyi ve menü yolunu göstersin. Dilersen doğrudan gövde üzerindeki herhangi bir düğmeye tıklayıp ne işe yaradığını keşfet.</p>
+  </div>
+ </section>
+
+ <div class="brand-grid" id="brandGrid" role="group" aria-label="Marka seçimi"></div>
+ <div class="model-bar" id="modelBar"></div>
+
+ <section class="ask-box" aria-labelledby="askHeading">
+  <div class="ask-top">
+   <h3 id="askHeading">Hangi ayarı merak ediyorsun?</h3>
+   <input type="search" id="settingSearch" class="ask-search" placeholder="Ayar ara… (ör. ISO, Bulb, AE-L, dioptri)" aria-label="Çekim ayarı ara">
+  </div>
+  <div class="cat-tabs" id="catTabs" role="group" aria-label="Ayar kategorisi"></div>
+  <div class="setting-chips" id="settingChips"></div>
+ </section>
+
+ <section class="stage">
+  <div class="panel">
+   <div class="panel-bar">
+    <div class="view-tabs" id="viewTabs" role="group" aria-label="Kamera görünüm açısı">
+     <button type="button" class="vbtn" data-view="top">Üstten</button>
+     <button type="button" class="vbtn" data-view="back">Arkadan</button>
+     <button type="button" class="vbtn" data-view="front">Önden</button>
+    </div>
+    <button type="button" class="lbl-toggle" id="lblToggle" aria-pressed="false">Tüm düğme adları</button>
+   </div>
+   <div class="cam-stage" id="camStage">
+    <div class="cam-svg-wrap" id="camSvgWrap"></div>
+    <p class="cam-hint">İpucu: Gövdedeki herhangi bir düğmeye veya kadrana tıklayarak görevini görebilirsin.</p>
+   </div>
+  </div>
+
+  <div class="panel">
+   <div class="panel-bar">
+    <strong id="inspectorTitle" style="font:600 13px/1.2 system-ui;color:#e8c288;letter-spacing:.06em;text-transform:uppercase">AYAR REHBERİ</strong>
+    <span id="inspectorViewTag" style="font-size:12px;color:#a8aca4"></span>
+   </div>
+   <div class="info-body" id="infoBody"></div>
+  </div>
+ </section>
+
+ <section class="cmp-section" id="cmpSection">
+  <div class="cmp-head">
+   <h3 id="cmpTitle">4 Markada Karşılaştır</h3>
+   <small>Tıklayıp o markaya geçebilirsin</small>
+  </div>
+  <div class="cmp-grid" id="cmpGrid"></div>
+ </section>
+</main>
+
+<button type="button" id="topBtn" class="topbtn" hidden aria-label="Yukarı çık">↑ YUKARI</button>
+<footer>
+ <span>TRAFOK · Temel Fotoğrafçılık İnteraktif Makine Rehberi</span>
+ <span>Sony α6000 · Canon EOS R6 Mark II · Nikon Z6 · Fujifilm X-H2</span>
+</footer>
+
+<script src="makine-rehberi-data.js"></script>
+<script>
+(() => {
+  'use strict';
+  const { SETTING_GROUPS, SETTINGS, BRANDS, MODELS } = window.CAMERA_GUIDE_DATA;
+  const VIEW_NAMES = { top: 'Üstten Görünüm', back: 'Arkadan Görünüm', front: 'Önden Görünüm' };
+
+  const state = {
+    modelId: 'sony-a6000',
+    view: 'top',
+    cat: 'all',
+    search: '',
+    mode: 'setting', // 'setting' | 'button'
+    settingId: 'iso',
+    buttonId: null,
+    showAllLabels: false
+  };
+
+  // Dropdown close behavior
+  const topMenu = document.querySelector('#ugTop details');
+  document.addEventListener('click', e => { if (!topMenu.contains(e.target) || e.target.closest('.ugMenu a')) topMenu.open = false; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && topMenu.open) { topMenu.open = false; topMenu.querySelector('summary').focus(); } });
+
+  const $ = id => document.getElementById(id);
+  const norm = s => s.toLocaleLowerCase('tr').replaceAll('ı', 'i').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const curModel = () => MODELS[state.modelId];
+  const curSetting = () => SETTINGS.find(x => x.id === state.settingId) || SETTINGS[0];
+
+  function modelsOfBrand(brandId) {
+    return Object.values(MODELS).filter(m => m.brand === brandId);
+  }
+
+  function renderBrands() {
+    const m = curModel();
+    document.documentElement.style.setProperty('--brand', m.accent);
+    $('brandGrid').innerHTML = BRANDS.map(b => {
+      const on = m.brand === b.id;
+      const list = modelsOfBrand(b.id);
+      return `<button type="button" class="brand-card${on ? ' is-on' : ''}" data-brand="${b.id}" style="--b-accent:${b.accent}" aria-pressed="${on}">
+        <strong>${b.name}</strong>
+        <small>${list[0]?.name || ''} · ${b.tagline}</small>
+      </button>`;
+    }).join('');
+    $('brandGrid').querySelectorAll('.brand-card').forEach(btn => btn.onclick = () => {
+      const list = modelsOfBrand(btn.dataset.brand);
+      if (!list.length) return;
+      selectModel(list[0].id);
+    });
+
+    const siblings = modelsOfBrand(m.brand);
+    $('modelBar').innerHTML = `
+      <div class="model-left">
+        ${siblings.map(mod => `<button type="button" class="model-pill" data-model="${mod.id}">${mod.name}</button>`).join('')}
+        <span class="model-sub">${m.subtitle}</span>
+      </div>
+      <div class="model-specs">${m.specs.map(s => `<span class="spec-tag">${s}</span>`).join('')}</div>`;
+    $('modelBar').querySelectorAll('.model-pill').forEach(p => p.onclick = () => selectModel(p.dataset.model));
+  }
+
+  function renderSettingsBar() {
+    $('catTabs').innerHTML = SETTING_GROUPS.map(g => {
+      const cnt = g.id === 'all' ? SETTINGS.length : SETTINGS.filter(s => s.group === g.id).length;
+      return `<button type="button" class="cat-btn${state.cat === g.id ? ' is-on' : ''}" data-cat="${g.id}" aria-pressed="${state.cat === g.id}">${g.name}<sup>${cnt}</sup></button>`;
+    }).join('');
+    $('catTabs').querySelectorAll('.cat-btn').forEach(b => b.onclick = () => {
+      state.cat = b.dataset.cat;
+      renderSettingsBar();
+    });
+
+    const q = norm(state.search.trim());
+    $('settingChips').innerHTML = SETTINGS.map(st => {
+      const matchCat = state.cat === 'all' || st.group === state.cat;
+      const matchQ = !q || norm(st.name + ' ' + st.short + ' ' + st.summary + ' ' + st.compareTerm).includes(q);
+      const on = state.mode === 'setting' && state.settingId === st.id;
+      return `<button type="button" class="schip${on ? ' is-on' : ''}" data-sid="${st.id}"${matchCat && matchQ ? '' : ' hidden'}>${st.short}</button>`;
+    }).join('');
+    $('settingChips').querySelectorAll('.schip').forEach(b => b.onclick = () => selectSetting(b.dataset.sid));
+  }
+
+  function chassisSVG(model, view) {
+    const isRF = model.silhouette === 'rangefinder';
+    const isCanon = model.silhouette === 'slr-canon';
+    const acc = model.accent;
+    if (view === 'top') {
+      const hump = isRF
+        ? `<rect x="86" y="136" width="128" height="104" rx="14" fill="#1d201e" stroke="#454a45" stroke-width="1.5"/>`
+        : `<path d="M258,128 Q320,104 382,128 L392,244 L248,244 Z" fill="#1e2220" stroke="#4a504b" stroke-width="1.5"/>`;
+      return `
+        <!-- Lens barrel protruding from top -->
+        <rect x="${isRF ? 236 : 244}" y="22" width="160" height="106" rx="10" fill="url(#lensGrad)" stroke="#4d524e" stroke-width="1.8"/>
+        <line x1="${isRF ? 236 : 244}" y1="48" x2="${isRF ? 396 : 404}" y2="48" stroke="#3c403d" stroke-width="2" stroke-dasharray="4 3"/>
+        <line x1="${isRF ? 236 : 244}" y1="88" x2="${isRF ? 396 : 404}" y2="88" stroke="#3c403d" stroke-width="2" stroke-dasharray="3 3"/>
+        <text x="${isRF ? 316 : 324}" y="72" text-anchor="middle" fill="#7d827c" font-size="10" font-family="ui-monospace,monospace" letter-spacing="2">OBJEKTİF</text>
+        <!-- Main top body -->
+        <path d="M96,126 L468,126 Q510,126 532,96 Q576,72 586,122 L586,238 Q586,262 560,262 L104,262 Q78,262 78,236 L78,150 Q78,126 96,126 Z" fill="url(#bodyGrad)" stroke="#555b56" stroke-width="2"/>
+        <!-- Grip texture -->
+        <path d="M524,104 Q566,86 576,124 L576,220 Q560,242 536,240" fill="none" stroke="${acc}" stroke-opacity=".35" stroke-width="3"/>
+        ${hump}
+        <!-- Rear screen edge -->
+        <rect x="148" y="262" width="260" height="12" rx="4" fill="#2b302c" stroke="#4c524d" stroke-width="1.2"/>
+        <text x="278" y="295" text-anchor="middle" fill="#6f746e" font-size="10.5" font-family="system-ui" letter-spacing="1.6">ARKA EKRAN TARAFI (KENDİNE BAKAN YÖN)</text>
+      `;
+    }
+    if (view === 'back') {
+      const topContour = isRF
+        ? `<rect x="64" y="54" width="512" height="304" rx="22" fill="url(#bodyGrad)" stroke="#565c57" stroke-width="2"/>`
+        : `<path d="M88,68 L244,68 L266,34 Q320,22 374,34 L396,68 L552,68 Q576,68 576,92 L576,336 Q576,358 552,358 L88,358 Q64,358 64,336 L64,92 Q64,68 88,68 Z" fill="url(#bodyGrad)" stroke="#565c57" stroke-width="2"/>`;
+      return `
+        ${topContour}
+        <!-- Rear LCD screen -->
+        <rect x="92" y="132" width="336" height="204" rx="10" fill="#0d0f0e" stroke="#424844" stroke-width="2"/>
+        <rect x="104" y="144" width="312" height="180" rx="5" fill="#141816" stroke="#252a27"/>
+        <!-- Subtle rule of thirds on camera screen -->
+        <g stroke="#ffffff14" stroke-width="1">
+          <line x1="208" y1="144" x2="208" y2="324"/><line x1="312" y1="144" x2="312" y2="324"/>
+          <line x1="104" y1="204" x2="416" y2="204"/><line x1="104" y1="264" x2="416" y2="264"/>
+        </g>
+        <text x="118" y="164" fill="${acc}" font-size="10.5" font-family="ui-monospace,monospace" font-weight="700">${model.name.toUpperCase()}</text>
+        <text x="402" y="164" text-anchor="end" fill="#9da29b" font-size="10" font-family="ui-monospace,monospace">RAW+JPG · 3:2</text>
+        <text x="118" y="312" fill="#d5d3cb" font-size="11" font-family="ui-monospace,monospace">1/250   f/2.8   ISO 400   0.0 EV</text>
+        <rect x="242" y="218" width="36" height="30" rx="2" fill="none" stroke="#6ee7b7" stroke-width="1.5" stroke-dasharray="5 3"/>
+      `;
+    }
+    // FRONT VIEW
+    const topContour = isRF
+      ? `<rect x="64" y="72" width="512" height="278" rx="22" fill="url(#bodyGrad)" stroke="#565c57" stroke-width="2"/>`
+      : `<path d="M88,82 L244,82 L268,42 Q320,30 372,42 L396,82 L552,82 Q576,82 576,106 L576,328 Q576,350 552,350 L88,350 Q64,350 64,328 L64,106 Q64,82 88,82 Z" fill="url(#bodyGrad)" stroke="#565c57" stroke-width="2"/>`;
+    return `
+      ${topContour}
+      <!-- Right-hand grip (appears on left in front view) -->
+      <rect x="76" y="100" width="96" height="236" rx="18" fill="#171a18" stroke="#3c423d" stroke-width="1.5"/>
+      <path d="M168,120 L168,316" stroke="${acc}" stroke-opacity=".45" stroke-width="3"/>
+      <!-- Brand wordmark -->
+      <text x="488" y="120" text-anchor="middle" fill="#e5e1d8" font-size="14" font-family="Georgia,serif" letter-spacing="2">${BRANDS.find(b => b.id === model.brand).name.toUpperCase()}</text>
+      <text x="488" y="138" text-anchor="middle" fill="#8b908a" font-size="10" font-family="ui-monospace,monospace">${model.name}</text>
+      <!-- Sensor inside mount -->
+      <rect x="${isRF ? 306 : 284}" y="180" width="72" height="48" rx="3" fill="url(#sensorGrad)" stroke="#5a6b73" stroke-width="1.2"/>
+    `;
+  }
+
+  function buttonSVG(b, isActive, stepIdx) {
+    let shapeMarkup = '', ringMarkup = '';
+    const baseFill = b.shape === 'rec' ? '#7a2525' : b.shape === 'oled' ? '#111916' : b.shape === 'evf' ? '#121514' : b.shape === 'mount' ? 'none' : '#292e2b';
+    const baseStroke = b.shape === 'rec' ? '#e05757' : b.shape === 'oled' ? '#65756c' : b.shape === 'mount' ? '#9fa5a0' : '#656c66';
+    const sw = b.shape === 'mount' ? 7 : 1.6;
+
+    if (b.shape === 'dial' || b.shape === 'wheel' || b.shape === 'circle' || b.shape === 'ring' || b.shape === 'rec' || b.shape === 'joy' || b.shape === 'mount') {
+      const r = b.r || 18;
+      shapeMarkup = `<circle class="btn-shape" cx="${b.x}" cy="${b.y}" r="${r}" fill="${baseFill}" stroke="${baseStroke}" stroke-width="${sw}"/>`;
+      if (b.shape === 'dial' || b.shape === 'wheel') {
+        shapeMarkup += `<circle cx="${b.x}" cy="${b.y}" r="${r - 5}" fill="none" stroke="#ffffff26" stroke-dasharray="3 3"/>`;
+      }
+      if (b.shape === 'ring') {
+        shapeMarkup += `<circle cx="${b.x}" cy="${b.y}" r="${r - 7}" fill="#3b403c" stroke="#9aa09a" stroke-width="1.2"/>`;
+      }
+      if (b.shape === 'joy') {
+        shapeMarkup += `<circle cx="${b.x}" cy="${b.y}" r="${r - 6}" fill="#3a3f3b" stroke="#8f958f" stroke-width="1.2"/>`;
+      }
+      ringMarkup = `<circle class="pulse-ring" cx="${b.x}" cy="${b.y}" r="${r + 6}" style="transform-origin:${b.x}px ${b.y}px"/>`;
+    } else {
+      const w = b.w || 40, h = b.h || 24, rx = b.shape === 'pill' ? h / 2 : b.shape === 'wheelv' ? 5 : 6;
+      shapeMarkup = `<rect class="btn-shape" x="${b.x - w / 2}" y="${b.y - h / 2}" width="${w}" height="${h}" rx="${rx}" fill="${baseFill}" stroke="${baseStroke}" stroke-width="${sw}"/>`;
+      if (b.shape === 'shoe') {
+        shapeMarkup += `<rect x="${b.x - w / 2 + 8}" y="${b.y - h / 2 + 8}" width="${w - 16}" height="${h - 16}" rx="3" fill="none" stroke="#838983" stroke-width="1.2"/>`;
+      }
+      ringMarkup = `<rect class="pulse-ring" x="${b.x - w / 2 - 5}" y="${b.y - h / 2 - 5}" width="${w + 10}" height="${h + 10}" rx="${rx + 4}" style="transform-origin:${b.x}px ${b.y}px"/>`;
+    }
+
+    const pin = stepIdx > 0
+      ? `<g class="step-pin"><circle cx="${b.x + (b.r || (b.w || 36) / 2)}" cy="${b.y - (b.r || (b.h || 24) / 2)}" r="10.5" fill="#e8c288" stroke="#111312" stroke-width="2"/><text x="${b.x + (b.r || (b.w || 36) / 2)}" y="${b.y - (b.r || (b.h || 24) / 2) + .5}" text-anchor="middle" dominant-baseline="central" fill="#121412" font-size="10.5" font-weight="800" font-family="ui-monospace,monospace">${stepIdx}</text></g>`
+      : '';
+
+    const tagY = b.y - (b.r || (b.h || 24) / 2) - 14;
+    const tagTxt = b.name.length > 26 ? b.name.slice(0, 25) + '…' : b.name;
+    const tagW = Math.max(76, tagTxt.length * 6.2 + 14);
+    const tagX = Math.max(tagW / 2 + 6, Math.min(634 - tagW / 2, b.x));
+    const floatTag = `<g class="float-tag">
+      <rect x="${tagX - tagW / 2}" y="${Math.max(6, tagY - 12)}" width="${tagW}" height="20" rx="5" fill="#101211ee" stroke="#e8c288aa" stroke-width="1"/>
+      <text x="${tagX}" y="${Math.max(16, tagY - 2)}" text-anchor="middle" dominant-baseline="central" fill="#faf3e3" font-size="9.5" font-weight="600" font-family="system-ui">${tagTxt}</text>
+    </g>`;
+
+    const lblY = b.shape === 'mount' ? b.y + b.r - 14 : b.y;
+    return `<g class="cam-btn${isActive ? ' is-active' : ''}" data-bid="${b.id}" role="button" tabindex="0" aria-label="${b.name}">
+      ${ringMarkup}${shapeMarkup}
+      <text class="btn-lbl" x="${b.x}" y="${lblY}">${b.label}</text>
+      ${pin}${floatTag}
+    </g>`;
+  }
+
+  function activeButtonIds() {
+    const m = curModel();
+    if (state.mode === 'button' && state.buttonId) return [state.buttonId];
+    const g = m.guides[state.settingId];
+    return g ? g.buttons : [];
+  }
+
+  function renderCamera(animate = false) {
+    const m = curModel();
+    const wrap = $('camSvgWrap');
+    $('camStage').classList.toggle('show-all-labels', state.showAllLabels);
+    $('viewTabs').querySelectorAll('.vbtn').forEach(b => b.classList.toggle('is-on', b.dataset.view === state.view));
+    $('lblToggle').setAttribute('aria-pressed', String(state.showAllLabels));
+
+    const draw = () => {
+      const act = activeButtonIds();
+      const btns = m.buttons.filter(b => b.view === state.view);
+      const markup = `<svg class="cam-svg" viewBox="0 0 640 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${m.name} · ${VIEW_NAMES[state.view]}">
+        <defs>
+          <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2c302d"/><stop offset="100%" stop-color="#191c1a"/></linearGradient>
+          <linearGradient id="lensGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#1f2220"/><stop offset="50%" stop-color="#313632"/><stop offset="100%" stop-color="#1a1d1b"/></linearGradient>
+          <linearGradient id="sensorGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e3c4a"/><stop offset="50%" stop-color="#2d5b54"/><stop offset="100%" stop-color="#202f45"/></linearGradient>
+        </defs>
+        ${chassisSVG(m, state.view)}
+        ${btns.map(b => {
+          const idx = act.indexOf(b.id);
+          return buttonSVG(b, idx >= 0, state.mode === 'setting' && idx >= 0 ? idx + 1 : 0);
+        }).join('')}
+      </svg>`;
+      wrap.innerHTML = markup;
+      wrap.querySelectorAll('.cam-btn').forEach(el => {
+        const go = () => selectButton(el.dataset.bid);
+        el.addEventListener('click', go);
+        el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+      });
+    };
+
+    if (animate) {
+      wrap.classList.add('is-flipping');
+      setTimeout(() => { draw(); wrap.classList.remove('is-flipping'); }, 150);
+    } else {
+      draw();
+    }
+  }
+
+  function renderInspector() {
+    const m = curModel();
+    $('inspectorViewTag').textContent = m.name + ' · ' + VIEW_NAMES[state.view];
+    if (state.mode === 'button' && state.buttonId) {
+      const btn = m.buttons.find(b => b.id === state.buttonId);
+      if (btn) {
+        $('inspectorTitle').textContent = 'DÜĞME İNCELEMESİ';
+        const rel = (btn.settings || []).map(sid => SETTINGS.find(s => s.id === sid)).filter(Boolean);
+        $('infoBody').innerHTML = `
+          <div class="info-head"><div><span class="info-badge">${VIEW_NAMES[btn.view]}</span><h3>${btn.name}</h3></div></div>
+          <p class="info-desc">${btn.desc}</p>
+          ${rel.length ? `<div><p class="kicker" style="margin-bottom:7px">Bu düğme ile yönetilen ayarlar</p><div class="related-row">${rel.map(r => `<button type="button" class="rel-btn" data-sid="${r.id}">${r.short} →</button>`).join('')}</div></div>` : '<div class="tip-box"><strong>İpucu:</strong> Yukarıdaki “Hangi ayarı merak ediyorsun?” başlıklarından birini seçerek menü ve adım adım çekim yolunu görebilirsin.</div>'}`;
+        $('infoBody').querySelectorAll('.rel-btn').forEach(b => b.onclick = () => selectSetting(b.dataset.sid));
+        return;
+      }
+    }
+
+    const st = curSetting();
+    const g = m.guides[st.id];
+    $('inspectorTitle').textContent = 'AYAR REHBERİ';
+    const otherViewBtns = (g.buttons || []).map(id => m.buttons.find(b => b.id === id)).filter(b => b && b.view !== state.view);
+
+    $('infoBody').innerHTML = `
+      <div class="info-head"><div><span class="info-badge">${m.name}</span><h3>${st.name}</h3></div></div>
+      <p class="info-desc">${st.summary}</p>
+      <div class="lcd-shell theme-${m.lcdTheme}">
+        <div class="lcd-top"><span>${g.lcd.header}</span><span>${BRANDS.find(b => b.id === m.brand).name.toUpperCase()} EKRAN</span></div>
+        <div class="lcd-crumbs">${g.menuPath.map((p, i) => `${i ? '<b>›</b>' : ''}<span>${p}</span>`).join('')}</div>
+        <div class="lcd-items">${g.lcd.items.map((it, i) => `<span class="lcd-it${i === g.lcd.active ? ' is-hi' : ''}">${it}</span>`).join('')}</div>
+      </div>
+      <ol class="step-list">${g.steps.map((step, i) => `<li><i>${i + 1}</i><span>${step}</span></li>`).join('')}</ol>
+      ${otherViewBtns.length ? `<div class="related-row">${otherViewBtns.map(b => `<button type="button" class="rel-btn" data-jump-view="${b.view}">${VIEW_NAMES[b.view]}’de "${b.name}" gör →</button>`).join('')}</div>` : ''}
+      <div class="tip-box"><strong>Eğitmen İpucu:</strong> ${g.tip}</div>
+      <div class="term-bar"><strong>Markalar Arası Terim:</strong> ${st.compareTerm}</div>`;
+
+    $('infoBody').querySelectorAll('[data-jump-view]').forEach(b => b.onclick = () => switchView(b.dataset.jumpView));
+  }
+
+  function renderCompare() {
+    const st = curSetting();
+    $('cmpTitle').textContent = `4 Markada “${st.short}” Karşılaştırması`;
+    $('cmpGrid').innerHTML = Object.values(MODELS).map(mod => {
+      const g = mod.guides[st.id];
+      const isCur = mod.id === state.modelId;
+      return `<button type="button" class="cmp-card${isCur ? ' is-cur' : ''}" data-model="${mod.id}">
+        <strong>${mod.name}</strong>
+        <code>${g.menuPath.join(' › ')}</code>
+        <p>${g.steps[0]}</p>
+      </button>`;
+    }).join('');
+    $('cmpGrid').querySelectorAll('.cmp-card').forEach(c => c.onclick = () => selectModel(c.dataset.model));
+  }
+
+  function selectModel(modelId) {
+    if (!MODELS[modelId]) return;
+    state.modelId = modelId;
+    state.mode = 'setting';
+    state.buttonId = null;
+    const g = curModel().guides[state.settingId];
+    const nextView = g ? g.view : 'top';
+    const changedView = nextView !== state.view;
+    state.view = nextView;
+    renderBrands();
+    renderSettingsBar();
+    renderCamera(true);
+    renderInspector();
+    renderCompare();
+  }
+
+  function selectSetting(settingId) {
+    state.mode = 'setting';
+    state.settingId = settingId;
+    state.buttonId = null;
+    const g = curModel().guides[settingId];
+    const targetView = g ? g.view : 'top';
+    const anim = targetView !== state.view;
+    state.view = targetView;
+    renderSettingsBar();
+    renderCamera(anim);
+    renderInspector();
+    renderCompare();
+  }
+
+  function selectButton(buttonId) {
+    state.mode = 'button';
+    state.buttonId = buttonId;
+    renderSettingsBar();
+    renderCamera(false);
+    renderInspector();
+  }
+
+  function switchView(v) {
+    if (state.view === v) return;
+    state.view = v;
+    renderCamera(true);
+    renderInspector();
+  }
+
+  // Event bindings
+  $('viewTabs').querySelectorAll('.vbtn').forEach(b => b.onclick = () => switchView(b.dataset.view));
+  $('lblToggle').onclick = () => { state.showAllLabels = !state.showAllLabels; renderCamera(false); };
+  $('settingSearch').oninput = e => { state.search = e.target.value; renderSettingsBar(); };
+
+  const topBtn = $('topBtn');
+  const syncTop = () => { topBtn.hidden = window.scrollY < 240; };
+  window.addEventListener('scroll', syncTop, { passive: true });
+  topBtn.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+  syncTop();
+
+  // Initial render
+  selectSetting('iso');
+  renderBrands();
+})();
+</script>
+</body>
+</html>

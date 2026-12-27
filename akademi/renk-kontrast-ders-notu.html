@@ -1,197 +1,577 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Renk ve Kontrast · Uygar Güzel Fotoğraf Akademisi</title>
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Renk ve Kontrast · Uygar Güzel Fotoğraf Akademisi</title>
 <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/g-192.png">
 <link rel="icon" type="image/png" sizes="48x48" href="../assets/icons/g-48.png">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/g-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/g-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<link href="../styles.css" rel="stylesheet"><style>
-body.note{background:var(--paper);color:var(--ink);font:17px/1.8 var(--sans)}
-.bar{background:var(--ink);color:var(--paper);padding:11px 5vw;display:flex;align-items:center;justify-content:space-between;font-size:14px}
-.bar img{width:128px;display:block}.note a{color:inherit;text-decoration:none}.note a:hover{text-decoration:underline}
-.wrap{max-width:1170px;width:90%;margin:auto}
-.lead{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:60px 0;border-bottom:1px solid var(--line)}
-.lead img{width:38%}.lead h1{font:400 clamp(44px,5.6vw,86px)/1 var(--serif);letter-spacing:-.05em;margin:0}.lead em{color:#984538}
-.lesson-layout{display:grid;grid-template-columns:260px minmax(0,720px);gap:8%;padding:45px 0}
-.contents{position:sticky;top:24px;align-self:start;max-height:90vh;overflow:auto;font-size:14px;line-height:1.45}
-.contents a{display:block;border-top:1px solid var(--line);padding:8px 0}
-.copy{min-width:0;overflow-wrap:anywhere}.copy p{margin:0 0 1.1em}.copy h2{font:400 clamp(32px,3vw,45px)/1.12 var(--serif);letter-spacing:-.03em;border-top:1px solid var(--line);padding-top:30px;margin:55px 0 24px}
-.copy h2 small{color:#974433;font:600 14px var(--sans);display:block;margin-bottom:12px}
-.copy h3{font:500 25px/1.3 var(--serif);margin:34px 0 15px}.copy ul,.copy ol{padding-left:1.4em;margin:20px 0;list-style:revert}.copy li{margin:6px 0}
-.copy blockquote{background:var(--cream);border-left:3px solid #974433;margin:26px 0;padding:20px}.copy blockquote p:last-child{margin:0}
-.table{overflow:auto;margin:24px 0}.copy table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5}.copy th,.copy td{padding:12px;text-align:left;border-bottom:1px solid var(--line)}.copy th{background:var(--ink);color:var(--paper)}
-.copy .try{display:block;background:var(--ink);color:var(--paper);padding:18px;margin:28px 0}
-@media(max-width:880px){.lesson-layout{display:block;padding:24px 0}.contents{position:static;max-height:none;margin-bottom:28px}.lead{padding:30px 0}.lead img{display:none}.copy td,.copy th{padding:7px;font-size:13px}body.note{font-size:16px}}
-@media print{.bar,.contents,.try,.lead img{display:none!important}.lesson-layout{display:block}.copy table,blockquote{break-inside:avoid}.copy h2,.copy h3{break-after:avoid}}
-</style><link rel="stylesheet" href="kareler.css"><script defer src="kareler.js"></script><style>.lead>img{aspect-ratio:3/2;object-fit:cover}
-.copy .opening{font:400 clamp(23px,2.1vw,30px)/1.35 var(--serif)}
-.copy .by{font:500 14px/1.55 var(--sans);color:#625e56}
-.read-light{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
-.read-light button,.quiz button{cursor:pointer;min-height:44px;color:var(--ink);background:transparent;border:1px solid #928f83;padding:9px 14px;font:500 15px/1.35 var(--sans)}
-.read-light button:hover,.quiz button:hover{background:#e6e4da}
-.read-light [aria-pressed=true],.quiz [aria-pressed=true],.quiz [aria-pressed=true]:hover{background:#252923;color:#fff;border-color:#252923}
-.panes{padding:20px;background:#eae8df}
-.panes .kare{margin:0;padding:0;border:0}
-.panes .cizim{margin:0}.panes .cizim img,.panes .kare img{height:clamp(215px,30vw,352px);background:#181a18}
-.panes .cizim figcaption{font-size:14px}
-.panes .twin{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.panes .twin .cizim img,.panes .twin .kare img{height:clamp(205px,26vw,330px)}
-.panes h3{margin:0 0 8px}.panes figcaption{margin-bottom:0}
-.panes .kare .soru{font-size:21px}
-.quiz{padding:22px 0;border-top:1px solid var(--line)}.quiz .buyut{margin:0 auto 15px;display:block;width:100%;border:0;padding:0;position:relative;cursor:zoom-in}
-.quiz img{max-height:400px;background:#171815}
-.quiz .answers{display:grid;gap:7px}.quiz .answers button{text-align:left}.quiz h3{margin:10px 0 15px}.quiz .result:not(:empty){padding:14px;border-left:3px solid #974433;background:var(--cream);margin:12px 0}
-.quiz .result.good{border-color:#346452;background:#e2ece2}
-.quiz details{margin-top:12px;font-size:15px}.quiz summary{cursor:pointer;color:#8a392a}
-.quiz-score{font-weight:600;color:#31513d}.copy #reset{margin-top:12px}
-@media(max-width:950px){.panes .twin{grid-template-columns:1fr}.panes .twin img{height:auto!important;max-height:390px}.panes{padding:14px}.read-light button{font-size:14px;padding:9px 10px;flex:auto}}
-@media print{.panes [hidden]{display:block}.panes .twin{break-inside:avoid}.read-light,#reset{display:none}}
-</style><style>.lead h1{font-size:clamp(38px,5vw,78px);overflow-wrap:anywhere}.lead>img{object-fit:contain;aspect-ratio:auto}.copy,.lead>div{min-width:0}.folder,.tasks{padding:20px;background:#eceae2;font:16px/1.5 var(--sans);margin:24px 0}.folder label,.tasks label{display:block;padding:9px 0;border-bottom:1px solid #0002;cursor:pointer}.tasks input{width:18px;height:18px;accent-color:#385044;vertical-align:middle}.tasks label:has(:checked){color:#386449}.tasks button,.folder input{font:inherit;padding:9px;color:inherit;border:1px solid #99978b;background:#fffcf5;cursor:pointer}.folder input{display:block;width:100%;min-width:0}.folder output{display:block;overflow-wrap:anywhere;padding-top:15px;font-weight:600}.preview{position:relative;overflow:hidden}.preview img{width:100%;display:block;margin:0;max-height:none;height:auto}.preview #crop{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border:2px solid white;box-shadow:0 0 0 800px #111c}.copy .ikili .cizim{margin:0}.copy .ikili img{object-fit:contain;height:300px}.copy .cizim img{object-fit:contain}.tasks button{min-height:44px}
-@media print{.panes article[hidden]{display:block!important}.read-light,.tasks button{display:none}.tasks label{break-inside:avoid}}
-.folder select{display:block;padding:9px;width:100%;font:inherit;background:white;color:#222}.folder input[type=range]{accent-color:#863c30;padding:0}.lead h1{font-size:clamp(32px,4.4vw,68px)}
-</style><style>.ug-name{display:inline-block;white-space:nowrap;color:#d9bd92;font:italic 400 24px/1.2 'Iowan Old Style','Baskerville','Palatino Linotype',Georgia,serif;letter-spacing:-.025em;text-transform:none}
-header .mark,.note .bar a:first-child{text-decoration:none}
-@media(max-width:850px){.ug-name{font-size:20px}header.ugbar .modules{width:auto;flex:1;min-width:140px}header.ugbar .modules h1{font-size:18px}header.ugbar aside{left:auto;right:0;max-width:78vw}}
-@media(max-width:850px){header.ugbar .modules{position:static}header.ugbar .modules aside{left:3%;right:auto;top:100%;width:min(350px,94vw);max-width:none}}
-body.note{font-size:15.5px;line-height:1.62}
-.note .bar{padding:10px 5vw;font-size:13px}
-.note .wrap{max-width:1090px}
-.note .lead{padding:25px 0;gap:20px}
-.note .lead img{width:32%;max-height:194px;object-fit:contain}
-.note .lead h1{font-size:clamp(34px,3.45vw,51px);line-height:1.04;letter-spacing:-.036em}
-.note .kicker{font-size:10px;letter-spacing:.13em;margin:0 0 12px}
-.note .lesson-layout{grid-template-columns:224px minmax(0,740px);gap:6%;padding:26px 0}
-.note .contents{font-size:13px;line-height:1.4}.note .contents a{padding:6px 0}
-.note .copy .opening{font-size:20px;line-height:1.36}
-.note .copy p{margin:0 0 .86em}
-.note .copy h2{font-size:clamp(24px,2.1vw,31px);margin:30px 0 14px;padding-top:19px;line-height:1.16}
-.note .copy h2 small{display:inline-block;font-size:12px;margin:0 8px 0 0;vertical-align:middle}
-.note .copy h3,.note .kare .soru{font-size:20px;margin:17px 0 9px}
-.note .copy :is(ul,ol,blockquote,.table,.saha,.kare,.cizim,.akarsu,.folder,.tasks){margin:17px 0}
-.note .copy :is(blockquote,.saha,.panes,.tasks,.folder,.try){padding:14px}
-.note .copy .try{margin:16px 0}
-.note .copy :is(.quiz,.kare){padding:12px 0}
-.note .copy :is(.kare details p,.saha p,.tasks,.folder,.quiz button,.read-light button){font-size:15px;line-height:1.55}
-.note .copy :is(.exif,.kare summary,.by,figcaption){font-size:13.5px}
-.note .copy :is(td,th){padding:8px;font-size:14px}
-.note .copy .buyut img{max-height:465px}
-.note .quiz h3{margin:6px 0 12px}
-@media(max-width:880px){.note .lead{padding:20px 0}.note .lead h1{font-size:clamp(31px,7vw,40px)}.note .kicker{font-size:9px}.note .contents{margin:0 0 15px}.note .lesson-layout{padding:16px 0}.note .copy .opening{font-size:18px}.note .copy h2{margin-top:24px}.note .copy :is(td,th){padding:6px;font-size:13px}.note .bar{gap:10px;font-size:12px}.note .copy .kare .soru{font-size:18px}}
-@media(max-width:880px){.note .contents summary{cursor:pointer;min-height:32px;display:list-item;margin-bottom:0}.note .contents a{padding:9px 0}}
-</style><style>.note .steps44{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:36px 0 20px;padding-top:18px;border-top:1px solid #84766155}
-.note .steps44 a{display:flex;flex-direction:column;justify-content:center;gap:5px;border:1px solid #84766165;border-radius:9px;padding:15px;text-decoration:none;font:500 14px/1.4 system-ui;color:#242520;min-width:0}
-.note .steps44 a:last-child{text-align:right;background:#171916;color:#fffaf2}
-.note .steps44 a span{font:600 12px/1.35 system-ui;color:#89502e}
-.note .steps44 a:last-child span{color:#ebc893}
-.note .steps44 a:is(:hover,:focus-visible){box-shadow:0 0 0 2px #b89061}
-#ugTop .ugMenu a{display:flex;gap:10px;align-items:baseline}
-#ugTop .ugMenu a span{font:500 12px/1.3 system-ui;color:#dabc8c;font-variant-numeric:tabular-nums}
-.lab44{margin:20px 0;background:#171916;color:#f9f6ed;border-radius:10px;overflow:hidden;padding:12px}
-.lab44 .plate{position:relative;margin:auto;width:fit-content}
-.lab44 .plate img{display:block;width:auto;max-width:100%;height:auto;max-height:54vh;margin:auto}
-.lab44 .plate svg{width:100%;height:100%;position:absolute;inset:0;pointer-events:none;filter:drop-shadow(0 0 2px #000)}
-.lab44 .opts{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:12px 0 4px}
-.lab44 button{border-radius:6px;padding:9px 13px;background:#292b27;border:1px solid #ffffff38;color:#faf6ec;font:500 13px system-ui;cursor:pointer}
-.lab44 button[aria-pressed=true]{color:#171916;background:#ebca94}
-.lab44 output{display:block;text-align:center;font:14px/1.55 system-ui;margin:12px auto 6px;color:#f5dfbf}
-@media(max-width:520px){.note .steps44{grid-template-columns:1fr;gap:8px}.note .steps44 a{padding:11px 13px}}
-@media print{.steps44,.lab44 .opts{display:none!important}}
-#ugTop details.modules .ugMenu a{display:flex;align-items:baseline;gap:12px}
-#ugTop details.modules .ugMenu a span{min-width:2ch}
-#ugTop .ugMenu{overscroll-behavior:contain;scrollbar-color:#ac926e #202320}
-</style></head><body class="note" id="bas"><style>#ugTop{position:relative;isolation:isolate;z-index:45;box-sizing:border-box;display:block;flex:none;width:100%;height:auto;min-height:0;max-width:none;margin:0;padding:0;background:#141614;color:#faf8f3;border:0;border-bottom:1px solid #ffffff1c;overflow:visible;letter-spacing:normal;text-transform:none;font:14px/1.3 system-ui,sans-serif}
-#ugTop *{box-sizing:border-box}
-#ugTop .ugHead{display:grid;grid-template-columns:1fr minmax(0,auto) 1fr;align-items:center;gap:15px;width:100%;max-width:1600px;min-height:72px;padding:11px clamp(16px,3vw,50px);margin:auto}
-#ugTop .ugHome,#ugTop .ugBack{margin:0;border:0;background:none;display:flex;align-items:center;padding:4px 0;text-decoration:none;white-space:nowrap;min-height:34px;width:auto}
-#ugTop .ugHome{justify-self:end}
-#ugTop .ug-name{color:#ddbf91;font:italic 400 clamp(20px,1.85vw,27px)/1.2 'Iowan Old Style',Baskerville,Georgia,serif;letter-spacing:-.02em}
-#ugTop .ugBack{justify-self:start;gap:10px;font:500 14px/1.3 system-ui,sans-serif;color:#cccac5}
-#ugTop .ugBack svg{display:block;flex:none;width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.6}
-#ugTop .ugBack:hover,#ugTop .ugHome:hover .ug-name{color:#ffe1ac}
-#ugTop .modules{display:block;position:relative;min-width:0;max-width:50vw;width:fit-content;justify-self:center;text-align:center;padding:0;border:0;margin:0;background:none;overflow:visible}
-#ugTop summary{display:flex;align-items:center;justify-content:center;padding:3px 0;gap:11px;list-style:none;cursor:pointer;border:0;background:none;color:#faf8f3}
-#ugTop summary::-webkit-details-marker{display:none}
-#ugTop summary:after{content:'';display:block;width:9px;height:9px;border:solid #dbbb88;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);flex:none;margin:0}
-#ugTop details[open] summary:after{transform:translateY(3px) rotate(225deg)}
-#ugTop .ugTitle{display:inline;margin:0;padding:0;border:0;font:500 clamp(25px,2.65vw,39px)/1.13 'Iowan Old Style',Baskerville,Georgia,serif;letter-spacing:-.026em;text-transform:none;color:inherit;text-wrap:balance}
-#ugTop .ugTitle:after{content:none}
-#ugTop .ugTitle em{font:inherit;font-style:italic;color:#debf90}
-#ugTop .ugMenu{position:absolute;z-index:5;top:calc(100% + 7px);left:50%;transform:translateX(-50%);width:min(350px,92vw);max-height:65dvh;overflow:auto;padding:6px;background:#202320;border:1px solid #ffffff2b;box-shadow:0 16px 40px #0007;border-radius:10px}
-#ugTop .ugMenu a{display:block;text-align:left;font:14px/1.35 system-ui;color:#f2efe8;padding:10px 12px;text-decoration:none;border:0;border-radius:5px;margin:0;background:none;white-space:normal}
-#ugTop .ugMenu a:is(:hover,:focus,[aria-current]){color:#efcd98;background:#ffffff0e}
-#ugTop .ugTools{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;width:100%;margin:0;padding:6px 10px;background:#1a1c1a;border-top:1px solid #ffffff12}
-#ugTop .ugTools button{margin:0;width:auto;min-height:31px;padding:6px 12px;font:500 12px/1.3 system-ui;border-radius:6px}
-#ugTop button:not(.primary):not(#multiSave:enabled){background:#ffffff06;color:#f2eee7;border:1px solid #ffffff30}
-#ugTop button:enabled:hover{background:#e1c291!important;color:#121412!important}
-#ugTop :focus-visible{outline:2px solid #edca93;outline-offset:2px}
-@media(max-width:900px){
-#ugTop .ugHead{gap:9px;padding:10px 14px;min-height:62px}
-#ugTop .ugBack{font-size:12px;gap:5px}
-#ugTop .ugTitle{font-size:23px}
-}
-@media(max-width:760px){
-#ugTop .ugHead{grid-template-columns:1fr 1fr;gap:0 6px;padding:4px 15px 9px}
-#ugTop .ugHome{grid-area:1/2}
-#ugTop .ug-name{font-size:18px}
-#ugTop .modules{grid-area:2/1/3/3;max-width:100%}
-#ugTop .ugTitle{font-size:clamp(21px,5.9vw,26px)}
-#ugTop .ugBack svg{width:17px;height:17px}
-#ugTop .ugTools{gap:5px;padding:6px}
-#ugTop .ugTools button{font-size:11px;padding:6px 8px}
-#ugTop summary:after{width:7px;height:7px}
-}
-@media(max-width:365px){#ugTop .ugBack{font-size:11px}#ugTop .ugHead{padding-inline:9px}}
-@media print{#ugTop{display:none!important}}
-#ugTop .ugBack svg{background:none;padding:0;border:0;box-shadow:none;border-radius:0}
-@media print{
-body.note #ugTop{display:block!important;background:white;color:black;border:none}
-body.note #ugTop .ugHead{display:block}
-body.note #ugTop .modules{margin:auto;max-width:100%}
-body.note #ugTop :is(.ugBack,.ugHome,.ugMenu,summary:after){display:none!important}
-body.note #ugTop :is(summary,.ugTitle em){color:black}
-}
-</style><header id="ugTop" class=""><div class="ugHead">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="../styles.css" rel="stylesheet">
+<link rel="stylesheet" href="kareler.css?v=2">
+<link rel="stylesheet" href="ders-kit.css?v=2">
+<script defer src="kareler.js?v=2"></script>
+<script defer src="ders-kit.js?v=2"></script>
+<style>
+/* Ders 21 özel stil: Canlı renk & kontrast önizleme laboratuvarı */
+.cc-preview-wrap{position:relative;border-radius:8px;overflow:hidden;background:#0d0f0d;border:1px solid #2e332c}
+.cc-preview-wrap img{display:block;width:100%;max-height:370px;object-fit:contain;margin:auto;transition:filter .15s ease}
+.cc-badge-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cc-badge{padding:4px 10px;border-radius:999px;background:#252923;border:1px solid #ffffff22;font:600 12px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;color:#ebca94}
+.cc-controls{margin-top:12px;display:grid;gap:6px}
+.cc-tint-note{font-size:13px;color:#cfc8b8;margin:6px 0 0}
+.profile-meta{margin:0 0 12px;font-size:14px;color:#4a4740;background:#faf8f2;border-left:3px solid #974433;padding:9px 12px;border-radius:0 6px 6px 0}
+.brand-grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:880px){.brand-grid.cols-3{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="note" id="bas" data-lesson="21">
+<header id="ugTop"><div class="ugHead">
  <a class="ugBack" href="../index.html#temel"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg>Temel Fotoğrafçılık</a>
  <details class="modules"><summary><h1 class="ugTitle">Renk ve <em>Kontrast</em></h1></summary><div class="ugMenu"><a href="fotograf-nedir-ders-notu.html"><span>01</span> Fotoğraf Nedir?</a><a href="yolculuk-ders-notu.html"><span>02</span> Fotoğraf Makinesinin Yolculuğu</a><a href="kompozisyon-ders-notu.html"><span>03</span> Kompozisyon</a><a href="makine-ders-notu.html"><span>04</span> Fotoğraf Makinesini Tanıyalım</a><a href="hazirlik-ders-notu.html"><span>05</span> Çekime Hazırlık</a><a href="kamera-ayarlari-ders-notu.html"><span>06</span> Kamera Ayarları</a><a href="dosya-yonetimi-ders-notu.html"><span>07</span> Dosya Yönetimi</a><a href="isik-ders-notu.html"><span>08</span> Işığı Tanımak ve Okumak</a><a href="diyafram-ders-notu.html"><span>09</span> Diyafram ve Alan Derinliği</a><a href="enstantane-ders-notu.html"><span>10</span> Enstantane ve Hareket</a><a href="iso-ders-notu.html"><span>11</span> ISO ve Görüntü Gürültüsü</a><a href="pozlama-ders-notu.html"><span>12</span> Pozlama Üçgeni</a><a href="objektif-ders-notu.html"><span>13</span> Objektifler ve Odak Uzaklığı</a><a href="perspektif-ders-notu.html"><span>14</span> Perspektif ve Çekim Noktası</a><a href="sensor-ders-notu.html"><span>15</span> Sensör Boyutları ve Çarpan Faktörü</a><a href="optik-ders-notu.html"><span>16</span> Optik Kusurlar ve Filtreler</a><a href="olcum-ders-notu.html"><span>17</span> Işık Ölçümü ve Histogram</a><a href="cekim-modlari-ders-notu.html"><span>18</span> Çekim Modları</a><a href="netleme-ders-notu.html"><span>19</span> Netleme ve Konu Takibi</a><a href="beyaz-ayari-ders-notu.html"><span>20</span> Beyaz Ayarı ve Kelvin</a><a href="renk-kontrast-ders-notu.html" aria-current="page"><span>21</span> Renk ve Kontrast</a><a href="flas-ders-notu.html"><span>22</span> Yapay Işık ve Flaş</a><a href="sahada-ders-notu.html"><span>23</span> Çekim Sırasında Karar Verme</a><a href="portre-ders-notu.html"><span>24</span> Portre Fotoğrafçılığı</a><a href="manzara-ders-notu.html"><span>25</span> Manzara ve Doğa Fotoğrafçılığı</a><a href="sokak-ders-notu.html"><span>26</span> Sokak ve Belgesel Fotoğrafçılık</a><a href="kavramsal-ders-notu.html"><span>27</span> Kavramsal Fotoğraf</a><a href="duzenleme-ders-notu.html"><span>28</span> Temel Fotoğraf Düzenleme</a><a href="sorun-cozme-ders-notu.html"><span>29</span> Çekim Hataları ve Sorun Çözme</a><a href="okuma-ders-notu.html"><span>30</span> Fotoğraf Okuma ve Eleştiri</a></div></details>
- <a class="ugHome" href="../index.html" aria-label="Uygar Güzel · Ana sayfa"><span class="ug-name">Uygar Güzel</span></a></div></header>
- <script>(()=>{const m=document.querySelector('#ugTop details');document.addEventListener('click',e=>{if(!m.contains(e.target)||e.target.closest('.ugMenu a'))m.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}})})()</script>
-<div class="wrap"><div class="lead"><div><p class="kicker">TEMEL FOTOĞRAFÇILIK</p><div style="font:italic 34px Georgia,serif">Ders 21</div></div><img src="kareler/545-0.webp" alt=""></div>
-<div style="margin:0 0 15px"><a class="try" href="testler.html#test/40/0">Ders başlangıcı · 6 soru →</a></div><div class="lesson-layout"><details open class="contents"><summary class="kicker">İÇİNDEKİLER</summary><a href="#konu-1">01. Rengi tarif et</a><a href="#konu-2">02. Renk ilişkileri</a><a href="#konu-3">03. Açık ve koyu</a><a href="#konu-4">04. Bir rengi geri çek</a><a href="#konu-5">05. Uygulama</a><a href="#konu-6">06. Kendini dene</a></details><main class="copy"><p class="opening">Bu renkli yüzeyde ilk hangi şeridi gördün? Fotoğrafı siyah beyaz düşündüğünde aynı şerit öne çıkıyor mu?</p><p class="by">Uygar Güzel · Temel Fotoğrafçılık</p><h2 id="konu-1"><small>01 /</small> Rengi tarif et</h2><p>Ton, kırmızıyla maviyi birbirinden ayırır. Doygunluk, rengin griye ne kadar yaklaştığını anlatır. Açıklık ise rengin açık ya da koyu görünmesidir. Aynı mavi alanı önce soluklaştırıp sonra koyulaştır. İki müdahalenin farkına bak.</p><h2 id="konu-2"><small>02 /</small> Renk ilişkileri</h2><p>Mavi ve turuncu gibi karşıt renkler yan yana güçlü bir ayrım kurabilir. Sarıdan turuncuya geçen komşu tonlar daha sürekli bir yüzey oluşturur. Geniş bir soğuk alan içindeki küçük bir sıcak leke, boyutuna göre çok dikkat çekebilir.</p><figure class="kare"><div class="lab44" data-scene="545"><div class="plate"><img src="kareler/545-0.webp" alt="Renkli diyagonal şeritler"><svg aria-hidden="true" viewBox="0 0 300 300" preserveAspectRatio="none"><path d="" fill="none" stroke="#fff0b4" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg></div><div class="opts"><button type="button" data-src="kareler/545-0.webp" data-tip="İlk gördüğün rengi bul." aria-pressed="true">Renkli</button><button type="button" data-src="kareler/545-0.webp" data-tip="Aynı şeridi açıklık farkıyla seçebiliyor musun?" aria-pressed="false">Siyah beyaz</button></div><output>İlk gördüğün rengi bul.</output></div><figcaption><span class="yer">Uygar Güzel</span><strong class="soru">Karmaşık renkleri hangi öğe bir arada tutuyor?</strong><details><summary>Çekim bilgileri ve yorum</summary><div class="exif"><span>Fujifilm X-T4</span><span>17,7 mm</span><span>f/13</span><span>1/500 sn</span><span>ISO 500</span></div><p>Tekrarlanan diyagonaller gözü şeritler boyunca taşıyor. Renk çeşitliliğine rağmen yönlerin tekrarı ortak bir ritim kuruyor.</p></details></figcaption></figure><h2 id="konu-3"><small>03 /</small> Açık ve koyu</h2><p>Kontrast, tonlar arasındaki farktır. Sert öğle ışığında gölge sınırları belirginleşir. Sisli havada uzak yüzeyler birbirine yaklaşır. Aynı kadrajın iki yorumunda hem gölgedeki ayrıntıyı hem de parlak bölgelerdeki rengi izle.</p><h2 id="konu-4"><small>04 /</small> Bir rengi geri çek</h2><p>Tüm kareye doygunluk eklemeden önce dikkati dağıtan rengi bul. Renk karıştırıcıda yalnızca o aralığı biraz azalt. Aynı rengin ten veya arka plandaki başka bir alanda da değişip değişmediğine bak.</p><h2 id="konu-5"><small>05 /</small> Uygulama</h2><aside class="saha"><span class="yer">Saha ödevi</span><p>İki baskın renk içeren bir vitrin bul. Aynı kadrajın renkli, düşük doygunluklu ve siyah beyaz sürümlerini hazırla. İlk bakılan alanı her sürümde işaretle.</p></aside><a class="try" href="../kadraj-lab.html" target="_blank" rel="noopener">Renk karıştırıcıyı dene ↗</a><h2 id="konu-6"><small>06 /</small> Kendini dene</h2><article class="quiz" data-key="0"><h3>Bir rengi griye yaklaştıran ayar?</h3><div class="answers"><button type="button" aria-pressed="false" data-why="Doygunluğu azaltmak rengi nötrleştirir.">Doygunluk</button><button type="button" aria-pressed="false" data-why="Doygunluğu azaltmak rengi nötrleştirir.">Keskinlik</button><button type="button" aria-pressed="false" data-why="Doygunluğu azaltmak rengi nötrleştirir.">Pozlama süresi</button></div><div class="result" role="status"></div></article><article class="quiz" data-key="1"><h3>Sis uzak planda ne yapar?</h3><div class="answers"><button type="button" aria-pressed="false" data-why="Uzak bölgelerde açık ve koyu tonlar birbirine yaklaşır.">Netleme modunu değiştirir</button><button type="button" aria-pressed="false" data-why="Uzak bölgelerde açık ve koyu tonlar birbirine yaklaşır.">Kontrastı azaltır</button><button type="button" aria-pressed="false" data-why="Uzak bölgelerde açık ve koyu tonlar birbirine yaklaşır.">Renk sayısını sabitler</button></div><div class="result" role="status"></div></article><article class="quiz" data-key="1"><h3>Yalnızca mavi dikkat dağıtıyorsa?</h3><div class="answers"><button type="button" aria-pressed="false" data-why="Karıştırıcıyla ilgili renk aralığına müdahale edebilirsin.">Pozlamayı düşür</button><button type="button" aria-pressed="false" data-why="Karıştırıcıyla ilgili renk aralığına müdahale edebilirsin.">Mavi kanalını düzenle</button><button type="button" aria-pressed="false" data-why="Karıştırıcıyla ilgili renk aralığına müdahale edebilirsin.">Tüm kareyi ısıt</button></div><div class="result" role="status"></div></article><div class="quiz"><div class="quiz-score" role="status"></div><button id="reset">Yeniden dene</button></div><a class="try" href="testler.html#test/41/0">Ders sonu testine geç →</a><nav class="steps44" aria-label="Dersler arasında geçiş"><a rel="prev" href="beyaz-ayari-ders-notu.html"><span>← Önceki ders</span>20 · Beyaz Ayarı ve Kelvin</a><a rel="next" href="flas-ders-notu.html"><span>Sonraki ders →</span>22 · Yapay Işık ve Flaş</a></nav><a href="#bas">Başa dön</a></main></div></div><script>if(matchMedia('(max-width:880px)').matches)document.querySelector('.contents').open=false</script><script>(()=>{
- const controls=document.querySelector('.read-light:not(#ratios)'),panels=[...document.querySelectorAll('.panes article')];
- function choose(id){
-  panels.forEach(p=>p.hidden=p.id!==id);
-  [...controls.children].forEach(b=>b.setAttribute('aria-pressed',b.getAttribute('aria-controls')===id));
- }
- panels.forEach(p=>{
-  const b=document.createElement('button');b.type='button';b.setAttribute('aria-controls',p.id);b.textContent=p.dataset.name;b.onclick=()=>choose(p.id);controls.append(b)
- });
- if(panels.length)choose(panels[0].id);
- const tests=[...document.querySelectorAll('.quiz[data-key]')],score=document.querySelector('.quiz-score');
- function update(){const done=tests.filter(q=>q.dataset.done==='yes').length;
- score.textContent=done===tests.length?'Üç soruyu da doğru yanıtladın.':'Doğru yanıt · '+done+' / '+tests.length}
- tests.forEach(q=>{
- const options=[...q.querySelectorAll('.answers button')],result=q.querySelector('.result');
- options.forEach((b,i)=>b.onclick=()=>{
- const correct=i===Number(q.dataset.key);
- options.forEach(x=>x.setAttribute('aria-pressed',x===b));
- q.dataset.done=correct?'yes':'no';result.textContent=(correct?'Doğru. ':'Tekrar bak. ')+b.dataset.why;
- result.classList.toggle('good',correct);update()
- })
- });
- document.getElementById('reset').onclick=()=>{
- for(const q of tests){q.dataset.done='';q.querySelector('.result').textContent='';q.querySelectorAll('.answers button').forEach(b=>b.setAttribute('aria-pressed','false'))}
- update();document.getElementById('konu-6').scrollIntoView()
- };
- update()
+ <a class="ugHome" href="../index.html" aria-label="Uygar Güzel · Ana sayfa"><span class="ug-name">Uygar Güzel</span></a>
+</div></header>
+
+<div class="wrap">
+ <div class="lead">
+  <div>
+   <p class="kicker">TEMEL FOTOĞRAFÇILIK · TRAFOK</p>
+   <div class="lead-sub">Ders 21 · Renk ve Kontrast</div>
+   <div class="meta-strip">
+    <span class="meta-pill">⏱ Yaklaşık 9 dk</span>
+    <span class="meta-pill">🎛 3 interaktif deney</span>
+    <span class="meta-pill">🎨 Canlı önizleme</span>
+    <span class="meta-pill" id="progressPill">Durum · İnceleniyor</span>
+   </div>
+  </div>
+  <img src="kareler/545-0.webp" alt="Renkli diyagonal şeritlerden oluşan mimari yüzey" width="1500" height="1000">
+ </div>
+
+ <div class="lesson-layout">
+  <details open class="contents">
+   <summary class="kicker">İÇİNDEKİLER</summary>
+   <a href="#isinma">00. Başlamadan: Önce tahmin et</a>
+   <a href="#konu-1">01. Rengin dili, doygunluk ve uyum</a>
+   <a href="#konu-2">02. Kontrast ve canlı önizleme deneyi</a>
+   <a href="#konu-3">03. Markalarda renk profilleri</a>
+   <a href="#konu-4">04. Renk ve kontrastı birlikte yönet</a>
+   <a href="#konu-5">05. Saha pratiği (5 adım)</a>
+   <a href="#konu-6">06. Kendini dene (4 kavram sorusu)</a>
+  </details>
+
+  <main class="copy">
+   <p class="opening">Renk duyguyu kurar; kontrast bakışı yönlendirir. Bu renkli yüzeyde ilk hangi şeridi gördün? Fotoğrafı siyah beyaza çevirdiğinde gözün hâlâ aynı şeride mi gidiyor?</p>
+   <p class="by">Uygar Güzel · Görselleri büyütmek için üzerlerine, altı çizili terimleri görmek için kelimelere dokun.</p>
+
+   <div id="termBox" class="term-box" hidden role="region" aria-live="polite">
+    <div><strong id="termTitle"></strong><span id="termDesc"></span></div>
+    <button type="button" id="termClose" aria-label="Açıklamayı kapat">Kapat ×</button>
+   </div>
+
+   <a class="try" href="testler.html#test/40/0">
+    <span>Ders başlangıcı kavram testi · 6 soru<small>Derse başlamadan sezgini yokla; renk ve ton ilişkilerine hangi gözle baktığını gör.</small></span>
+    <span aria-hidden="true">→</span>
+   </a>
+
+   <!-- 00 / ISINMA -->
+   <section class="ed-card" id="isinma" aria-labelledby="isinma-baslik">
+    <span class="ed-label">00 / Derse başlamadan · Isınma</span>
+    <h3 id="isinma-baslik">Önce tahmin et: Gözü ne çeker, atmosferi ne kurar?</h3>
+    <p>Puan yok; ilk sezgini seç ve arkasındaki görsel mantığı gör.</p>
+    <div class="warmup-grid">
+     <div class="warmup-item">
+      <p class="warmup-q">1) Geniş, serin mavi bir deniz ve gökyüzünün ortasında küçük, turuncu bir tekne var. İzleyicinin gözü ilk nereye gider?</p>
+      <div class="warmup-opts">
+       <button type="button" data-ok="yes" data-msg="Tam isabet! Geniş bir soğuk alan içindeki küçük bir sıcak leke, kapladığı alandan çok daha güçlü dikkat çeker. Mavi ve turuncu karşıt (tamamlayıcı) renklerdir.">Küçük turuncu tekneye</button>
+       <button type="button" data-ok="no" data-msg="Mavi alan kadrajın çoğunu kaplasa da geniş soğuk zemin içindeki sıcak ve karşıt renkli küçük leke (turuncu) görsel olarak çok daha güçlü bir çekim noktası oluşturur.">Geniş mavi gökyüzünün kenarlarına</button>
+      </div>
+      <div class="warmup-fb" hidden role="status"></div>
+     </div>
+     <div class="warmup-item">
+      <p class="warmup-q">2) Sisli bir sabahta çekilen bir manzarada gölgeler çok koyu değil, parlak alanlar da çok keskin değil. Bu fotoğrafın kontrastı nasıldır?</p>
+      <div class="warmup-opts">
+       <button type="button" data-ok="no" data-msg="Yüksek kontrastta açık ve koyu tonlar birbirinden sertçe ayrılır. Sisli havada ise açık ve koyu tonlar birbirine yaklaşır; buna düşük kontrast denir.">Yüksek kontrastlı</button>
+       <button type="button" data-ok="yes" data-msg="Doğru! Sis, bulutlu hava ve yumuşak gölge açık-koyu farkını azaltarak düşük kontrastlı, sakin ve pastel bir atmosfer oluşturur.">Düşük kontrastlı</button>
+      </div>
+      <div class="warmup-fb" hidden role="status"></div>
+     </div>
+    </div>
+   </section>
+
+   <!-- 01 / RENGİN DİLİ -->
+   <h2 id="konu-1"><small>01 /</small> Rengin dili: Ton, doygunluk, sıcaklık ve uyum</h2>
+   <p>Fotoğraf yalnızca ışıkla değil, renk ve ton ilişkileriyle de anlatır. Bir rengi tarif ederken üç temel özelliğe bakarız: <button type="button" class="term-btn" data-term="Ton (Hue)" data-def="Kırmızıyı, sarıyı, yeşili ve maviyi birbirinden ayıran renk adıdır. Renk çemberindeki konumu gösterir.">ton</button> rengin adını, <button type="button" class="term-btn" data-term="Doygunluk (Saturation)" data-def="Bir rengin ne kadar saf ve yoğun, ya da griye ne kadar yakın (soluk) olduğunu belirler.">doygunluk</button> rengin ne kadar güçlü veya soluk olduğunu, <button type="button" class="term-btn" data-term="Açıklık (Luminance)" data-def="Bir rengin aydınlık mı yoksa koyu mu göründüğünü anlatır. Fotoğraf siyah beyaza döndüğünde geriye kalan ton farkını belirler.">açıklık</button> ise rengin açık ya da koyu görünümünü belirler.</p>
+
+   <p><strong>Renk sıcaklığı</strong> fotoğrafın duygusal tonunu doğrudan şekillendirir: <strong>sıcak renkler</strong> (sarı, turuncu, kırmızı) daha canlı, samimi ve enerjik algılanırken; <strong>soğuk renkler</strong> (mavi, cyan, yeşil) daha sakin, mesafeli veya dingin bir his verir. Sıcak ve soğuk tonlar aynı karede buluştuğunda güçlü bir görsel denge doğar.</p>
+
+   <div class="ikili">
+    <figure class="kare">
+     <button class="buyut" type="button" aria-label="Büyüt · Renk doygunluğu: yüksek ve düşük doygunluk etkisi"><img loading="lazy" src="kareler/537-0.jpg" width="1280" height="720" alt="Yüksek doygunluk ve düşük doygunluk arasındaki görsel enerji farkı"></button>
+     <figcaption>
+      <span class="yer">Renk Doygunluğu</span>
+      <strong class="soru">Doygunluk arttıkça fotoğrafın enerjisi nasıl değişir?</strong>
+      <details>
+       <summary>Eğitmen yorumunu aç</summary>
+       <p>Yüksek doygunluk canlı ve dikkat çekici bir etki verir; ancak aşırıya kaçıldığında ten tonları doğallığını kaybedebilir. Düşük doygunluk ise daha sakin, yumuşak veya nostaljik bir atmosfer kurar.</p>
+      </details>
+     </figcaption>
+    </figure>
+    <figure class="kare">
+     <button class="buyut" type="button" aria-label="Büyüt · Renk uyumu: benzer ve karşıt renkler"><img loading="lazy" src="kareler/542-0.jpg" width="1280" height="720" alt="Benzer tonlar ile karşıt renklerin fotoğrafta kurduğu görsel ilişki"></button>
+     <figcaption>
+      <span class="yer">Renk Uyumu</span>
+      <strong class="soru">Benzer tonlar mı, karşıt renkler mi?</strong>
+      <details>
+       <summary>Eğitmen yorumunu aç</summary>
+       <p>Sarıdan turuncuya geçen <strong>benzer (komşu) tonlar</strong> sakin ve bütünlüklü bir akış kurar. Mavi-turuncu gibi <strong>karşıt (tamamlayıcı) renkler</strong> ise yan yana güçlü bir ayrım ve vurgu yaratır.</p>
+      </details>
+     </figcaption>
+    </figure>
+   </div>
+
+   <blockquote>
+    <p><strong>Bir rengi geri çekmek:</strong> Karede yalnızca parlak mavi bir tabela ya da neon ceket dikkat dağıtıyorsa tüm fotoğrafın doygunluğunu düşürmek yerine, düzenlemede <button type="button" class="term-btn" data-term="Renk Karıştırıcı (HSL)" data-def="Her renk aralığının ton, doygunluk ve açıklığını ayrı ayrı değiştirmeyi sağlayan düzenleme aracıdır; böylece sadece dikkat dağıtan tek bir renk geri çekilebilir.">renk karıştırıcı</button> ile yalnızca o renk aralığını hafifçe azaltabilirsin. Müdahale ederken o rengin ten tonlarını ya da arka planı etkileyip etkilemediğini kontrol et.</p>
+   </blockquote>
+
+   <!-- 02 / KONTRAST + CANLI ÖNİZLEME DENEYİ -->
+   <h2 id="konu-2"><small>02 /</small> Kontrast nedir? Açık ve koyu tonların gücü</h2>
+   <p><strong>Kontrast</strong>, fotoğraftaki açık ve koyu tonlar arasındaki farktır. Açık alanlar ile gölgeler arasındaki ayrım büyüdükçe kontrast yükselir; tonlar birbirine yaklaştıkça fotoğraf yumuşar. Aşağıdaki 4 sekmede kontrastın aynı sahneyi bile nasıl bambaşka bir hikâyeye çevirdiğini incele:</p>
+
+   <div class="read-light" role="tablist" aria-label="Kontrast türleri ve örnekleri"></div>
+   <div class="panes">
+    <article id="kPanel0" data-name="Kontrast Nedir?">
+     <figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Kontrast nedir?"><img loading="lazy" src="kareler/547-0.jpg" width="1280" height="720" alt="Açık ve koyu tonlar arasındaki farkı gösteren kontrast örneği"></button><figcaption>Kontrast, fotoğrafın ton gücünü ve bakışın ilk nereye düşeceğini belirler.</figcaption></figure>
+     <p>İnsan gözü doğal olarak <strong>kontrastın en yüksek olduğu</strong> bölgeye çekilir. Renkler kaldırıldığında (siyah beyaz fotoğrafta) sahneyi ayakta tutan temel yapı taşının tamamen ton kontrastı olduğu açıkça görülür.</p>
+    </article>
+    <article id="kPanel1" data-name="Yüksek Kontrast">
+     <figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Yüksek kontrast örneği"><img loading="lazy" src="kareler/550-0.jpg" width="1280" height="720" alt="Belirgin gölge ve parlak alan ayrımı sunan yüksek kontrastlı fotoğraf"></button><figcaption>Yüksek kontrast: dramatik, güçlü, sert ve vurgulu.</figcaption></figure>
+     <p><strong>Nasıl elde edilir?</strong> Sert öğle veya doğrudan ışık, yan ışık ya da ters ışık, gölgeleri açmadan korumak ve pozlamayı parlak alanlara göre yapmak kontrastı yükseltir. Özellikle sokak ve siyah-beyaz fotoğrafçılıkta çok güçlü bir anlatım verir.</p>
+    </article>
+    <article id="kPanel2" data-name="Düşük Kontrast">
+     <figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Düşük kontrast örneği"><img loading="lazy" src="kareler/554-0.jpg" width="1280" height="853" alt="Yumuşak geçişli, pastel ve sakin düşük kontrastlı fotoğraf"></button><figcaption>Düşük kontrast: yumuşak geçişler, sakin ve şiirsel atmosfer.</figcaption></figure>
+     <p><strong>Nasıl elde edilir?</strong> Bulutlu hava, açık gölge, sisli ortam ve dağılmış yumuşak ışık açık-koyu uçları birbirine yaklaştırır. Portrede cildi yumuşatır; sisli manzaralarda huzurlu ve dingin bir katman hissi yaratır.</p>
+    </article>
+    <article id="kPanel3" data-name="Aynı Sahne · Galata">
+     <figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Aynı sahnede yüksek ve düşük kontrast karşılaştırması (Galata)"><img loading="lazy" src="kareler/558-0.jpg" width="1280" height="720" alt="Galata sahnesinde yüksek kontrastlı silüet yorumu ile düşük kontrastlı yumuşak yorumun karşılaştırması"></button><figcaption>Kontrast yalnızca teknik bir ayar değil, bilinçli bir anlatım tercihidir.</figcaption></figure>
+     <p>Aynı noktada, aynı sahneye bakarken <strong>gökyüzüne göre pozlamak</strong> ön plandaki yapıları karartıp silüeti ve kontrastı güçlendirir; <strong>gölgedeki detaylara göre pozlamak</strong> ise ton geçişlerini yumuşatır ve daha sakin bir görüntü oluşturur.</p>
+    </article>
+   </div>
+
+   <div class="table">
+    <table>
+     <thead><tr><th>Karşılaştırma</th><th>Yüksek Kontrast</th><th>Düşük Kontrast</th></tr></thead>
+     <tbody>
+      <tr><td><strong>Işık koşulu</strong></td><td>Sert güneş, yan ışık, ters ışık, doğrudan yapay ışık</td><td>Bulutlu hava, gölge, sis, difüz pencere ışığı</td></tr>
+      <tr><td><strong>Pozlama yaklaşımı</strong></td><td>Parlak alanlara göre pozlama; gölgeleri koyu bırakma</td><td>Dengeli pozlama; gölgelerde yumuşak ayrıntıyı koruma</td></tr>
+      <tr><td><strong>Atmosfer / Duygu</strong></td><td>Dramatik, keskin, enerjik, grafik ve güçlü</td><td>Sakin, yumuşak, pastel, huzurlu ve şiirsel</td></tr>
+     </tbody>
+    </table>
+   </div>
+
+   <!-- BESPOKE INTERACTIVE LAB 1: Canlı Renk, Doygunluk & Kontrast Önizleme Deneyi -->
+   <div class="ed-card dark" id="colorContrastLab">
+    <span class="ed-label">Etkileşimli Laboratuvar · Canlı Renk, Doygunluk &amp; Kontrast Deneyi</span>
+    <h3>Sürgüleri oynat: Gözün kadrajda nasıl yön değiştiriyor?</h3>
+    <p style="font-size:14px;color:#d6d0c2;margin:0 0 10px">Hazır yorumları tıkla ya da kontrast, doygunluk ve sıcaklık sürgülerini elle ayarla. Özellikle renkleri sıfırlayıp <strong>siyah beyaza</strong> indirdiğinde hangi şeridin öne çıktığına dikkat et.</p>
+
+    <div class="sim-bar" role="group" aria-label="Hızlı renk ve kontrast yorumları">
+     <button type="button" data-preset="natural" aria-pressed="true">Doğal (Orijinal)</button>
+     <button type="button" data-preset="vivid" aria-pressed="false">Canlı + Yüksek Kontrast</button>
+     <button type="button" data-preset="pastel" aria-pressed="false">Pastel + Düşük Kontrast</button>
+     <button type="button" data-preset="bwHigh" aria-pressed="false">Siyah Beyaz (Yüksek Kontrast)</button>
+     <button type="button" data-preset="bwSoft" aria-pressed="false">Siyah Beyaz (Yumuşak)</button>
+    </div>
+
+    <div class="cc-preview-wrap">
+     <img id="ccImg" src="kareler/545-0.webp" width="1500" height="1000" alt="Renkli diyagonal şeritler · Canlı renk ve kontrast önizleme deney görseli">
+    </div>
+
+    <div class="cc-badge-row" aria-live="polite">
+     <span class="cc-badge" id="ccModeBadge">MOD: RENKLİ</span>
+     <span class="cc-badge" id="ccContrastBadge">KONTRAST: %100</span>
+     <span class="cc-badge" id="ccSatBadge">DOYGUNLUK: %100</span>
+     <span class="cc-badge" id="ccWarmBadge">SICAKLIK: NÖTR</span>
+    </div>
+
+    <div class="cc-controls">
+     <div class="sim-slider-row">
+      <label for="ccContrast">Kontrast</label>
+      <input id="ccContrast" type="range" min="60" max="175" step="5" value="100">
+      <output id="ccContrastOut" for="ccContrast">%100</output>
+     </div>
+     <div class="sim-slider-row">
+      <label for="ccSat">Doygunluk</label>
+      <input id="ccSat" type="range" min="0" max="180" step="5" value="100">
+      <output id="ccSatOut" for="ccSat">%100</output>
+     </div>
+     <div class="sim-slider-row">
+      <label for="ccWarm">Sıcaklık (Ton)</label>
+      <input id="ccWarm" type="range" min="-30" max="45" step="5" value="0">
+      <output id="ccWarmOut" for="ccWarm">0 (Nötr)</output>
+     </div>
+    </div>
+
+    <p class="sim-readout" id="ccReadout" aria-live="polite"></p>
+   </div>
+
+   <!-- Orijinal 545-0.webp EXIF ve eğitmen yorumu korunuyor -->
+   <figure class="kare">
+    <button class="buyut" type="button" aria-label="Büyüt · Uygar Güzel · Renkli diyagonal şeritler"><img loading="lazy" src="kareler/545-0.webp" width="1500" height="1000" alt="Renkli diyagonal şeritler"></button>
+    <figcaption>
+     <span class="yer">Uygar Güzel · Çekim Notu</span>
+     <strong class="soru">Karmaşık renkleri tek karede bir arada tutan öğe nedir?</strong>
+     <details>
+      <summary>Çekim bilgileri ve eğitmen yorumu</summary>
+      <div class="exif"><span>Fujifilm X-T4</span><span>17,7 mm</span><span>f/13</span><span>1/500 sn</span><span>ISO 500</span></div>
+      <p>Tekrarlanan diyagonaller gözü şeritler boyunca taşıyor. Renk çeşitliliğine rağmen yönlerin tekrarı ortak bir ritim kuruyor; yukarıdaki deneyde fotoğrafı siyah beyaza çevirdiğinde bu grafik ritmin ton farkıyla da ayakta kaldığını görebilirsin.</p>
+     </details>
+    </figcaption>
+   </figure>
+
+   <!-- 03 / MARKALARDA RENK PROFİLLERİ -->
+   <h2 id="konu-3"><small>03 /</small> Makine içi renk profilleri ve film simülasyonları</h2>
+   <p>Fotoğraf makineleri, sensörden gelen veriyi işlerken renkleri ve kontrastı farklı karakterlerle yorumlayabilir. Her marka bu hazır profillere farklı bir ad verir; ancak hepsi aynı amaca hizmet eder: fotoğrafın makine içindeki görsel yorumunu belirlemek.</p>
+   <p><strong>Önemli not:</strong> Seçtiğin profil <button type="button" class="term-btn" data-term="JPEG vs RAW ve Profil" data-def="JPEG çekiminde renk profili dosyaya kalıcı olarak işlenir. RAW çekiminde ise ham veri korunur; makine ekranında profili önizlersin ama bilgisayarda profili sonradan değiştirebilirsin.">JPEG dosyasına kalıcı işlenir</button>; RAW çekiyorsan ham verin korunur ve düzenleme yazılımında profili değiştirebilirsin.</p>
+
+   <figure class="cizim">
+    <button class="buyut" type="button" aria-label="Büyüt · Fujifilm Film Simülasyonları karşılaştırması"><img loading="lazy" src="kareler/563-0.jpg" width="1280" height="720" alt="Fujifilm Film Simülasyonlarının aynı sahnedeki renk ve kontrast karakterleri"></button>
+    <figcaption>Aynı sahne, farklı renk profilleri: Doygunluk, kontrast ve renk yorumu makine içinde bambaşka atmosferler kurar.</figcaption>
+   </figure>
+
+   <!-- BESPOKE INTERACTIVE LAB 2: Marka Renk Profilleri & Fujifilm Film Simülasyonları -->
+   <div class="ed-card" id="profileHelper">
+    <span class="ed-label">Etkileşimli Rehber · Markana göre renk profilleri</span>
+    <h3>Kendi markanı seç: Makine içi renk profilleri ne sunar?</h3>
+    <p>Canon, Nikon, Sony ve Fujifilm'de aynı işlevin adı ve popüler profillerin karakterini karşılaştır:</p>
+    <div class="brand-tabs" role="tablist" aria-label="Kamera markalarının renk profilleri">
+     <button type="button" data-brand="fuji" aria-pressed="true">Fujifilm · Film Simulation</button>
+     <button type="button" data-brand="canon" aria-pressed="false">Canon · Picture Style</button>
+     <button type="button" data-brand="nikon" aria-pressed="false">Nikon · Picture Control</button>
+     <button type="button" data-brand="sony" aria-pressed="false">Sony · Creative Look</button>
+    </div>
+    <div class="profile-meta" id="profileMeta" aria-live="polite"></div>
+    <div class="brand-grid" id="profileGrid" aria-live="polite"></div>
+   </div>
+
+   <div class="hand-box">
+    <strong>📷 Şimdi kendi makinende bul</strong>
+    <p>Hızlı menüde (<em>Q</em>, <em>i</em> veya <em>Fn</em>) kendi markanın renk profili sekmesini aç. Aynı pencere ışığında bir nesneyi önce <strong>Standart</strong>, sonra <strong>Canlı (Vivid/Velvia)</strong>, ardından <strong>Siyah Beyaz (Monochrome/ACROS)</strong> profille çek ve arka ekranda yan yana karşılaştır.</p>
+   </div>
+
+   <!-- 04 / RENK VE KONTRASTI BİRLİKTE YÖNET -->
+   <h2 id="konu-4"><small>04 /</small> Renk ve kontrastı birlikte yönetmek</h2>
+   <p>Fotoğrafın hissi, renk ile kontrastın tek tek değil <strong>birlikte kurduğu dengeden</strong> doğar: canlı renk + yüksek kontrast enerjik ve çarpıcı bir dil kurarken; soluk renk + düşük kontrast daha dingin, belgesel veya şiirsel bir anlatım verir. Aşağıdaki 5 gerçek çekim durumunda hangi yaklaşımın daha doğru olduğunu seç:</p>
+
+   <div class="ed-card sort-game" data-win="Harika! 5/5 sahnede renk ve kontrast kararını doğru kurdun.">
+    <span class="ed-label">Etkileşimli Karar Oyunu · Sahneye göre yaklaşım</span>
+    <h3>Bu sahnede hangi renk ve kontrast kararını verirsin?</h3>
+    <div class="sort-list">
+     <div class="sort-row" data-ans="soft">
+      <p>1. Sisli bir sabah göl kenarında sakin ve huzurlu bir manzara çekiyorsun.</p>
+      <div class="sort-btns">
+       <button type="button" data-pick="vivid" data-why="Aşırı kontrast ve yüksek doygunluk sisin yumuşak, dingin atmosferini yapaylaştırıp bozar; burada düşük kontrast ve yumuşak renkler sahneye hizmet eder.">Yüksek kontrast + Canlı</button>
+       <button type="button" data-pick="soft" data-why="Sisli ve sakin sahnelerde düşük kontrast ile yumuşak/pastel renk geçişleri huzurlu atmosferi korur.">Düşük kontrast + Yumuşak</button>
+       <button type="button" data-pick="single" data-why="Bu sahnede sorun tek bir dikkat dağıtan renk değil, tüm atmosferin yumuşak ton yapısını korumaktır.">Tek rengi geri çek</button>
+      </div>
+      <div class="sort-why" hidden></div>
+     </div>
+     <div class="sort-row" data-ans="single">
+      <p>2. Sıcak tonlu bir sokak portresinde arka plandaki parlak neon mavi tabela sürekli göze batıyor.</p>
+      <div class="sort-btns">
+       <button type="button" data-pick="vivid" data-why="Genel doygunluğu ve kontrastı artırmak mavi tabelayı daha da bağırır hâle getirir.">Yüksek kontrast + Canlı</button>
+       <button type="button" data-pick="soft" data-why="Tüm fotoğrafı soluklaştırmak ana konunun sıcak ten tonlarını da cansızlaştırır.">Düşük kontrast + Yumuşak</button>
+       <button type="button" data-pick="single" data-why="Renk karıştırıcıda yalnızca mavi aralığının doygunluğunu/açıklığını azaltarak ten tonlarına dokunmadan dikkat dağıtan öğeyi sakinleştirebilirsin.">Tek rengi geri çek</button>
+      </div>
+      <div class="sort-why" hidden></div>
+     </div>
+     <div class="sort-row" data-ans="vivid">
+      <p>3. Güneşli bir günde sert gölgelerin düştüğü renkli bir sokak duvarında grafik bir kare kuruyorsun.</p>
+      <div class="sort-btns">
+       <button type="button" data-pick="vivid" data-why="Sert ışık, belirgin gölgeler ve güçlü renkler grafik ve enerjik bir etki için yüksek kontrast + canlı renk yorumuyla çok iyi çalışır.">Yüksek kontrast + Canlı</button>
+       <button type="button" data-pick="soft" data-why="Sert gölgeli grafik bir duvarı yapay biçimde düşük kontrasta zorlamak sahnenin enerjisini söndürür.">Düşük kontrast + Yumuşak</button>
+       <button type="button" data-pick="single" data-why="Burada tüm renklerin ve keskin gölgelerin enerjisi ana anlatımı taşıyor; tek rengi gizlemek gerekmez.">Tek rengi geri çek</button>
+      </div>
+      <div class="sort-why" hidden></div>
+     </div>
+     <div class="sort-row" data-ans="soft">
+      <p>4. Bulutlu havada yumuşak pencere ışığıyla bir portrede doğal ten geçişleri istiyorsun.</p>
+      <div class="sort-btns">
+       <button type="button" data-pick="vivid" data-why="Yüksek kontrast ve yüksek doygunluk (ör. Velvia) cilt kusurlarını sertleştirip ten rengini aşırı turuncu/kırmızı gösterebilir.">Yüksek kontrast + Canlı</button>
+       <button type="button" data-pick="soft" data-why="Portrede yumuşak ışık ve dengeli/düşük kontrast (ör. ASTIA, Portrait veya PRO Neg. Std) cilt geçişlerini doğal ve zarif tutar.">Düşük kontrast + Yumuşak</button>
+       <button type="button" data-pick="single" data-why="Arka planda rahatsız eden tek bir leke yoksa ilk karar yumuşak kontrast ve doğal ten profili seçmektir.">Tek rengi geri çek</button>
+      </div>
+      <div class="sort-why" hidden></div>
+     </div>
+     <div class="sort-row" data-ans="vivid">
+      <p>5. Gün batımında Galata silüetini güçlü ve dramatik bir etkiyle öne çıkarmak istiyorsun.</p>
+      <div class="sort-btns">
+       <button type="button" data-pick="vivid" data-why="Gökyüzünün sıcak parıltısına göre pozlayıp ön planı koyu silüette bırakmak yüksek kontrast ve güçlü dramatik vurgu yaratır.">Yüksek kontrast + Canlı</button>
+       <button type="button" data-pick="soft" data-why="Gölgeleri aşırı açıp kontrastı düşürmek silüetin dramatik gücünü zayıflatır.">Düşük kontrast + Yumuşak</button>
+       <button type="button" data-pick="single" data-why="Gün batımı silüetinde asıl karar tek rengi kısmak değil, parlak gökyüzü ile koyu silüet arasında güçlü ton farkı kurmaktır.">Tek rengi geri çek</button>
+      </div>
+      <div class="sort-why" hidden></div>
+     </div>
+    </div>
+    <div class="sort-score" role="status"></div>
+   </div>
+
+   <!-- 05 / PRATİK GÖREV -->
+   <h2 id="konu-5"><small>05 /</small> Saha pratiği: 5 adımlık renk ve kontrast uygulaması</h2>
+   <p>Renk ve kontrastı gözünle seçebilmek için aşağıdaki 5 kısa uygulamayı sahada ya da çalışma masanda dene ve tamamladıkça işaretle:</p>
+
+   <div class="tasks" id="practiceTasks">
+    <label><input type="checkbox" data-task="t1"><span><strong>1. Karşıt renk avı:</strong> Çevrende iki baskın renk içeren bir vitrin veya sokak köşesi bul (ör. mavi gölge + sıcak sarı/turuncu leke) ve sıcak lekenin gözü nasıl çektiğini kadrajla.</span></label>
+    <label><input type="checkbox" data-task="t2"><span><strong>2. Üçlü yorum karşılaştırması:</strong> Aynı kadrajın renkli, düşük doygunluklu ve siyah beyaz sürümlerini incele; her sürümde gözünün ilk baktığı noktayı not et.</span></label>
+    <label><input type="checkbox" data-task="t3"><span><strong>3. Aynı sahne, iki pozlama:</strong> Parlak gökyüzü önündeki bir bina ya da ağaç için biri gökyüzüne (yüksek kontrast / silüet), diğeri ön plan detaylarına (düşük kontrast) göre iki kare çek.</span></label>
+    <label><input type="checkbox" data-task="t4"><span><strong>4. Makine içi profil testi:</strong> Kendi makinende Standart, Canlı ve Siyah Beyaz profillerle (mümkünse RAW+JPEG) aynı ışığı 3 karede kaydet ve renk/kontrast farkını gör.</span></label>
+    <label><input type="checkbox" data-task="t5"><span><strong>5. Tek rengi sakinleştir:</strong> Düzenleme aracında tüm fotoğrafı soluklaştırmadan yalnızca dikkat dağıtan tek bir rengin doygunluğunu geri çekip öncesi-sonrasına bak.</span></label>
+    <div class="tasks-foot">
+     <p role="status">0 / 5 adım tamamlandı</p>
+     <button type="button">İşaretleri sıfırla</button>
+    </div>
+   </div>
+
+   <a class="try" href="../kadraj-lab.html" target="_blank" rel="noopener">
+    <span>Kadraj Lab'da Renk Karıştırıcı ve Kontrastı Dene<small>Kendi fotoğrafında ya da örnek karede tek renk kanallarını ve ton kontrastını canlı test et.</small></span>
+    <span aria-hidden="true">↗</span>
+   </a>
+
+   <!-- 06 / KENDİNİ DENE -->
+   <h2 id="konu-6"><small>06 /</small> Kendini dene: 4 kavram sorusu</h2>
+   <p>Sorular ezber değil; sahada vereceğin renk ve kontrast kararlarını ölçer. Yanlış şık seçersen nedenini okuyup ilgili bölüme dönebilirsin.</p>
+
+   <article class="quiz" data-key="1" data-back="#konu-1">
+    <div class="quiz-pic"><figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Renk doygunluğu görseli"><img loading="lazy" src="kareler/537-0.jpg" width="1280" height="720" alt="Renk doygunluğu karşılaştırması"></button></figure></div>
+    <h3>1. Çektiğin bir sokak fotoğrafında renkler genel olarak güzel ama kadrajın köşesindeki parlak mavi bir tabela sürekli dikkati ana konudan çalıyor. En kontrollü müdahale hangisidir?</h3>
+    <div class="answers">
+     <button type="button" aria-pressed="false" data-why="Pozlamayı genel olarak düşürmek tüm fotoğrafı ve ana konuyu da karartır; mavi tabelanın göze batma sorununu temiz biçimde çözmez.">Tüm fotoğrafın pozlamasını 1,5 durak düşürmek</button>
+     <button type="button" aria-pressed="false" data-why="Renk karıştırıcıyla yalnızca mavi kanalının doygunluğunu (ve gerekirse açıklığını) biraz geri çekmek, ana konunun renklerini bozmadan tabelayı sakinleştirir.">Renk karıştırıcıda yalnızca mavi aralığını biraz geri çekmek</button>
+     <button type="button" aria-pressed="false" data-why="Tüm kareyi aşırı ısıtmak ten tonları dâhil bütün fotoğrafın renk dengesini bozar; tek bir rengi izole etmez.">Tüm fotoğrafın beyaz ayarını 9000K'ya çıkarıp ısıtmak</button>
+    </div>
+    <div class="result" role="status"></div>
+   </article>
+
+   <article class="quiz" data-key="2" data-back="#konu-2">
+    <div class="quiz-pic"><figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Galata yüksek ve düşük kontrast karşılaştırması"><img loading="lazy" src="kareler/558-0.jpg" width="1280" height="720" alt="Galata sahnesinde yüksek ve düşük kontrast yorumu"></button></figure></div>
+    <h3>2. Galata örneğindeki gibi parlak bir gökyüzü önündeki kent silüetini daha dramatik ve yüksek kontrastlı anlatmak istiyorsun. Çekim anında nasıl pozlarsın?</h3>
+    <div class="answers">
+     <button type="button" aria-pressed="false" data-why="Gölgelerdeki koyu duvarlara göre pozlamak gökyüzünü patlatırken açık-koyu farkını azaltır; dramatik silüet yerine daha yumuşak bir yorum üretir.">Ön plandaki koyu gölge detaylarına göre pozlarım</button>
+     <button type="button" aria-pressed="false" data-why="Bulutsuz ve sert kontrastlı bir silüet için flaş kullanmak uzaktaki kenti etkilemez; silüet etkisi gökyüzüne göre pozlama kararıyla kurulur.">Dahili flaşı açıp gölgeleri doldurmaya çalışırım</button>
+     <button type="button" aria-pressed="false" data-why="Parlak gökyüzüne göre pozladığında gökyüzündeki renk ve doku korunur, ön plandaki yapılar koyu silüete düşer ve kontrast güçlenir.">Parlak gökyüzüne göre pozlayıp ön planı koyu bırakırım</button>
+    </div>
+    <div class="result" role="status"></div>
+   </article>
+
+   <article class="quiz" data-key="0" data-back="#konu-2">
+    <div class="quiz-pic"><figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Düşük kontrastlı sisli sahne"><img loading="lazy" src="kareler/554-0.jpg" width="1280" height="853" alt="Düşük kontrastlı yumuşak manzara"></button></figure></div>
+    <h3>3. Sisli bir havada uzaktaki tepeler ve ağaçlar neden daha yumuşak ve sakin görünür?</h3>
+    <div class="answers">
+     <button type="button" aria-pressed="false" data-why="Sis havadaki ışığı dağıtarak uzak bölgelerde en açık ve en koyu tonları birbirine yaklaştırır; kontrast azaldıkça atmosfer sakinleşir.">Açık ve koyu tonlar birbirine yaklaştığı için kontrast azalır</button>
+     <button type="button" aria-pressed="false" data-why="Sis objektifin odak uzaklığını veya netleme modunu değiştirmez; sahnedeki ton farkını (kontrastı) yumuşatır.">Makinenin netleme modu otomatik olarak değişir</button>
+     <button type="button" aria-pressed="false" data-why="Sis renk doygunluğunu ve kontrastı artırmaz; tam tersine ikisini de yumuşatıp pastel tonlara yaklaştırır.">Renk doygunluğu en yüksek seviyeye çıkar</button>
+    </div>
+    <div class="result" role="status"></div>
+   </article>
+
+   <article class="quiz" data-key="1" data-back="#konu-3">
+    <div class="quiz-pic"><figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Fujifilm Film Simülasyonları"><img loading="lazy" src="kareler/563-0.jpg" width="1280" height="720" alt="Fujifilm film simülasyonları karşılaştırması"></button></figure></div>
+    <h3>4. Makinende siyah-beyaz bir renk profili (ör. ACROS veya Monochrome) seçtin ama kayıt formatın RAW + JPEG. Çekim sonrası bilgisayara aktardığında ne ile karşılaşırsın?</h3>
+    <div class="answers">
+     <button type="button" aria-pressed="false" data-why="RAW dosyası sensörün ham renk bilgisini saklar; makinede siyah-beyaz profil seçsen bile RAW içindeki renk verisi kaybolmaz.">Hem RAW hem JPEG dosyası kalıcı olarak siyah beyaz olur; renkler geri gelmez</button>
+     <button type="button" aria-pressed="false" data-why="JPEG dosyası seçtiğin siyah-beyaz profille işlenip kaydedilir; RAW dosyası ise tüm ham renk verisini sakladığı için düzenleme yazılımında dilediğin renkli profile dönebilirsin.">JPEG siyah beyaz kaydedilir; RAW dosyası ise ham renk bilgisini korur</button>
+     <button type="button" aria-pressed="false" data-why="Renk profili çekimde sadece ekran parlaklığını değil, JPEG çıktısını doğrudan etkiler ve RAW için başlangıç önizlemesi sunar.">Renk profili hiçbir dosyayı etkilemez, yalnızca vizörü karartır</button>
+    </div>
+    <div class="result" role="status"></div>
+   </article>
+
+   <div class="quiz-summary">
+    <div class="quiz-score" id="quizScore" role="status">Doğru yanıt · 0 / 4</div>
+    <button type="button" id="resetQuiz">Soruları sıfırla</button>
+   </div>
+
+   <a class="try" href="testler.html#test/41/0">
+    <span>Ders sonu kavram testine geç · 10 soru<small>Renk, doygunluk, kontrast ve profilleri pekiştirmek için 10 soruluk bitiş testini çöz.</small></span>
+    <span aria-hidden="true">→</span>
+   </a>
+
+   <nav class="steps44" aria-label="Dersler arasında geçiş">
+    <a rel="prev" href="beyaz-ayari-ders-notu.html"><span>← Önceki ders</span>20 · Beyaz Ayarı ve Kelvin</a>
+    <a rel="next" href="flas-ders-notu.html"><span>Sonraki ders →</span>22 · Yapay Işık ve Flaş</a>
+   </nav>
+   <a href="#bas">↑ Başa dön</a>
+  </main>
+ </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  // 1. Canlı Renk, Doygunluk & Kontrast Önizleme Deneyi
+  const ccImg = document.getElementById('ccImg');
+  const ccContrast = document.getElementById('ccContrast');
+  const ccSat = document.getElementById('ccSat');
+  const ccWarm = document.getElementById('ccWarm');
+  const ccContrastOut = document.getElementById('ccContrastOut');
+  const ccSatOut = document.getElementById('ccSatOut');
+  const ccWarmOut = document.getElementById('ccWarmOut');
+  const ccModeBadge = document.getElementById('ccModeBadge');
+  const ccContrastBadge = document.getElementById('ccContrastBadge');
+  const ccSatBadge = document.getElementById('ccSatBadge');
+  const ccWarmBadge = document.getElementById('ccWarmBadge');
+  const ccReadout = document.getElementById('ccReadout');
+  const presetBtns = [...document.querySelectorAll('#colorContrastLab .sim-bar button')];
+
+  const presets = {
+    natural: { c: 100, s: 100, w: 0 },
+    vivid: { c: 145, s: 155, w: 10 },
+    pastel: { c: 75, s: 55, w: 5 },
+    bwHigh: { c: 155, s: 0, w: 0 },
+    bwSoft: { c: 80, s: 0, w: 0 }
+  };
+
+  function applyColorLab(activePreset) {
+    const c = Number(ccContrast.value);
+    const s = Number(ccSat.value);
+    const w = Number(ccWarm.value);
+
+    // Sıcaklık: pozitif değerlerde hafif sepia + sıcak ton, negatifte serin hue-rotate
+    const filters = [];
+    if (s === 0) {
+      filters.push('grayscale(1)');
+    } else {
+      filters.push('saturate(' + (s / 100).toFixed(2) + ')');
+    }
+    filters.push('contrast(' + (c / 100).toFixed(2) + ')');
+    if (w > 0 && s > 0) {
+      filters.push('sepia(' + (w / 100).toFixed(2) + ')');
+    } else if (w < 0 && s > 0) {
+      filters.push('hue-rotate(' + (w * 0.7).toFixed(1) + 'deg)');
+    }
+    ccImg.style.filter = filters.join(' ');
+
+    ccContrastOut.textContent = '%' + c;
+    ccSatOut.textContent = '%' + s;
+    ccWarmOut.textContent = w === 0 ? '0 (Nötr)' : (w > 0 ? '+' + w + ' Sıcak' : w + ' Soğuk');
+
+    ccModeBadge.textContent = s === 0 ? 'MOD: SİYAH BEYAZ' : (s < 65 ? 'MOD: SOLUK RENK' : (s > 130 ? 'MOD: CANLI RENK' : 'MOD: RENKLİ'));
+    ccContrastBadge.textContent = 'KONTRAST: %' + c;
+    ccSatBadge.textContent = 'DOYGUNLUK: %' + s;
+    ccWarmBadge.textContent = w === 0 ? 'SICAKLIK: NÖTR' : (w > 0 ? 'SICAKLIK: SICAK' : 'SICAKLIK: SOĞUK');
+
+    let note = '';
+    if (s === 0) {
+      note = c >= 125
+        ? 'Siyah beyaz + yüksek kontrast: Renk bilgisi kalkınca göz tamamen açık ve koyu şeritler arasındaki sert ton farkına ve diyagonal çizgilere kilitlenir. Grafik etki zirveye çıkar.'
+        : (c <= 85
+          ? 'Siyah beyaz + düşük kontrast: Açık ve koyu şeritler gri orta tonlarda birbirine yaklaşır. İlk bakılan odak yumuşar; kare daha sakin ve düz bir tona çekilir.'
+          : 'Siyah beyaz (nötr kontrast): Renk dikkatini çekmediği için şeritlerin parlaklık (açıklık) farkını doğrudan test ediyorsun. Renklide öne çıkan parlak şerit hâlâ ilk sırada mı?');
+    } else if (c >= 130 && s >= 130) {
+      note = 'Canlı renk + yüksek kontrast: Enerjik, çarpıcı ve güçlü bir etki! Sıcak şeritler çok baskın öne fırlar; ancak gerçek portre veya manzarada aşırıya kaçıldığında parlak renk kanalları detayı yutabilir.';
+    } else if (c <= 85 && s <= 75) {
+      note = 'Soluk renk + düşük kontrast: Sakin, pastel ve şiirsel bir atmosfer. Şeritler arasındaki rekabet azalır; göz tek bir noktaya sıçramak yerine yüzey boyunca yumuşakça gezinir.';
+    } else if (w >= 20) {
+      note = 'Sıcak yorum: Sarı-turuncu ağırlık artar, sahne daha samimi ve güneşli hissedilir; soğuk mavi şeritlerin baskınlığı hafifçe geri çekilir.';
+    } else if (w <= -15) {
+      note = 'Soğuk yorum: Mavi-serin tonlar öne çıkar; sahne daha mesafeli, modern ve sakin bir duygu kazanır.';
+    } else {
+      note = 'Dengeli başlangıç: Hem renk uyumu hem de açık-koyu geçişleri dengede. Şimdi doygunluğu %0’a çekip kontrastı yükseltmeyi dene; bakışının nasıl değiştiğini anında göreceksin.';
+    }
+    ccReadout.textContent = note;
+
+    presetBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.preset === activePreset)));
+  }
+
+  presetBtns.forEach(b => b.addEventListener('click', () => {
+    const p = presets[b.dataset.preset];
+    if (!p) return;
+    ccContrast.value = p.c;
+    ccSat.value = p.s;
+    ccWarm.value = p.w;
+    applyColorLab(b.dataset.preset);
+  }));
+  [ccContrast, ccSat, ccWarm].forEach(el => el.addEventListener('input', () => applyColorLab('')));
+  applyColorLab('natural');
+
+  // 2. Markalarda Renk Profilleri & Fujifilm Film Simülasyonları Seçicisi
+  const profileData = {
+    fuji: {
+      cols3: true,
+      meta: 'Fujifilm gövdelerinde renk profilleri analog film geçmişinden gelen "Film Simulation" (Film Simülasyonu) adıyla yer alır. Q menüsünden hızla değiştirilebilir.',
+      items: [
+        ['PROVIA / Standard', 'Dengeli renk ve kontrast; genel günlük kullanım için doğal başlangıç.'],
+        ['Velvia / Vivid', 'Canlı renkler, yüksek doygunluk ve güçlü kontrast; özellikle manzarada popüler.'],
+        ['ASTIA / Soft', 'Yumuşak ton geçişleri ve canlı ama kibar renkler; portreye çok uygundur.'],
+        ['Classic Chrome', 'Düşük doygunluk, sert gölge ve belgesel/dergi hissi; sokak ve seyahatte sevilir.'],
+        ['PRO Neg. Hi', 'Portrede biraz daha belirgin kontrast ve temiz cilt tonları sunar.'],
+        ['PRO Neg. Std', 'Portrede yumuşak, düşük kontrastlı ve doğal ten tonları için tasarlanmıştır.'],
+        ['Classic Neg.', 'Nostaljik renk kaymaları ve güçlü kontrast; karakteristik sokak fotoğrafı dili.'],
+        ['Nostalgic Neg.', 'Sıcak, amber ağırlıklı, yumuşak ve retro atmosfer oluşturur.'],
+        ['ETERNA / Cinema', 'Düşük kontrast ve yumuşak renkler; sinematik video ve sakin fotoğraf yorumu.'],
+        ['ETERNA Bleach Bypass', 'Düşük doygunluk + çok yüksek kontrast; sert ve dramatik atmosfer.'],
+        ['Monochrome', 'Daha sade, klasik ve temiz siyah-beyaz görünüm (sarı/kırmızı/yeşil filtreli).'],
+        ['ACROS', 'Daha güçlü, zengin ara tonlu, dinamik ve kontrastlı siyah-beyaz etki.']
+      ]
+    },
+    canon: {
+      cols3: false,
+      meta: 'Canon makinelerinde renk ve kontrast profilleri "Picture Style" menüsünde bulunur. Her stilin altında Keskinlik, Kontrast, Doygunluk ve Renk Tonu ince ayarı yapılabilir.',
+      items: [
+        ['Standard', 'Canlı, net ve dengeli genel kullanım; çoğu sahnede hazır sonuç verir.'],
+        ['Portrait', 'Ten tonlarını yumuşatır, kırmızı-pembe geçişleri portreye uygun tutar.'],
+        ['Landscape', 'Mavi gökyüzü ve yeşil doğa tonlarını güçlendirir, kontrastı belirginleştirir.'],
+        ['Neutral / Faithful', 'Düşük kontrast ve doğal renkler; düzenlemeye yakın, abartısız görünüm.'],
+        ['Fine Detail', 'İnce doku ve kenar ayrıntılarını öne çıkaran keskinlik odaklı profil.'],
+        ['Monochrome', 'Kontrast ve renk filtresi (sarı, turuncu, kırmızı, yeşil) seçenekli siyah beyaz.']
+      ]
+    },
+    nikon: {
+      cols3: false,
+      meta: 'Nikon gövdelerinde bu seçenek "Picture Control" olarak geçer. Yeni Z serisi makinelerde Creative Picture Control altında 20’ye yakın yaratıcı renk profili bulunur.',
+      items: [
+        ['Standard (SD)', 'Dengeli kontrast ve doğal doygunluk; çok yönlü günlük kullanım.'],
+        ['Vivid (VI)', 'Daha yüksek doygunluk ve belirgin kontrast; renkli manzara ve grafik sahneler.'],
+        ['Portrait (PT)', 'Yumuşak cilt geçişleri ve doğal ten tonları için dengelenmiş kontrast.'],
+        ['Landscape (LS)', 'Doğa ve gökyüzü renklerini derinleştirir, netliği hafifçe artırır.'],
+        ['Flat / Neutral (FL / NL)', 'En yumuşak ton geçişleri; yüksek kontrastlı sahnede detayı koruma odaklı.'],
+        ['Monochrome / Deep Tone Mono', 'Klasik siyah beyaz ile koyu tonları zenginleştiren dramatik siyah-beyaz seçenekleri.']
+      ]
+    },
+    sony: {
+      cols3: false,
+      meta: 'Sony Alpha gövdelerinde yeni nesil makinelerde "Creative Look" (eski gövdelerde "Creative Style") olarak adlandırılır; Fn menüsünden hızlıca seçilebilir.',
+      items: [
+        ['ST (Standard)', 'Genel çekimler için dengeli renk, doygunluk ve kontrast.'],
+        ['PT (Portrait)', 'Cilt dokusunu yumuşatan ve doğal ten rengini koruyan portre profili.'],
+        ['VV / VV2 (Vivid)', 'Parlak, enerjik ve yüksek doygunluklu renkler; manzara ve canlı sahneler.'],
+        ['NT (Neutral)', 'Düşük doygunluk ve sakin kontrast; abartısız, doğal belge görünümü.'],
+        ['FL (Film) / IN (Instant)', 'FL güçlü kontrast ve hafif soluk renkli film hissi; IN nostaljik/mat atmosfer verir.'],
+        ['SH (Soft Highkey) & BW', 'SH aydınlık ve yumuşak pastel tonlar; BW ise siyah-beyaz anlatım sunar.']
+      ]
+    }
+  };
+
+  const profileGrid = document.getElementById('profileGrid');
+  const profileMeta = document.getElementById('profileMeta');
+  const brandBtns = [...document.querySelectorAll('#profileHelper .brand-tabs button')];
+
+  function showProfileBrand(key) {
+    const data = profileData[key];
+    if (!data) return;
+    brandBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.brand === key)));
+    profileMeta.textContent = data.meta;
+    profileGrid.classList.toggle('cols-3', Boolean(data.cols3));
+    profileGrid.innerHTML = data.items
+      .map(([k, v]) => '<div class="brand-item"><b>' + k + '</b><span>' + v + '</span></div>')
+      .join('');
+  }
+  brandBtns.forEach(b => b.addEventListener('click', () => showProfileBrand(b.dataset.brand)));
+  showProfileBrand('fuji');
 })();
-</script><script>document.querySelectorAll('.lab44').forEach(box=>{
- const pic=box.querySelector('img'),list=box.querySelectorAll('button');
- list.forEach((btn,i)=>btn.onclick=()=>{
- list.forEach(b=>b.setAttribute('aria-pressed',b===btn));
- if(box.dataset.scene==='486')box.querySelector('path').setAttribute('d',['','M100 0V300M200 0V300M0 100H300M0 200H300','M0 150H300M150 0V300','M0 0L300 300M0 300L300 0'][i]);
- else if(box.dataset.scene==='545')pic.style.filter=i?'grayscale(1)':'none';
- else pic.src=btn.dataset.src;
- box.querySelector('output').textContent=btn.dataset.tip
- })
-})</script><script>(()=>{const m=document.querySelector('#ugTop details'),list=m.querySelector('.ugMenu'),current=list.querySelector('[aria-current]');m.addEventListener('toggle',()=>{if(m.open)list.scrollTop=current.offsetTop-(list.clientHeight-current.offsetHeight)/2})})()</script></body></html>
+</script>
+</body>
+</html>

@@ -1,197 +1,579 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Işık Ölçümü ve Histogram · Uygar Güzel Fotoğraf Akademisi</title>
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Işık Ölçümü ve Histogram · Uygar Güzel Fotoğraf Akademisi</title>
 <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/g-192.png">
 <link rel="icon" type="image/png" sizes="48x48" href="../assets/icons/g-48.png">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/g-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/g-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<link href="../styles.css" rel="stylesheet"><style>
-body.note{background:var(--paper);color:var(--ink);font:17px/1.8 var(--sans)}
-.bar{background:var(--ink);color:var(--paper);padding:11px 5vw;display:flex;align-items:center;justify-content:space-between;font-size:14px}
-.bar img{width:128px;display:block}.note a{color:inherit;text-decoration:none}.note a:hover{text-decoration:underline}
-.wrap{max-width:1170px;width:90%;margin:auto}
-.lead{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:60px 0;border-bottom:1px solid var(--line)}
-.lead img{width:38%}.lead h1{font:400 clamp(44px,5.6vw,86px)/1 var(--serif);letter-spacing:-.05em;margin:0}.lead em{color:#984538}
-.lesson-layout{display:grid;grid-template-columns:260px minmax(0,720px);gap:8%;padding:45px 0}
-.contents{position:sticky;top:24px;align-self:start;max-height:90vh;overflow:auto;font-size:14px;line-height:1.45}
-.contents a{display:block;border-top:1px solid var(--line);padding:8px 0}
-.copy{min-width:0;overflow-wrap:anywhere}.copy p{margin:0 0 1.1em}.copy h2{font:400 clamp(32px,3vw,45px)/1.12 var(--serif);letter-spacing:-.03em;border-top:1px solid var(--line);padding-top:30px;margin:55px 0 24px}
-.copy h2 small{color:#974433;font:600 14px var(--sans);display:block;margin-bottom:12px}
-.copy h3{font:500 25px/1.3 var(--serif);margin:34px 0 15px}.copy ul,.copy ol{padding-left:1.4em;margin:20px 0;list-style:revert}.copy li{margin:6px 0}
-.copy blockquote{background:var(--cream);border-left:3px solid #974433;margin:26px 0;padding:20px}.copy blockquote p:last-child{margin:0}
-.table{overflow:auto;margin:24px 0}.copy table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5}.copy th,.copy td{padding:12px;text-align:left;border-bottom:1px solid var(--line)}.copy th{background:var(--ink);color:var(--paper)}
-.copy .try{display:block;background:var(--ink);color:var(--paper);padding:18px;margin:28px 0}
-@media(max-width:880px){.lesson-layout{display:block;padding:24px 0}.contents{position:static;max-height:none;margin-bottom:28px}.lead{padding:30px 0}.lead img{display:none}.copy td,.copy th{padding:7px;font-size:13px}body.note{font-size:16px}}
-@media print{.bar,.contents,.try,.lead img{display:none!important}.lesson-layout{display:block}.copy table,blockquote{break-inside:avoid}.copy h2,.copy h3{break-after:avoid}}
-</style><link rel="stylesheet" href="kareler.css"><script defer src="kareler.js"></script><style>.lead>img{aspect-ratio:3/2;object-fit:cover}
-.copy .opening{font:400 clamp(23px,2.1vw,30px)/1.35 var(--serif)}
-.copy .by{font:500 14px/1.55 var(--sans);color:#625e56}
-.read-light{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
-.read-light button,.quiz button{cursor:pointer;min-height:44px;color:var(--ink);background:transparent;border:1px solid #928f83;padding:9px 14px;font:500 15px/1.35 var(--sans)}
-.read-light button:hover,.quiz button:hover{background:#e6e4da}
-.read-light [aria-pressed=true],.quiz [aria-pressed=true],.quiz [aria-pressed=true]:hover{background:#252923;color:#fff;border-color:#252923}
-.panes{padding:20px;background:#eae8df}
-.panes .kare{margin:0;padding:0;border:0}
-.panes .cizim{margin:0}.panes .cizim img,.panes .kare img{height:clamp(215px,30vw,352px);background:#181a18}
-.panes .cizim figcaption{font-size:14px}
-.panes .twin{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.panes .twin .cizim img,.panes .twin .kare img{height:clamp(205px,26vw,330px)}
-.panes h3{margin:0 0 8px}.panes figcaption{margin-bottom:0}
-.panes .kare .soru{font-size:21px}
-.quiz{padding:22px 0;border-top:1px solid var(--line)}.quiz .buyut{margin:0 auto 15px;display:block;width:100%;border:0;padding:0;position:relative;cursor:zoom-in}
-.quiz img{max-height:400px;background:#171815}
-.quiz .answers{display:grid;gap:7px}.quiz .answers button{text-align:left}.quiz h3{margin:10px 0 15px}.quiz .result:not(:empty){padding:14px;border-left:3px solid #974433;background:var(--cream);margin:12px 0}
-.quiz .result.good{border-color:#346452;background:#e2ece2}
-.quiz details{margin-top:12px;font-size:15px}.quiz summary{cursor:pointer;color:#8a392a}
-.quiz-score{font-weight:600;color:#31513d}.copy #reset{margin-top:12px}
-@media(max-width:950px){.panes .twin{grid-template-columns:1fr}.panes .twin img{height:auto!important;max-height:390px}.panes{padding:14px}.read-light button{font-size:14px;padding:9px 10px;flex:auto}}
-@media print{.panes [hidden]{display:block}.panes .twin{break-inside:avoid}.read-light,#reset{display:none}}
-</style><style>.lead h1{font-size:clamp(38px,5vw,78px);overflow-wrap:anywhere}.lead>img{object-fit:contain;aspect-ratio:auto}.copy,.lead>div{min-width:0}.folder,.tasks{padding:20px;background:#eceae2;font:16px/1.5 var(--sans);margin:24px 0}.folder label,.tasks label{display:block;padding:9px 0;border-bottom:1px solid #0002;cursor:pointer}.tasks input{width:18px;height:18px;accent-color:#385044;vertical-align:middle}.tasks label:has(:checked){color:#386449}.tasks button,.folder input{font:inherit;padding:9px;color:inherit;border:1px solid #99978b;background:#fffcf5;cursor:pointer}.folder input{display:block;width:100%;min-width:0}.folder output{display:block;overflow-wrap:anywhere;padding-top:15px;font-weight:600}.preview{position:relative;overflow:hidden}.preview img{width:100%;display:block;margin:0;max-height:none;height:auto}.preview #crop{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border:2px solid white;box-shadow:0 0 0 800px #111c}.copy .ikili .cizim{margin:0}.copy .ikili img{object-fit:contain;height:300px}.copy .cizim img{object-fit:contain}.tasks button{min-height:44px}
-@media print{.panes article[hidden]{display:block!important}.read-light,.tasks button{display:none}.tasks label{break-inside:avoid}}
-.folder select{display:block;padding:9px;width:100%;font:inherit;background:white;color:#222}.folder input[type=range]{accent-color:#863c30;padding:0}.lead h1{font-size:clamp(32px,4.4vw,68px)}
-</style><style>.ug-name{display:inline-block;white-space:nowrap;color:#d9bd92;font:italic 400 24px/1.2 'Iowan Old Style','Baskerville','Palatino Linotype',Georgia,serif;letter-spacing:-.025em;text-transform:none}
-header .mark,.note .bar a:first-child{text-decoration:none}
-@media(max-width:850px){.ug-name{font-size:20px}header.ugbar .modules{width:auto;flex:1;min-width:140px}header.ugbar .modules h1{font-size:18px}header.ugbar aside{left:auto;right:0;max-width:78vw}}
-@media(max-width:850px){header.ugbar .modules{position:static}header.ugbar .modules aside{left:3%;right:auto;top:100%;width:min(350px,94vw);max-width:none}}
-body.note{font-size:15.5px;line-height:1.62}
-.note .bar{padding:10px 5vw;font-size:13px}
-.note .wrap{max-width:1090px}
-.note .lead{padding:25px 0;gap:20px}
-.note .lead img{width:32%;max-height:194px;object-fit:contain}
-.note .lead h1{font-size:clamp(34px,3.45vw,51px);line-height:1.04;letter-spacing:-.036em}
-.note .kicker{font-size:10px;letter-spacing:.13em;margin:0 0 12px}
-.note .lesson-layout{grid-template-columns:224px minmax(0,740px);gap:6%;padding:26px 0}
-.note .contents{font-size:13px;line-height:1.4}.note .contents a{padding:6px 0}
-.note .copy .opening{font-size:20px;line-height:1.36}
-.note .copy p{margin:0 0 .86em}
-.note .copy h2{font-size:clamp(24px,2.1vw,31px);margin:30px 0 14px;padding-top:19px;line-height:1.16}
-.note .copy h2 small{display:inline-block;font-size:12px;margin:0 8px 0 0;vertical-align:middle}
-.note .copy h3,.note .kare .soru{font-size:20px;margin:17px 0 9px}
-.note .copy :is(ul,ol,blockquote,.table,.saha,.kare,.cizim,.akarsu,.folder,.tasks){margin:17px 0}
-.note .copy :is(blockquote,.saha,.panes,.tasks,.folder,.try){padding:14px}
-.note .copy .try{margin:16px 0}
-.note .copy :is(.quiz,.kare){padding:12px 0}
-.note .copy :is(.kare details p,.saha p,.tasks,.folder,.quiz button,.read-light button){font-size:15px;line-height:1.55}
-.note .copy :is(.exif,.kare summary,.by,figcaption){font-size:13.5px}
-.note .copy :is(td,th){padding:8px;font-size:14px}
-.note .copy .buyut img{max-height:465px}
-.note .quiz h3{margin:6px 0 12px}
-@media(max-width:880px){.note .lead{padding:20px 0}.note .lead h1{font-size:clamp(31px,7vw,40px)}.note .kicker{font-size:9px}.note .contents{margin:0 0 15px}.note .lesson-layout{padding:16px 0}.note .copy .opening{font-size:18px}.note .copy h2{margin-top:24px}.note .copy :is(td,th){padding:6px;font-size:13px}.note .bar{gap:10px;font-size:12px}.note .copy .kare .soru{font-size:18px}}
-@media(max-width:880px){.note .contents summary{cursor:pointer;min-height:32px;display:list-item;margin-bottom:0}.note .contents a{padding:9px 0}}
-</style><style>.note .steps44{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:36px 0 20px;padding-top:18px;border-top:1px solid #84766155}
-.note .steps44 a{display:flex;flex-direction:column;justify-content:center;gap:5px;border:1px solid #84766165;border-radius:9px;padding:15px;text-decoration:none;font:500 14px/1.4 system-ui;color:#242520;min-width:0}
-.note .steps44 a:last-child{text-align:right;background:#171916;color:#fffaf2}
-.note .steps44 a span{font:600 12px/1.35 system-ui;color:#89502e}
-.note .steps44 a:last-child span{color:#ebc893}
-.note .steps44 a:is(:hover,:focus-visible){box-shadow:0 0 0 2px #b89061}
-#ugTop .ugMenu a{display:flex;gap:10px;align-items:baseline}
-#ugTop .ugMenu a span{font:500 12px/1.3 system-ui;color:#dabc8c;font-variant-numeric:tabular-nums}
-.lab44{margin:20px 0;background:#171916;color:#f9f6ed;border-radius:10px;overflow:hidden;padding:12px}
-.lab44 .plate{position:relative;margin:auto;width:fit-content}
-.lab44 .plate img{display:block;width:auto;max-width:100%;height:auto;max-height:54vh;margin:auto}
-.lab44 .plate svg{width:100%;height:100%;position:absolute;inset:0;pointer-events:none;filter:drop-shadow(0 0 2px #000)}
-.lab44 .opts{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:12px 0 4px}
-.lab44 button{border-radius:6px;padding:9px 13px;background:#292b27;border:1px solid #ffffff38;color:#faf6ec;font:500 13px system-ui;cursor:pointer}
-.lab44 button[aria-pressed=true]{color:#171916;background:#ebca94}
-.lab44 output{display:block;text-align:center;font:14px/1.55 system-ui;margin:12px auto 6px;color:#f5dfbf}
-@media(max-width:520px){.note .steps44{grid-template-columns:1fr;gap:8px}.note .steps44 a{padding:11px 13px}}
-@media print{.steps44,.lab44 .opts{display:none!important}}
-#ugTop details.modules .ugMenu a{display:flex;align-items:baseline;gap:12px}
-#ugTop details.modules .ugMenu a span{min-width:2ch}
-#ugTop .ugMenu{overscroll-behavior:contain;scrollbar-color:#ac926e #202320}
-</style></head><body class="note" id="bas"><style>#ugTop{position:relative;isolation:isolate;z-index:45;box-sizing:border-box;display:block;flex:none;width:100%;height:auto;min-height:0;max-width:none;margin:0;padding:0;background:#141614;color:#faf8f3;border:0;border-bottom:1px solid #ffffff1c;overflow:visible;letter-spacing:normal;text-transform:none;font:14px/1.3 system-ui,sans-serif}
-#ugTop *{box-sizing:border-box}
-#ugTop .ugHead{display:grid;grid-template-columns:1fr minmax(0,auto) 1fr;align-items:center;gap:15px;width:100%;max-width:1600px;min-height:72px;padding:11px clamp(16px,3vw,50px);margin:auto}
-#ugTop .ugHome,#ugTop .ugBack{margin:0;border:0;background:none;display:flex;align-items:center;padding:4px 0;text-decoration:none;white-space:nowrap;min-height:34px;width:auto}
-#ugTop .ugHome{justify-self:end}
-#ugTop .ug-name{color:#ddbf91;font:italic 400 clamp(20px,1.85vw,27px)/1.2 'Iowan Old Style',Baskerville,Georgia,serif;letter-spacing:-.02em}
-#ugTop .ugBack{justify-self:start;gap:10px;font:500 14px/1.3 system-ui,sans-serif;color:#cccac5}
-#ugTop .ugBack svg{display:block;flex:none;width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.6}
-#ugTop .ugBack:hover,#ugTop .ugHome:hover .ug-name{color:#ffe1ac}
-#ugTop .modules{display:block;position:relative;min-width:0;max-width:50vw;width:fit-content;justify-self:center;text-align:center;padding:0;border:0;margin:0;background:none;overflow:visible}
-#ugTop summary{display:flex;align-items:center;justify-content:center;padding:3px 0;gap:11px;list-style:none;cursor:pointer;border:0;background:none;color:#faf8f3}
-#ugTop summary::-webkit-details-marker{display:none}
-#ugTop summary:after{content:'';display:block;width:9px;height:9px;border:solid #dbbb88;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);flex:none;margin:0}
-#ugTop details[open] summary:after{transform:translateY(3px) rotate(225deg)}
-#ugTop .ugTitle{display:inline;margin:0;padding:0;border:0;font:500 clamp(25px,2.65vw,39px)/1.13 'Iowan Old Style',Baskerville,Georgia,serif;letter-spacing:-.026em;text-transform:none;color:inherit;text-wrap:balance}
-#ugTop .ugTitle:after{content:none}
-#ugTop .ugTitle em{font:inherit;font-style:italic;color:#debf90}
-#ugTop .ugMenu{position:absolute;z-index:5;top:calc(100% + 7px);left:50%;transform:translateX(-50%);width:min(350px,92vw);max-height:65dvh;overflow:auto;padding:6px;background:#202320;border:1px solid #ffffff2b;box-shadow:0 16px 40px #0007;border-radius:10px}
-#ugTop .ugMenu a{display:block;text-align:left;font:14px/1.35 system-ui;color:#f2efe8;padding:10px 12px;text-decoration:none;border:0;border-radius:5px;margin:0;background:none;white-space:normal}
-#ugTop .ugMenu a:is(:hover,:focus,[aria-current]){color:#efcd98;background:#ffffff0e}
-#ugTop .ugTools{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;width:100%;margin:0;padding:6px 10px;background:#1a1c1a;border-top:1px solid #ffffff12}
-#ugTop .ugTools button{margin:0;width:auto;min-height:31px;padding:6px 12px;font:500 12px/1.3 system-ui;border-radius:6px}
-#ugTop button:not(.primary):not(#multiSave:enabled){background:#ffffff06;color:#f2eee7;border:1px solid #ffffff30}
-#ugTop button:enabled:hover{background:#e1c291!important;color:#121412!important}
-#ugTop :focus-visible{outline:2px solid #edca93;outline-offset:2px}
-@media(max-width:900px){
-#ugTop .ugHead{gap:9px;padding:10px 14px;min-height:62px}
-#ugTop .ugBack{font-size:12px;gap:5px}
-#ugTop .ugTitle{font-size:23px}
-}
-@media(max-width:760px){
-#ugTop .ugHead{grid-template-columns:1fr 1fr;gap:0 6px;padding:4px 15px 9px}
-#ugTop .ugHome{grid-area:1/2}
-#ugTop .ug-name{font-size:18px}
-#ugTop .modules{grid-area:2/1/3/3;max-width:100%}
-#ugTop .ugTitle{font-size:clamp(21px,5.9vw,26px)}
-#ugTop .ugBack svg{width:17px;height:17px}
-#ugTop .ugTools{gap:5px;padding:6px}
-#ugTop .ugTools button{font-size:11px;padding:6px 8px}
-#ugTop summary:after{width:7px;height:7px}
-}
-@media(max-width:365px){#ugTop .ugBack{font-size:11px}#ugTop .ugHead{padding-inline:9px}}
-@media print{#ugTop{display:none!important}}
-#ugTop .ugBack svg{background:none;padding:0;border:0;box-shadow:none;border-radius:0}
-@media print{
-body.note #ugTop{display:block!important;background:white;color:black;border:none}
-body.note #ugTop .ugHead{display:block}
-body.note #ugTop .modules{margin:auto;max-width:100%}
-body.note #ugTop :is(.ugBack,.ugHome,.ugMenu,summary:after){display:none!important}
-body.note #ugTop :is(summary,.ugTitle em){color:black}
-}
-</style><header id="ugTop" class=""><div class="ugHead">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="../styles.css" rel="stylesheet">
+<link rel="stylesheet" href="kareler.css?v=2">
+<link rel="stylesheet" href="ders-kit.css?v=2">
+<script defer src="kareler.js?v=2"></script>
+<script defer src="ders-kit.js?v=2"></script>
+<style>
+/* Ders 17 · Canlı EV & Histogram Simülatörü */
+.hist-wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:12px;align-items:stretch}
+.hist-svg-box{background:#0c0f0d;border:1px solid #2e332c;border-radius:8px;padding:12px 12px 8px;display:flex;flex-direction:column;justify-content:space-between}
+.hist-svg-box svg{width:100%;height:175px;display:block}
+.hist-axis{display:flex;justify-content:space-between;font:500 11.5px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;color:#aba596;margin-top:6px;padding-top:6px;border-top:1px solid #ffffff16}
+.hist-preview{border-radius:8px;border:1px solid #2e332c;padding:14px;display:flex;flex-direction:column;justify-content:space-between;min-height:190px;transition:background .2s,color .2s}
+.hist-preview-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font:600 12px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace}
+.hist-scene-badge{padding:3px 8px;border-radius:999px;background:#00000055;color:#faf6ec}
+.hist-meter-bar{margin:12px 0;padding:8px 10px;border-radius:6px;background:#00000048;color:#faf6ec;font:600 12.5px/1.35 ui-monospace,SFMono-Regular,Menlo,monospace}
+.hist-warnings{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.clip-badge{padding:4px 9px;border-radius:999px;font:600 11.5px/1.25 var(--sans);background:#262a25;color:#9da39a;border:1px solid #ffffff22}
+.clip-badge.warn-hi{background:#8f2b22;color:#fff4f0;border-color:#ff8f7a}
+.clip-badge.warn-lo{background:#1c4775;color:#eef6ff;border-color:#7ab8ff}
+.clip-badge.ok{background:#24523a;color:#e5f7ec;border-color:#78c89b}
+@media(max-width:740px){.hist-wrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="note" id="bas" data-lesson="17">
+<header id="ugTop"><div class="ugHead">
  <a class="ugBack" href="../index.html#temel"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg>Temel Fotoğrafçılık</a>
  <details class="modules"><summary><h1 class="ugTitle">Işık Ölçümü ve <em>Histogram</em></h1></summary><div class="ugMenu"><a href="fotograf-nedir-ders-notu.html"><span>01</span> Fotoğraf Nedir?</a><a href="yolculuk-ders-notu.html"><span>02</span> Fotoğraf Makinesinin Yolculuğu</a><a href="kompozisyon-ders-notu.html"><span>03</span> Kompozisyon</a><a href="makine-ders-notu.html"><span>04</span> Fotoğraf Makinesini Tanıyalım</a><a href="hazirlik-ders-notu.html"><span>05</span> Çekime Hazırlık</a><a href="kamera-ayarlari-ders-notu.html"><span>06</span> Kamera Ayarları</a><a href="dosya-yonetimi-ders-notu.html"><span>07</span> Dosya Yönetimi</a><a href="isik-ders-notu.html"><span>08</span> Işığı Tanımak ve Okumak</a><a href="diyafram-ders-notu.html"><span>09</span> Diyafram ve Alan Derinliği</a><a href="enstantane-ders-notu.html"><span>10</span> Enstantane ve Hareket</a><a href="iso-ders-notu.html"><span>11</span> ISO ve Görüntü Gürültüsü</a><a href="pozlama-ders-notu.html"><span>12</span> Pozlama Üçgeni</a><a href="objektif-ders-notu.html"><span>13</span> Objektifler ve Odak Uzaklığı</a><a href="perspektif-ders-notu.html"><span>14</span> Perspektif ve Çekim Noktası</a><a href="sensor-ders-notu.html"><span>15</span> Sensör Boyutları ve Çarpan Faktörü</a><a href="optik-ders-notu.html"><span>16</span> Optik Kusurlar ve Filtreler</a><a href="olcum-ders-notu.html" aria-current="page"><span>17</span> Işık Ölçümü ve Histogram</a><a href="cekim-modlari-ders-notu.html"><span>18</span> Çekim Modları</a><a href="netleme-ders-notu.html"><span>19</span> Netleme ve Konu Takibi</a><a href="beyaz-ayari-ders-notu.html"><span>20</span> Beyaz Ayarı ve Kelvin</a><a href="renk-kontrast-ders-notu.html"><span>21</span> Renk ve Kontrast</a><a href="flas-ders-notu.html"><span>22</span> Yapay Işık ve Flaş</a><a href="sahada-ders-notu.html"><span>23</span> Çekim Sırasında Karar Verme</a><a href="portre-ders-notu.html"><span>24</span> Portre Fotoğrafçılığı</a><a href="manzara-ders-notu.html"><span>25</span> Manzara ve Doğa Fotoğrafçılığı</a><a href="sokak-ders-notu.html"><span>26</span> Sokak ve Belgesel Fotoğrafçılık</a><a href="kavramsal-ders-notu.html"><span>27</span> Kavramsal Fotoğraf</a><a href="duzenleme-ders-notu.html"><span>28</span> Temel Fotoğraf Düzenleme</a><a href="sorun-cozme-ders-notu.html"><span>29</span> Çekim Hataları ve Sorun Çözme</a><a href="okuma-ders-notu.html"><span>30</span> Fotoğraf Okuma ve Eleştiri</a></div></details>
- <a class="ugHome" href="../index.html" aria-label="Uygar Güzel · Ana sayfa"><span class="ug-name">Uygar Güzel</span></a></div></header>
- <script>(()=>{const m=document.querySelector('#ugTop details');document.addEventListener('click',e=>{if(!m.contains(e.target)||e.target.closest('.ugMenu a'))m.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}})})()</script>
-<div class="wrap"><div class="lead"><div><p class="kicker">TEMEL FOTOĞRAFÇILIK</p><div style="font:italic 34px Georgia,serif">Ders 17</div></div><img src="kareler/369-0.webp" alt=""></div>
-<div style="margin:0 0 15px"><a class="try" href="testler.html#test/32/0">Ders başlangıcı · 6 soru →</a></div><div class="lesson-layout"><details open class="contents"><summary class="kicker">İÇİNDEKİLER</summary><a href="#konu-1">01. Ölçüm alanını seç</a><a href="#konu-2">02. Telafi ve kilit</a><a href="#konu-3">03. Grafiği soldan sağa oku</a><a href="#konu-4">04. Ayrıntı kaybını kontrol et</a><a href="#konu-5">05. Uygulama</a><a href="#konu-6">06. Kendini dene</a></details><main class="copy"><p class="opening">Beyaz karın gri, siyah bir duvarın soluk çıktığı oldu mu? Makinenin önerisini okumak için önce hangi yüzeyden ne kadar ışık döndüğüne bak.</p><p class="by">Uygar Güzel · Temel Fotoğrafçılık</p><h2 id="konu-1"><small>01 /</small> Ölçüm alanını seç</h2><p>Matris veya çok alanlı ölçüm kadrajın farklı bölgelerini değerlendirir. Merkez ağırlıklı ölçüm ortadaki bölgeye daha çok önem verir. Noktasal ölçüm küçük bir parçayı esas alır. Bu parçanın merkezde mi, netleme noktasında mı olduğunu vizörden kontrol et.</p><h2 id="konu-2"><small>02 /</small> Telafi ve kilit</h2><p>Yansıyan ışığa göre ölçüm yapan makine geniş kar yüzeylerini gereğinden koyu yorumlayabilir. A modunda +⅔ EV ile bir deneme yap. Siyah fon fazla açılıyorsa eksi yönde dene. Ölçtüğün değeri AE-L ile kilitleyip kadrajı değiştir. M modunda ISO da sabitse telafi yerine pozlama ayarlarını sen değiştirirsin.</p><figure class="kare"><button class="buyut" aria-label="Büyüt · Karlı dalların arasında beyaz giysili kişi"><img loading="lazy" src="kareler/369-0.webp" width="1000" height="1500" alt="Karlı dalların arasında beyaz giysili kişi"></button><figcaption><span class="yer">Uygar Güzel</span><strong class="soru">Kardaki dokuyu nerede ararsın?</strong><details><summary>Çekim bilgileri ve yorum</summary><div class="exif"><span>Fujifilm X-H2</span><span>74,4 mm</span><span>f/2,8</span><span>1/500 sn</span><span>ISO 160</span></div><p>Beyaz giysi ile karlı dalların birleştiği yerlere bak. Açık tonlar arasındaki küçük farklar korunuyorsa bu alanlar hâlâ birbirinden ayrılır.</p></details></figcaption></figure><h2 id="konu-3"><small>03 /</small> Grafiği soldan sağa oku</h2><p>Histogramda sol uç koyu, sağ uç açık tonları gösterir. Yükseklik o tonda kaç piksel olduğunu anlatır. Kar sahnesinin sağda, siyah fonlu bir portrenin solda toplanması doğaldır. Bir tepenin yüksekliği sana kadrajdaki yerini söylemez.</p><h2 id="konu-4"><small>04 /</small> Ayrıntı kaybını kontrol et</h2><p>Sağ kenara yığılan tonları parlak alan uyarısıyla birlikte incele. Güneşteki küçük parıltı ile gelinliğin dokusu aynı önemde olmayabilir. RGB histogramında tek renk kanalı da sınıra dayanabilir. Makinenin önizlemesi, RAW dosyasının payını birebir göstermez.</p><h2 id="konu-5"><small>05 /</small> Uygulama</h2><aside class="saha"><span class="yer">Saha ödevi</span><p>Aynı ışıkta beyaz ve siyah iki nesneyi sırayla kadrajı dolduracak biçimde çek. Ölçümü ve histogramı karşılaştır. Ardından ikisini yan yana koy ve beyazın dokusunu koruyacak telafiyi bul.</p></aside><a class="try" href="../kadraj-lab.html" target="_blank" rel="noopener">Histogramı Kadraj Lab’da incele ↗</a><h2 id="konu-6"><small>06 /</small> Kendini dene</h2><article class="quiz" data-key="0"><h3>Kar gri görünüyorsa ilk deneme?</h3><div class="answers"><button type="button" aria-pressed="false" data-why="Artı telafi otomatik pozlamayı daha aydınlık yönde değiştirir.">Artı telafi</button><button type="button" aria-pressed="false" data-why="Artı telafi otomatik pozlamayı daha aydınlık yönde değiştirir.">Daha soğuk beyaz ayarı</button><button type="button" aria-pressed="false" data-why="Artı telafi otomatik pozlamayı daha aydınlık yönde değiştirir.">Eksi telafi</button></div><div class="result" role="status"></div></article><article class="quiz" data-key="0"><h3>Histogramın yüksekliği neyi gösterir?</h3><div class="answers"><button type="button" aria-pressed="false" data-why="Yatay eksen tonu, dikey eksen o tona düşen piksel sayısını verir.">O tondaki piksel sayısını</button><button type="button" aria-pressed="false" data-why="Yatay eksen tonu, dikey eksen o tona düşen piksel sayısını verir.">Netleme noktasını</button><button type="button" aria-pressed="false" data-why="Yatay eksen tonu, dikey eksen o tona düşen piksel sayısını verir.">Konu mesafesini</button></div><div class="result" role="status"></div></article><article class="quiz" data-key="0"><h3>Siyah fonda solda yoğunluk varsa?</h3><div class="answers"><button type="button" aria-pressed="false" data-why="Dağılımı sahnenin gerçek tonlarına göre yorumla.">Önemli gölgelerin dokusunu kontrol ederim</button><button type="button" aria-pressed="false" data-why="Dağılımı sahnenin gerçek tonlarına göre yorumla.">Kesin hata</button><button type="button" aria-pressed="false" data-why="Dağılımı sahnenin gerçek tonlarına göre yorumla.">Mutlaka flaş gerekir</button></div><div class="result" role="status"></div></article><div class="quiz"><div class="quiz-score" role="status"></div><button id="reset">Yeniden dene</button></div><a class="try" href="testler.html#test/33/0">Ders sonu testine geç →</a><nav class="steps44" aria-label="Dersler arasında geçiş"><a rel="prev" href="optik-ders-notu.html"><span>← Önceki ders</span>16 · Optik Kusurlar ve Filtreler</a><a rel="next" href="cekim-modlari-ders-notu.html"><span>Sonraki ders →</span>18 · Çekim Modları</a></nav><a href="#bas">Başa dön</a></main></div></div><script>if(matchMedia('(max-width:880px)').matches)document.querySelector('.contents').open=false</script><script>(()=>{
- const controls=document.querySelector('.read-light:not(#ratios)'),panels=[...document.querySelectorAll('.panes article')];
- function choose(id){
-  panels.forEach(p=>p.hidden=p.id!==id);
-  [...controls.children].forEach(b=>b.setAttribute('aria-pressed',b.getAttribute('aria-controls')===id));
- }
- panels.forEach(p=>{
-  const b=document.createElement('button');b.type='button';b.setAttribute('aria-controls',p.id);b.textContent=p.dataset.name;b.onclick=()=>choose(p.id);controls.append(b)
- });
- if(panels.length)choose(panels[0].id);
- const tests=[...document.querySelectorAll('.quiz[data-key]')],score=document.querySelector('.quiz-score');
- function update(){const done=tests.filter(q=>q.dataset.done==='yes').length;
- score.textContent=done===tests.length?'Üç soruyu da doğru yanıtladın.':'Doğru yanıt · '+done+' / '+tests.length}
- tests.forEach(q=>{
- const options=[...q.querySelectorAll('.answers button')],result=q.querySelector('.result');
- options.forEach((b,i)=>b.onclick=()=>{
- const correct=i===Number(q.dataset.key);
- options.forEach(x=>x.setAttribute('aria-pressed',x===b));
- q.dataset.done=correct?'yes':'no';result.textContent=(correct?'Doğru. ':'Tekrar bak. ')+b.dataset.why;
- result.classList.toggle('good',correct);update()
- })
- });
- document.getElementById('reset').onclick=()=>{
- for(const q of tests){q.dataset.done='';q.querySelector('.result').textContent='';q.querySelectorAll('.answers button').forEach(b=>b.setAttribute('aria-pressed','false'))}
- update();document.getElementById('konu-6').scrollIntoView()
- };
- update()
+ <a class="ugHome" href="../index.html" aria-label="Uygar Güzel · Ana sayfa"><span class="ug-name">Uygar Güzel</span></a>
+</div></header>
+
+<div class="wrap">
+ <div class="lead">
+  <div>
+   <p class="kicker">TEMEL FOTOĞRAFÇILIK · TRAFOK</p>
+   <div class="lead-sub">Ders 17 · Işık Ölçümü ve Histogram</div>
+   <div class="meta-strip">
+    <span class="meta-pill">⏱ Yaklaşık 9 dk</span>
+    <span class="meta-pill">📊 Canlı EV &amp; Histogram Lab</span>
+    <span class="meta-pill">📷 Makinen yanında olsun</span>
+    <span class="meta-pill" id="progressPill">Durum · İnceleniyor</span>
+   </div>
+  </div>
+  <img src="kareler/369-0.webp" alt="Karlı dalların arasında beyaz giysili kişi · Açık ton ölçümü" width="1000" height="1500">
+ </div>
+
+ <div class="lesson-layout">
+  <details open class="contents">
+   <summary class="kicker">İÇİNDEKİLER</summary>
+   <a href="#isinma">00. Başlamadan: Önce tahmin et</a>
+   <a href="#konu-1">01. Ölçüm modları</a>
+   <a href="#konu-2">02. EV telafisi, %18 gri ve AE-L</a>
+   <a href="#konu-3">03. Histogram ve canlı deney</a>
+   <a href="#konu-4">04. Makinemle 5 dakikalık pratik</a>
+   <a href="#konu-5">05. Kendini dene (4 kavram sorusu)</a>
+  </details>
+
+  <main class="copy">
+   <p class="opening">Bembeyaz karın fotoğrafta kirli gri, simsiyah bir duvarın ise soluk çıkması tesadüf değildir. Makine ışığı ölçer; ama sahnenin ne olduğunu bilmez — sonucu her zaman fotoğrafçı yorumlar.</p>
+   <p class="by">Uygar Güzel · Görselleri büyütmek için üzerlerine, altı çizili terimleri görmek için kelimelere dokun.</p>
+
+   <a class="try" href="testler.html#test/32/0">
+    <span>Ders başlangıcı kavram testi · 6 soru<small>Derse başlamadan ışık ölçümü ve histogram sezgini gör; eksik noktaları ders içinde kolayca yakala.</small></span>
+    <span aria-hidden="true">→</span>
+   </a>
+
+   <!-- 00 / ISINMA -->
+   <section class="ed-card" id="isinma" aria-labelledby="isinma-baslik">
+    <span class="ed-label">00 / Derse başlamadan · Isınma</span>
+    <h3 id="isinma-baslik">Önce tahmin et: Makinenin ışık ölçerine her zaman güvenebilir misin?</h3>
+    <p>Puan yok; ilk sezgini işaretle ve makinenin perde arkasında nasıl düşündüğünü gör.</p>
+    <div class="warmup-grid">
+     <div class="warmup-item">
+      <p class="warmup-q">1) Bembeyaz karla kaplı bir manzarayı otomatik pozlamayla (0 EV) çektiğinde kar neden beklediğinden koyu ve gri çıkar?</p>
+      <div class="warmup-opts">
+       <button type="button" data-ok="yes" data-msg="Tam isabet! Makine karın beyaz olduğunu bilmez; her sahneyi orta tona (%18 gri) çekmeye çalışır. Bu yüzden karlı sahnelerde çoğu zaman +1 ila +2 EV artı telafi gerekir.">Makine çok parlak yüzeyi orta griye çekmeye çalıştığı için</button>
+       <button type="button" data-ok="no" data-msg="Beyaz ayarı renk sıcaklığını (mavi/sarı) etkiler; karın parlaklık olarak koyu ve gri çıkmasının asıl nedeni makinenin sahneyi %18 orta griye göre pozlamasıdır.">Beyaz ayarı yanlış seçildiği için</button>
+      </div>
+      <div class="warmup-fb" hidden role="status"></div>
+     </div>
+     <div class="warmup-item">
+      <p class="warmup-q">2) Siyah arka planlı dramatik bir portre çektin ve histogram grafiği sola yaslanmış görünüyor. Bu fotoğraf mutlaka hatalı pozlanmış mıdır?</p>
+      <div class="warmup-opts">
+       <button type="button" data-ok="no" data-msg="Doğru histogram diye tek bir 'tepe ortada' şekli yoktur. Sahnenin büyük kısmı zaten siyahsa grafiğin solda toplanması tamamen doğaldır; önemli olan yüzdeki ve gölgelerdeki kritik detayın korunmasıdır.">Evet, histogram mutlaka ortada toplanmalıdır</button>
+       <button type="button" data-ok="yes" data-msg="Harika sezgi! Histogram doğruyu ya da yanlışı söylemez; yalnızca ton dağılımını gösterir. Siyah fonlu (low-key) bir karede grafiğin sola yakın durması doğaldır.">Hayır; sahne koyuysa grafiğin solda yoğunlaşması doğaldır</button>
+      </div>
+      <div class="warmup-fb" hidden role="status"></div>
+     </div>
+    </div>
+   </section>
+
+   <!-- 01 / ÖLÇÜM MODLARI -->
+   <h2 id="konu-1"><small>01 /</small> Makine ışığı nasıl ölçer? Ölçüm modları</h2>
+   <p>Fotoğraf makinesi, sahneden yansıyan ışığı okuyarak uygun bir pozlama önerisi üretir. Ancak kadrajdaki açık alanlar, koyu alanlar ve orta tonlar bu kararı doğrudan etkiler. <strong>Ölçüm modu</strong>, makinenin pozlamayı hesaplarken kadrajın <em>neresine</em> ne kadar ağırlık vereceğini belirler.</p>
+
+   <div class="read-light" role="tablist" aria-label="Işık ölçüm modları"></div>
+   <div class="panes">
+    <article id="meter-multi" data-name="Çok Bölgeli (Matrix / Evaluative)">
+     <figure class="cizim">
+      <button class="buyut" type="button" aria-label="Büyüt · Çok bölgeli ışık ölçümü şeması"><img loading="lazy" src="kareler/358-0.jpg" width="1280" height="720" alt="Çok bölgeli (Matrix / Evaluative) ölçüm modunun kadrajın tamamını değerlendirmesi"></button>
+      <figcaption>Çok bölgeli ölçüm · Makine sahnenin tamamından dengeli bir ortalama karar üretir.</figcaption>
+     </figure>
+     <p><strong>Günlük kullanım için en yaygın moddur.</strong> Kadrajı onlarca küçük bölgeye ayırır; açık, orta ve koyu alanları birlikte değerlendirir. Dengeli ışıkta hızlı ve güvenilir sonuç verir. Markaya göre <em>Evaluative</em> (Canon), <em>Matrix</em> (Nikon) veya <em>Multi</em> (Sony/Fujifilm) adını alır.</p>
+    </article>
+    <article id="meter-center" data-name="Merkez Ağırlıklı">
+     <figure class="cizim">
+      <button class="buyut" type="button" aria-label="Büyüt · Merkez ağırlıklı ışık ölçümü şeması"><img loading="lazy" src="kareler/360-0.jpg" width="1280" height="720" alt="Merkez ağırlıklı ölçüm modunun kadrajın ortasına daha fazla öncelik vermesi"></button>
+      <figcaption>Merkez ağırlıklı ölçüm · Kadrajın tamamını görür ama kararın büyük bölümünü merkeze bağlar.</figcaption>
+     </figure>
+     <p><strong>Konu kadrajın ortasına yakınsa kullanışlıdır.</strong> Kenarlardaki ışık değişikliklerinden çok bölgeli kadar etkilenmez; merkezdeki özneye öncelik verir. Ancak arka plan aşırı parlak ya da aşırı karanlıksa kenarlar yine ölçümü biraz çekebilir.</p>
+    </article>
+    <article id="meter-spot" data-name="Nokta / Spot Ölçüm">
+     <figure class="cizim">
+      <button class="buyut" type="button" aria-label="Büyüt · Nokta / Spot ışık ölçümü şeması"><img loading="lazy" src="kareler/362-0.jpg" width="1280" height="720" alt="Nokta (Spot) ölçüm modunun kadrajın çok küçük bir alanından hassas ölçüm alması"></button>
+      <figcaption>Spot ölçüm · Makine tüm sahneyi değil, yalnızca seçtiğin küçük alanı dinler.</figcaption>
+     </figure>
+     <p><strong>En hassas kontrolü sağlar.</strong> Kadrajın yalnızca çok küçük bir yüzdesinden (%2–5) ölçüm alır. Ters ışık portrelerde, sahne ışığında (konser/tiyatro) ve yüksek kontrastlı sahnelerde harikadır. Ölçüm noktasının merkezde mi, yoksa seçtiğin AF noktasına mı bağlı olduğunu vizörden mutlaka kontrol et.</p>
+    </article>
+   </div>
+
+   <div class="table">
+    <table>
+     <thead><tr><th>Ölçüm Modu</th><th>Nereye Bakar?</th><th>En Güçlü Olduğu Sahne</th></tr></thead>
+     <tbody>
+      <tr><td><strong>Çok Bölgeli</strong> (Matrix / Evaluative / Multi)</td><td>Kadrajın tamamına, bölgeleri ağırlıklandırarak</td><td>Günlük çekimler, dengeli manzara, hızlı sokak</td></tr>
+      <tr><td><strong>Merkez Ağırlıklı</strong></td><td>Ağırlıklı olarak kadrajın orta bölgesine</td><td>Merkeze yakın portreler, klasik kompozisyonlar</td></tr>
+      <tr><td><strong>Nokta / Spot</strong></td><td>Yalnızca çok küçük bir ölçüm noktasına</td><td>Ters ışık, sahne/konser spotu, yüksek kontrast</td></tr>
+     </tbody>
+    </table>
+   </div>
+
+   <!-- 02 / EV TELAFİSİ, %18 GRİ VE AE-L -->
+   <h2 id="konu-2"><small>02 /</small> Pozlama telafisi (EV), %18 gri ve AE-L</h2>
+   <p>Makine sahneyi anlamaz; yalnızca yansıyan ışık miktarını sayılara çevirir. 8 bit JPEG görüntülerde her kanal <strong>0 (tam siyah)</strong> ile <strong>255 (tam beyaz)</strong> arasında ifade edilir; <button type="button" class="term-btn" data-term="RAW" data-def="Sensörün kaydettiği ham ışık verisidir. 8 bit JPEG'in 0–255 aralığına kıyasla çok daha yüksek bit derinliği (12–14 bit) ve düzenleme payı sunar.">RAW</button> dosyalar ise çok daha geniş sayısal aralığa sahiptir. Ölçüm sistemi varsayılan olarak sahneyi <button type="button" class="term-btn" data-term="%18 Gri (Orta Ton)" data-def="Fotoğraf makinelerinin ışık ölçerlerinin kalibre edildiği standart orta yansıma tonudur. Makine çok beyaz ya da çok siyah bir yüzeyi tek başına gördüğünde bu orta gri tona yaklaştırmaya çalışır.">%18 orta gri</button> tona yaklaştırmaya çalışır.</p>
+
+   <div class="ikili">
+    <figure class="cizim">
+     <button class="buyut" type="button" aria-label="Büyüt · Pozlama telafisi (EV) nedir"><img loading="lazy" src="kareler/364-0.jpg" width="1280" height="720" alt="Pozlama telafisi: +EV fotoğrafı aydınlatır, -EV karartır"></button>
+     <figcaption><strong>Pozlama Telafisi (EV):</strong> +EV görüntüyü aydınlatır, −EV karartır. "Makine doğru pozlamayı bulur, fotoğrafçı doğru hissi."</figcaption>
+    </figure>
+    <figure class="cizim">
+     <button class="buyut" type="button" aria-label="Büyüt · 0–255 ton ölçeği ve %18 gri mantığı"><img loading="lazy" src="kareler/376-0.jpg" width="1280" height="720" alt="0 tam siyah, 255 tam beyaz ve %18 orta gri ışık ölçüm ölçeği"></button>
+     <figcaption><strong>0–255 ve %18 Gri:</strong> Makine çok beyazı da çok siyahı da orta griye çekme eğilimindedir.</figcaption>
+    </figure>
+   </div>
+
+   <p><strong>Pozlama Telafisi (<button type="button" class="term-btn" data-term="EV (Exposure Value)" data-def="Pozlama değeri. 0 EV makinenin önerisidir; +1 EV bir durak daha aydınlık (2 kat ışık), −1 EV bir durak daha karanlık (yarı ışık) pozlama demektir.">EV</button>)</strong>, yarı otomatik modlarda (<strong>P, A/Av, S/Tv</strong>) makinenin hesapladığı pozlamaya kendi yorumunu eklemeni sağlar. <strong>Manuel (M)</strong> modda ise diyafram, enstantane ve ISO sabit olduğu için telafi yerine ayarları doğrudan sen değiştirirsin — tek istisna <strong>M + Auto ISO</strong> kullanımıdır; bu durumda birçok makinede EV telafisi ISO üzerinden pozlamayı değiştirir.</p>
+
+   <figure class="kare">
+    <button class="buyut" type="button" aria-label="Büyüt · Karlı dalların arasında beyaz giysili kişi"><img loading="lazy" src="kareler/369-0.webp" width="1000" height="1500" alt="Karlı dalların arasında beyaz giysili kişi"></button>
+    <figcaption>
+     <span class="yer">Uygar Güzel · Gerçek Kareyi Oku</span>
+     <strong class="soru">Kardaki ve beyaz giysideki dokuyu nerede ararsın?</strong>
+     <details>
+      <summary>Çekim bilgileri ve eğitmen yorumu</summary>
+      <div class="exif"><span>Fujifilm X-H2</span><span>74,4 mm</span><span>f/2,8</span><span>1/500 sn</span><span>ISO 160</span></div>
+      <p>Beyaz giysi ile karlı dalların birleştiği sınırları yakından incele. Makine bu parlak sahneyi griye çekmek ister; bilinçli artı telafi beyazın gerçekten beyaz kalmasını sağlarken, aşırıya kaçmamak da kar dokusunun patlamasını önler.</p>
+     </details>
+    </figcaption>
+   </figure>
+
+   <h3>Pozlamayı kilitlemek: AE-L (Auto Exposure Lock)</h3>
+   <p>Konu ile arka planın ışığı çok farklıysa — örneğin ters ışık bir portrede veya sahne spotunda — ışığı doğrudan konudan ölçüp <strong>AE-L</strong> tuşuyla kilitleyebilir, ardından kadrajı istediğin gibi yeniden kurabilirsin.</p>
+
+   <div class="ed-card dark" id="aelWalk">
+    <span class="ed-label">Adım Adım Akış · AE-L Nasıl Kullanılır?</span>
+    <h3>Önce ışığı ölç, kilitle, sonra kadrajı kur</h3>
+    <figure class="cizim" style="margin:10px 0 12px">
+     <button class="buyut" type="button" aria-label="Büyüt · AE-L pozlama kilidi şeması"><img loading="lazy" src="kareler/396-0.jpg" width="1280" height="720" alt="AE-L (Auto Exposure Lock) ile pozlamayı kilitleyip kadrajı değiştirme"></button>
+    </figure>
+    <div class="step-tabs" role="group" aria-label="AE-L uygulama adımları">
+     <button type="button" data-ael="0" aria-pressed="true"><b>01</b>Hedefi al</button>
+     <button type="button" data-ael="1" aria-pressed="false"><b>02</b>Işığı ölç</button>
+     <button type="button" data-ael="2" aria-pressed="false"><b>03</b>AE-L kilitle</button>
+     <button type="button" data-ael="3" aria-pressed="false"><b>04</b>Kadrajı kur</button>
+     <button type="button" data-ael="4" aria-pressed="false"><b>05</b>Çekimi yap</button>
+    </div>
+    <div class="step-detail" aria-live="polite">
+     <div class="step-box"><small>Ne yaparsın?</small><p id="aelDo"></p></div>
+     <div class="step-box"><small>Makine ne yapar?</small><p id="aelCam"></p></div>
+     <div class="step-box"><small>Sahada ipucu</small><p id="aelTip"></p></div>
+    </div>
+    <div class="step-nav">
+     <button type="button" id="aelPrev">← Önceki adım</button>
+     <span id="aelCount">Adım 1 / 5</span>
+     <button type="button" id="aelNext">Sonraki adım →</button>
+    </div>
+   </div>
+
+   <!-- 03 / HİSTOGRAM VE CANLI DENEY -->
+   <h2 id="konu-3"><small>03 /</small> Histogramı ve detay uyarılarını okumak</h2>
+   <p>Makinenin arka ekranı güneş altında çok karanlık, karanlık odada ise olduğundan parlak görünebilir. <strong>Histogram</strong> ise ekran parlaklığından etkilenmeyen, fotoğrafın gerçek ışık haritasıdır: sol uç (<strong>0</strong>) koyu gölgeleri, orta bölüm orta tonları, sağ uç (<strong>255</strong>) açık tonları gösterir; dikey yükseklik ise o tonda kaç piksel bulunduğunu anlatır.</p>
+
+   <figure class="cizim">
+    <button class="buyut" type="button" aria-label="Büyüt · Histogram grafiği nasıl okunur"><img loading="lazy" src="kareler/377-0.jpg" width="1280" height="720" alt="Histogramın sol (0 koyu), orta ve sağ (255 açık) ton dağılımı"></button>
+    <figcaption>Önemli not: Makinede gördüğün histogram çoğunlukla RAW verinin değil, makinenin ürettiği JPEG önizlemenin histogramıdır; film simülasyonu ve beyaz ayarından etkilenebilir.</figcaption>
+   </figure>
+
+   <!-- BESPOKE INTERACTIVE LAB: CANLI EV & HİSTOGRAM SİMÜLATÖRÜ -->
+   <div class="ed-card dark" id="histLab">
+    <span class="ed-label">Canlı Laboratuvar · EV Telafisi &amp; Histogram</span>
+    <h3>Sahneyi seç, EV kadranını kaydır ve histogramı izle</h3>
+    <p style="font-size:14px;color:#d6d0c2;margin:0 0 10px">Önce sahneyi seç, ardından pozlama telafisini (<strong>−2,0 EV</strong> ile <strong>+2,0 EV</strong> arası) oynatarak grafiğin nasıl kaydığını ve uyarıların nerede yandığını gözlemle.</p>
+
+    <div class="sim-bar" role="group" aria-label="Sahne seçimi">
+     <button type="button" data-scene="snow" aria-pressed="true">❄ Karlı Manzara</button>
+     <button type="button" data-scene="black" aria-pressed="false">🖤 Siyah Fon Portre</button>
+     <button type="button" data-scene="sunset" aria-pressed="false">🌅 Gün Batımı</button>
+     <button type="button" data-scene="backlight" aria-pressed="false">☀ Ters Işık Portre</button>
+    </div>
+
+    <div class="sim-slider-row">
+     <label for="evSlider">Pozlama Telafisi:</label>
+     <input id="evSlider" type="range" min="-6" max="6" step="1" value="0" aria-label="Pozlama telafisi EV değeri">
+     <output id="evOut" for="evSlider">0,0 EV</output>
+    </div>
+
+    <div class="hist-wrap">
+     <div class="hist-svg-box">
+      <svg id="histSvg" viewBox="0 0 256 120" preserveAspectRatio="none" role="img" aria-label="Canlı ton dağılımı histogram grafiği">
+       <rect x="0" y="0" width="64" height="120" fill="#ffffff07"/>
+       <rect x="192" y="0" width="64" height="120" fill="#ffffff07"/>
+       <line x1="64" y1="0" x2="64" y2="120" stroke="#ffffff1c" stroke-dasharray="3 3"/>
+       <line x1="128" y1="0" x2="128" y2="120" stroke="#ebca9445" stroke-dasharray="2 3"/>
+       <line x1="192" y1="0" x2="192" y2="120" stroke="#ffffff1c" stroke-dasharray="3 3"/>
+       <path id="histFill" d="" fill="#ebca9455" stroke="#ebca94" stroke-width="1.8"/>
+       <rect id="clipLoBar" x="0" y="0" width="5" height="120" fill="#5da8ff" opacity="0"/>
+       <rect id="clipHiBar" x="251" y="0" width="5" height="120" fill="#ff6b57" opacity="0"/>
+      </svg>
+      <div class="hist-axis">
+       <span>0 · Siyah</span>
+       <span>%18 Orta Gri</span>
+       <span>255 · Beyaz</span>
+      </div>
+     </div>
+     <div class="hist-preview" id="histPreview">
+      <div class="hist-preview-top">
+       <span class="hist-scene-badge" id="histSceneName">Karlı Manzara</span>
+       <span class="hist-scene-badge" id="histRec">Öneri: +1,0 / +1,7 EV</span>
+      </div>
+      <div class="hist-meter-bar" id="histVisualNote">0 EV'de kar orta griye yaklaşıyor.</div>
+      <div class="hist-warnings">
+       <span class="clip-badge" id="warnShadow">Gölge: Temiz</span>
+       <span class="clip-badge" id="warnHigh">Parlak Alan: Temiz</span>
+      </div>
+     </div>
+    </div>
+
+    <div class="sim-readout" id="histReadout" aria-live="polite"></div>
+   </div>
+
+   <p>Grafik sol ya da sağ duvara sert biçimde çarpıyorsa o bölgede <strong>detay kaybı (clipping)</strong> başlayabilir. Makinenin ekranındaki <button type="button" class="term-btn" data-term="Highlight / Shadow Uyarısı" data-def="Aşırı parlak (patlamış beyaz) veya aşırı koyu (kapanmış siyah) alanları ekranda yanıp sönen işaretlerle gösteren teknik uyarı sistemidir.">Highlight / Shadow uyarıları</button> bu bölgeleri yanıp sönerek haber verir:</p>
+
+   <div class="read-light" role="tablist" aria-label="Detay kaybı ve uyarılar"></div>
+   <div class="panes">
+    <article id="clip-loss" data-name="Detay Kaybı Nerede Başlar?">
+     <figure class="cizim">
+      <button class="buyut" type="button" aria-label="Büyüt · Histogramda detay kaybı kenarları"><img loading="lazy" src="kareler/384-0.jpg" width="1280" height="720" alt="Histogramın sol ve sağ kenarlarına dayanan tonlarda detay kaybı"></button>
+      <figcaption>Kenara yapışan tonlar, kaybolan dokunun habercisidir.</figcaption>
+     </figure>
+     <p>Histogram sağ duvara (255) dayandığında gökyüzü, bulutlar veya beyaz kıyafetlerdeki doku tamamen beyaza patlayabilir; sol duvara (0) dayandığında ise siyah kıyafetler ya da gölgedeki yüzler dokusuz siyaha kapanabilir. Özellikle patlayan beyazlarda kaybolan bilgi çoğu zaman sonradan geri getirilemez.</p>
+    </article>
+    <article id="clip-warn" data-name="Highlight &amp; Shadow Uyarıları">
+     <figure class="cizim">
+      <button class="buyut" type="button" aria-label="Büyüt · Highlight ve Shadow uyarıları"><img loading="lazy" src="kareler/387-0.jpg" width="1280" height="720" alt="Kamera ekranında aşırı parlak ve aşırı karanlık alan uyarıları"></button>
+      <figcaption>Uyarılar karar vermez; yalnızca detayın nerede kaybolduğunu sana bildirir.</figcaption>
+     </figure>
+     <p>Güneşin kendisi ya da metal üzerindeki küçücük bir parıltı yanıp sönüyorsa sorun değildir; ama gelinliğin dokusu ya da yüzün aydınlık tarafı yanıp sönüyorsa telafiyi eksiye çekmelisin. Kimi sahnelerde tamamen siyah arka plan veya parlak arka ışık bilinçli anlatım tercihi olabilir — önemli olan bunun <em>farkında</em> olmandır.</p>
+    </article>
+   </div>
+
+   <div class="hand-box">
+    <strong>📷 Şimdi kendi makinende bul</strong>
+    <p>1) Gövde üstündeki <strong>+/− (EV)</strong> kadranını veya tuşunu bul. 2) Bir fotoğraf çekip izleme ekranında <strong>DISP / INFO</strong> tuşuna art arda basarak <strong>Histogram</strong> ve <strong>Highlight (parlak alan) uyarısını</strong> görünür hâle getir. 3) Başparmağının eriştiği <strong>AE-L</strong> tuşunun yerini kontrol et.</p>
+   </div>
+
+   <a class="try" href="olcum-simulatoru.html" target="_blank" rel="noopener">
+    <span>Ölçüm Modları Simülatörünü canlı dene<small>Çoklu, Merkez Ağırlıklı, Noktasal ve Parlaklık ölçümünün karda, ters ışıkta ve karanlık odada nasıl çalıştığını 6 gerçek fotoğrafla test et.</small></span>
+    <span aria-hidden="true">↗</span>
+   </a>
+   <a class="try" href="histogram-simulatoru.html" target="_blank" rel="noopener">
+    <span>Histogram ve Detay Kaybı Simülatöründe RAW / JPEG kurtarmayı dene<small>Pozlama değiştikçe histogramın kaymasını, 0/255 kırpma noktalarını ve patlayan beyazın neden geri gelmediğini canlı gör.</small></span>
+    <span aria-hidden="true">↗</span>
+   </a>
+   <a class="try" href="../kadraj-lab.html" target="_blank" rel="noopener">
+    <span>Histogramı Kadraj Lab'da gerçek görsellerle incele<small>Farklı sahnelerde ton dağılımının fotoğraftaki parlaklıkla ilişkisini gör.</small></span>
+    <span aria-hidden="true">↗</span>
+   </a>
+
+   <!-- 04 / PRATİK GÖREV -->
+   <h2 id="konu-4"><small>04 /</small> Makinemle 5 dakikalık pratik</h2>
+   <p>Aşağıdaki 5 adımı evdeki tek bir beyaz kâğıt ve koyu bir ceketle 5 dakikada deneyebilirsin. Tamamladıkça işaretle:</p>
+
+   <div class="tasks" id="practiceTasks">
+    <label><input type="checkbox" data-task="t1"><span><strong>1. Beyaz testi (%18 gri yanılgısı):</strong> A/Av modunda 0 EV ile kadrajı tamamen beyaz bir kâğıt ya da duvarla doldurup çek. Ekranda beyazın griye döndüğünü ve histogramın ortada toplandığını gör.</span></label>
+    <label><input type="checkbox" data-task="t2"><span><strong>2. Artı telafiyle düzelt:</strong> Aynı beyaz yüzeyi +1,3 EV ve +2,0 EV ile tekrar çek; beyazın dokusunu korurken histogramın sağa ama 255 duvarına çarpmadan yaklaştığını izle.</span></label>
+    <label><input type="checkbox" data-task="t3"><span><strong>3. Siyah testi ve eksi telafi:</strong> Koyu siyah bir kumaş ya da ceketi 0 EV ile çek (soluk gri görünecek), ardından −1,0 EV uygulayıp siyahın derinliğini geri kazan.</span></label>
+    <label><input type="checkbox" data-task="t4"><span><strong>4. Spot ölçüm &amp; AE-L:</strong> Pencere önünde (ters ışıkta) duran bir nesneyi önce Çok Bölgeli modla çek; sonra Spot ölçümle koyu taraftan ölçüp AE-L'ye bas, kadrajı değiştirip tekrar çek.</span></label>
+    <label><input type="checkbox" data-task="t5"><span><strong>5. Highlight uyarısını oku:</strong> Parlak bir gökyüzü veya lamba içeren karede izleme ekranından Highlight uyarısını aç ve hangi noktaların yanıp söndüğünü kontrol et.</span></label>
+    <div class="tasks-foot">
+     <p>0 / 5 adım tamamlandı</p>
+     <button type="button">İşaretleri temizle</button>
+    </div>
+   </div>
+
+   <!-- 05 / KENDİNİ DENE -->
+   <h2 id="konu-5"><small>05 /</small> Kendini dene (4 kavram sorusu)</h2>
+   <p>Her soru sahada karşılaşacağın gerçek bir ölçüm kararını test eder. Yanlış seçeneğe dokunsan bile açıklamasını okuyarak devam et.</p>
+
+   <article class="quiz" data-key="1" data-back="#konu-2">
+    <div class="quiz-pic"><figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Karlı manzarada beyaz giysili kişi"><img loading="lazy" src="kareler/369-0.webp" width="1000" height="1500" alt="Karlı dallar ve beyaz kıyafetli portre"></button></figure></div>
+    <h3>1. Karlı bir günde A/Av modunda 0 EV ile çekim yaptın; ekranda kar bembeyaz değil, donuk gri görünüyor. İlk ve en doğru hamlen ne olur?</h3>
+    <div class="answers">
+     <button type="button" aria-pressed="false" data-why="Eksi telafi fotoğrafı daha da karartır; zaten griye düşmüş karı iyice koyulaştırır.">Pozlama telafisini eksiye (−1 EV) çekmek</button>
+     <button type="button" aria-pressed="false" data-why="Makine bembeyaz karı %18 orta griye çekmeye çalışır; +1 EV civarı artı telafi beyazı gerçek parlaklığına taşır (histogramda sağ duvara çarpmadığını kontrol ederek).">Pozlama telafisini artıya (+1 EV civarı) alıp histogramı kontrol etmek</button>
+     <button type="button" aria-pressed="false" data-why="Beyaz ayarı karın mavi ya da sarı tonunu değiştirir, ama parlaklığının koyu gri çıkmasını tek başına düzeltmez.">Beyaz ayarını daha soğuk bir Kelvin değerine düşürmek</button>
+    </div>
+    <div class="result" role="status"></div>
+   </article>
+
+   <article class="quiz" data-key="0" data-back="#konu-1">
+    <div class="quiz-pic"><figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Nokta / Spot ölçüm şeması"><img loading="lazy" src="kareler/362-0.jpg" width="1280" height="720" alt="Spot ölçüm modunun küçük alandan ölçüm alması"></button></figure></div>
+    <h3>2. Karanlık bir konser salonunda sahnedeki tek bir müzisyenin üzerine güçlü bir spot ışığı vuruyor; Çok Bölgeli ölçümde müzisyenin yüzü tamamen beyaza patlıyor. Hangi ölçüm modu en kontrollü çözümü verir?</h3>
+    <div class="answers">
+     <button type="button" aria-pressed="false" data-why="Spot (Nokta) ölçüm karanlık salonu yok sayıp yalnızca müzisyenin aydınlık yüzünden ölçüm alır; böylece yüzün patlamasını önler.">Nokta / Spot ölçümü doğrudan müzisyenin yüzüne tutmak</button>
+     <button type="button" aria-pressed="false" data-why="Çok bölgeli ölçüm karanlık salonu aydınlatmaya çalışır; üzerine +2 EV eklemek yüzü daha da şiddetli patlatır.">Çok Bölgeli ölçümde +2 EV telafi vermek</button>
+     <button type="button" aria-pressed="false" data-why="Merkez ağırlıklı ölçüm kenardaki karanlığı yine hesaba katar; ayrıca müzisyen merkezde değilse ölçüm kolayca yanılır.">Merkez ağırlıklı ölçümle kadrajı tamamen karanlık tavana çevirmek</button>
+    </div>
+    <div class="result" role="status"></div>
+   </article>
+
+   <article class="quiz" data-key="2" data-back="#konu-3">
+    <div class="quiz-pic"><figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Histogram detay kaybı"><img loading="lazy" src="kareler/384-0.jpg" width="1280" height="720" alt="Histogramda sol ve sağ duvara yapışan detay kaybı alanları"></button></figure></div>
+    <h3>3. Açık havada güneş altında çektikten sonra ekran parlaklığı seni yanıltmasın diye histograma baktın. Grafiğin sağ kenarına (255) sertçe dayandığını ve Highlight uyarısının bulutlarda yanıp söndüğünü görüyorsun. Bu ne anlama gelir?</h3>
+    <div class="answers">
+     <button type="button" aria-pressed="false" data-why="Sağ uç (255) gölgeleri değil parlak alanları gösterir; grafiğin sağa dayanması fotoğrafın karanlık değil aşırı parlak olduğunu anlatır.">Fotoğraf çok karanlık kalmış, gölgeler kapanmış demektir.</button>
+     <button type="button" aria-pressed="false" data-why="Histogram netlik ölçmez; yalnızca tonların parlaklık dağılımını gösterir.">Objektif yanlış noktaya netlemiş demektir.</button>
+     <button type="button" aria-pressed="false" data-why="255 sınırına dayanan parlak alanlarda bulut dokusu tamamen beyaza patlayıp geri getirilemeyebilir; biraz eksi (−EV) telafiyle parlak alanları korumak gerekir.">Bulutlardaki parlak tonlar patlamış ve detay kaybı başlamış olabilir.</button>
+    </div>
+    <div class="result" role="status"></div>
+   </article>
+
+   <article class="quiz" data-key="1" data-back="#konu-2">
+    <div class="quiz-pic"><figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · AE-L pozlama kilidi"><img loading="lazy" src="kareler/396-0.jpg" width="1280" height="720" alt="AE-L düğmesiyle ölçümü kilitleyip kadrajı değiştirme"></button></figure></div>
+    <h3>4. Ters ışıklı bir portrede arkadaşının yüzünden doğru ışığı ölçtün ama onu kadrajın sol üçte birine yerleştirmek istiyorsun. Kadrajı kaydırınca parlak gökyüzü yüzünden pozlamanın bozulmaması için ne kullanırsın?</h3>
+    <div class="answers">
+     <button type="button" aria-pressed="false" data-why="Diyoptri tekeri yalnızca vizörü kendi göz derecene göre netler; pozlama ölçümünü kilitlemez.">Vizör yanındaki diyoptri tekerini</button>
+     <button type="button" aria-pressed="false" data-why="AE-L (Auto Exposure Lock), yüzden aldığın ışık ölçümünü kilitler; böylece kadrajı sola ya da sağa kaydırsan bile makine pozlamayı arka plana göre değiştirmez.">AE-L (Pozlama Kilidi) düğmesini</button>
+     <button type="button" aria-pressed="false" data-why="Beyaz ayarı renk sıcaklığını belirler; kadraj kayınca değişen parlaklık ölçümünü kilitlemez.">Otomatik beyaz ayarını (AWB)</button>
+    </div>
+    <div class="result" role="status"></div>
+   </article>
+
+   <div class="quiz-summary">
+    <div class="quiz-score" id="quizScore" role="status">Doğru yanıt · 0 / 4</div>
+    <button type="button" id="resetQuiz">Soruları sıfırla</button>
+   </div>
+
+   <a class="try" href="testler.html#test/33/0">
+    <span>Ders sonu kavram testine geç · 10 soru<small>Işık ölçümü, EV telafisi, AE-L ve histogramı tamamladın; şimdi bitiş testinde kendini ölç.</small></span>
+    <span aria-hidden="true">→</span>
+   </a>
+
+   <nav class="steps44" aria-label="Dersler arasında geçiş">
+    <a rel="prev" href="optik-ders-notu.html"><span>← Önceki ders</span>16 · Optik Kusurlar ve Filtreler</a>
+    <a rel="next" href="cekim-modlari-ders-notu.html"><span>Sonraki ders →</span>18 · Çekim Modları</a>
+   </nav>
+   <a href="#bas">↑ Başa dön</a>
+  </main>
+ </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* 1. AE-L Adım Gezgini */
+  const aelSteps = [
+    {
+      d: 'Pozlamasını doğru almak istediğin alanı (ör. ters ışıkta yüzü) kadrajın ölçüm noktasına getir.',
+      c: 'Makine seçtiğin ölçüm moduna (ör. Spot veya Merkez Ağırlıklı) göre o bölgeden yansıyan ışığı okur.',
+      t: 'Çok yüksek kontrastta Spot ölçümle doğrudan yüzün aydınlık olmayan ama detay istediğin kısmına nişan al.'
+    },
+    {
+      d: 'Deklanşöre yarım bas veya makinenin ölçümünü etkinleştir.',
+      c: 'Vizör altındaki enstantane / diyafram / ISO önerisi o bölgeye göre hesaplanır.',
+      t: 'Ölçümün doğru olduğundan emin olmak için vizördeki pozlama göstergesine göz at.'
+    },
+    {
+      d: 'Başparmağınla AE-L düğmesine bas (bazı makinelerde basılı tutman gerekir, bazılarında tek basış kilitler).',
+      c: 'Vizörde "AE-L" veya yıldız (*) simgesi yanar; enstantane-diyafram pozlama değeri o an sabitlenir.',
+      t: 'Kendi makinende AE-L ayarının "Basılı tut (Hold)" mu yoksa "Aç/Kapat (Toggle)" mı olduğunu menüden kontrol edebilirsin.'
+    },
+    {
+      d: 'Pozlama kilitliyken makineyi çevirip asıl kompozisyonunu ve kadrajını yeniden kur.',
+      c: 'Kadraja çok parlak gökyüzü ya da karanlık duvar girse bile makine pozlama değerini değiştirmez.',
+      t: 'Kompozisyonu değiştirirken netleme noktanı kaybetmemeye dikkat et; gerekirse AF noktasını önceden taşı.'
+    },
+    {
+      d: 'Deklanşöre tam bas ve fotoğrafı çek; ardından histogramla sonucu doğrula.',
+      c: 'Kilitli pozlama değeriyle çekim tamamlanır; sonraki karede kilit açılır veya yeni ölçüm yapılır.',
+      t: 'Arka plan çok parlaksa gökyüzünde küçük patlamalar olabilir — yüzün doğru çıkması çoğu zaman daha önceliklidir.'
+    }
+  ];
+  let aelIdx = 0;
+  const aelBtns = [...document.querySelectorAll('#aelWalk .step-tabs button')];
+  const showAel = i => {
+    aelIdx = (i + aelSteps.length) % aelSteps.length;
+    const s = aelSteps[aelIdx];
+    aelBtns.forEach((b, k) => b.setAttribute('aria-pressed', String(k === aelIdx)));
+    document.getElementById('aelDo').textContent = s.d;
+    document.getElementById('aelCam').textContent = s.c;
+    document.getElementById('aelTip').textContent = s.t;
+    document.getElementById('aelCount').textContent = 'Adım ' + (aelIdx + 1) + ' / ' + aelSteps.length;
+  };
+  aelBtns.forEach((b, k) => b.addEventListener('click', () => showAel(k)));
+  document.getElementById('aelPrev').addEventListener('click', () => showAel(aelIdx - 1));
+  document.getElementById('aelNext').addEventListener('click', () => showAel(aelIdx + 1));
+  showAel(0);
+
+  /* 2. Canlı Pozlama Telafisi (EV) & Histogram Simülatörü */
+  const scenes = {
+    snow: {
+      name: 'Karlı Manzara',
+      rec: 'Öneri: +1,0 / +1,7 EV',
+      peaks: [{ m: 132, s: 24, a: 1.0 }, { m: 92, s: 18, a: 0.25 }],
+      bgBase: [160, 170, 178],
+      explain: ev => {
+        if (ev < 0.2) return '0 EV ve altında makine bembeyaz karı %18 orta griye çekmeye çalışır; kar kirli ve soluk görünür. Beyazın beyaz kalması için +1,0 ile +1,7 EV arasına çık.';
+        if (ev <= 1.75) return 'Tam kararında! Kar dokusunu kaybetmeden bembeyaz görünüyor; histogram sağ bölgeye yerleşti ama 255 duvarına sertçe çarpmadı.';
+        return 'Dikkat: +2,0 EV karın en parlak kısımlarını 255 sınırına dayadı. Highlight uyarısı yanıyor; kar dokusu patlamaya başladı, biraz geri çek.';
+      },
+      visual: ev => ev < 0.2 ? 'Kar orta griye kaymış görünüyor (%18 gri yanılgısı).' : (ev <= 1.75 ? 'Kar temiz beyaz, doku ve gölge geçişleri korunuyor.' : 'Parlak kar alanları beyaza patlıyor (Highlight uyarısı)!')
+    },
+    black: {
+      name: 'Siyah Fon Portre',
+      rec: 'Öneri: −1,0 / −1,3 EV',
+      peaks: [{ m: 108, s: 22, a: 1.0 }, { m: 162, s: 18, a: 0.35 }],
+      bgBase: [66, 66, 70],
+      explain: ev => {
+        if (ev > -0.4) return 'Makine geniş siyah arka planı görünce ortamı karanlık sanıp %18 orta griye açmaya çalışır! Siyah fon soluk griye döner. −1,0 EV civarı eksi telafi uygula.';
+        if (ev >= -1.4) return 'Harika! Siyah fon gerçekten derin siyah kaldı, yüzdeki orta tonlar korundu. Grafiğin solda yoğunlaşması bu sahne için tamamen doğaldır.';
+        return 'Çok fazla kararttın (−1,7 / −2,0 EV): Siyah fonun ötesinde gölgedeki yüz ve saç detayları da 0 sınırında kapanmaya başladı (Shadow uyarısı).';
+      },
+      visual: ev => ev > -0.4 ? 'Siyah fon soluk griye açılmış (%18 gri yanılgısı).' : (ev >= -1.4 ? 'Siyah derin, yüz tonu dengeli (Low-Key).' : 'Gölgeler tamamen kapanıyor (Shadow uyarısı)!')
+    },
+    sunset: {
+      name: 'Gün Batımı',
+      rec: 'Öneri: −0,7 / −1,0 EV',
+      peaks: [{ m: 80, s: 22, a: 0.55 }, { m: 185, s: 26, a: 0.95 }],
+      bgBase: [188, 128, 86],
+      explain: ev => {
+        if (ev > -0.1) return '0 EV ve artıda makine gökyüzünü gereğinden fazla aydınlatır; turuncu ve kızıl renkler solar, güneş çevresi patlar. −0,7 veya −1,0 EV rengi ve atmosferi korur.';
+        if (ev >= -1.1) return 'Dengeli gün batımı! Biraz karartmak gökyüzündeki sıcak tonları doygun ve dramatik tuttu, parlak alanlarda detay kaybı önlendi.';
+        return '−1,3 EV ve altında gökyüzü iyice koyulaşırken ön plandaki silüet ve gölgeler 0 duvarına dayanmaya başlar; silüet istemiyorsan biraz aç.';
+      },
+      visual: ev => ev > -0.1 ? 'Gökyüzü fazla parlak, sıcak renkler soluyor.' : (ev >= -1.1 ? 'Turuncu tonlar doygun, atmosfer güçlü.' : 'Ön plan derin silüete dönüşüyor (Shadow uyarısı).')
+    },
+    backlight: {
+      name: 'Ters Işık Portre',
+      rec: 'Öneri: +0,3 / +0,7 EV',
+      peaks: [{ m: 74, s: 20, a: 0.72 }, { m: 204, s: 24, a: 0.85 }],
+      bgBase: [130, 124, 114],
+      explain: ev => {
+        if (ev < 0.2) return 'Arkadaki parlak gökyüzü ölçümü aşağı çeker ve gölgedeki yüz koyu kalır. Portrede öncelik yüzdür: +0,3 ile +0,7 EV arası artı telafi (veya yüzden Spot + AE-L) dene.';
+        if (ev <= 1.1) return 'Yüz doğal ve aydınlık! Arka plandaki çok parlak gökyüzünde küçük bir Highlight uyarısı belirebilir — portrede yüzü korumak için bu bilinçli bir tercihtir.';
+        return '+1,3 EV üzerinde arka plan genişçe beyaza patlar ve yüz de aşırı parlamaya başlar. +0,7 EV civarında tutmak daha dengelidir.';
+      },
+      visual: ev => ev < 0.2 ? 'Arka ışık yüzü karanlık bırakıyor.' : (ev <= 1.1 ? 'Yüz doğru pozlandı; arka planda hafif parlaklık var.' : 'Arka plan tamamen patladı, yüzde parlama riski!')
+    }
+  };
+
+  let curScene = 'snow';
+  const sceneBtns = [...document.querySelectorAll('#histLab .sim-bar button')];
+  const evSlider = document.getElementById('evSlider');
+  const evOut = document.getElementById('evOut');
+  const histFill = document.getElementById('histFill');
+  const clipLoBar = document.getElementById('clipLoBar');
+  const clipHiBar = document.getElementById('clipHiBar');
+  const histPreview = document.getElementById('histPreview');
+  const histSceneName = document.getElementById('histSceneName');
+  const histRec = document.getElementById('histRec');
+  const histVisualNote = document.getElementById('histVisualNote');
+  const warnShadow = document.getElementById('warnShadow');
+  const warnHigh = document.getElementById('warnHigh');
+  const histReadout = document.getElementById('histReadout');
+
+  const fmtEv = steps => {
+    const val = (steps / 3);
+    if (steps === 0) return '0,0 EV';
+    const sign = val > 0 ? '+' : '−';
+    return sign + Math.abs(val).toFixed(1).replace('.', ',') + ' EV';
+  };
+
+  const renderHist = () => {
+    const sc = scenes[curScene];
+    const steps = Number(evSlider.value);
+    const ev = steps / 3;
+    const shift = ev * 42;
+
+    const vals = new Array(256).fill(0);
+    let maxV = 0.01;
+    let loMass = 0, hiMass = 0;
+
+    for (let x = 0; x < 256; x++) {
+      let y = 0;
+      for (const p of sc.peaks) {
+        const mu = p.m + shift;
+        const d = (x - mu) / p.s;
+        y += p.a * Math.exp(-0.5 * d * d);
+      }
+      vals[x] = y;
+      if (y > maxV) maxV = y;
+    }
+    // Kenarlara taşan kütleleri hesapla (clipping)
+    for (const p of sc.peaks) {
+      const mu = p.m + shift;
+      if (mu - p.s * 1.15 < 4) loMass += p.a * Math.max(0, (4 - (mu - p.s * 1.15)) / 36);
+      if (mu + p.s * 1.15 > 251) hiMass += p.a * Math.max(0, ((mu + p.s * 1.15) - 251) / 36);
+    }
+
+    let dPath = 'M 0 120 ';
+    for (let x = 0; x < 256; x += 2) {
+      let h = (vals[x] / maxV) * 98;
+      if (x <= 4 && loMass > 0.15) h = Math.min(112, h + loMass * 55);
+      if (x >= 250 && hiMass > 0.15) h = Math.min(112, h + hiMass * 55);
+      dPath += 'L ' + x + ' ' + (120 - h).toFixed(1) + ' ';
+    }
+    dPath += 'L 256 120 Z';
+    histFill.setAttribute('d', dPath);
+
+    const loClip = loMass > 0.32;
+    const hiClip = hiMass > 0.32;
+    clipLoBar.setAttribute('opacity', loClip ? '0.88' : '0');
+    clipHiBar.setAttribute('opacity', hiClip ? '0.88' : '0');
+
+    evOut.textContent = fmtEv(steps);
+    histSceneName.textContent = sc.name;
+    histRec.textContent = sc.rec;
+    histVisualNote.textContent = sc.visual(ev);
+
+    // Ön izleme kutusunun tonunu EV ile değiştir
+    const mult = Math.pow(2, ev * 0.45);
+    const rgb = sc.bgBase.map(c => Math.max(10, Math.min(248, Math.round(c * mult))));
+    histPreview.style.background = 'linear-gradient(155deg, rgb(' + rgb.join(',') + '), rgb(' + rgb.map(c => Math.max(6, Math.round(c * 0.62))).join(',') + '))';
+
+    warnShadow.textContent = loClip ? '⚠ Shadow Uyarısı: Gölgeler kapanıyor' : '✓ Gölgeler: Detay korunuyor';
+    warnShadow.className = 'clip-badge ' + (loClip ? 'warn-lo' : 'ok');
+
+    warnHigh.textContent = hiClip ? '⚠ Highlight Uyarısı: Beyazlar patlıyor' : '✓ Parlak Alan: Detay korunuyor';
+    warnHigh.className = 'clip-badge ' + (hiClip ? 'warn-hi' : 'ok');
+
+    histReadout.innerHTML = '<strong>' + sc.name + ' · ' + fmtEv(steps) + ':</strong> ' + sc.explain(ev);
+  };
+
+  sceneBtns.forEach(btn => btn.addEventListener('click', () => {
+    curScene = btn.dataset.scene;
+    sceneBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    evSlider.value = '0';
+    renderHist();
+  }));
+  evSlider.addEventListener('input', renderHist);
+  renderHist();
 })();
-</script><script>document.querySelectorAll('.lab44').forEach(box=>{
- const pic=box.querySelector('img'),list=box.querySelectorAll('button');
- list.forEach((btn,i)=>btn.onclick=()=>{
- list.forEach(b=>b.setAttribute('aria-pressed',b===btn));
- if(box.dataset.scene==='486')box.querySelector('path').setAttribute('d',['','M100 0V300M200 0V300M0 100H300M0 200H300','M0 150H300M150 0V300','M0 0L300 300M0 300L300 0'][i]);
- else if(box.dataset.scene==='545')pic.style.filter=i?'grayscale(1)':'none';
- else pic.src=btn.dataset.src;
- box.querySelector('output').textContent=btn.dataset.tip
- })
-})</script><script>(()=>{const m=document.querySelector('#ugTop details'),list=m.querySelector('.ugMenu'),current=list.querySelector('[aria-current]');m.addEventListener('toggle',()=>{if(m.open)list.scrollTop=current.offsetTop-(list.clientHeight-current.offsetHeight)/2})})()</script></body></html>
+</script>
+</body>
+</html>

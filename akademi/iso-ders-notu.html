@@ -1,134 +1,536 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ISO ve Görüntü Gürültüsü · Uygar Güzel Fotoğraf Akademisi</title>
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISO ve Görüntü Gürültüsü · Uygar Güzel Fotoğraf Akademisi</title>
 <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/g-192.png">
 <link rel="icon" type="image/png" sizes="48x48" href="../assets/icons/g-48.png">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/g-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/g-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<link href="../styles.css" rel="stylesheet"><style>
-body.note{background:var(--paper);color:var(--ink);font:17px/1.8 var(--sans)}
-.bar{background:var(--ink);color:var(--paper);padding:11px 5vw;display:flex;align-items:center;justify-content:space-between;font-size:14px}
-.bar img{width:128px;display:block}.note a{color:inherit;text-decoration:none}.note a:hover{text-decoration:underline}
-.wrap{max-width:1170px;width:90%;margin:auto}
-.lead{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:60px 0;border-bottom:1px solid var(--line)}
-.lead img{width:38%}.lead h1{font:400 clamp(44px,5.6vw,86px)/1 var(--serif);letter-spacing:-.05em;margin:0}.lead em{color:#984538}
-.lesson-layout{display:grid;grid-template-columns:260px minmax(0,720px);gap:8%;padding:45px 0}
-.contents{position:sticky;top:24px;align-self:start;max-height:90vh;overflow:auto;font-size:14px;line-height:1.45}
-.contents a{display:block;border-top:1px solid var(--line);padding:8px 0}
-.copy{min-width:0;overflow-wrap:anywhere}.copy p{margin:0 0 1.1em}.copy h2{font:400 clamp(32px,3vw,45px)/1.12 var(--serif);letter-spacing:-.03em;border-top:1px solid var(--line);padding-top:30px;margin:55px 0 24px}
-.copy h2 small{color:#974433;font:600 14px var(--sans);display:block;margin-bottom:12px}
-.copy h3{font:500 25px/1.3 var(--serif);margin:34px 0 15px}.copy ul,.copy ol{padding-left:1.4em;margin:20px 0;list-style:revert}.copy li{margin:6px 0}
-.copy blockquote{background:var(--cream);border-left:3px solid #974433;margin:26px 0;padding:20px}.copy blockquote p:last-child{margin:0}
-.table{overflow:auto;margin:24px 0}.copy table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5}.copy th,.copy td{padding:12px;text-align:left;border-bottom:1px solid var(--line)}.copy th{background:var(--ink);color:var(--paper)}
-.copy .try{display:block;background:var(--ink);color:var(--paper);padding:18px;margin:28px 0}
-@media(max-width:880px){.lesson-layout{display:block;padding:24px 0}.contents{position:static;max-height:none;margin-bottom:28px}.lead{padding:30px 0}.lead img{display:none}.copy td,.copy th{padding:7px;font-size:13px}body.note{font-size:16px}}
-@media print{.bar,.contents,.try,.lead img{display:none!important}.lesson-layout{display:block}.copy table,blockquote{break-inside:avoid}.copy h2,.copy h3{break-after:avoid}}
-</style><link rel="stylesheet" href="kareler.css"><script defer src="kareler.js"></script><style>.ug-name{display:inline-block;white-space:nowrap;color:#d9bd92;font:italic 400 24px/1.2 'Iowan Old Style','Baskerville','Palatino Linotype',Georgia,serif;letter-spacing:-.025em;text-transform:none}
-header .mark,.note .bar a:first-child{text-decoration:none}
-@media(max-width:850px){.ug-name{font-size:20px}header.ugbar .modules{width:auto;flex:1;min-width:140px}header.ugbar .modules h1{font-size:18px}header.ugbar aside{left:auto;right:0;max-width:78vw}}
-@media(max-width:850px){header.ugbar .modules{position:static}header.ugbar .modules aside{left:3%;right:auto;top:100%;width:min(350px,94vw);max-width:none}}
-body.note{font-size:15.5px;line-height:1.62}
-.note .bar{padding:10px 5vw;font-size:13px}
-.note .wrap{max-width:1090px}
-.note .lead{padding:25px 0;gap:20px}
-.note .lead img{width:32%;max-height:194px;object-fit:contain}
-.note .lead h1{font-size:clamp(34px,3.45vw,51px);line-height:1.04;letter-spacing:-.036em}
-.note .kicker{font-size:10px;letter-spacing:.13em;margin:0 0 12px}
-.note .lesson-layout{grid-template-columns:224px minmax(0,740px);gap:6%;padding:26px 0}
-.note .contents{font-size:13px;line-height:1.4}.note .contents a{padding:6px 0}
-.note .copy .opening{font-size:20px;line-height:1.36}
-.note .copy p{margin:0 0 .86em}
-.note .copy h2{font-size:clamp(24px,2.1vw,31px);margin:30px 0 14px;padding-top:19px;line-height:1.16}
-.note .copy h2 small{display:inline-block;font-size:12px;margin:0 8px 0 0;vertical-align:middle}
-.note .copy h3,.note .kare .soru{font-size:20px;margin:17px 0 9px}
-.note .copy :is(ul,ol,blockquote,.table,.saha,.kare,.cizim,.akarsu,.folder,.tasks){margin:17px 0}
-.note .copy :is(blockquote,.saha,.panes,.tasks,.folder,.try){padding:14px}
-.note .copy .try{margin:16px 0}
-.note .copy :is(.quiz,.kare){padding:12px 0}
-.note .copy :is(.kare details p,.saha p,.tasks,.folder,.quiz button,.read-light button){font-size:15px;line-height:1.55}
-.note .copy :is(.exif,.kare summary,.by,figcaption){font-size:13.5px}
-.note .copy :is(td,th){padding:8px;font-size:14px}
-.note .copy .buyut img{max-height:465px}
-.note .quiz h3{margin:6px 0 12px}
-@media(max-width:880px){.note .lead{padding:20px 0}.note .lead h1{font-size:clamp(31px,7vw,40px)}.note .kicker{font-size:9px}.note .contents{margin:0 0 15px}.note .lesson-layout{padding:16px 0}.note .copy .opening{font-size:18px}.note .copy h2{margin-top:24px}.note .copy :is(td,th){padding:6px;font-size:13px}.note .bar{gap:10px;font-size:12px}.note .copy .kare .soru{font-size:18px}}
-@media(max-width:880px){.note .contents summary{cursor:pointer;min-height:32px;display:list-item;margin-bottom:0}.note .contents a{padding:9px 0}}
-</style><style>.note .steps44{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:36px 0 20px;padding-top:18px;border-top:1px solid #84766155}
-.note .steps44 a{display:flex;flex-direction:column;justify-content:center;gap:5px;border:1px solid #84766165;border-radius:9px;padding:15px;text-decoration:none;font:500 14px/1.4 system-ui;color:#242520;min-width:0}
-.note .steps44 a:last-child{text-align:right;background:#171916;color:#fffaf2}
-.note .steps44 a span{font:600 12px/1.35 system-ui;color:#89502e}
-.note .steps44 a:last-child span{color:#ebc893}
-.note .steps44 a:is(:hover,:focus-visible){box-shadow:0 0 0 2px #b89061}
-#ugTop .ugMenu a{display:flex;gap:10px;align-items:baseline}
-#ugTop .ugMenu a span{font:500 12px/1.3 system-ui;color:#dabc8c;font-variant-numeric:tabular-nums}
-.lab44{margin:20px 0;background:#171916;color:#f9f6ed;border-radius:10px;overflow:hidden;padding:12px}
-.lab44 .plate{position:relative;margin:auto;width:fit-content}
-.lab44 .plate img{display:block;width:auto;max-width:100%;height:auto;max-height:54vh;margin:auto}
-.lab44 .plate svg{width:100%;height:100%;position:absolute;inset:0;pointer-events:none;filter:drop-shadow(0 0 2px #000)}
-.lab44 .opts{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:12px 0 4px}
-.lab44 button{border-radius:6px;padding:9px 13px;background:#292b27;border:1px solid #ffffff38;color:#faf6ec;font:500 13px system-ui;cursor:pointer}
-.lab44 button[aria-pressed=true]{color:#171916;background:#ebca94}
-.lab44 output{display:block;text-align:center;font:14px/1.55 system-ui;margin:12px auto 6px;color:#f5dfbf}
-@media(max-width:520px){.note .steps44{grid-template-columns:1fr;gap:8px}.note .steps44 a{padding:11px 13px}}
-@media print{.steps44,.lab44 .opts{display:none!important}}
-#ugTop details.modules .ugMenu a{display:flex;align-items:baseline;gap:12px}
-#ugTop details.modules .ugMenu a span{min-width:2ch}
-#ugTop .ugMenu{overscroll-behavior:contain;scrollbar-color:#ac926e #202320}
-</style></head><body class="note" id="bas"><style>#ugTop{position:relative;isolation:isolate;z-index:45;box-sizing:border-box;display:block;flex:none;width:100%;height:auto;min-height:0;max-width:none;margin:0;padding:0;background:#141614;color:#faf8f3;border:0;border-bottom:1px solid #ffffff1c;overflow:visible;letter-spacing:normal;text-transform:none;font:14px/1.3 system-ui,sans-serif}
-#ugTop *{box-sizing:border-box}
-#ugTop .ugHead{display:grid;grid-template-columns:1fr minmax(0,auto) 1fr;align-items:center;gap:15px;width:100%;max-width:1600px;min-height:72px;padding:11px clamp(16px,3vw,50px);margin:auto}
-#ugTop .ugHome,#ugTop .ugBack{margin:0;border:0;background:none;display:flex;align-items:center;padding:4px 0;text-decoration:none;white-space:nowrap;min-height:34px;width:auto}
-#ugTop .ugHome{justify-self:end}
-#ugTop .ug-name{color:#ddbf91;font:italic 400 clamp(20px,1.85vw,27px)/1.2 'Iowan Old Style',Baskerville,Georgia,serif;letter-spacing:-.02em}
-#ugTop .ugBack{justify-self:start;gap:10px;font:500 14px/1.3 system-ui,sans-serif;color:#cccac5}
-#ugTop .ugBack svg{display:block;flex:none;width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.6}
-#ugTop .ugBack:hover,#ugTop .ugHome:hover .ug-name{color:#ffe1ac}
-#ugTop .modules{display:block;position:relative;min-width:0;max-width:50vw;width:fit-content;justify-self:center;text-align:center;padding:0;border:0;margin:0;background:none;overflow:visible}
-#ugTop summary{display:flex;align-items:center;justify-content:center;padding:3px 0;gap:11px;list-style:none;cursor:pointer;border:0;background:none;color:#faf8f3}
-#ugTop summary::-webkit-details-marker{display:none}
-#ugTop summary:after{content:'';display:block;width:9px;height:9px;border:solid #dbbb88;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);flex:none;margin:0}
-#ugTop details[open] summary:after{transform:translateY(3px) rotate(225deg)}
-#ugTop .ugTitle{display:inline;margin:0;padding:0;border:0;font:500 clamp(25px,2.65vw,39px)/1.13 'Iowan Old Style',Baskerville,Georgia,serif;letter-spacing:-.026em;text-transform:none;color:inherit;text-wrap:balance}
-#ugTop .ugTitle:after{content:none}
-#ugTop .ugTitle em{font:inherit;font-style:italic;color:#debf90}
-#ugTop .ugMenu{position:absolute;z-index:5;top:calc(100% + 7px);left:50%;transform:translateX(-50%);width:min(350px,92vw);max-height:65dvh;overflow:auto;padding:6px;background:#202320;border:1px solid #ffffff2b;box-shadow:0 16px 40px #0007;border-radius:10px}
-#ugTop .ugMenu a{display:block;text-align:left;font:14px/1.35 system-ui;color:#f2efe8;padding:10px 12px;text-decoration:none;border:0;border-radius:5px;margin:0;background:none;white-space:normal}
-#ugTop .ugMenu a:is(:hover,:focus,[aria-current]){color:#efcd98;background:#ffffff0e}
-#ugTop .ugTools{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;width:100%;margin:0;padding:6px 10px;background:#1a1c1a;border-top:1px solid #ffffff12}
-#ugTop .ugTools button{margin:0;width:auto;min-height:31px;padding:6px 12px;font:500 12px/1.3 system-ui;border-radius:6px}
-#ugTop button:not(.primary):not(#multiSave:enabled){background:#ffffff06;color:#f2eee7;border:1px solid #ffffff30}
-#ugTop button:enabled:hover{background:#e1c291!important;color:#121412!important}
-#ugTop :focus-visible{outline:2px solid #edca93;outline-offset:2px}
-@media(max-width:900px){
-#ugTop .ugHead{gap:9px;padding:10px 14px;min-height:62px}
-#ugTop .ugBack{font-size:12px;gap:5px}
-#ugTop .ugTitle{font-size:23px}
-}
-@media(max-width:760px){
-#ugTop .ugHead{grid-template-columns:1fr 1fr;gap:0 6px;padding:4px 15px 9px}
-#ugTop .ugHome{grid-area:1/2}
-#ugTop .ug-name{font-size:18px}
-#ugTop .modules{grid-area:2/1/3/3;max-width:100%}
-#ugTop .ugTitle{font-size:clamp(21px,5.9vw,26px)}
-#ugTop .ugBack svg{width:17px;height:17px}
-#ugTop .ugTools{gap:5px;padding:6px}
-#ugTop .ugTools button{font-size:11px;padding:6px 8px}
-#ugTop summary:after{width:7px;height:7px}
-}
-@media(max-width:365px){#ugTop .ugBack{font-size:11px}#ugTop .ugHead{padding-inline:9px}}
-@media print{#ugTop{display:none!important}}
-#ugTop .ugBack svg{background:none;padding:0;border:0;box-shadow:none;border-radius:0}
-@media print{
-body.note #ugTop{display:block!important;background:white;color:black;border:none}
-body.note #ugTop .ugHead{display:block}
-body.note #ugTop .modules{margin:auto;max-width:100%}
-body.note #ugTop :is(.ugBack,.ugHome,.ugMenu,summary:after){display:none!important}
-body.note #ugTop :is(summary,.ugTitle em){color:black}
-}
-</style><header id="ugTop" class=""><div class="ugHead">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="../styles.css" rel="stylesheet">
+<link rel="stylesheet" href="kareler.css?v=2">
+<link rel="stylesheet" href="ders-kit.css?v=2">
+<script defer src="kareler.js?v=2"></script>
+<script defer src="ders-kit.js?v=2"></script>
+<style>
+/* Ders 11 · Auto ISO Sınır Simülatörü (özel bileşen) */
+.ais-group{margin:12px 0}
+.ais-group-label{display:block;font:600 12px/1.3 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:#d8c8a8;margin-bottom:6px}
+.ais-hud{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.ais-cell{background:#181b17;border:1px solid #ffffff1c;border-radius:7px;padding:10px 11px;text-align:center}
+.ais-cell small{display:block;font:600 10.5px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#b8b2a3;margin-bottom:4px}
+.ais-cell strong{display:block;font:700 16px/1.25 ui-monospace,SFMono-Regular,Menlo,monospace;color:#f7f2e7}
+.ais-cell strong.warn{color:#f2a06b}
+.ais-cell strong.ok{color:#7cd99f}
+.ais-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font:600 12px/1.3 var(--sans);margin-bottom:8px}
+.ais-badge.ok{background:#1f402e;color:#9de8b8;border:1px solid #3f7d5b}
+.ais-badge.warn{background:#472c1a;color:#f7bf8b;border:1px solid #9e5b31}
+.ais-badge.alert{background:#4d1f1c;color:#f7a299;border:1px solid #a84239}
+@media(max-width:640px){.ais-hud{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body class="note" id="bas" data-lesson="11">
+<header id="ugTop"><div class="ugHead">
  <a class="ugBack" href="../index.html#temel"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg>Temel Fotoğrafçılık</a>
  <details class="modules"><summary><h1 class="ugTitle">ISO ve <em>Görüntü Gürültüsü</em></h1></summary><div class="ugMenu"><a href="fotograf-nedir-ders-notu.html"><span>01</span> Fotoğraf Nedir?</a><a href="yolculuk-ders-notu.html"><span>02</span> Fotoğraf Makinesinin Yolculuğu</a><a href="kompozisyon-ders-notu.html"><span>03</span> Kompozisyon</a><a href="makine-ders-notu.html"><span>04</span> Fotoğraf Makinesini Tanıyalım</a><a href="hazirlik-ders-notu.html"><span>05</span> Çekime Hazırlık</a><a href="kamera-ayarlari-ders-notu.html"><span>06</span> Kamera Ayarları</a><a href="dosya-yonetimi-ders-notu.html"><span>07</span> Dosya Yönetimi</a><a href="isik-ders-notu.html"><span>08</span> Işığı Tanımak ve Okumak</a><a href="diyafram-ders-notu.html"><span>09</span> Diyafram ve Alan Derinliği</a><a href="enstantane-ders-notu.html"><span>10</span> Enstantane ve Hareket</a><a href="iso-ders-notu.html" aria-current="page"><span>11</span> ISO ve Görüntü Gürültüsü</a><a href="pozlama-ders-notu.html"><span>12</span> Pozlama Üçgeni</a><a href="objektif-ders-notu.html"><span>13</span> Objektifler ve Odak Uzaklığı</a><a href="perspektif-ders-notu.html"><span>14</span> Perspektif ve Çekim Noktası</a><a href="sensor-ders-notu.html"><span>15</span> Sensör Boyutları ve Çarpan Faktörü</a><a href="optik-ders-notu.html"><span>16</span> Optik Kusurlar ve Filtreler</a><a href="olcum-ders-notu.html"><span>17</span> Işık Ölçümü ve Histogram</a><a href="cekim-modlari-ders-notu.html"><span>18</span> Çekim Modları</a><a href="netleme-ders-notu.html"><span>19</span> Netleme ve Konu Takibi</a><a href="beyaz-ayari-ders-notu.html"><span>20</span> Beyaz Ayarı ve Kelvin</a><a href="renk-kontrast-ders-notu.html"><span>21</span> Renk ve Kontrast</a><a href="flas-ders-notu.html"><span>22</span> Yapay Işık ve Flaş</a><a href="sahada-ders-notu.html"><span>23</span> Çekim Sırasında Karar Verme</a><a href="portre-ders-notu.html"><span>24</span> Portre Fotoğrafçılığı</a><a href="manzara-ders-notu.html"><span>25</span> Manzara ve Doğa Fotoğrafçılığı</a><a href="sokak-ders-notu.html"><span>26</span> Sokak ve Belgesel Fotoğrafçılık</a><a href="kavramsal-ders-notu.html"><span>27</span> Kavramsal Fotoğraf</a><a href="duzenleme-ders-notu.html"><span>28</span> Temel Fotoğraf Düzenleme</a><a href="sorun-cozme-ders-notu.html"><span>29</span> Çekim Hataları ve Sorun Çözme</a><a href="okuma-ders-notu.html"><span>30</span> Fotoğraf Okuma ve Eleştiri</a></div></details>
- <a class="ugHome" href="../index.html" aria-label="Uygar Güzel · Ana sayfa"><span class="ug-name">Uygar Güzel</span></a></div></header>
- <script>(()=>{const m=document.querySelector('#ugTop details');document.addEventListener('click',e=>{if(!m.contains(e.target)||e.target.closest('.ugMenu a'))m.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}})})()</script>
-<div class="wrap"><div class="lead"><div><p class="kicker">TEMEL FOTOĞRAFÇILIK</p><div style="font:italic 34px Georgia,serif">Ders 11</div></div><img src="isik.webp" alt="Kapı Eşiği"></div>
-<div style="margin:0 0 15px"><a class="try" href="testler.html#test/4/0">Ders başlangıcı · 6 soru →</a></div><div class="lesson-layout"><details open class="contents"><summary class="kicker">İÇİNDEKİLER</summary><a href="#konu-1">01. Filmden dijitale</a><a href="#konu-2">02. ISO adımları</a><a href="#konu-3">03. Gürültü nereden gelir?</a><a href="#konu-4">04. Temel ISO ve dinamik aralık</a><a href="#konu-5">05. Otomatik ISO</a><a href="#konu-6">06. Kendini dene</a></details><main class="copy"><p>Akşam bir meydanda önce taş binaları, sonra koşan bir çocuğu çektiğini düşün. Ortam ışığı aynı olsa da iki çekimde kullanabileceğin süre farklıdır. ISO kararını bu fark üzerinden verebilirsin.</p><h2 id="konu-1"><small>01 /</small> Filmden dijitale</h2><p>Filmli makinelerde ASA veya ISO değeri, kullandığın filmin ışığa duyarlılığını ifade ederdi. Dijitalde aynı sahnede kareden kareye ISO değiştirebilirsin.</p><p>Diyafram ve enstantane sabitken ISO’yu yükseltmek sensöre daha fazla ışık getirmez. Makinenin kaydettiği sinyali görüntü parlaklığına dönüştürme biçimini etkiler.</p><figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Diyafram ve süre sabitken sensöre düşen ışık aynı kalır. ISO ayarı görüntünün parlaklığını etkiler."><img loading="lazy" src="kareler/316-0.webp" width="1448" height="1086" alt="Diyafram ve süre sabitken sensöre düşen ışık aynı kalır. ISO ayarı görüntünün parlaklığını etkiler."></button><figcaption>Diyafram ve süre sabitken sensöre düşen ışık aynı kalır. ISO ayarı görüntünün parlaklığını etkiler.</figcaption></figure><h2 id="konu-2"><small>02 /</small> ISO adımları</h2><p>100 → 200 → 400 → 800 → 1600 dizisinde her adım bir duraktır. Işık, süre ve diyafram sabitken ISO 200’den 800’e çıkmak standart görüntüde yaklaşık iki durak aydınlanma sağlar.</p><p>Bir portrede 1/60 sn yerine yaklaşık 1/250 sn gerekiyorsa aynı diyaframda ISO 200 yerine 800 ile benzer parlaklık elde edebilirsin. Yüzdeki hareket izini ve gölge dokusunu birlikte incele.</p><h2 id="konu-3"><small>03 /</small> Gürültü nereden gelir?</h2><p>Her piksel pozlama boyunca ışık toplar. Az ışık alan bölgelerde sinyaldeki doğal dalgalanmalar ve elektronik okuma gürültüsü ayrıntılara göre daha görünür hâle gelir. Düz, koyu bir duvarda bunu kolayca fark edebilirsin.</p><p>Parlaklık gürültüsü açık ve koyu tanecikler, renk gürültüsü ise renkli benekler gibi görünür. Çok güçlü gürültü azaltma saç, kumaş ve cilt dokusunu da yumuşatabilir.</p><figure class="kare"><button class="buyut" type="button" aria-label="Büyüt · Karanlık sahnede ışık altındaki oyuncular"><img loading="lazy" src="kareler/322-0.webp" width="1500" height="1000" alt="Karanlık sahnede ışık altındaki oyuncular"></button><figcaption><span class="yer">Yenimahalle · Ankara</span><strong class="soru">Gölgeleri açarsan önce nereye bakarsın?</strong><details><summary>Çekim bilgileri ve yorum</summary><div class="exif"><span>Fujifilm X-T4</span><span>33 mm</span><span>f/4</span><span>1/125 sn</span><span>ISO 1600</span></div><p>Oyuncunun yüzündeki ayrıntıyla perdenin koyu tonlarını karşılaştır. ISO 1600’de çekilmiş bu karede gölgeleri açmak, az ışık alan yerlerdeki gürültüyü daha belirgin hâle getirebilir.</p></details></figcaption></figure><h2 id="konu-4"><small>04 /</small> Temel ISO ve dinamik aralık</h2><p>Dinamik aralık, parlak alanlar ayrıntısını kaybetmeden gölgelerde ayırt edilebilen tonların aralığıdır. Birçok makinede temel ISO geniş bir dinamik aralık sunar. Genişletilmiş en düşük ISO değeri her zaman temel ISO ile aynı değildir.</p><p>Gece vitrininde parlak tabelayı ve içerideki gölgeleri kontrol et. Histogramın sağ kenarına yığılan tonlar varsa önemli parlak bölgelerde ayrıntı kalıp kalmadığını incele.</p><h2 id="konu-5"><small>05 /</small> Otomatik ISO</h2><p>Makinen destekliyorsa alt ve üst ISO sınırını, ayrıca uygun modlarda en uzun poz süresini belirle. Örneğin sokakta 1/250 sn ile başla. Yürüyenler hâlâ bulanıksa daha kısa bir süre dene.</p><p>M modunda otomatik ISO ile hem diyaframı hem süreyi sen seçersin. Işık azaldığında makine ISO’yu belirlediğin sınıra kadar yükseltebilir. Sınırda görüntü karanlık kalıyorsa hangi tercihini değiştirebileceğini değerlendir.</p><div class="ikili"><figure class="kare"><button class="buyut" type="button" aria-label="Büyüt · Voleybol filesinin üzerinde topa uzanan eller"><img loading="lazy" src="kareler/323-0.webp" width="1500" height="1000" alt="Voleybol filesinin üzerinde topa uzanan eller"></button><figcaption><span class="yer">Beştepe · Ankara</span><strong class="soru">ISO’yu iki durak düşürsen ne olurdu?</strong><details><summary>Çekim bilgileri ve yorum</summary><div class="exif"><span>Fujifilm X-H2</span><span>50 mm</span><span>f/2,8</span><span>1/400 sn</span><span>ISO 3200</span></div><p>f/2,8 sabitken ISO 3200’den 800’e inip benzer parlaklığı korumak için 1/400 sn yerine 1/100 sn gerekir. Topun ve parmakların bırakacağı iz uzar.</p></details></figcaption></figure><figure class="kare"><button class="buyut" type="button" aria-label="Büyüt · Gece ağların arasında çalışan balıkçılar"><img loading="lazy" src="kareler/324-0.webp" width="1500" height="1000" alt="Gece ağların arasında çalışan balıkçılar"></button><figcaption><span class="yer">Sinop</span><strong class="soru">Gece neden 1/500 sn seçilmiş olabilir?</strong><details><summary>Çekim bilgileri ve yorum</summary><div class="exif"><span>Fujifilm X-H2</span><span>58,7 mm</span><span>f/2,8</span><span>1/500 sn</span><span>ISO 6400</span></div><p>Hareketli eller ve ağlar için kısa süre gerekebilir. Bu çekimde f/2,8 ve ISO 6400 kullanılmış. Otomatik ISO sınırı 3200 olsaydı aynı süre ve diyaframda görüntü yaklaşık bir durak daha koyu çıkardı.</p></details></figcaption></figure></div><p>Bu üç sahnede ışık ve hareket farklı. ISO’nun gürültüye etkisini incelemek için simülatörde aynı sahneyi ve aynı büyütmeyi kullan.</p><aside class="saha"><span class="yer">Saha ödevi</span><p>Sabit ışıkta kitaplık gibi dokulu bir konu seç. Tripodla, aynı diyaframda ISO 400 ve 1/30 sn, ardından ISO 1600 ve 1/125 sn dene. Benzer parlaklıktaki karelerde koyu bölgeleri büyüt. İkinci karede sensörün yaklaşık dört kat daha az ışık topladığını hesaba kat.</p></aside><h2 id="konu-6"><small>06 /</small> Kendini dene</h2><p>Simülatörde gece sahnesinin gölgelerine yakınlaş. ISO 400 ve 3200’ü karşılaştır. İnce ayrıntıların nerede kaybolduğuna bak. Ardından aynı karşılaştırmayı gündüz sahnesinde tekrarla. Kendi makinen için kabul sınırını fotoğrafı kullanacağın boyutta değerlendir.</p><a class="try" href="iso.html" target="_blank" rel="noopener">Simülatörde dene ↗</a><a class="try" href="testler.html#test/5/0">Ders sonu testine geç →</a><p><em>Uygar Güzel</em></p><nav class="steps44" aria-label="Dersler arasında geçiş"><a rel="prev" href="enstantane-ders-notu.html"><span>← Önceki ders</span>10 · Enstantane ve Hareket</a><a rel="next" href="pozlama-ders-notu.html"><span>Sonraki ders →</span>12 · Pozlama Üçgeni</a></nav><a href="#bas">↑ Başa dön</a></main></div></div><script>if(matchMedia('(max-width:880px)').matches)document.querySelector('.contents').open=false</script><script>(()=>{const m=document.querySelector('#ugTop details'),list=m.querySelector('.ugMenu'),current=list.querySelector('[aria-current]');m.addEventListener('toggle',()=>{if(m.open)list.scrollTop=current.offsetTop-(list.clientHeight-current.offsetHeight)/2})})()</script></body></html>
+ <a class="ugHome" href="../index.html" aria-label="Uygar Güzel · Ana sayfa"><span class="ug-name">Uygar Güzel</span></a>
+</div></header>
+
+<div class="wrap">
+ <div class="lead">
+  <div>
+   <p class="kicker">TEMEL FOTOĞRAFÇILIK · TRAFOK</p>
+   <div class="lead-sub">Ders 11 · ISO ve Görüntü Gürültüsü</div>
+   <div class="meta-strip">
+    <span class="meta-pill">⏱ Yaklaşık 9 dk</span>
+    <span class="meta-pill">🎛 2 interaktif deney</span>
+    <span class="meta-pill">📷 Makinen yanında olsun</span>
+    <span class="meta-pill" id="progressPill">Durum · İnceleniyor</span>
+   </div>
+  </div>
+  <img src="isik.webp" alt="Kapı Eşiği · Düşük ışıkta gölge ve parlaklık dengesi" width="960" height="540">
+ </div>
+
+ <div class="lesson-layout">
+  <details open class="contents">
+   <summary class="kicker">İÇİNDEKİLER</summary>
+   <a href="#isinma">00. Başlamadan: Önce tahmin et</a>
+   <a href="#konu-1">01. ASA’dan ISO’ya ve amfi benzetmesi</a>
+   <a href="#konu-2">02. ISO adımları ve gürültü nereden gelir?</a>
+   <a href="#konu-3">03. Base ISO, dinamik aralık ve pixel binning</a>
+   <a href="#konu-4">04. Auto ISO ve sınır simülatörü</a>
+   <a href="#konu-5">05. ISO’yu yükseltmeli mi, başka ayar mı?</a>
+   <a href="#konu-6">06. Makinemle 5 dakikalık pratik</a>
+   <a href="#konu-7">07. Kendini dene (4 kavram sorusu)</a>
+  </details>
+
+  <main class="copy">
+   <p class="opening">Akşam bir meydanda önce taş binaları, sonra koşan bir çocuğu çektiğini düşün. Ortam ışığı aynı olsa da iki çekimde kullanabileceğin süre bambaşkadır. ISO, işte bu noktada ışığı değil, sensörden gelen sinyali yönetmeni sağlayan destek ayarıdır.</p>
+   <p class="by">Uygar Güzel · Görselleri büyütmek için üzerlerine, altı çizili terimleri görmek için kelimelere dokun.</p>
+
+   <a class="try" href="testler.html#test/4/0">
+    <span>Ders başlangıcı kavram testi · 6 soru<small>Derse başlamadan sezgini ölç; yüksek ISO ve gürültü hakkındaki bildiklerini yokla.</small></span>
+    <span aria-hidden="true">→</span>
+   </a>
+
+   <!-- 00 / ISINMA -->
+   <section class="ed-card" id="isinma" aria-labelledby="isinma-baslik">
+    <span class="ed-label">00 / Derse başlamadan · Isınma</span>
+    <h3 id="isinma-baslik">Önce tahmin et: ISO gerçekten ne yapar?</h3>
+    <p>Puan yok, rahat ol. Aşağıdaki iki soruda ilk sezgini seç ve açıklamasını gör.</p>
+    <div class="warmup-grid">
+     <div class="warmup-item">
+      <p class="warmup-q">1) Diyafram (f/4) ve enstantane (1/250 sn) sabitken ISO’yu 200’den 800’e çıkarıyorsun. Sensöre ulaşan gerçek ışık miktarı nasıl değişir?</p>
+      <div class="warmup-opts">
+       <button type="button" data-ok="no" data-msg="En yaygın yanılgı budur! Sensöre giren gerçek ışığı yalnızca diyafram açıklığı ve perde süresi belirler. ISO yeni ışık eklemez; mevcut sinyali elektronik olarak güçlendirir.">4 kat daha fazla ışık girer</button>
+       <button type="button" data-ok="yes" data-msg="Tam isabet! Diyafram ve süre değişmediği için sensöre düşen ışık miktarı aynı kalır. ISO yalnızca sensörden okunan zayıf elektrik sinyalini güçlendirerek görüntüyü daha aydınlık gösterir.">Hiç değişmez; sadece kaydedilen sinyal güçlendirilir</button>
+       <button type="button" data-ok="no" data-msg="Sensöre ulaşan ışık azalmaz da artmaz da; çünkü objektifin açıklığı ve perdenin açık kalma süresi sabit kaldı.">Yarıya düşer</button>
+      </div>
+      <div class="warmup-fb" hidden role="status"></div>
+     </div>
+     <div class="warmup-item">
+      <p class="warmup-q">2) Loş bir sahnede hareketli bir oyuncuyu çekiyorsun. Diyaframın zaten en açık hâlinde (f/2,8) ve net yakalamak için en az 1/250 sn gerekiyor. Kare hâlâ karanlıksa ne yaparsın?</p>
+      <div class="warmup-opts">
+       <button type="button" data-ok="yes" data-msg="Doğru yaklaşım! Biraz kumlanma içeren ama net bir fotoğraf, tertemiz ama hareketten dolayı tamamen bulanık bir fotoğraftan her zaman iyidir. ISO tam da bu anlar için vardır.">ISO’yu yükseltir, hareketi net yakalarım</button>
+       <button type="button" data-ok="no" data-msg="1/15 sn elde hem makine titreşimine hem de oyuncunun hareket bulanıklığına yol açar. Gürültüden kaçarken fotoğrafın kendisini kaybetmiş olursun.">Kumlanma olmasın diye ISO 100’de kalıp süreyi 1/15 sn yaparım</button>
+      </div>
+      <div class="warmup-fb" hidden role="status"></div>
+     </div>
+    </div>
+   </section>
+
+   <!-- 01 / ASA'DAN ISO'YA VE AMFİ BENZETMESİ -->
+   <h2 id="konu-1"><small>01 /</small> ASA’dan ISO’ya ve amfi benzetmesi</h2>
+   <p>Filmli dönemde makineye takılan filmin ışığa duyarlılığı üretim aşamasında belirlenirdi ve uzun yıllar <button type="button" class="term-btn" data-term="ASA / ISO" data-def="Eskiden filmin ışığa kimyasal duyarlılığını ifade eden ASA standardı, uluslararası standartlarla ISO adını aldı. Dijital makinelerde sensörden gelen elektrik sinyalinin ne ölçüde güçlendirileceğini belirtir.">ASA / ISO</button> değeriyle anılırdı. ASA 100 film güneşli havada tertemiz sonuç verirken, ASA 400 ya da 800 film düşük ışıkta avantaj sağlar ama daha belirgin gren üretirdi. Üstelik makineye taktığın filmin duyarlılığı o rulo bitene kadar değişmezdi. Dijital makinelerde ise aynı sahnede kareden kareye ISO değiştirebilirsin.</p>
+
+   <p>Ancak dijitalde kritik bir fark vardır: <strong>ISO sensöre daha fazla ışık getirmez.</strong> Sensöre ulaşan gerçek ışık miktarını esas olarak diyafram ve enstantane belirler. ISO ise sensördeki milyonlarca pikselin ürettiği zayıf elektrik sinyalini elektronik olarak güçlendirir.</p>
+
+   <blockquote>
+    <p><strong>Amfi ve fısıltı benzetmesi:</strong> Karanlık bir ortamda sensöre ulaşan ışık, çok kısık sesle konuşan birinin fısıltısı gibidir. ISO’yu yükseltmek, bir amfinin sesini açmaya benzer: Fısıltıyı daha rahat duyarsın ama arka plandaki dip ses (parazit) de aynı oranda yükselir. Fotoğrafta bu dip ses, <button type="button" class="term-btn" data-term="Noise / Kumlanma" data-def="Az ışık alan sensör sinyali güçlendirildiğinde belirginleşen istenmeyen tanecikli ve renkli elektronik parazittir. En önce koyu gölgelerde ve düz yüzeylerde fark edilir.">noise / kumlanma</button> olarak karşımıza çıkar.</p>
+   </blockquote>
+
+   <figure class="cizim">
+    <button class="buyut" type="button" aria-label="Büyüt · ISO Nedir? Amfi Analojisi"><img loading="lazy" src="kareler/311-0.jpg" width="1280" height="720" alt="ISO Nedir? Amfi analojisi: zayıf sinyal, ISO ile güçlendirme ve parlaklık ile birlikte artan kumlanma"></button>
+    <figcaption>Amfi analojisi: Az ışık zayıf sinyal üretir; ISO sinyali yükseltirken arka plandaki gürültü de belirginleşir.</figcaption>
+   </figure>
+
+   <figure class="cizim">
+    <button class="buyut" type="button" aria-label="Büyüt · Diyafram ve süre sabitken sensöre düşen ışık aynı kalır. ISO ayarı görüntünün parlaklığını etkiler."><img loading="lazy" src="kareler/316-0.webp" width="1448" height="1086" alt="Diyafram ve süre sabitken sensöre düşen ışık aynı kalır. ISO ayarı görüntünün parlaklığını etkiler."></button>
+    <figcaption>Diyafram ve süre sabitken sensöre düşen ışık aynı kalır. ISO ayarı kaydedilen sinyalin görüntü parlaklığına dönüşümünü etkiler.</figcaption>
+   </figure>
+
+   <!-- 02 / ISO ADIMLARI VE GÜRÜLTÜ -->
+   <h2 id="konu-2"><small>02 /</small> ISO adımları ve gürültü nereden gelir?</h2>
+   <p>ISO değerleri rastgele ilerlemez: <strong>100 → 200 → 400 → 800 → 1600 → 3200 → 6400 → 12800</strong> dizisinde her iki katına çıkış tam <strong>+1 durak (stop)</strong> aydınlanma, yarıya iniş ise <strong>−1 durak</strong> kararma anlamına gelir.</p>
+
+   <div class="table">
+    <table>
+     <thead><tr><th>ISO Aralığı</th><th>Durak (ISO 100’e göre)</th><th>Tipik Kullanım Alanı</th><th>Görüntü Kalitesi Etkisi</th></tr></thead>
+     <tbody>
+      <tr><td><strong>100 – 200</strong></td><td>0 / +1 durak</td><td>Güneşli dış mekân, stüdyo, tripodlu manzara</td><td>En temiz tonlar, en geniş dinamik aralık</td></tr>
+      <tr><td><strong>400 – 800</strong></td><td>+2 / +3 durak</td><td>Bulutlu hava, gölge, aydınlık iç mekân, sokak</td><td>Gürültü hâlâ çok düşük; detaylar büyük ölçüde korunur</td></tr>
+      <tr><td><strong>1600 – 3200</strong></td><td>+4 / +5 durak</td><td>Kapalı spor salonu, sahne, akşam sokak, hızlı enstantane</td><td>Koyu gölgelerde kumlanma başlar; dinamik aralık daralır</td></tr>
+      <tr><td><strong>6400 – 12800+</strong></td><td>+6 / +7+ durak</td><td>Gece aksiyon, çok loş iç mekân, tripodsuz zor sahneler</td><td>Belirgin gürültü, ince doku ve renk geçişlerinde zayıflama</td></tr>
+     </tbody>
+    </table>
+   </div>
+
+   <p>Örneğin bir portrede 1/60 sn yerine 1/250 sn (2 durak daha kısa süre) gerekiyorsa, aynı diyaframda ISO 200 yerine 800 kullanarak benzer parlaklığı koruyabilirsin. Bu takasta yüzdeki hareket izini ve gölge dokusunu birlikte incele.</p>
+
+   <h3>Gürültü neden önce karanlık yerlerde görünür?</h3>
+   <p>Her piksel pozlama boyunca üzerine düşen ışığı toplar. Az ışık alan bölgelerde sinyal zayıf kaldığından, ışık fotonlarındaki doğal dalgalanmalar ve elektronik okuma paraziti gerçek ayrıntılara baskın çıkmaya başlar. Bu yüzden kumlanmayı en önce <strong>gölgelerde, gece gökyüzünde ve düz koyu duvarlarda</strong> fark edersin.</p>
+   <ul>
+    <li><strong>Parlaklık (Luminance) gürültüsü:</strong> Fotoğrafta açık ve koyu tanecikler şeklinde görünür; film grenine daha yakındır.</li>
+    <li><strong>Renk (Chroma) gürültüsü:</strong> Koyu alanlarda yeşil, mor ve kırmızı benekler oluşturur; görüntüyü daha yapay gösterir.</li>
+    <li><strong>Gürültü azaltma (NR) dengesi:</strong> Aşırı gürültü temizleme, saç telleri, kumaş örgüleri ve cilt dokusu gibi ince ayrıntıları da silip fotoğrafı plastikleştirebilir.</li>
+   </ul>
+
+   <figure class="kare">
+    <button class="buyut" type="button" aria-label="Büyüt · Karanlık sahnede ışık altındaki oyuncular"><img loading="lazy" src="kareler/322-0.webp" width="1500" height="1000" alt="Karanlık sahnede ışık altındaki oyuncular"></button>
+    <figcaption>
+     <span class="yer">Yenimahalle · Ankara</span>
+     <strong class="soru">Gölgeleri düzenlemede açarsan önce nereye bakarsın?</strong>
+     <details>
+      <summary>Çekim bilgileri ve eğitmen yorumu</summary>
+      <div class="exif"><span>Fujifilm X-T4</span><span>33 mm</span><span>f/4</span><span>1/125 sn</span><span>ISO 1600</span></div>
+      <p>Oyuncunun ışık alan yüzündeki ayrıntıyla arkadaki koyu perdenin tonlarını karşılaştır. ISO 1600’de çekilmiş bu karede yüz yeterince ışık topladığı için temiz durur; ancak çok az ışık alan koyu perdeyi sonradan açmaya çalışırsan kumlanma hemen orada belirginleşir.</p>
+     </details>
+    </figcaption>
+   </figure>
+
+   <!-- 03 / BASE ISO, DİNAMİK ARALIK VE PIXEL BINNING -->
+   <h2 id="konu-3"><small>03 /</small> Base ISO, dinamik aralık ve pixel binning</h2>
+   <p>ISO yükseldikçe yalnızca kumlanma artmaz; sensörün <button type="button" class="term-btn" data-term="Dinamik Aralık" data-def="Bir fotoğrafta en parlak alanlar ayrıntısını kaybetmeden (patlamadan) ve en koyu gölgeler tamamen siyahlaşmadan aynı karede kaydedilebilen ton genişliğidir.">dinamik aralığı</button> da daralmaya başlar. Düşük ISO’da hem güneş etrafındaki parlak bulut geçişleri hem de ön plandaki koyu kayaların dokusu aynı karede daha rahat korunur. Yüksek ISO’da ise parlak alanlar daha kolay patlar, gölgelerde renk ve doku kaybı hızlanır.</p>
+
+   <figure class="cizim">
+    <button class="buyut" type="button" aria-label="Büyüt · Dinamik Aralık ve ISO İlişkisi"><img loading="lazy" src="kareler/318-0.jpg" width="1280" height="853" alt="ISO 100 ve ISO 6400 karşılaştırması: parlak alan detayı, gölge gürültüsü ve dinamik aralık değişimi"></button>
+    <figcaption>Yüksek kontrastlı sahnelerde düşük ISO, hem parlak alanların patlamasını önler hem de RAW düzenlemede gölge kurtarma payını geniş tutar.</figcaption>
+   </figure>
+
+   <h3>Base (Native) ISO neden en düşük sayı olmayabilir?</h3>
+   <p>Her sensörün en temiz, en düşük gürültülü ve en geniş dinamik aralıklı dosyayı ürettiği doğal bir başlangıç noktası vardır; buna <button type="button" class="term-btn" data-term="Base ISO (Native ISO)" data-def="Sensörün donanımsal olarak en temiz, en düşük gürültülü ve en geniş dinamik aralıklı sinyali ürettiği doğal taban ISO değeridir (ör. birçok makinede 100, Fujifilm X-H2’de 125).">Base ISO (Native ISO)</button> denir. Menüde bundan daha küçük görünen “L” veya genişletilmiş düşük ISO değerleri her zaman daha iyi kalite vermez.</p>
+   <blockquote>
+    <p><strong>Gerçek makine örneği — Fujifilm X-H2:</strong> Bu gövdede doğal (Base) ISO aralığı <strong>ISO 125</strong>’ten başlar. Menüde yer alan <strong>ISO 64, 80 ve 100</strong> ise genişletilmiş düşük ISO değerleridir. Gündüz çok açık diyafram kullanırken perde hızını biraz düşürmeye yarayabilirler; ancak parlak alan (highlight) koruma payı Base ISO 125’teki kadar geniş değildir.</p>
+   </blockquote>
+
+   <h3>Telefonlardaki “Pixel Binning” ile ISO aynı şey midir?</h3>
+   <p>Özellikle akıllı telefon kameralarında ve bazı yüksek çözünürlüklü sensörlerde düşük ışık performansını artırmak için <button type="button" class="term-btn" data-term="Pixel Binning (Piksel Birleştirme)" data-def="Komşu piksellerden (örneğin 2×2 = 4 küçük pikselden) gelen ışık bilgisini tek bir büyük piksel gibi birleştirerek gürültüyü azaltan yöntemdir. Klasik ISO sinyal güçlendirmesinden farklıdır.">pixel binning</button> (piksel birleştirme) kullanılır. Örneğin 4 küçük piksel tek bir büyük piksel gibi okunur. Bu yöntem klasik ISO yükseltmeyle aynı değildir: <strong>ISO yükseltildiğinde pikseller birleşmez</strong>, her pikselin zayıf sinyali elektronik olarak güçlendirilir.</p>
+
+   <div class="hand-box">
+    <strong>📷 Şimdi kendi makinende bul</strong>
+    <p>ISO menünü aç ve en alt değerlere in. Bazı değerlerin yanında <strong>L</strong> harfi, nokta işareti ya da farklı bir renk/çerçeve görüyor musun? İşte onlar genişletilmiş düşük ISO’dur. Makinenin doğal <strong>Base ISO</strong> değerini (genellikle 100, 125 veya 200) öğren ve yüksek kontrastlı manzaralarda oradan başla.</p>
+   </div>
+
+   <!-- 04 / AUTO ISO VE SINIR SİMÜLATÖRÜ -->
+   <h2 id="konu-4"><small>04 /</small> Auto ISO ve sınır koyma sanatı</h2>
+   <p>Işığın saniyeler içinde değiştiği sokak, gezi ve etkinlik çekimlerinde <strong>Auto ISO</strong> hayat kurtarır. Ancak Auto ISO kullanmak kontrolü makineye teslim etmek değildir; tam tersine makineye üç net sınır çizerek güvenli bir çalışma alanı tanımlamaktır:</p>
+   <ul>
+    <li><strong>Minimum ISO:</strong> Işık bolken makinenin Base ISO’da kalmasını sağlar.</li>
+    <li><strong>Maksimum ISO:</strong> Kabul ettiğin gürültü üst sınırını belirler (ör. 3200 veya 6400).</li>
+    <li><strong>Minimum Enstantane:</strong> A/Av modunda makinenin el titreşimi ya da hareket bulanıklığı riski yaratacak kadar yavaşlamasını önler.</li>
+   </ul>
+   <p><strong>M modu + Auto ISO</strong> ise sahada en çok sevilen ikililerden biridir: Diyaframı ve enstantaneyi sen kilitlersin, ışık değiştikçe makine belirlediğin sınırlar içinde ISO’yu kaydırarak parlaklığı dengeler.</p>
+
+   <!-- BESPOKE INTERACTIVE 1: AUTO ISO SINIR SİMÜLATÖRÜ -->
+   <div class="ed-card dark" id="autoIsoSim">
+    <span class="ed-label">Etkileşimli Deney 1 · Auto ISO Sınır Simülatörü</span>
+    <h3>Sınırları koy, makinenin ne seçtiğini izle</h3>
+    <p style="font-size:14px;color:#d6d0c2;margin:0 0 10px">Bir sahne seç, ardından <strong>Min ISO</strong>, <strong>Maks ISO</strong> ve <strong>Min Enstantane</strong> sınırlarını değiştir. A/Av öncelikli bir gövdede makinenin tavan ISO’ya çarptığında enstantaneyi nasıl düşürmek zorunda kaldığını canlı gör.</p>
+
+    <div class="ais-group">
+     <span class="ais-group-label">1. Sahne seçimi</span>
+     <div class="sim-bar" id="aisScene" role="group" aria-label="Sahne seçimi">
+      <button type="button" data-val="sun" aria-pressed="true">☀️ Güneşli sokak (f/5,6)</button>
+      <button type="button" data-val="indoor" aria-pressed="false">🏠 İç mekân portre (f/2,8)</button>
+      <button type="button" data-val="night" aria-pressed="false">🌙 Gece koşan sporcu (f/2,8)</button>
+     </div>
+    </div>
+
+    <div class="ais-group">
+     <span class="ais-group-label">2. Minimum ISO (Taban)</span>
+     <div class="sim-bar" id="aisMinIso" role="group" aria-label="Minimum ISO">
+      <button type="button" data-val="100" aria-pressed="true">ISO 100</button>
+      <button type="button" data-val="125" aria-pressed="false">ISO 125</button>
+      <button type="button" data-val="200" aria-pressed="false">ISO 200</button>
+     </div>
+    </div>
+
+    <div class="ais-group">
+     <span class="ais-group-label">3. Maksimum ISO (Tavan sınırı)</span>
+     <div class="sim-bar" id="aisMaxIso" role="group" aria-label="Maksimum ISO">
+      <button type="button" data-val="1600" aria-pressed="false">1600</button>
+      <button type="button" data-val="3200" aria-pressed="true">3200</button>
+      <button type="button" data-val="6400" aria-pressed="false">6400</button>
+      <button type="button" data-val="12800" aria-pressed="false">12800</button>
+     </div>
+    </div>
+
+    <div class="ais-group">
+     <span class="ais-group-label">4. Minimum Enstantane (Hedef alt sınır)</span>
+     <div class="sim-bar" id="aisMinSh" role="group" aria-label="Minimum Enstantane">
+      <button type="button" data-val="60" aria-pressed="false">1/60 sn</button>
+      <button type="button" data-val="125" aria-pressed="false">1/125 sn</button>
+      <button type="button" data-val="250" aria-pressed="true">1/250 sn</button>
+      <button type="button" data-val="500" aria-pressed="false">1/500 sn</button>
+      <button type="button" data-val="1000" aria-pressed="false">1/1000 sn</button>
+     </div>
+    </div>
+
+    <div class="sim-stage" aria-live="polite">
+     <span class="ais-badge ok" id="aisBadge">✓ Dengeli otomatik karar</span>
+     <div class="ais-hud">
+      <div class="ais-cell"><small>Diyafram</small><strong id="aisOutAp">f/5,6</strong></div>
+      <div class="ais-cell"><small>Seçilen Süre</small><strong id="aisOutSh">1/500 sn</strong></div>
+      <div class="ais-cell"><small>Seçilen ISO</small><strong id="aisOutIso">ISO 100</strong></div>
+      <div class="ais-cell"><small>Gürültü / Hareket</small><strong id="aisOutStat">Temiz · Net</strong></div>
+     </div>
+     <div class="sim-readout" id="aisNote"></div>
+    </div>
+   </div>
+
+   <h3>Gerçek sahadan iki yüksek ISO kararı</h3>
+   <div class="ikili">
+    <figure class="kare">
+     <button class="buyut" type="button" aria-label="Büyüt · Voleybol filesinin üzerinde topa uzanan eller"><img loading="lazy" src="kareler/323-0.webp" width="1500" height="1000" alt="Voleybol filesinin üzerinde topa uzanan eller"></button>
+     <figcaption>
+      <span class="yer">Beştepe · Ankara</span>
+      <strong class="soru">ISO’yu iki durak düşürsen ne olurdu?</strong>
+      <details>
+       <summary>Çekim bilgileri ve eğitmen yorumu</summary>
+       <div class="exif"><span>Fujifilm X-H2</span><span>50 mm</span><span>f/2,8</span><span>1/400 sn</span><span>ISO 3200</span></div>
+       <p>f/2,8 zaten en açıkta. ISO 3200’den 800’e inip aynı parlaklığı korumak için 1/400 sn yerine 1/100 sn gerekir; o zaman da top ve parmaklar belirgin hareket izi bırakarak bulanıklaşır.</p>
+      </details>
+     </figcaption>
+    </figure>
+    <figure class="kare">
+     <button class="buyut" type="button" aria-label="Büyüt · Gece ağların arasında çalışan balıkçılar"><img loading="lazy" src="kareler/324-0.webp" width="1500" height="1000" alt="Gece ağların arasında çalışan balıkçılar"></button>
+     <figcaption>
+      <span class="yer">Sinop</span>
+      <strong class="soru">Gece neden 1/500 sn ve ISO 6400 seçilmiş olabilir?</strong>
+      <details>
+       <summary>Çekim bilgileri ve eğitmen yorumu</summary>
+       <div class="exif"><span>Fujifilm X-H2</span><span>58,7 mm</span><span>f/2,8</span><span>1/500 sn</span><span>ISO 6400</span></div>
+       <p>Hızlı çalışan elleri ve ağları sallanan bir teknede net dondurmak için kısa süre gerekiyor. Auto ISO tavanı 3200’de kilitli olsaydı aynı f/2,8 ve 1/500 sn ayarında kare yaklaşık 1 durak koyu çıkardı.</p>
+      </details>
+     </figcaption>
+    </figure>
+   </div>
+
+   <!-- 05 / ISO MU BAŞKA AYAR MI? (SORT GAME) -->
+   <h2 id="konu-5"><small>05 /</small> ISO’yu yükseltmeli mi, başka ayar mı değiştirmeli?</h2>
+   <p>ISO’dan korkmak ne kadar yanlışsa, ilk refleks olarak hemen ISO’ya yüklenmek de o kadar hatalıdır. Mümkünse önce <strong>gerçek ışığı</strong> (diyafram açıklığı veya enstantane süresi) değerlendir; sınırlarına ulaştığında ISO’yu bilinçle yükselt.</p>
+
+   <!-- BESPOKE INTERACTIVE 2: SORT GAME -->
+   <div class="ed-card sort-game" id="isoDecisionGame" data-win="Harika! 5/5 saha kararında ISO ile gerçek ışık dengesini doğru kurdun.">
+    <span class="ed-label">Etkileşimli Deney 2 · Saha Karar Testi</span>
+    <h3>ISO’yu yükseltmeli mi, önce başka bir ayarı mı değiştirmeli?</h3>
+    <p>Aşağıdaki 5 gerçek çekim durumunu oku ve her birinde daha temiz ya da daha güvenilir sonuç verecek hamleyi seç.</p>
+    <div class="sort-list">
+     <div class="sort-row" data-ans="iso">
+      <p>1. Gece sokakta yürüyen insanları elde çekiyorsun. Diyaframın zaten en açık hâlinde (f/2,8), enstantanen 1/250 sn ama görüntü 2 durak karanlık.</p>
+      <div class="sort-btns">
+       <button type="button" data-pick="iso" data-why="Diyafram sınırda ve süreyi uzatırsan yürüyen insanlar bulanıklaşır. Burada hareketi korumak için ISO’yu 2 durak yükseltmek en doğru karardır.">ISO’yu yükselt</button>
+       <button type="button" data-pick="other" data-why="Diyaframın zaten en açıkta; enstantaneyi 2 durak uzatırsan (1/60 sn) yürüyenler hareket izi bırakır. Bu sahnede ISO’yu yükseltmek gerekir.">Önce başka ayar değiştir</button>
+      </div>
+      <div class="sort-why" hidden></div>
+     </div>
+     <div class="sort-row" data-ans="other">
+      <p>2. Tripod üzerinde gece köprü ve şehir ışıkları çekiyorsun. Ayarların f/8, 1/15 sn, ISO 1600 ve kare hâlâ biraz karanlık.</p>
+      <div class="sort-btns">
+       <button type="button" data-pick="iso" data-why="Makine tripodda ve konu sabit! ISO’yu 3200’e çıkarmak yerine enstantaneyi birkaç saniyeye uzatıp ISO’yu 100/Base seviyeye düşürebilirsin.">ISO’yu yükselt</button>
+       <button type="button" data-pick="other" data-why="Konu sabit ve makine tripodda olduğuna göre enstantaneyi uzatıp sensöre bolca gerçek ışık toplayabilir, ISO’yu Base değerine çekebilirsin.">Önce başka ayar değiştir</button>
+      </div>
+      <div class="sort-why" hidden></div>
+     </div>
+     <div class="sort-row" data-ans="other">
+      <p>3. Aydınlık bir kafede pencere kenarında tek kişilik portre çekiyorsun. Makine f/8, 1/250 sn, ISO 3200 gösteriyor.</p>
+      <div class="sort-btns">
+       <button type="button" data-pick="iso" data-why="ISO’yu daha da yükseltmeye hiç gerek yok! Tek kişilik portrede f/8 fazla kısık; diyaframı f/2,8’e açarak 3 durak fazla gerçek ışık alabilir ve ISO’yu 400’e düşürebilirsin.">ISO’yu yükselt</button>
+       <button type="button" data-pick="other" data-why="Diyaframı f/8’den f/2,8’e açmak sensöre 8 kat (3 durak) daha fazla ışık getirir; böylece hem arka plan hoşça yumuşar hem de ISO 3200’den 400’e iner.">Önce başka ayar değiştir</button>
+      </div>
+      <div class="sort-why" hidden></div>
+     </div>
+     <div class="sort-row" data-ans="iso">
+      <p>4. Kapalı spor salonunda voleybol smacı çekiyorsun. f/2,8 en açıkta, ISO 800 ama 1/100 sn’de top ve eller bulanık çıkıyor.</p>
+      <div class="sort-btns">
+       <button type="button" data-pick="iso" data-why="Topu dondurmak için en az 1/400–1/500 sn gerekiyor. Diyafram zaten son sınırında olduğuna göre ISO’yu 3200–6400 bandına çıkarıp net anı yakalamalısın.">ISO’yu yükselt</button>
+       <button type="button" data-pick="other" data-why="Diyafram f/2,8 ile en açıkta, enstantaneyi ise kısaltman (hızlandırman) şart. Bu yüzden parlaklığı korumak için ISO’yu yükseltmek zorundasın.">Önce başka ayar değiştir</button>
+      </div>
+      <div class="sort-why" hidden></div>
+     </div>
+     <div class="sort-row" data-ans="other">
+      <p>5. Gölgeli bir müze avlusunda sabit bir heykeli 35 mm objektifle elde çekiyorsun. Ayarların f/4, 1/2000 sn, ISO 1600.</p>
+      <div class="sort-btns">
+       <button type="button" data-pick="iso" data-why="Sabit bir heykel ve 35 mm objektif için 1/2000 sn gereksiz derecede hızlıdır! Süreyi 1/125 sn’ye indirerek 4 durak kazanabilir ve ISO 100’de tertemiz çekebilirsin.">ISO’yu yükselt</button>
+       <button type="button" data-pick="other" data-why="Heykel hareket etmiyor ve 35 mm’de 1/125 sn elde çekim için fazlasıyla güvenli. Enstantaneyi 4 durak yavaşlatıp ISO 100’e inerek maksimum kalite alırsın.">Önce başka ayar değiştir</button>
+      </div>
+      <div class="sort-why" hidden></div>
+     </div>
+    </div>
+    <div class="sort-score" role="status">5 maddeden 0 tanesini doğru eşleştirdin.</div>
+   </div>
+
+   <a class="try" href="iso.html" target="_blank" rel="noopener">
+    <span>Simülatörde 60 saniyelik deney: Gece ve gündüz gölgelerini kıyasla<small>Önerilen görev: Gece sahnesinde ISO 400 ile ISO 3200’ü aynı büyütmede karşılaştırıp ince ayrıntıların nerede silindiğini gör; ardından aynı testi gündüz sahnesinde tekrarla.</small></span>
+    <span aria-hidden="true">↗</span>
+   </a>
+
+   <!-- 06 / PRATİK GÖREV -->
+   <h2 id="konu-6"><small>06 /</small> Makinemle 5 dakikalık pratik</h2>
+   <p>Kendi makinenin yüksek ISO kabul sınırını internet yorumlarından değil, kendi çektiğin kareleri kullanacağın boyutta inceleyerek öğrenirsin. Aşağıdaki 5 adımı uygula ve işaretle:</p>
+
+   <div class="tasks">
+    <label><input type="checkbox" data-task="t1"><span><strong>1. Base ISO keşfi:</strong> Makinenin ISO menüsünde doğal başlangıç (Base) değerini ve varsa genişletilmiş (L) düşük ISO değerlerini ayırt et.</span></label>
+    <label><input type="checkbox" data-task="t2"><span><strong>2. Kitaplık deneyi (Sabit ışık &amp; tripod/masa):</strong> Dokulu bir kitaplığı aynı diyaframda önce <em>ISO 400 · 1/30 sn</em>, ardından <em>ISO 1600 · 1/125 sn</em> çek. İki kare aynı parlaklıkta olsa da ikincisinde sensörün 4 kat az ışık topladığını gölgeleri büyüterek incele.</span></label>
+    <label><input type="checkbox" data-task="t3"><span><strong>3. Kendi ISO tavanını bul:</strong> Aynı sahnede ISO 800, 1600, 3200, 6400 ve 12800 kareler çek; hem %100 büyütmede hem de normal ekran/telefon boyutunda bakıp senin için kabul edilebilir üst sınırı not al.</span></label>
+    <label><input type="checkbox" data-task="t4"><span><strong>4. Auto ISO profilini kur:</strong> Makinenin Auto ISO menüsüne girip Minimum ISO’yu Base değere, Maksimum ISO’yu az önce belirlediğin sınıra ve Minimum Enstantaneyi 1/250 sn’ye ayarla.</span></label>
+    <label><input type="checkbox" data-task="t5"><span><strong>5. M + Auto ISO geçişi:</strong> M modunda f/4 ve 1/250 sn sabitle; pencereye ve odanın karanlık köşesine çevirirken ISO’nun parlaklığı nasıl tek başına dengelediğini vizörde izle.</span></label>
+    <div class="tasks-foot">
+     <p role="status">0 / 5 adım tamamlandı</p>
+     <button type="button">İşaretleri sıfırla</button>
+    </div>
+   </div>
+
+   <!-- 07 / KENDİNİ DENE (4 KAVRAM SORUSU) -->
+   <h2 id="konu-7"><small>07 /</small> Kendini dene: Kavramları yerleştirdik mi?</h2>
+   <p>Ezber değil, saha mantığı. Seçtiğin her şıkta nedenini okuyarak eksiklerini anında kapatabilirsin.</p>
+
+   <article class="quiz" data-key="1" data-back="#konu-1">
+    <div class="quiz-pic"><figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · ISO ve ışık miktarı diyagramı"><img loading="lazy" src="kareler/316-0.webp" width="1448" height="1086" alt="Diyafram ve enstantane sabitken ISO yükseltildiğinde sinyal güçlenir"></button></figure></div>
+    <h3>1. Diyafram f/4 ve enstantane 1/250 sn sabitken ISO’yu 200’den 800’e yükselttin. Bu işlem sensörde fiziksel olarak neyi değiştirir?</h3>
+    <div class="answers">
+     <button type="button" aria-pressed="false" data-why="Objektifin açıklığı ve perdenin açık kalma süresi değişmediği için sensöre fiziksel olarak tek bir fazla foton bile girmez; sadece elde edilen sinyal yükseltilir.">Sensöre 4 kat daha fazla gerçek ışık düşmesini sağlar.</button>
+     <button type="button" aria-pressed="false" data-why="Doğru! Diyafram ve süre sabit olduğundan sensöre düşen ışık aynı kalır; ISO 200’den 800’e çıkmak kaydedilen sinyali 2 durak elektronik olarak güçlendirir.">Sensöre düşen ışık aynı kalır; kaydedilen elektrik sinyali 2 durak güçlendirilir.</button>
+     <button type="button" aria-pressed="false" data-why="Komşu pikselleri birleştiren teknik pixel binning’dir; klasik ISO yükseltme pikselleri birleştirmez ve çözünürlüğü düşürmez.">Komşu 4 pikseli birleştirerek (pixel binning) fotoğraf çözünürlüğünü düşürür.</button>
+    </div>
+    <div class="result" role="status"></div>
+   </article>
+
+   <article class="quiz" data-key="2" data-back="#konu-2">
+    <div class="quiz-pic"><figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Yenimahalle sahne fotoğrafı"><img loading="lazy" src="kareler/322-0.webp" width="1500" height="1000" alt="Karanlık sahnede spot ışık altındaki oyuncular · ISO 1600"></button></figure></div>
+    <h3>2. ISO 1600 ile çekilmiş bu sahne fotoğrafında, bilgisayarda gölgeleri fazla açmaya çalışırsan kumlanma (noise) önce hangi bölgede belirginleşir?</h3>
+    <div class="answers">
+     <button type="button" aria-pressed="false" data-why="Spot ışığı alan yüz bölgesi güçlü bir ışık sinyali toplamıştır; sinyal güçlü olduğu için gürültü burada en az görünür.">Oyuncunun doğrudan spot ışığı alan yüzünde.</button>
+     <button type="button" aria-pressed="false" data-why="Kumlanma odak mesafesiyle ya da lensin köşeleriyle değil, piksellerin ne kadar az ışık topladığıyla ilgilidir.">Fotoğrafın yalnızca net olmayan odak dışı bölgelerinde.</button>
+     <button type="button" aria-pressed="false" data-why="Doğru! En az ışık toplayan koyu perde ve derin gölge alanlarında sinyal çok zayıf olduğu için, o bölgeleri aydınlatmak elektronik paraziti anında ortaya çıkarır.">En az ışık toplamış koyu perde ve derin gölge alanlarında.</button>
+    </div>
+    <div class="result" role="status"></div>
+   </article>
+
+   <article class="quiz" data-key="0" data-back="#konu-3">
+    <div class="quiz-pic"><figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Dinamik aralık ve ISO ilişkisi"><img loading="lazy" src="kareler/318-0.jpg" width="1280" height="853" alt="ISO 100 ve ISO 6400 dinamik aralık karşılaştırması"></button></figure></div>
+    <h3>3. Yüksek kontrastlı bir gün batımı manzarasında hem parlak bulut dokusunu hem de koyu kayaların ayrıntısını aynı karede korumak istiyorsun. Hangi ISO seçimi en geniş dinamik aralığı sunar?</h3>
+    <div class="answers">
+     <button type="button" aria-pressed="false" data-why="Doğru! Sensörün doğal temel (Base/Native) ISO değeri, hem parlak alanların patlamasını önleyen hem de gölge detayını koruyan en geniş dinamik aralığı verir.">Makinenin doğal Base (Native) ISO değerinde (ör. ISO 100 veya 125) çekmek.</button>
+     <button type="button" aria-pressed="false" data-why="ISO 6400’e çıkmak dinamik aralığı belirgin biçimde daraltır; parlak gökyüzü daha çabuk patlar ve gölgelerde kumlanma artar.">ISO’yu 6400’e çıkarıp enstantaneyi mümkün olduğunca hızlandırmak.</button>
+     <button type="button" aria-pressed="false" data-why="Genişletilmiş düşük (Low) ISO değerleri Base ISO’dan daha geniş dinamik aralık sunmaz; aksine çoğu gövdede parlak alan (highlight) koruma payını azaltabilir.">Doğal temel değerin altındaki genişletilmiş (Low) ISO değerini seçmek.</button>
+    </div>
+    <div class="result" role="status"></div>
+   </article>
+
+   <article class="quiz" data-key="1" data-back="#konu-4">
+    <div class="quiz-pic"><figure class="cizim"><button class="buyut" type="button" aria-label="Büyüt · Sinop gece balıkçıları"><img loading="lazy" src="kareler/324-0.webp" width="1500" height="1000" alt="Gece ağların arasında çalışan balıkçılar · f/2,8 1/500 sn ISO 6400"></button></figure></div>
+    <h3>4. Gece çalışan balıkçıları M modunda f/2,8 ve 1/500 sn ile çekiyorsun. Sahne dengeli parlaklık için ISO 6400 gerektirirken Auto ISO üst sınırını 3200’de kilitlediysen ne olur?</h3>
+    <div class="answers">
+     <button type="button" aria-pressed="false" data-why="M modunda diyafram fotoğrafçı tarafından sabitlenir; ayrıca objektifin en açık diyaframı f/2,8 ise makinenin f/1,4’e geçme imkânı zaten yoktur.">Makine diyaframı otomatik olarak f/1,4’e açıp parlaklığı dengeler.</button>
+     <button type="button" aria-pressed="false" data-why="Doğru! M modunda diyafram ve süre kilitli olduğundan makine belirlediğin tavan olan ISO 3200’de durur; gereken ISO 6400’ün yarısında kaldığı için kare yaklaşık 1 durak karanlık çıkar.">Makine ISO 3200 tavanında durur ve kare yaklaşık 1 durak karanlık çıkar.</button>
+     <button type="button" aria-pressed="false" data-why="Auto ISO tavanına ulaşmak deklanşörü kilitlemez; makine belirlediğin sınırda çekimi yapar ama vizördeki pozometrede eksik pozlama uyarısı gösterir.">Makine gürültü oluşmasın diye deklanşörü kilitler ve çekime izin vermez.</button>
+    </div>
+    <div class="result" role="status"></div>
+   </article>
+
+   <div class="quiz-summary">
+    <div class="quiz-score" id="quizScore" role="status">Doğru yanıt · 0 / 4</div>
+    <button type="button" id="resetQuiz">Soruları sıfırla</button>
+   </div>
+
+   <a class="try" href="testler.html#test/5/0">
+    <span>Ders sonu kavram testine geç · 10 soru<small>ISO, gürültü ve dinamik aralık dengesini fotoğraflı bitiş testinde sına.</small></span>
+    <span aria-hidden="true">→</span>
+   </a>
+
+   <nav class="steps44" aria-label="Dersler arasında geçiş">
+    <a rel="prev" href="enstantane-ders-notu.html"><span>← Önceki ders</span>10 · Enstantane ve Hareket</a>
+    <a rel="next" href="pozlama-ders-notu.html"><span>Sonraki ders →</span>12 · Pozlama Üçgeni</a>
+   </nav>
+   <a href="#bas">↑ Başa dön</a>
+  </main>
+ </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  const scenes = {
+    sun: { name: 'Güneşli sokak', ev100: 14, f: 5.6, fLabel: 'f/5,6', safeMotion: 250, motionDesc: 'yürüyen insanlar' },
+    indoor: { name: 'İç mekân portre', ev100: 7, f: 2.8, fLabel: 'f/2,8', safeMotion: 125, motionDesc: 'hafif hareketli portre' },
+    night: { name: 'Gece koşan sporcu', ev100: 5, f: 2.8, fLabel: 'f/2,8', safeMotion: 500, motionDesc: 'hızlı koşan sporcu' }
+  };
+  const isoLadder = [100, 125, 160, 200, 250, 320, 400, 500, 640, 800, 1000, 1250, 1600, 2000, 2500, 3200, 4000, 5000, 6400, 8000, 10000, 12800];
+  const shLadder = [15, 30, 60, 125, 250, 500, 1000, 2000, 4000];
+  const nearest = (val, arr) => arr.reduce((a, b) => Math.abs(b - val) < Math.abs(a - val) ? b : a);
+
+  const state = { scene: 'sun', minIso: 100, maxIso: 3200, minSh: 250 };
+  const bindGroup = (id, key, isNum) => {
+    const grp = document.getElementById(id);
+    if (!grp) return;
+    const btns = [...grp.querySelectorAll('button')];
+    btns.forEach(b => b.addEventListener('click', () => {
+      state[key] = isNum ? Number(b.dataset.val) : b.dataset.val;
+      btns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      render();
+    }));
+  };
+
+  const outAp = document.getElementById('aisOutAp');
+  const outSh = document.getElementById('aisOutSh');
+  const outIso = document.getElementById('aisOutIso');
+  const outStat = document.getElementById('aisOutStat');
+  const badge = document.getElementById('aisBadge');
+  const note = document.getElementById('aisNote');
+
+  function render() {
+    const sc = scenes[state.scene];
+    const lightPower = Math.pow(2, sc.ev100);
+    // Hedef minimum enstantanede dengeli parlaklık için gereken ISO:
+    const rawIso = 100 * (sc.f * sc.f * state.minSh) / lightPower;
+    let chosenIso, chosenSh, shutterDropped = false, hitCeiling = false;
+
+    if (rawIso <= state.minIso) {
+      // Bol ışık: Min ISO'da kal, enstantaneyi hızlandır
+      chosenIso = state.minIso;
+      const neededSh = (lightPower * (chosenIso / 100)) / (sc.f * sc.f);
+      chosenSh = nearest(neededSh, shLadder);
+    } else if (rawIso <= state.maxIso) {
+      // Güvenli aralıkta: hedef enstantane korunur, ISO yükselir
+      chosenIso = nearest(rawIso, isoLadder);
+      if (chosenIso < state.minIso) chosenIso = state.minIso;
+      if (chosenIso > state.maxIso) chosenIso = state.maxIso;
+      chosenSh = state.minSh;
+    } else {
+      // Tavan ISO'ya çarpıldı! A/Av modunda makine enstantaneyi düşürür
+      hitCeiling = true;
+      chosenIso = state.maxIso;
+      const forcedSh = (lightPower * (chosenIso / 100)) / (sc.f * sc.f);
+      chosenSh = nearest(Math.max(15, forcedSh), shLadder);
+      shutterDropped = chosenSh < state.minSh;
+    }
+
+    const motionBlurRisk = chosenSh < sc.safeMotion;
+    const highNoise = chosenIso >= 6400;
+    const midNoise = chosenIso >= 1600 && chosenIso < 6400;
+
+    outAp.textContent = sc.fLabel;
+    outSh.textContent = '1/' + chosenSh + ' sn';
+    outIso.textContent = 'ISO ' + chosenIso;
+
+    outSh.className = shutterDropped || motionBlurRisk ? 'warn' : 'ok';
+    outIso.className = highNoise ? 'warn' : (chosenIso <= 800 ? 'ok' : '');
+
+    const noiseLabel = chosenIso <= 400 ? 'Çok temiz' : (chosenIso <= 1600 ? 'Temiz' : (chosenIso <= 3200 ? 'Orta gürültü' : 'Yüksek gürültü'));
+    const motionLabel = motionBlurRisk ? 'Hareket izi riski!' : 'Hareket net';
+    outStat.textContent = noiseLabel + ' · ' + motionLabel;
+    outStat.className = (motionBlurRisk || highNoise) ? 'warn' : 'ok';
+
+    const msgs = [];
+    if (shutterDropped) {
+      badge.className = 'ais-badge alert';
+      badge.textContent = '⚠ Tavan ISO’ya çarpıldı · Enstantane düştü';
+      msgs.push('Makine belirlediğin <strong>ISO ' + state.maxIso + '</strong> tavanına ulaştığı hâlde ışık yetmedi. A/Av modunda parlaklığı korumak için enstantaneyi hedeflediğin 1/' + state.minSh + ' sn’den <strong>1/' + chosenSh + ' sn</strong>’ye düşürdü.');
+      if (motionBlurRisk) {
+        msgs.push('Bu süre <em>' + sc.motionDesc + '</em> için yavaş kalır ve hareket bulanıklığı oluşur. Maksimum ISO sınırını yükseltmeyi (veya M modunda durumu kontrol etmeyi) dene.');
+      }
+    } else if (motionBlurRisk) {
+      badge.className = 'ais-badge warn';
+      badge.textContent = '⚠ Enstantane bu konu için yavaş';
+      msgs.push('Makine seçtiğin <strong>1/' + chosenSh + ' sn</strong> sınırına uydu ve <strong>ISO ' + chosenIso + '</strong> seçti. Ancak <em>' + sc.motionDesc + '</em> için en az 1/' + sc.safeMotion + ' sn gerekir; bu hızda hareket bulanıklığı riski yüksek.');
+    } else if (highNoise) {
+      badge.className = 'ais-badge warn';
+      badge.textContent = '⚡ Hareket net, kumlanma yükseldi';
+      msgs.push('Makine <strong>1/' + chosenSh + ' sn</strong> hızını koruyarak hareketi dondurdu; karşılığında <strong>ISO ' + chosenIso + '</strong> seviyesine çıktı. Gölgelerde kumlanma ve dinamik aralık daralması artacaktır; ama bulanık bir karedense net anı yakalamış oldun.');
+    } else if (rawIso <= state.minIso) {
+      badge.className = 'ais-badge ok';
+      badge.textContent = '✓ Bol ışık · Taban ISO korundu';
+      msgs.push('Sahnedeki ışık fazlasıyla yeterli! Makine <strong>ISO ' + chosenIso + '</strong> taban değerinde kaldı ve enstantaneyi otomatik olarak <strong>1/' + chosenSh + ' sn</strong>’ye hızlandırdı. Maksimum dinamik aralık ve tertemiz tonlar elde edersin.');
+    } else {
+      badge.className = 'ais-badge ok';
+      badge.textContent = '✓ Güvenli aralıkta dengeli karar';
+      msgs.push('Makine hedeflediğin <strong>1/' + chosenSh + ' sn</strong> sınırını koruyarak <strong>ISO ' + chosenIso + '</strong> seçti. ' + (midNoise ? 'Koyu gölgelerde hafif kumlanma başlasa da ' : '') + 'hareket netliği ve görüntü temizliği dengede.');
+    }
+
+    note.innerHTML = msgs.join(' ');
+  }
+
+  bindGroup('aisScene', 'scene', false);
+  bindGroup('aisMinIso', 'minIso', true);
+  bindGroup('aisMaxIso', 'maxIso', true);
+  bindGroup('aisMinSh', 'minSh', true);
+  render();
+})();
+</script>
+</body>
+</html>

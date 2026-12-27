@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+ <defs>
+  <linearGradient id="hSky" x1="0" y1="0" x2="0" y2="1">
+   <stop offset="0%" stop-color="#5d93a8"/>
+   <stop offset="60%" stop-color="#9ec3ca"/>
+   <stop offset="100%" stop-color="#f3d8a7"/>
+  </linearGradient>
+  <linearGradient id="hLake" x1="0" y1="0" x2="0" y2="1">
+   <stop offset="0%" stop-color="#5a9099"/>
+   <stop offset="100%" stop-color="#37646d"/>
+  </linearGradient>
+ </defs>
+
+ <!-- Editorial Çizim Ton Sahnesi -->
+ <rect width="800" height="450" fill="url(#hSky)"/>
+ <circle cx="628" cy="86" r="64" fill="#fff0be" opacity=".32"/>
+ <circle cx="628" cy="86" r="32" fill="#faf0c8"/>
+
+ <!-- Parlak Bulutlar (Sağ Uç Detay) -->
+ <g>
+  <circle cx="152" cy="76" r="26" fill="#eef1f3"/>
+  <circle cx="180" cy="66" r="33" fill="#eef1f3"/>
+  <circle cx="212" cy="72" r="26" fill="#eef1f3"/>
+  <ellipse cx="182" cy="88" rx="56" ry="10" fill="#cfd9e0"/>
+  <circle cx="404" cy="58" r="21" fill="#eef1f3"/>
+  <circle cx="428" cy="50" r="26" fill="#eef1f3"/>
+  <circle cx="454" cy="56" r="20" fill="#eef1f3"/>
+  <ellipse cx="428" cy="68" rx="44" ry="8" fill="#cfd9e0"/>
+ </g>
+
+ <!-- Karlı Dağlar -->
+ <polygon points="20,256 218,98 410,256" fill="#5c7a86"/>
+ <polygon points="218,98 410,256 238,256" fill="#7c9aa4"/>
+ <polygon points="218,98 262,158 232,146 212,160 180,150" fill="#eaf0f3"/>
+ <polygon points="330,256 546,124 776,256" fill="#65818c"/>
+ <polygon points="546,124 776,256 566,256" fill="#89a5ad"/>
+ <polygon points="546,124 586,178 558,166 540,178 510,168" fill="#eaf0f3"/>
+
+ <!-- Göl & Kıyı -->
+ <rect y="252" width="800" height="198" fill="url(#hLake)"/>
+ <path d="M0 250 Q210 232 404 256 L404 282 L0 282 Z" fill="#6c8a5a"/>
+ <path d="M476 256 Q660 234 800 252 L800 284 L476 284 Z" fill="#58754a"/>
+
+ <!-- Çamlar (Gölgeler) -->
+ <g fill="#26443d">
+  <polygon points="54,262 82,190 110,262"/>
+  <polygon points="106,260 132,196 158,260"/>
+  <polygon points="656,262 686,184 716,262"/>
+  <polygon points="718,262 746,192 774,262"/>
+ </g>
+
+ <!-- Editorial Kulübe (Parlak Cephe + Terracotta Çatı) -->
+ <rect x="272" y="204" width="94" height="54" fill="#ebd9b9"/>
+ <rect x="342" y="204" width="24" height="54" fill="#c6b190"/>
+ <polygon points="262,206 310,170 374,206" fill="#b8543a"/>
+ <rect x="288" y="228" width="14" height="30" fill="#5e3c2d"/>
+ <rect x="312" y="218" width="20" height="20" fill="#2d4b55" stroke="#f2e8d4" stroke-width="2"/>
+
+ <!-- Ön Plan Karanlık İskele & Kedi (Siyahlar) -->
+ <polygon points="0,334 328,366 368,450 0,450" fill="#1b2021"/>
+ <polygon points="540,384 800,342 800,450 492,450" fill="#1b2021"/>
+ <g stroke="#394346" stroke-width="2">
+  <line x1="0" y1="364" x2="318" y2="386"/><line x1="0" y1="384" x2="332" y2="406"/>
+ </g>
+ <ellipse cx="148" cy="398" rx="14" ry="18" fill="#323b3e"/>
+ <circle cx="148" cy="374" r="9.5" fill="#323b3e"/>
+
+ <!-- Üstte Şık Canlı Histogram Bindirmesi (Sağ Üst) -->
+ <g transform="translate(496 22)">
+  <rect width="280" height="106" rx="9" fill="#0f1211d9" stroke="#e8c28866" stroke-width="1.3"/>
+  <!-- 5 Ton Bölgesi Çizgileri -->
+  <g stroke="#ffffff18" stroke-width="1">
+   <line x1="56" y1="10" x2="56" y2="84"/><line x1="112" y1="10" x2="112" y2="84"/>
+   <line x1="168" y1="10" x2="168" y2="84"/><line x1="224" y1="10" x2="224" y2="84"/>
+  </g>
+  <!-- RGB & Parlaklık Histogram Dağı -->
+  <path d="M12,84 L20,68 L36,42 L58,64 L92,38 L128,22 L166,40 L204,26 L236,48 L256,60 L268,84 Z" fill="#e8e2d5" opacity=".78"/>
+  <path d="M12,84 L26,74 L64,58 L112,30 L164,46 L216,20 L254,50 L268,84 Z" fill="#ef7c6d" opacity=".32"/>
+  <path d="M12,84 L28,50 L62,38 L118,56 L176,34 L224,62 L268,84 Z" fill="#6fb8ff" opacity=".28"/>
+  <!-- Sol Mavi / Sağ Kırmızı Kırpma Göstergesi -->
+  <rect x="12" y="64" width="4" height="20" fill="#6fb8ff"/>
+  <rect x="264" y="52" width="4" height="32" fill="#ef7c6d"/>
+  <!-- Alt 0 -> 255 Gradyan Çubuğu -->
+  <defs>
+   <linearGradient id="hAxis" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#050505"/><stop offset="50%" stop-color="#808080"/><stop offset="100%" stop-color="#ffffff"/>
+   </linearGradient>
+  </defs>
+  <rect x="12" y="89" width="256" height="6" rx="3" fill="url(#hAxis)" stroke="#ffffff26" stroke-width=".8"/>
+ </g>
+</svg>
