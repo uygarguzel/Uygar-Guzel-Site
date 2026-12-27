@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#192836"/>
+      <stop offset="55%" stop-color="#4e4b59"/>
+      <stop offset="100%" stop-color="#d48955"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff0c2"/>
+      <stop offset="100%" stop-color="#e89a54"/>
+    </linearGradient>
+    <linearGradient id="vfBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#141816"/>
+      <stop offset="100%" stop-color="#0b0d0c"/>
+    </linearGradient>
+    <filter id="sh" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000" flood-opacity=".55"/>
+    </filter>
+  </defs>
+
+  <!-- Background landscape -->
+  <rect width="960" height="400" fill="url(#sky)"/>
+  <circle cx="290" cy="145" r="46" fill="url(#sun)" opacity=".92"/>
+  <circle cx="290" cy="145" r="76" fill="#f3be7a" opacity=".16"/>
+
+  <!-- Far mountains -->
+  <path d="M0 285 L120 175 L220 235 L350 132 L490 242 L620 162 L760 225 L960 155 L960 400 L0 400 Z" fill="#27323c"/>
+  <!-- Snow caps -->
+  <path d="M350 132 L386 164 L366 162 L352 174 L334 162 L316 168 Z" fill="#f1ece3" opacity=".82"/>
+  <path d="M620 162 L648 184 L628 182 L616 192 L600 184 Z" fill="#f1ece3" opacity=".68"/>
+
+  <!-- Mid hills & pine silhouettes -->
+  <path d="M0 305 Q180 250 380 295 T780 278 L960 295 L960 400 L0 400 Z" fill="#1b2421"/>
+  <g fill="#121916">
+    <path d="M62 302l14-46 14 46zM88 308l11-36 11 36zM152 296l15-52 15 52zM442 304l13-42 13 42z"/>
+  </g>
+  <!-- Trail -->
+  <path d="M0 356 Q240 326 480 356 T960 342 L960 400 L0 400 Z" fill="#141715"/>
+  <path d="M0 364 Q240 335 480 365 T960 352" fill="none" stroke="#e8c288" stroke-opacity=".28" stroke-width="2" stroke-dasharray="10 8"/>
+
+  <!-- Flying birds -->
+  <g fill="none" stroke="#182028" stroke-width="2.4" stroke-linecap="round">
+    <path d="M180 118 q9-10 18 0 q9-10 18 0"/>
+    <path d="M225 94 q7-8 14 0 q7-8 14 0"/>
+    <path d="M412 106 q8-9 16 0 q8-9 16 0"/>
+  </g>
+
+  <!-- Photographer Character on trail -->
+  <g transform="translate(215, 245)" filter="url(#sh)">
+    <!-- Shadow -->
+    <ellipse cx="22" cy="108" rx="28" ry="6" fill="#000" opacity=".45"/>
+    <!-- Legs -->
+    <path d="M14 68 L8 104 M28 68 L36 104" stroke="#2c3338" stroke-width="9" stroke-linecap="round"/>
+    <path d="M4 104 h12 M32 104 h12" stroke="#141618" stroke-width="6" stroke-linecap="round"/>
+    <!-- Backpack -->
+    <rect x="-6" y="28" width="18" height="34" rx="6" fill="#6f432b" stroke="#2a1a11" stroke-width="2"/>
+    <!-- Jacket -->
+    <rect x="6" y="24" width="30" height="46" rx="10" fill="#c77b3d" stroke="#241c14" stroke-width="2"/>
+    <!-- Head + beanie -->
+    <circle cx="22" cy="12" r="12" fill="#f0c8a4"/>
+    <path d="M10 10 C10 -3 34 -3 34 10 Z" fill="#232c28"/>
+    <!-- Arms holding camera to eye -->
+    <path d="M26 32 L45 18" stroke="#c77b3d" stroke-width="8" stroke-linecap="round"/>
+    <!-- Camera -->
+    <rect x="36" y="7" width="22" height="15" rx="3" fill="#181b1a" stroke="#e8c288" stroke-width="1.6"/>
+    <rect x="57" y="10" width="9" height="9" rx="1.5" fill="#2e3431" stroke="#e8c288" stroke-width="1.3"/>
+    <!-- Sight cones -->
+    <polygon points="68,14 210,-52 210,82" fill="#e8c288" opacity=".08"/>
+  </g>
+
+  <!-- Right-side Floating Camera Viewfinder HUD -->
+  <g transform="translate(495, 42)" filter="url(#sh)">
+    <rect width="420" height="316" rx="16" fill="url(#vfBg)" stroke="#3e443f" stroke-width="2"/>
+    <!-- Inner viewfinder screen -->
+    <rect x="16" y="16" width="388" height="222" rx="8" fill="#1d2c3a"/>
+    <!-- Mini waterfall/mountain scene inside viewfinder -->
+    <clipPath id="miniClip"><rect x="16" y="16" width="388" height="222" rx="8"/></clipPath>
+    <g clip-path="url(#miniClip)">
+      <rect x="16" y="16" width="388" height="222" fill="url(#sky)"/>
+      <circle cx="318" cy="82" r="24" fill="#ffe4a5"/>
+      <path d="M16 176 L112 96 L196 154 L288 86 L404 176 L404 240 L16 240 Z" fill="#25323b"/>
+      <path d="M16 198 L160 152 L292 184 L404 162 L404 240 L16 240 Z" fill="#141e1c"/>
+      <!-- Rule of thirds + AF brackets -->
+      <g stroke="#ffffff" stroke-opacity=".22" stroke-width="1">
+        <line x1="145" y1="16" x2="145" y2="238"/>
+        <line x1="275" y1="16" x2="275" y2="238"/>
+        <line x1="16" y1="90" x2="404" y2="90"/>
+        <line x1="16" y1="164" x2="404" y2="164"/>
+      </g>
+      <!-- Active green AF box -->
+      <g stroke="#6ee09a" stroke-width="2" fill="none">
+        <path d="M270 72h10v10M306 72h-10v10M270 108h10v-10M306 108h-10v-10"/>
+      </g>
+      <!-- Top viewfinder badges -->
+      <rect x="26" y="26" width="34" height="20" rx="4" fill="#e8c288"/>
+      <text x="43" y="40" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" font-weight="800" fill="#121412">M</text>
+      <rect x="68" y="26" width="54" height="20" rx="4" fill="#101312cc" stroke="#6ee09a88"/>
+      <text x="95" y="40" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700" fill="#9ef0be">AF-C</text>
+      <rect x="318" y="26" width="76" height="20" rx="4" fill="#101312cc" stroke="#e8c28888"/>
+      <text x="356" y="40" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700" fill="#e8c288">12 BÖLÜM</text>
+    </g>
+
+    <!-- Bottom camera LCD telemetry bar -->
+    <g transform="translate(16, 250)">
+      <text x="8" y="18" font-family="ui-monospace,monospace" font-size="13" font-weight="700" fill="#faf6ee">1/500</text>
+      <text x="82" y="18" font-family="ui-monospace,monospace" font-size="13" font-weight="700" fill="#e8c288">f/8.0</text>
+      <text x="150" y="18" font-family="ui-monospace,monospace" font-size="13" font-weight="700" fill="#faf6ee">ISO 100</text>
+      <!-- Exposure meter -3..0..+3 -->
+      <text x="234" y="17" font-family="ui-monospace,monospace" font-size="10" fill="#9ea39b">-3  ·  0  ·  +3</text>
+      <rect x="234" y="25" width="146" height="6" rx="3" fill="#232824"/>
+      <rect x="305" y="21" width="4" height="14" rx="2" fill="#6ee09a"/>
+      <text x="8" y="42" font-family="system-ui,sans-serif" font-size="11" font-weight="600" fill="#9ea39b">MANUEL · HDR · ODAK BASAMAKLAMA · PANNING</text>
+    </g>
+  </g>
+</svg>

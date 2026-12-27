@@ -1,0 +1,1900 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Çekim Doktoru · Bu Fotoğraf Neden Olmadı? · Uygar Güzel</title>
+<meta name="description" content="16 gerçek fotoğraf vakasında %100 büyüteç, canlı histogram, kadraj ızgarası ve EXIF ipuçlarıyla çekim hatasını teşhis et; Hatalı ve Düzeltilmiş kareleri karşılaştır.">
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/g-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/g-32.png">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#111312;color:#f5f0e7;font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;overflow-x:clip;scroll-padding-top:86px;color-scheme:dark}
+:root{
+  --bg:#111312;--card:#191c1a;--card2:#212522;--line:#2d322e;
+  --gold:#e8c288;--ink:#f5f0e7;--muted:#b3b7b0;
+  --ok:#6ec28f;--ok-bg:#16261d;--err:#e4766c;--err-bg:#2a1918;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --serif:'Iowan Old Style',Baskerville,'Palatino Linotype',Georgia,serif;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* Sticky Üst Bar (#ugTop) */
+#ugTop{position:sticky;top:0;isolation:isolate;z-index:60;width:100%;background:rgba(18,20,19,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #ffffff1c;box-shadow:0 6px 22px rgba(0,0,0,.3);color:#faf8f3}
+#ugTop .ugHead{display:grid;grid-template-columns:1fr minmax(0,auto) 1fr;align-items:center;gap:14px;width:100%;max-width:1460px;min-height:68px;padding:10px clamp(16px,3vw,42px);margin:auto}
+#ugTop .ugBack,#ugTop .ugHome{display:flex;align-items:center;padding:4px 0;white-space:nowrap}
+#ugTop .ugBack{justify-self:start;gap:9px;font:500 14px/1.3 system-ui;color:#cccac5}
+#ugTop .ugBack svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6}
+#ugTop .ugHome{justify-self:end}
+#ugTop .ug-name{color:#ddbf91;font:italic 400 clamp(20px,1.8vw,26px)/1.2 var(--serif);letter-spacing:-.02em}
+#ugTop .ugBack:hover,#ugTop .ugHome:hover .ug-name{color:#ffe1ac}
+#ugTop .modules{position:relative;justify-self:center;text-align:center}
+#ugTop summary{display:flex;align-items:center;justify-content:center;gap:10px;list-style:none;cursor:pointer}
+#ugTop summary::-webkit-details-marker{display:none}
+#ugTop summary:after{content:'';width:8px;height:8px;border:solid #dbbb88;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);flex:none}
+#ugTop details[open] summary:after{transform:translateY(3px) rotate(225deg)}
+#ugTop .ugTitle{margin:0;font:500 clamp(22px,2.4vw,34px)/1.12 var(--serif);letter-spacing:-.025em}
+#ugTop .ugTitle em{font-style:italic;color:#debf90}
+#ugTop .ugMenu{position:absolute;z-index:10;top:calc(100% + 8px);left:50%;transform:translateX(-50%);width:min(320px,90vw);padding:6px;background:#202320;border:1px solid #ffffff2b;box-shadow:0 16px 40px #0008;border-radius:10px}
+#ugTop .ugMenu a{display:block;text-align:left;font:14px/1.35 system-ui;color:#f2efe8;padding:10px 12px;border-radius:6px}
+#ugTop .ugMenu a:is(:hover,:focus,[aria-current]){color:#efcd98;background:#ffffff10}
+
+.wrap{max-width:1380px;margin:0 auto;padding:20px clamp(14px,3vw,34px) 60px}
+
+/* Üst Başlık ve İlerleme */
+.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;margin-bottom:16px}
+.kicker{font:700 11px/1.2 system-ui;letter-spacing:.15em;color:var(--gold);text-transform:uppercase;margin:0 0 5px}
+.hero h2{margin:0 0 5px;font:400 clamp(24px,2.8vw,36px)/1.12 var(--serif);letter-spacing:-.02em;color:#faf6ee}
+.hero p{margin:0;color:var(--muted);max-width:68ch;font-size:14.5px}
+
+.stats-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.stat-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font:600 12.5px/1.2 system-ui;color:#e8e4db}
+.stat-pill b{color:var(--gold);font-family:var(--mono)}
+.stat-pill.is-ok b{color:var(--ok)}
+.btn-ghost{padding:7px 12px;border-radius:999px;border:1px solid #3c423d;background:#1d211e;color:#e8e4db;font:600 12.5px/1.2 system-ui;transition:border-color .15s,background .15s}
+.btn-ghost:hover{border-color:var(--gold);background:#2a271f;color:#fff}
+
+/* Kategori Filtreleri ve Vaka Şeridi */
+.filter-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:12px}
+.cat-tabs{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap}
+.cat-btn{position:relative;background:transparent;border:0;padding:5px 0 8px;color:#9da29b;font:600 13.5px/1.2 system-ui;transition:color .16s}
+.cat-btn:hover{color:#f5f0e7}
+.cat-btn.is-on{color:var(--gold)}
+.cat-btn.is-on:after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--gold)}
+.cat-btn sup{font-size:10px;margin-left:3px;opacity:.75}
+.strip-hint{font-size:12px;color:#8e948c}
+
+.case-strip{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin-bottom:16px;scrollbar-width:thin}
+.case-chip{flex:0 0 auto;position:relative;width:86px;padding:3px;border-radius:9px;border:1.5px solid #2f3530;background:#161917;transition:border-color .16s,transform .16s,box-shadow .16s;overflow:hidden}
+.case-chip:hover{border-color:#7d7158;transform:translateY(-1px)}
+.case-chip.is-cur{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.case-chip.is-done{border-color:#498a63}
+.case-chip.is-cur.is-done{border-color:var(--gold)}
+.case-chip[hidden]{display:none!important}
+.case-chip img{display:block;width:100%;height:52px;object-fit:cover;border-radius:6px;filter:brightness(.92)}
+.case-chip .c-num{position:absolute;left:6px;bottom:6px;padding:1px 6px;border-radius:5px;background:rgba(15,17,16,.86);font:700 11px/1.3 var(--mono);color:#f5f0e7}
+.case-chip.is-cur .c-num{color:var(--gold)}
+.case-chip .c-ok{position:absolute;right:6px;top:6px;width:18px;height:18px;border-radius:999px;background:var(--ok);color:#0d1711;font:800 11px/18px system-ui;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+
+/* Ana 2 Sütunlu Klinik Sahne */
+.clinic-grid{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(340px,1fr);gap:18px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+
+/* Sol Panel: Muayene Masası */
+.stage-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:11px 15px;background:#151816;border-bottom:1px solid var(--line)}
+.case-meta-left{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.case-badge{padding:3px 9px;border-radius:999px;background:rgba(232,194,136,.14);border:1px solid rgba(232,194,136,.36);color:var(--gold);font:700 10.5px/1.25 system-ui;letter-spacing:.08em;text-transform:uppercase}
+.case-photo-name{font:600 14px/1.2 system-ui;color:#f5f0e7}
+
+.tools-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tool-btn{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:8px;border:1px solid #353b36;background:#1f2320;color:#d6d3cb;font:600 12px/1.2 system-ui;transition:all .15s}
+.tool-btn:hover{border-color:#7d7158;color:#fff}
+.tool-btn[aria-pressed="true"]{background:rgba(232,194,136,.16);border-color:var(--gold);color:var(--gold)}
+
+/* Fotoğraf Alanı */
+.viewport-wrap{position:relative;background:#0a0b0a;aspect-ratio:3/2;width:100%;overflow:hidden;user-select:none;touch-action:none}
+.viewport-wrap.loupe-on{cursor:none}
+#mainCanvas{display:block;width:100%;height:100%;object-fit:contain}
+.loading-veil{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#0e100f;color:#b8b5ad;font-size:13.5px;z-index:8;transition:opacity .2s}
+.loading-veil[hidden]{display:none}
+
+/* Durum Etiketleri (Hatalı / Düzeltilmiş) */
+.mode-tag{position:absolute;top:12px;z-index:5;padding:4px 10px;border-radius:999px;font:700 11px/1.2 system-ui;letter-spacing:.07em;text-transform:uppercase;backdrop-filter:blur(6px);pointer-events:none}
+.mode-tag.bad{left:12px;background:rgba(36,18,17,.82);border:1px solid rgba(228,118,108,.6);color:#ffb9b2}
+.mode-tag.good{right:12px;background:rgba(16,32,23,.82);border:1px solid rgba(110,194,143,.6);color:#a7f0c2}
+.mode-tag[hidden]{display:none}
+
+/* Kadraj Izgarası + Ufuk Çizgisi Overlay */
+.grid-overlay{position:absolute;inset:0;z-index:4;pointer-events:none}
+.grid-overlay[hidden]{display:none}
+.grid-overlay svg{width:100%;height:100%;display:block}
+
+/* Öncesi/Sonrası Bölme Çizgisi */
+.split-line{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--gold);z-index:6;pointer-events:none;box-shadow:0 0 12px rgba(0,0,0,.7)}
+.split-line[hidden]{display:none}
+.split-handle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:999px;background:#141715;border:2px solid var(--gold);color:var(--gold);display:flex;align-items:center;justify-content:center;font:700 14px/1 system-ui;box-shadow:0 4px 14px rgba(0,0,0,.65);pointer-events:auto;cursor:ew-resize}
+
+/* %100 Büyüteç (Optical Loupe) */
+#loupeBox{position:absolute;z-index:9;width:168px;height:168px;border-radius:999px;border:2.5px solid var(--gold);box-shadow:0 12px 30px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.15);overflow:hidden;pointer-events:none;transform:translate(-50%,-50%);background:#0b0d0c}
+#loupeBox[hidden]{display:none}
+#loupeCanvas{display:block;width:100%;height:100%}
+#loupeBox:after{content:'';position:absolute;left:50%;top:50%;width:18px;height:18px;transform:translate(-50%,-50%);border:1px solid rgba(232,194,136,.85);border-radius:999px;box-shadow:0 0 0 1px rgba(0,0,0,.6)}
+.loupe-badge{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);padding:1px 7px;border-radius:999px;background:rgba(14,16,15,.85);color:var(--gold);font:700 10px/1.3 var(--mono)}
+
+/* Canlı Histogram Overlay */
+.hist-box{position:absolute;right:12px;bottom:12px;z-index:7;width:236px;padding:9px 10px 8px;border-radius:10px;background:rgba(15,17,16,.88);backdrop-filter:blur(8px);border:1px solid #ffffff24;box-shadow:0 10px 26px rgba(0,0,0,.55)}
+.hist-box[hidden]{display:none}
+.hist-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px;font:700 10px/1.2 var(--mono);letter-spacing:.07em;color:#c9c5bc}
+.hist-clip{display:flex;gap:8px;font:600 10.5px/1.2 var(--mono);margin-top:5px}
+.hist-clip span{color:#9fa59d}
+.hist-clip b.warn-hi{color:#ff8f86}
+.hist-clip b.warn-lo{color:#81b8ff}
+#histCanvas{display:block;width:100%;height:68px;border-radius:5px;background:#090b0a;border:1px solid #ffffff12}
+
+/* Kıyaslama Çubuğu (Çözülünce görünür) */
+.compare-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 15px;background:#161d18;border-top:1px solid #2b4534}
+.compare-bar[hidden]{display:none}
+.compare-btns{display:flex;gap:6px;flex-wrap:wrap}
+.compare-btns button{padding:5px 10px;border-radius:7px;border:1px solid #3c5444;background:#1d2a22;color:#dcebe0;font:600 12px/1.2 system-ui}
+.compare-btns button:hover,.compare-btns button.is-on{background:var(--gold);border-color:var(--gold);color:#141614}
+.compare-range-wrap{display:flex;align-items:center;gap:8px;flex:1;min-width:180px;max-width:340px;font:600 11.5px/1.2 system-ui;color:#c9d6cc}
+.compare-range-wrap input{flex:1;accent-color:var(--gold);cursor:pointer;margin:0}
+
+/* EXIF + Kursiyer Notu */
+.exif-strip{padding:13px 15px 14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px;background:#151816}
+.exif-pills{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.exif-label{font:700 10.5px/1.2 var(--mono);letter-spacing:.1em;color:var(--gold);margin-right:4px}
+.exif-chip{padding:4px 9px;border-radius:6px;background:#202421;border:1px solid #323833;color:#e9e5dc;font:600 12px/1.2 var(--mono)}
+.exif-chip.is-suspect{border-color:rgba(232,194,136,.42)}
+.trainee-note{margin:0;padding:10px 12px;border-radius:9px;background:#1c201d;border-left:3px solid var(--gold);font-size:13.5px;line-height:1.5;color:#e5e1d8}
+.trainee-note b{color:var(--gold);font-weight:700;margin-right:4px}
+
+/* Sağ Panel: Teşhis & Reçete */
+.diag-panel{display:flex;flex-direction:column}
+.diag-head{padding:15px 18px 13px;border-bottom:1px solid var(--line);background:#151816}
+.diag-head small{display:block;font:700 11px/1.2 system-ui;letter-spacing:.12em;color:var(--gold);text-transform:uppercase;margin-bottom:4px}
+.diag-head h3{margin:0;font:400 22px/1.2 var(--serif);color:#faf6ee}
+.diag-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:16px}
+
+/* Adım Kartları */
+.step-box{display:flex;flex-direction:column;gap:9px;padding:14px;border-radius:11px;background:#151816;border:1px solid var(--line);transition:opacity .2s}
+.step-box.is-locked{opacity:.52;pointer-events:none}
+.step-box.is-solved{border-color:#3a6b4d;background:#141e18}
+.step-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.step-tag{font:700 11px/1.2 system-ui;letter-spacing:.09em;text-transform:uppercase;color:var(--gold)}
+.step-box.is-solved .step-tag{color:var(--ok)}
+.step-status{font:700 11.5px/1.2 system-ui;color:var(--muted)}
+.step-q{margin:0;font:600 14.5px/1.4 system-ui;color:#f7f3ea}
+
+.opt-list{display:flex;flex-direction:column;gap:7px}
+.opt-btn{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;padding:10px 12px;border-radius:9px;border:1px solid #353b36;background:#202421;color:#ece8df;font:500 13.5px/1.4 system-ui;transition:all .15s}
+.opt-btn:hover:not(:disabled){border-color:var(--gold);background:#29261e;color:#fff}
+.opt-btn .opt-key{flex:none;width:22px;height:22px;border-radius:6px;background:#141715;border:1px solid #3f4640;display:flex;align-items:center;justify-content:center;font:700 11.5px/1 var(--mono);color:var(--gold);margin-top:1px}
+.opt-btn.is-wrong{border-color:var(--err);background:var(--err-bg);color:#ffd5d0}
+.opt-btn.is-wrong .opt-key{background:var(--err);border-color:var(--err);color:#1d0d0c}
+.opt-btn.is-right{border-color:var(--ok);background:var(--ok-bg);color:#d8f8e4}
+.opt-btn.is-right .opt-key{background:var(--ok);border-color:var(--ok);color:#0e1d14}
+.opt-btn:disabled{cursor:default}
+
+.fb-box{padding:10px 12px;border-radius:8px;font-size:13.5px;line-height:1.5;border-left:3px solid var(--gold);background:#1f2320;color:#e9e5dc}
+.fb-box[hidden]{display:none}
+.fb-box.is-err{border-left-color:var(--err);background:#261918;color:#fbd5d0}
+.fb-box.is-ok{border-left-color:var(--ok);background:#17261d;color:#dbf7e5}
+.fb-box b{display:block;margin-bottom:2px;font-size:12.5px;letter-spacing:.03em}
+
+/* Doktorun Reçetesi */
+.rx-card{padding:15px;border-radius:12px;background:linear-gradient(180deg,#1a241d 0%,#151a17 100%);border:1px solid #427a58;display:flex;flex-direction:column;gap:12px}
+.rx-card[hidden]{display:none}
+.rx-title{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rx-title span{font:700 11.5px/1.2 system-ui;letter-spacing:.11em;text-transform:uppercase;color:var(--ok)}
+.rx-title em{font-style:normal;font:600 12px/1.2 var(--mono);color:#b7d9c3}
+
+.exif-diff{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.exif-col{padding:9px 10px;border-radius:8px;background:#111512;border:1px solid #2b332d;font-size:12.5px;line-height:1.45}
+.exif-col small{display:block;font:700 10px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.exif-col.bad-col{border-color:#66332f}
+.exif-col.bad-col small{color:#f29d95}
+.exif-col.good-col{border-color:#3a6d4e}
+.exif-col.good-col small{color:#8ce0ad}
+.exif-col code{font-family:var(--mono);font-size:12px;color:#f3efe6;word-break:break-word}
+
+.rx-rule{padding:10px 12px;border-radius:8px;background:#231f17;border-left:3px solid var(--gold);font-size:13.5px;line-height:1.5;color:#f4e6c9}
+.rx-rule b{color:var(--gold)}
+
+.rx-links{display:flex;flex-wrap:wrap;gap:7px}
+.rx-link{display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:8px;border:1px solid #3a453d;background:#1c231e;color:#e8e4db;font:600 12.5px/1.2 system-ui;transition:border-color .15s,color .15s}
+.rx-link:hover{border-color:var(--gold);color:var(--gold)}
+
+.rx-actions{display:flex;gap:8px;flex-wrap:wrap;padding-top:2px}
+.btn-gold{flex:1;padding:11px 14px;border-radius:9px;border:0;background:var(--gold);color:#141614;font:700 14px/1.2 system-ui;transition:background .15s}
+.btn-gold:hover{background:#f5d5a0}
+
+/* Alt Navigasyon ve Footer */
+.case-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px;border-top:1px solid var(--line);background:#151816}
+.case-nav button{padding:7px 13px;border-radius:8px;border:1px solid #383e39;background:#1f2320;color:#e5e1d8;font:600 13px/1.2 system-ui}
+.case-nav button:hover:not(:disabled){border-color:var(--gold);color:var(--gold)}
+.case-nav button:disabled{opacity:.4;cursor:default}
+.case-counter{font:600 12.5px/1.2 var(--mono);color:#a8ada6}
+
+.foot-note{margin-top:24px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px;color:#8e948c}
+
+/* Yukarı Çık Düğmesi */
+#toTop{position:fixed;right:20px;bottom:22px;z-index:55;width:44px;height:44px;border-radius:999px;border:1px solid #e8c28866;background:rgba(20,22,20,.92);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:19px;box-shadow:0 8px 24px rgba(0,0,0,.45);opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .2s,transform .2s,background .15s}
+#toTop.is-show{opacity:1;pointer-events:auto;transform:translateY(0)}
+#toTop:hover{background:var(--gold);color:#141614}
+
+/* Responsive */
+@media(max-width:1020px){
+  .clinic-grid{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+  #ugTop .ugHead{grid-template-columns:1fr 1fr;gap:2px 6px;padding:6px 14px 10px}
+  #ugTop .ugHome{grid-area:1/2}
+  #ugTop .ug-name{font-size:18px}
+  #ugTop .modules{grid-area:2/1/3/3}
+  #ugTop .ugTitle{font-size:clamp(21px,5.8vw,26px)}
+  #ugTop .ugBack{font-size:12.5px;gap:5px}
+  .hist-box{width:190px;padding:7px}
+  .exif-diff{grid-template-columns:1fr}
+  #loupeBox{width:136px;height:136px}
+}
+</style>
+</head>
+<body>
+<header id="ugTop"><div class="ugHead">
+  <a class="ugBack" href="../index.html#interaktif"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg>İnteraktif Atölyeler</a>
+  <details class="modules">
+    <summary><h1 class="ugTitle">Çekim <em>Doktoru</em></h1></summary>
+    <div class="ugMenu">
+      <a href="../akademi/testler.html">Konuyu Öğrendik mi?</a>
+      <a href="../akademi/atolye.html">Sen Olsan Nasıl Çekerdin?</a>
+      <a href="../akademi/makine-rehberi.html">Makine Rehberi</a>
+      <a href="../akademi/cekim-doktoru.html" aria-current="page">Çekim Doktoru</a>
+      <a href="../akademi/deklansor-oyunu.html">Kadraj Yolculuğu (Oyun)</a>
+    </div>
+  </details>
+  <a class="ugHome" href="../index.html" aria-label="Uygar Güzel · Ana sayfa"><span class="ug-name">Uygar Güzel</span></a>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <p class="kicker">İNTERAKTİF HATA TEŞHİS ATÖLYESİ · 16 GERÇEK VAKA</p>
+      <h2>Bu fotoğraf <em>neden olmadı?</em></h2>
+      <p>Her vakada önce %100 büyüteç, canlı histogram, kadraj ızgarası ve EXIF ipuçlarıyla fotoğrafı muayene et; kök nedeni ve sahadaki ilk müdahaleyi seç, ardından Hatalı ↔ Düzeltilmiş kareyi canlı karşılaştır.</p>
+    </div>
+    <div class="stats-bar">
+      <span class="stat-pill is-ok">Çözülen <b id="solvedCount">0 / 16</b></span>
+      <span class="stat-pill">İlk Denemede <b id="firstTryCount">0</b></span>
+      <button type="button" class="btn-ghost" id="btnRandom">🎲 Rastgele Vaka</button>
+      <button type="button" class="btn-ghost" id="btnReset">Sıfırla</button>
+    </div>
+  </section>
+
+  <div class="filter-row">
+    <div class="cat-tabs" role="tablist" aria-label="Vaka kategorileri">
+      <button type="button" class="cat-btn is-on" data-cat="all" role="tab" aria-selected="true">Tüm Vakalar<sup>16</sup></button>
+      <button type="button" class="cat-btn" data-cat="netlik" role="tab" aria-selected="false">Netlik &amp; Hareket<sup>4</sup></button>
+      <button type="button" class="cat-btn" data-cat="pozlama" role="tab" aria-selected="false">Pozlama &amp; Işık<sup>4</sup></button>
+      <button type="button" class="cat-btn" data-cat="renk" role="tab" aria-selected="false">Renk &amp; Beyaz Ayarı<sup>3</sup></button>
+      <button type="button" class="cat-btn" data-cat="optik" role="tab" aria-selected="false">Optik &amp; Kompozisyon<sup>5</sup></button>
+    </div>
+    <span class="strip-hint">Vaka seç · Çözülenler yeşil ✓ ile işaretlenir</span>
+  </div>
+
+  <div class="case-strip" id="caseStrip" aria-label="Vaka listesi"></div>
+
+  <div class="clinic-grid">
+    <!-- SOL: MUAYENE MASASI -->
+    <section class="panel" aria-label="Fotoğraf muayene masası">
+      <div class="stage-bar">
+        <div class="case-meta-left">
+          <span class="case-badge" id="caseBadge">VAKA 01 · NETLİK</span>
+          <span class="case-photo-name" id="casePhotoName">—</span>
+        </div>
+        <div class="tools-bar" role="group" aria-label="Muayene aletleri">
+          <button type="button" class="tool-btn" id="btnLoupe" aria-pressed="false" title="Fotoğraf üzerinde %100 yakın inceleme büyüteci">🔍 %100 Büyüteç</button>
+          <button type="button" class="tool-btn" id="btnHist" aria-pressed="true" title="Canlı RGB ve parlaklık histogramı">📊 Histogram</button>
+          <button type="button" class="tool-btn" id="btnGrid" aria-pressed="false" title="Üçler kuralı ve yatay ufuk terazisi">📐 Izgara</button>
+          <button type="button" class="tool-btn" id="btnZebra" aria-pressed="false" title="Patlamış beyaz (kırmızı) ve ezilmiş siyah (mavi) uyarısı">⚠️ Kırpma</button>
+        </div>
+      </div>
+
+      <div class="viewport-wrap" id="viewportWrap">
+        <div class="loading-veil" id="loadingVeil">Fotoğraf muayeneye hazırlanıyor…</div>
+        <canvas id="mainCanvas" width="960" height="640"></canvas>
+
+        <span class="mode-tag bad" id="tagBad">HATALI ÇEKİM</span>
+        <span class="mode-tag good" id="tagGood" hidden>DÜZELTİLMİŞ KARE</span>
+
+        <div class="grid-overlay" id="gridOverlay" hidden aria-hidden="true">
+          <svg viewBox="0 0 300 200" preserveAspectRatio="none">
+            <g stroke="#ffffff" stroke-opacity=".35" stroke-width=".6">
+              <line x1="100" y1="0" x2="100" y2="200"/>
+              <line x1="200" y1="0" x2="200" y2="200"/>
+              <line x1="0" y1="66.7" x2="300" y2="66.7"/>
+              <line x1="0" y1="133.3" x2="300" y2="133.3"/>
+            </g>
+            <!-- Orta Yatay Ufuk Terazisi -->
+            <line x1="0" y1="100" x2="300" y2="100" stroke="#e8c288" stroke-opacity=".75" stroke-width=".8" stroke-dasharray="4 3"/>
+            <circle cx="150" cy="100" r="3" fill="none" stroke="#e8c288" stroke-width=".9"/>
+          </svg>
+        </div>
+
+        <div class="split-line" id="splitLine" hidden>
+          <div class="split-handle" id="splitHandle" title="Karşılaştırmak için sola/sağa sürükle">⇄</div>
+        </div>
+
+        <div id="loupeBox" hidden>
+          <canvas id="loupeCanvas" width="220" height="220"></canvas>
+          <span class="loupe-badge">%100</span>
+        </div>
+
+        <div class="hist-box" id="histBox">
+          <div class="hist-top">
+            <span>CANLI HİSTOGRAM</span>
+            <span id="histModeLbl">HATALI</span>
+          </div>
+          <canvas id="histCanvas" width="220" height="68"></canvas>
+          <div class="hist-clip">
+            <span>Gölge: <b id="clipLo">0%</b></span>
+            <span>Parlak: <b id="clipHi">0%</b></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="compare-bar" id="compareBar" hidden>
+        <div class="compare-btns">
+          <button type="button" data-split="100">Hatalı</button>
+          <button type="button" data-split="50" class="is-on">50 / 50</button>
+          <button type="button" data-split="0">Düzeltilmiş</button>
+        </div>
+        <label class="compare-range-wrap">
+          <span>Hatalı</span>
+          <input type="range" id="splitSlider" min="0" max="100" value="50" aria-label="Hatalı ve Düzeltilmiş karşılaştırma sürgüsü">
+          <span>Düzeltilmiş</span>
+        </label>
+      </div>
+
+      <div class="exif-strip">
+        <div class="exif-pills" id="exifPills"></div>
+        <p class="trainee-note" id="traineeNote"></p>
+      </div>
+    </section>
+
+    <!-- SAĞ: TEŞHİS & REÇETE PANELİ -->
+    <aside class="panel diag-panel" aria-label="Teşhis ve reçete paneli">
+      <div class="diag-head">
+        <small id="diagKicker">VAKA 01 / 16 · MUAYENE DOSYASI</small>
+        <h3 id="diagTitle">—</h3>
+      </div>
+
+      <div class="diag-body">
+        <!-- Adım 1 -->
+        <div class="step-box" id="step1Box">
+          <div class="step-top">
+            <span class="step-tag">ADIM 1 · KÖK NEDEN TEŞHİSİ</span>
+            <span class="step-status" id="step1Status">Bekliyor</span>
+          </div>
+          <p class="step-q" id="step1Q">Bu karedeki temel sorun ve asıl nedeni nedir?</p>
+          <div class="opt-list" id="step1Opts"></div>
+          <div class="fb-box" id="step1Fb" hidden role="status"></div>
+        </div>
+
+        <!-- Adım 2 -->
+        <div class="step-box is-locked" id="step2Box">
+          <div class="step-top">
+            <span class="step-tag">ADIM 2 · SAHADA İLK MÜDAHALE</span>
+            <span class="step-status" id="step2Status">Önce Adım 1</span>
+          </div>
+          <p class="step-q" id="step2Q">Aynı sahnede 10 saniyen daha olsaydı ilk neyi değiştirirdin?</p>
+          <div class="opt-list" id="step2Opts"></div>
+          <div class="fb-box" id="step2Fb" hidden role="status"></div>
+        </div>
+
+        <!-- Reçete Kartı -->
+        <div class="rx-card" id="rxCard" hidden>
+          <div class="rx-title">
+            <span>🩺 DOKTORUN REÇETESİ</span>
+            <em>Kıyaslama Açıldı ⇄</em>
+          </div>
+          <div class="exif-diff">
+            <div class="exif-col bad-col">
+              <small>HATALI AYAR</small>
+              <code id="rxBadExif">—</code>
+            </div>
+            <div class="exif-col good-col">
+              <small>ÖNERİLEN AYAR</small>
+              <code id="rxGoodExif">—</code>
+            </div>
+          </div>
+          <div class="rx-rule" id="rxRule"></div>
+          <div class="rx-links" id="rxLinks"></div>
+          <div class="rx-actions">
+            <button type="button" class="btn-gold" id="btnNextSolved">Sonraki Vaka →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="case-nav">
+        <button type="button" id="btnPrev">← Önceki</button>
+        <span class="case-counter" id="caseCounter">1 / 16</span>
+        <button type="button" id="btnNext">Sonraki →</button>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="foot-note">
+    <span>TRAFOK · Temel Fotoğrafçılık Akademisi · Çekim Doktoru</span>
+    <span>Fotoğraflar © Uygar Güzel · Hata simülasyonları eğitim amaçlı canlı üretilir</span>
+  </footer>
+</main>
+
+<button type="button" id="toTop" aria-label="Sayfanın başına dön">↑</button>
+
+<script>
+(() => {
+  // Üst menü kapatma
+  const topDetails = document.querySelector('#ugTop details');
+  if (topDetails) {
+    document.addEventListener('click', e => {
+      if (!topDetails.contains(e.target) || e.target.closest('.ugMenu a')) topDetails.open = false;
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && topDetails.open) {
+        topDetails.open = false;
+        topDetails.querySelector('summary').focus();
+      }
+    });
+  }
+
+  // Yukarı çık düğmesi
+  const toTop = document.getElementById('toTop');
+  const syncTop = () => toTop.classList.toggle('is-show', window.scrollY > 280);
+  window.addEventListener('scroll', syncTop, { passive: true });
+  toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // =========================================================================
+  // 16 GERÇEK VAKA VERİTABANI
+  // =========================================================================
+  const CAT_LABELS = {
+    netlik: 'Netlik & Hareket',
+    pozlama: 'Pozlama & Işık',
+    renk: 'Renk & Beyaz Ayarı',
+    optik: 'Optik & Kompozisyon'
+  };
+
+  const CASES = [
+    {
+      id: 1, cat: 'netlik', title: 'Spor Salonunda İzli Oyuncular', photoTitle: 'File Üstünde',
+      src: '../assets/photos/file-ustunde.jpg', defect: 'motion_subject',
+      exif: ['70 mm', 'f/4', '1/60 sn', 'ISO 400', 'AF-C'],
+      note: 'Voleybol maçında sürekli netleme (AF-C) açıktı ama smaç anı bulanık çıktı. Otofokus yetişememiş olabilir mi?',
+      q1: 'Fotoğrafa ve EXIF’e baktığında temel sorun hangisidir?',
+      opts1: [
+        { text: 'Hareket bulanıklığı — enstantane hızlı spor hareketi için fazla yavaş', ok: true,
+          fb: 'Tam isabet! Saha kenarındaki sabit alanlar görece temizken hareketli sporcular yatay iz bırakmış. 1/60 sn, file üstündeki hızlı sıçramayı dondurmaya yetmez.' },
+        { text: 'Otofokus (AF-C) hatası — makine yanlış yere netlemiş', ok: false,
+          fb: 'İpucuna tekrar bak: Bulanıklık tüm yumuşak odak kaçışı gibi değil, yönlü hareket izi şeklinde ve enstantane sadece 1/60 sn.' },
+        { text: 'Çok yüksek ISO nedeniyle detay erimesi', ok: false,
+          fb: 'EXIF’te ISO yalnızca 400; bu değerde kumlanma veya detay kaybı oluşmaz. Sorun pozlama süresinde.' },
+        { text: 'Lensin diyaframı (f/4) yetersiz alan derinliği üretmiş', ok: false,
+          fb: 'f/4 orta-geniş bir diyaframdır ama hareket izini açıklamaz. Büyüteçle baktığında yönlü kaymayı göreceksin.' }
+      ],
+      q2: 'Aynı maçta bir sonraki sette ilk neyi değiştirirdin?',
+      opts2: [
+        { text: 'Enstantaneyi 1/800–1/1000 sn’ye çıkarır, diyaframı açıp ISO’nun yükselmesine izin verirdim', ok: true,
+          fb: 'Doğru müdahale! Spor fotoğrafında netlik önce enstantaneyle kazanılır. ISO 3200’de hafif kumlu ama net bir an, ISO 400’de bulanık bir kareden her zaman iyidir.' },
+        { text: 'AF-C yerine AF-S (Tek Çekim Netleme) moduna geçerdim', ok: false,
+          fb: 'AF-S hareketli konuyu takip etmez, işi daha da zorlaştırır. Sorun AF değil, 1/60 sn süresidir.' },
+        { text: 'Diyaframı f/11’e kısıp daha fazla alan derinliği alırdım', ok: false,
+          fb: 'Diyaframı kısmak içeri giren ışığı azaltır; makine daha da yavaş enstantaneye veya çok yüksek ISO’ya mecbur kalır.' },
+        { text: 'ISO’yu 100’e sabitleyip gürültüyü önlerdim', ok: false,
+          fb: 'ISO 100’de ışık 4 kat azalır ve enstantane 1/15 sn’ye düşer; bulanıklık katlanarak artar.' }
+      ],
+      badExif: '70 mm · f/4 · 1/60 sn · ISO 400',
+      goodExif: '70 mm · f/2.8 · 1/1000 sn · ISO 3200',
+      rule: 'Karede sabit zemin/arka plan normalken yalnızca hareket eden konu izliyse sorun netleme değil, yavaş enstantanedir.',
+      links: [
+        { label: 'Ders 10 · Enstantane ve Hareket', href: 'enstantane-ders-notu.html' },
+        { label: 'Enstantane Simülatörü ↗', href: 'enstantane-ve-hareket.html' }
+      ]
+    },
+    {
+      id: 2, cat: 'netlik', title: 'Gece Kemerlerinde Çift Kenarlı Bulanıklık', photoTitle: 'Gecede Kemerler',
+      src: '../assets/photos/gecede-kemerler.jpg', defect: 'camera_shake',
+      exif: ['85 mm', 'f/4', '1/10 sn', 'ISO 400', 'Elde Çekim'],
+      note: 'Sahnedeki hiçbir şey hareket etmiyordu ama kemerler ve lambalar bile hafifçe kaymış, çift kenarlı çıkmış.',
+      q1: 'Sabit mimari bir sahnede tüm karenin aynı yöne kaymasının nedeni nedir?',
+      opts1: [
+        { text: 'Kamera titreşimi — 85 mm lensle 1/10 sn elde sabit tutulamamış', ok: true,
+          fb: 'Kesinlikle! %100 Büyüteç ile lambalara ve taş kenarlarına baktığında her noktanın aynı yönde küçük bir çizgiye dönüştüğünü görürsün. Bu klasik el titreşimidir.' },
+        { text: 'Konu hareketi — sahnedeki nesneler yer değiştirmiş', ok: false,
+          fb: 'Taş kemerler ve sokak lambaları sabit nesnelerdir; tüm karenin aynı yönde kayması kameranın kendisinin hareket ettiğini gösterir.' },
+        { text: 'Aşırı yüksek ISO nedeniyle keskinlik kaybı', ok: false,
+          fb: 'ISO 400 son derece temiz bir değerdir; tam tersine ISO’yu fazla düşük tutmak enstantaneyi tehlikeli biçimde 1/10 sn’ye düşürmüş.' },
+        { text: 'Objektifin kırınım (difraksiyon) sınırına ulaşması', ok: false,
+          fb: 'Kırınım f/16–f/22 gibi çok kısık diyaframlarda yumuşaklık yapar; f/4 keskin bir değerdir.' }
+      ],
+      q2: 'Elde çekmeye devam ediyorsan bu kareyi kurtarmak için ilk adımın ne olurdu?',
+      opts2: [
+        { text: 'Enstantaneyi en az 1/100–1/125 sn’ye çıkarır (1/odak kuralı), diyaframı f/2.8 ve ISO’yu 3200 yapardım', ok: true,
+          fb: 'Harika! 85 mm elde çekimde güvenli alt sınır yaklaşık 1/100 sn’dir (APS-C’de ~1/125 sn). Tripod yoksa süreyi hızlandırıp ISO’yu yükseltmek tek güvenilir çözümdür.' },
+        { text: 'Diyaframı f/11’e kısıp her yeri netleştirmeye çalışırdım', ok: false,
+          fb: 'f/11 ışığı 3 durak azaltır; süren 1/10 sn’den 1 saniyeye yaklaşır ve titreşim çok daha kötü olur.' },
+        { text: 'Beyaz ayarını Ampul moduna alırdım', ok: false,
+          fb: 'Beyaz ayarı renk sıcaklığını düzeltir, kamera titreşimine hiçbir etkisi yoktur.' },
+        { text: 'Noktasal (Spot) ölçüm moduna geçerdim', ok: false,
+          fb: 'Ölçüm modu parlaklığı değiştirir ama 85 mm elde 1/10 sn titreşim sorununu çözmez.' }
+      ],
+      badExif: '85 mm · f/4 · 1/10 sn · ISO 400 (Elde)',
+      goodExif: '85 mm · f/2.8 · 1/125 sn · ISO 3200 (veya Tripod)',
+      rule: 'Sabit nesneler ve ışık kaynakları bile aynı yönde çift kenarlı kayıyorsa elin titremiştir: Elde çekimde enstantaneyi en az 1 / odak uzaklığı (veya daha hızlı) tut.',
+      links: [
+        { label: 'Ders 29 · Sorun Çözme', href: 'sorun-cozme-ders-notu.html' },
+        { label: 'Pozlama Üçgeni Simülatörü ↗', href: 'pozlama-ucgeni.html' }
+      ]
+    },
+    {
+      id: 3, cat: 'netlik', title: 'Yüz Yumuşak Ama Arka Plan Keskin', photoTitle: 'Bakış',
+      src: '../assets/photos/bakis.jpg', defect: 'focus_miss',
+      exif: ['85 mm', 'f/1.8', '1/500 sn', 'ISO 100', 'Çoklu Alan AF'],
+      note: '1/500 sn kadar hızlı çektim, elimi de hiç titretmedim ama gözler yumuşak kaldı; oysa kenardaki arka dokular gayet net görünüyor.',
+      q1: 'Hızlı enstantaneye rağmen yüzün flu, arka kısmın net çıkmasının nedeni nedir?',
+      opts1: [
+        { text: 'Odak kaçağı — Çoklu Alan AF göz yerine daha kontrastlı arka alana kilitlenmiş', ok: true,
+          fb: 'Doğru teşhis! Enstantane 1/500 sn olduğu için hareket/titreşim elenir. f/1.8’de netlik düzlemi birkaç santimetre olduğundan AF’nin arka plana kaçması yüzü tamamen flulaştırır.' },
+        { text: 'Enstantane 1/500 sn portre için çok yavaş kalmış', ok: false,
+          fb: '1/500 sn sabit bir portre için fazlasıyla hızlıdır; burada hareket izi değil optik odak kayması var.' },
+        { text: 'ISO 100 çok düşük olduğu için sensör netlik okuyamamış', ok: false,
+          fb: 'ISO 100 en temiz görüntü kalitesini verir; odak hatasının ISO düşüklüğüyle ilgisi yoktur.' },
+        { text: '85 mm lens portre için uygun değildir', ok: false,
+          fb: 'Tam tersine 85 mm klasik portre odağıdır; mesele netleme noktasının makineye bırakılmasıdır.' }
+      ],
+      q2: 'Portrede odağın her zaman göze oturması için ilk neyi değiştirirsin?',
+      opts2: [
+        { text: 'Çoklu Alan AF yerine Tek Nokta AF veya Göz AF açıp netlik noktasını doğrudan kameraya yakın göze koyarım', ok: true,
+          fb: 'Mükemmel! Çoklu Alan AF yüksek kontrast gördüğü her yere atlayabilir. Portrede kontrolü sen al: Tek Nokta AF veya Göz AF.' },
+        { text: 'Enstantaneyi 1/4000 sn’ye yükseltirim', ok: false,
+          fb: 'Odak hâlâ arka plandaysa 1/4000 sn sadece arka planı daha da hızlı dondurur; yüz yine flu kalır.' },
+        { text: 'Ölçüm modunu Merkez Ağırlıklı yaparım', ok: false,
+          fb: 'Işık ölçüm modu pozlamayı yönetir, netleme düzlemini gözün üzerine taşımaz.' },
+        { text: 'Manuel beyaz ayarı girerim', ok: false,
+          fb: 'Beyaz ayarı renk tonunu belirler, odak noktasını değiştirmez.' }
+      ],
+      badExif: '85 mm · f/1.8 · 1/500 sn · Çoklu Alan AF',
+      goodExif: '85 mm · f/2 · 1/500 sn · Tek Nokta / Göz AF',
+      rule: 'Karede bir yer keskin ama senin konun fluysa makine sağlamdır—odak başka düzleme kaçmıştır. Kontrolü Tek Nokta veya Göz AF ile eline al.',
+      links: [
+        { label: 'Ders 19 · Netleme ve Konu Takibi', href: 'netleme-ders-notu.html' },
+        { label: 'Netleme Simülatörü ↗', href: 'netleme-simulatoru.html' }
+      ]
+    },
+    {
+      id: 4, cat: 'netlik', title: 'İkili Portrede Bir Kişi Net, Diğeri Flu', photoTitle: 'Yan Yana',
+      src: '../assets/photos/yan-yana.jpg', defect: 'shallow_dof_pair',
+      exif: ['85 mm', 'f/1.4', '1/1000 sn', 'ISO 100', 'Tek Nokta AF (Sol Kişi)'],
+      note: 'Tek nokta ile soldaki kişinin gözüne çok dikkatli netledim ama sağdaki kişi netlik alanının dışında kalmış.',
+      q1: 'İki kişilik portrede yalnızca bir kişinin keskin, diğerinin yumuşak çıkmasının nedeni nedir?',
+      opts1: [
+        { text: 'Çok sığ alan derinliği — f/1.4’te netlik düzlemi iki farklı mesafeyi aynı anda kapsayamaz', ok: true,
+          fb: 'Harika gözlem! 85 mm ve f/1.4’te net alan yalnızca birkaç santimetre derinliğindedir. İki kişi kameraya farklı mesafede durduğunda biri net, diğeri odak dışı kalır.' },
+        { text: 'Lensin sağ tarafındaki cam elemanları arızalı', ok: false,
+          fb: 'Önce fiziğe bak: EXIF’te 85 mm ve f/1.4 görünüyor. Bu kadar açık diyaframda birkaç santimetrelik mesafe farkı bile ikinci yüzü flulaştırır.' },
+        { text: '1/1000 sn enstantane sağdaki kişiyi donduramamış', ok: false,
+          fb: '1/1000 sn koşan bir sporcuyu bile dondurur. Buradaki yumuşaklık yönlü hareket değil, optik alan derinliği düşüşü.' },
+        { text: 'Tek Nokta AF bozuk çalışmış', ok: false,
+          fb: 'Tek Nokta AF görevini kusursuz yapmış ve soldaki kişiyi jilet gibi netlemiş; sorun netlik kalınlığının dar olması.' }
+      ],
+      q2: 'İki kişinin de net çıkması için sahada en doğru hamle nedir?',
+      opts2: [
+        { text: 'Diyaframı f/4–f/5.6’ya kısıp (veya iki kişiyi sensöre paralel aynı mesafe çizgisine alarak) çekmek', ok: true,
+          fb: 'Kusursuz! İki çözüm de doğrudan alan derinliği fiziğini yönetir: Diyaframı biraz kısmak ve iki yüzü kameraya eşit uzaklığa getirmek.' },
+        { text: 'AF-S yerine AF-C moduna geçmek', ok: false,
+          fb: 'AF-C de aynı anda tek bir mesafe düzlemine odaklanır; f/1.4’ün dar alan derinliğini genişletmez.' },
+        { text: 'ISO’yu 1600’e çıkarıp f/1.4’te kalmak', ok: false,
+          fb: 'ISO alan derinliğini değiştirmez; diyafram f/1.4 kaldığı sürece ikinci kişi yine flu kalır.' },
+        { text: 'Kişilere daha fazla yaklaşıp f/1.4 ile çekmek', ok: false,
+          fb: 'Konuya yaklaştıkça alan derinliği daha da incelir, yani sorun büyür!' }
+      ],
+      badExif: '85 mm · f/1.4 · 1/1000 sn · ISO 100',
+      goodExif: '85 mm · f/4 · 1/250 sn · ISO 200',
+      rule: 'Birden fazla kişiyi çekerken f/1.4–f/1.8 tuzağına düşme: Ya herkesi kameraya eşit mesafede hizala ya da diyaframı f/4–f/5.6’ya kıs.',
+      links: [
+        { label: 'Ders 09 · Diyafram ve Alan Derinliği', href: 'diyafram-ders-notu.html' },
+        { label: 'Alan Derinliği Simülatörü ↗', href: 'alan-derinligi.html' }
+      ]
+    },
+    {
+      id: 5, cat: 'pozlama', title: 'Bembeyaz Patlamış Gökyüzü', photoTitle: 'Dağın Eteğinde',
+      src: '../assets/photos/dagin-eteginde.jpg', defect: 'overexposed_sky',
+      exif: ['35 mm', 'f/4', '1/125 sn', 'ISO 400', 'A Modu · +2.0 EV'],
+      note: 'Manzara ışığı çok güzeldi ama eve gelince gökyüzünün bembeyaz olduğunu ve bulutların tamamen kaybolduğunu gördüm.',
+      q1: 'Histograma ve Kırpma (Zebra) uyarısına baktığında bu karede ne olmuş?',
+      opts1: [
+        { text: 'Aşırı pozlama (Highlight Clipping) — unutulan +2.0 EV telafisi gökyüzünü 255 beyazına kilitlemiş', ok: true,
+          fb: 'Mükemmel! Histogramın sağ duvara sertçe çarptığını ve Kırpma (Zebra) aracında gökyüzünün kırmızıya boyandığını görebilirsin. Beyaz patlayınca bulut verisi geri gelmez.' },
+        { text: 'Sensör dinamik aralığı bozulmuş', ok: false,
+          fb: 'EXIF’e bak: Pozlama telafisi +2.0 EV’de unutulmuş! Makine bilinçli olarak fotoğrafı 4 kat fazla aydınlatmış.' },
+        { text: 'Beyaz ayarı fazla sıcak ayarlanmış', ok: false,
+          fb: 'Sorun renk tonu değil parlaklık seviyesi. Histogramın tamamı aşırı sağa kaymış durumda.' },
+        { text: 'Objektifte polarize filtre takılıymış', ok: false,
+          fb: 'Polarize filtre gökyüzünü patlatmaz; tam tersine maviyi koyulaştırıp bulut kontrastını artırır.' }
+      ],
+      q2: 'Aynı manzarada bulut dokusunu kurtarmak için ilk ne yapardın?',
+      opts2: [
+        { text: 'Pozlama telafisini 0 EV (gerekirse -0.7 EV) yapıp ISO’yu 100’e indirir, parlak alanları histogramda sağ duvardan uzaklaştırırdım', ok: true,
+          fb: 'Doğru reçete! Dijital fotoğrafta karanlık gölgeler RAW’da biraz açılabilir ama tamamen 255’e patlamış beyazlar geri döndürülemez. Her zaman parlakları koru.' },
+        { text: 'Diyaframı f/4’ten f/1.8’e açardım', ok: false,
+          fb: 'Diyaframı açmak daha fazla ışık alır; A modunda enstantane sınırına dayanırsa aşırı pozlama daha da artar.' },
+        { text: 'JPEG kalitesini Fine yerine Basic yapardım', ok: false,
+          fb: 'Dosya sıkıştırması pozlama değerini değiştirmez; patlak alanlar yine beyaz kalır.' },
+        { text: 'Flaş açıp ön planı aydınlatırdım', ok: false,
+          fb: 'Flaş kilometrelerce uzaktaki dağa ulaşmaz ve gökyüzündeki aşırı pozlamayı hiç azaltmaz.' }
+      ],
+      badExif: '35 mm · f/4 · 1/125 sn · ISO 400 · +2.0 EV',
+      goodExif: '35 mm · f/8 · 1/500 sn · ISO 100 · 0 EV',
+      rule: 'Yeni bir sahneye geçerken kadranındaki +/− EV pozlama telafisini kontrol et; histogram sağ duvara dayanıyorsa parlak doku kalıcı olarak yok olur.',
+      links: [
+        { label: 'Ders 17 · Ölçüm ve Histogram', href: 'olcum-ders-notu.html' },
+        { label: 'Histogram Simülatörü ↗', href: 'histogram-simulatoru.html' }
+      ]
+    },
+    {
+      id: 6, cat: 'pozlama', title: 'Ters Işıkta Kararmış Yüz', photoTitle: 'Sessiz Bakış',
+      src: '../assets/photos/sessiz-bakis.jpg', defect: 'backlit_under',
+      exif: ['50 mm', 'f/5.6', '1/2000 sn', 'ISO 100', 'Çoklu Ölçüm · 0 EV'],
+      note: 'Işık konunun arkasındaydı, makine pozlamayı otomatik ayarladı ama asıl çekmek istediğim yüz kapkaranlık çıktı.',
+      q1: 'Aydınlık bir günde konunun bu kadar karanlık çıkmasının temel sebebi nedir?',
+      opts1: [
+        { text: 'Çoklu (Matrix) ölçüm parlak arka plandan etkilenip pozlamayı kısmış, konu karanlıkta kalmış', ok: true,
+          fb: 'Tam isabet! Arka plan çok parlakken Çoklu Ölçüm tüm kadrajın ortalamasını alır; arkayı patlatmamak için enstantaneyi 1/2000 sn’ye çeker ve gölgedeki konuyu karartır.' },
+        { text: 'ISO 100 olduğu için makine yeterli ışık alamamış', ok: false,
+          fb: 'Enstantane 1/2000 sn’de! Yani ortamda bolca ışık var; sorun ışığın azlığı değil, ölçümün arka plana göre yapılması.' },
+        { text: 'f/5.6 diyafram arızalanıp kapalı kalmış', ok: false,
+          fb: 'Diyafram sağlıklı; otomatik pozlama (0 EV) parlak arka plana aldanıp çok hızlı enstantane seçmiş.' },
+        { text: 'Beyaz ayarı gölge modunda kalmış', ok: false,
+          fb: 'Beyaz ayarı parlaklık seviyesini (pozlama) değil renk sıcaklığını değiştirir.' }
+      ],
+      q2: 'Ters ışıkta konuyu doğru pozlamak için sahada ilk ne yapardın?',
+      opts2: [
+        { text: 'Noktasal (Spot) ölçümle doğrudan yüzden ışık alır ya da +1 / +1.5 EV pozlama telafisi verirdim', ok: true,
+          fb: 'Harika! Ters ışıkta makineye "benim önceliğim arka plan değil, bu yüz" demenin en hızlı yolu Noktasal ölçüm veya +EV telafisidir.' },
+        { text: '−1.5 EV pozlama telafisi verirdim', ok: false,
+          fb: 'Eksi telafi fotoğrafı daha da karartır; ters ışıkta yüzü açmak için artı (+) telafi gerekir.' },
+        { text: 'Enstantaneyi 1/4000 sn’ye çıkarırdım', ok: false,
+          fb: 'Enstantaneyi hızlandırmak ışığı daha da kısar ve konuyu tamamen siyah silüete dönüştürür.' },
+        { text: 'Tek Nokta AF yerine Geniş Alan AF seçerdim', ok: false,
+          fb: 'AF alanı netliği seçer; ışığı parlak arka plandan ayırmak için ölçüm modu veya +EV gerekir.' }
+      ],
+      badExif: '50 mm · f/5.6 · 1/2000 sn · Çoklu Ölçüm · 0 EV',
+      goodExif: '50 mm · f/4 · 1/500 sn · Noktasal Ölçüm / +1.3 EV',
+      rule: 'Arka plan konudan çok daha parlaksa Çoklu Ölçüm konuyu karartır. Noktasal ölçümle konudan oku veya +1 / +1.5 EV telafi ver.',
+      links: [
+        { label: 'Ders 17 · Işık Ölçümü ve Histogram', href: 'olcum-ders-notu.html' },
+        { label: 'Ölçüm Modları Simülatörü ↗', href: 'olcum-simulatoru.html' }
+      ]
+    },
+    {
+      id: 7, cat: 'pozlama', title: 'Bembeyaz Kar Gri ve Kirli Çıktı', photoTitle: 'Beyazda Bir Adım',
+      src: '../assets/photos/beyazda-bir-adim.jpg', defect: 'snow_gray',
+      exif: ['70 mm', 'f/8', '1/1000 sn', 'ISO 100', 'A Modu · 0 EV'],
+      note: 'Gözümle gördüğüm kar bembeyaz ve ışıl ışıldı, makine pozometresi de tam 0 gösterdi ama fotoğraf soluk ve kirli gri çıktı!',
+      q1: 'Pozometre tam 0 EV göstermesine rağmen bembeyaz kar neden gri kaydedildi?',
+      opts1: [
+        { text: 'Makinenin pozometresi her sahneyi %18 orta gri görmeye çalışır; beyaz karı aşırı parlak sanıp karartır', ok: true,
+          fb: 'Fotoğrafçılığın en klasik kuralı! Histograma bak: Kar tepesi sağda (beyazda) olması gerekirken tam ortada (gri bölgede) yığılmış. Pozometre beyazı griye çekmiş.' },
+        { text: 'Hava soğuk olduğu için sensör daha az ışık kaydetmiş', ok: false,
+          fb: 'Soğuk hava pil ömrünü etkileyebilir ama sensör parlaklığını griye çevirmez; bu tamamen pozometrenin %18 gri kalibrasyonudur.' },
+        { text: 'f/8 diyafram kar fotoğrafı için fazla kısık', ok: false,
+          fb: 'f/8 manzara/kar çekimi için idealdir ve A modunda enstantane ona göre 1/1000 sn ayarlanmış; sorun 0 EV hedefinde.' },
+        { text: 'Beyaz ayarı Gün Işığı yerine Otomatik bırakılmış', ok: false,
+          fb: 'Burada renk maviye veya sarıya kaymamış; sorun doğrudan pozlama karanlığı (gri tonlama).' }
+      ],
+      q2: 'Karın gözünle gördüğün gibi ferah beyaz çıkması için ne yapmalısın?',
+      opts2: [
+        { text: 'Pozlama telafisini +1.0 ile +1.7 EV arasına çıkarır, histogramı sağa (patlatmadan) taşırım', ok: true,
+          fb: 'Kusursuz! "Beyaz sahneye artı (+), siyah sahneye eksi (−)" kuralı: Karda +1 / +1.5 EV verdiğinde kar dokusu korunarak gerçek beyazına kavuşur.' },
+        { text: 'Pozlama telafisini −1.3 EV yaparım', ok: false,
+          fb: 'Eksi telafi karı daha da koyu griye gömer. Beyaz ağırlıklı sahnelerde artı (+) telafi gerekir.' },
+        { text: 'Siyah-beyaz (Monochrome) profile geçerim', ok: false,
+          fb: 'Renk profilini değiştirmek pozlama değerini yükseltmez; kar yine gri çıkar.' },
+        { text: 'AF-C konu takibini açarım', ok: false,
+          fb: 'Netleme modu pozlama parlaklığını değiştirmez.' }
+      ],
+      badExif: '70 mm · f/8 · 1/1000 sn · ISO 100 · 0 EV',
+      goodExif: '70 mm · f/8 · 1/320 sn · ISO 100 · +1.3 EV',
+      rule: 'Pozometre beyazı da siyahı da orta gri yapmak ister: Kar, gelinlik gibi beyaz ağırlıklı sahnelerde +1 / +1.5 EV telafi ver.',
+      links: [
+        { label: 'Ders 17 · Işık Ölçümü ve Histogram', href: 'olcum-ders-notu.html' },
+        { label: 'Ölçüm Modları Simülatörü ↗', href: 'olcum-simulatoru.html' }
+      ]
+    },
+    {
+      id: 8, cat: 'pozlama', title: 'Karanlık Atölyede Aşırı Kumlanma', photoTitle: 'Ocak Başında',
+      src: '../assets/photos/ocak-basinda.jpg', defect: 'high_iso',
+      exif: ['35 mm', 'f/11', '1/500 sn', 'ISO 25600 (Oto)', 'M + Oto ISO'],
+      note: 'Kapalı ve loş atölyede çektim, fotoğraf aydınlık çıktı ama büyütünce her yer renkli kum ve çamur gibi görünüyor.',
+      q1: 'EXIF’e ve %100 Büyüteç’e baktığında bu ağır gürültünün asıl sebebi nedir?',
+      opts1: [
+        { text: 'Loş ortamda gereksiz yere f/11 ve 1/500 sn seçildiği için Otomatik ISO 25600’e fırlamış', ok: true,
+          fb: 'Tam isabet! Büyüteçle gölgelere bak: Yoğun renkli (mor-yeşil) ve parlaklık kumlanması var. f/11 ışığı çok kısmış, 1/500 sn de gerekenden hızlı olunca bütün yük ISO’ya binmiş.' },
+        { text: 'Objektifin odak uzaklığı (35 mm) loş ışıkta kumlanma yapar', ok: false,
+          fb: 'Odak uzaklığı gürültü üretmez; gürültüyü yaratan şey ışığı f/11 ve 1/500 sn ile kısıp ISO’yu 25600’e zorlamaktır.' },
+        { text: 'Beyaz ayarı yanlış olduğu için görüntü kumlanmış', ok: false,
+          fb: 'Renk sıcaklığı fotoğrafın tonunu değiştirir ama bu yoğunlukta piksel kumlanması üretmez.' },
+        { text: 'Fotoğraf makinesinin sensörü düşük ışıkta çalışmıyor', ok: false,
+          fb: 'Aynı makine doğru diyafram ve enstantaneyle ISO 1600’de pırıl pırıl sonuç verir; sorun sensör değil ayar dengesi.' }
+      ],
+      q2: 'Aynı parlaklığı koruyup görüntüyü temizlemek için ilk neyi değiştirirdin?',
+      opts2: [
+        { text: 'Diyaframı f/2.8’e açıp enstantaneyi 1/125 sn’ye indirerek ISO’yu 25600’den 1600 seviyesine düşürürdüm', ok: true,
+          fb: 'Süper hesap! f/11 → f/2.8 tam 4 durak ışık kazandırır, 1/500 → 1/125 sn ise 2 durak daha! Böylece ISO rahatça 1600 hatta altına iner ve doku tertemiz çıkar.' },
+        { text: 'ISO’yu 100’e indirip f/11 ve 1/500 sn ayarlarını aynen bırakırdım', ok: false,
+          fb: 'Diyaframı açıp süreyi yavaşlatmadan ISO’yu 100’e çekersen fotoğraf 8 durak kararır (simsiyah çıkar)!' },
+        { text: 'Pozlama telafisini +2 EV yapardım', ok: false,
+          fb: 'f/11 ve 1/500 sabitken +2 EV istemek ISO’yu daha da yukarı zorlar.' },
+        { text: 'Enstantaneyi 1/2000 sn’ye çıkarırdım', ok: false,
+          fb: 'Daha hızlı enstantane içeri daha az ışık alır, ISO’yu daha da yükseltir.' }
+      ],
+      badExif: '35 mm · f/11 · 1/500 sn · ISO 25600',
+      goodExif: '35 mm · f/2.8 · 1/125 sn · ISO 1600',
+      rule: 'ISO yükseliyorsa önce ISO’ya kızma: "Diyaframı daha fazla açabilir miyim? Enstantaneyi biraz yavaşlatabilir miyim?" diye sor.',
+      links: [
+        { label: 'Ders 11 · ISO ve Görüntü Gürültüsü', href: 'iso-ders-notu.html' },
+        { label: 'ISO Simülatörü ↗', href: 'iso.html' }
+      ]
+    },
+    {
+      id: 9, cat: 'renk', title: 'Çay Evinde Aşırı Turuncu-Sarı Ton', photoTitle: 'Yeni Lale Çay Evi',
+      src: '../assets/photos/yeni-lale.webp', defect: 'wb_orange',
+      exif: ['35 mm', 'f/2.8', '1/125 sn', 'ISO 800', 'WB: Gün Işığı (5600K)'],
+      note: 'Dışarıdaki çekimden sonra çay evine girdim; beyaz duvarlar, masalar ve ten renkleri kıpkırmızı/turuncu çıktı.',
+      q1: 'İç mekândaki bu yoğun turuncu renk kaymasının nedeni nedir?',
+      opts1: [
+        { text: 'Sıcak ampul (tungsten ~3000K) ışığında beyaz ayarı Gün Işığı (5600K) olarak unutulmuş', ok: true,
+          fb: 'Tam isabet! 5600K’lık Gün Işığı ayarı sıcak sarı ampulleri dengelemek yerine olduğu gibi—hatta abartarak—turuncuya boyar. Histogramda Kırmızı kanalın sağa, Mavinin sola yığıldığını görebilirsin.' },
+        { text: 'ISO 800 olduğu için renkler sararmış', ok: false,
+          fb: 'ISO 800 renk sıcaklığını turuncuya kaydırmaz. EXIF’teki "WB: Gün Işığı (5600K)" ipucuna dikkat et.' },
+        { text: 'f/2.8 diyafram renkleri sıcak gösterir', ok: false,
+          fb: 'Diyafram ışık miktarını ve alan derinliğini yönetir, renk sıcaklığını değiştirmez.' },
+        { text: 'Fotoğraf aşırı pozlanmış', ok: false,
+          fb: 'Pozlama dengeli; sorun genel parlaklıkta değil, Kırmızı-Mavi renk kanalı dengesinde (Beyaz Ayarı).' }
+      ],
+      q2: 'İç mekân ışığında doğal renkler almak için sahada ne yapardın?',
+      opts2: [
+        { text: 'Beyaz ayarını Ampul (~3000K) veya AWB’ye alır; esneklik için RAW formatında çekerdim', ok: true,
+          fb: 'Harika! Makinedeki Kelvin değerini ışığın sıcaklığına yaklaştırmak (~3000K) turuncuyu soğutup beyazları nötrleştirir. RAW çekmek de sonradan kayıpsız düzeltme garantisi verir.' },
+        { text: 'Kelvin değerini 8000K’ye (Gölge) çıkarırdım', ok: false,
+          fb: 'Ters mantık tuzağı! Makinede Kelvin’i 8000K’ye yükseltmek fotoğrafı daha da ısıtır (daha turuncu yapar). Sıcak ışığı dengelemek için Kelvin’i DÜŞÜRMEK gerekir.' },
+        { text: 'Pozlama telafisini −1 EV yapardım', ok: false,
+          fb: 'Karartmak turuncu renk sapmasını gidermez, sadece daha koyu turuncu bir kare üretir.' },
+        { text: 'Enstantaneyi 1/500 sn yapardım', ok: false,
+          fb: 'Enstantane renk sıcaklığını düzeltmez.' }
+      ],
+      badExif: '35 mm · f/2.8 · 1/125 sn · WB: Gün Işığı (5600K)',
+      goodExif: '35 mm · f/2.8 · 1/125 sn · WB: Ampul (3000K) / RAW',
+      rule: 'Beyaz ayarında ters denge kuralı: Fotoğraf fazla turuncuysa makinedeki Kelvin’i DÜŞÜR (~3000K); fazla maviyse YÜKSELT (~6500K).',
+      links: [
+        { label: 'Ders 20 · Beyaz Ayarı ve Kelvin', href: 'beyaz-ayari-ders-notu.html' },
+        { label: 'Saat & Kelvin Simülatörü ↗', href: 'saat-kelvin.html' }
+      ]
+    },
+    {
+      id: 10, cat: 'renk', title: 'Gün Batımında Buz Gibi Mavi Göl', photoTitle: 'Son Işıkta Göl',
+      src: '../assets/photos/son-isikta-gol.jpg', defect: 'wb_blue',
+      exif: ['50 mm', 'f/8', '1/250 sn', 'ISO 100', 'WB: Ampul (3200K)'],
+      note: 'Altın saatlerde göl kenarında sıcak bir gün batımı çekmek istedim ama ekranı açınca her şey buz gibi masmavi göründü!',
+      q1: 'Sıcak gün batımı ışığında karenin baştan aşağı mavi çıkmasının sebebi nedir?',
+      opts1: [
+        { text: 'Bir önceki iç mekân çekiminden kalan Ampul (3200K) beyaz ayarı tüm sahneyi aşırı soğutmuş', ok: true,
+          fb: 'Çok doğru! 3200K ayarı makineye "ortam çok sarı, bolca mavi ekle" komutu verir. Dışarıdaki doğal ışıkta kullanılınca bütün altın tonlar buza dönüşür.' },
+        { text: 'Göl suyu mavi olduğu için tüm sahneyi boyamış', ok: false,
+          fb: 'Su yansıması gökyüzündeki ve kıyıdaki sıcak gün batımı tonlarını bu kadar maviye çevirmez; EXIF’teki 3200K ayarı ele veriyor.' },
+        { text: 'f/8 diyafram gökyüzünü soğuk göstermiş', ok: false,
+          fb: 'Diyaframın renk sıcaklığına etkisi yoktur.' },
+        { text: 'Fotoğraf fazla karanlık pozlanmış', ok: false,
+          fb: 'Parlaklık normal, ancak Mavi kanal belirgin biçimde baskın—bu klasik bir Beyaz Ayarı hatasıdır.' }
+      ],
+      q2: 'Gün batımının gerçek sıcaklığını geri kazanmak için ne yapardın?',
+      opts2: [
+        { text: 'Beyaz ayarını Gün Işığı (5500K) ya da hafif sıcak atmosfer için Bulutlu/Gölge (6000–6500K) yapardım', ok: true,
+          fb: 'Harika! Gün batımında AWB bile bazen sıcaklığı nötrlemeye çalışır; 5500–6500K arası sabit Kelvin seçmek altın saatin gerçek ruhunu korur.' },
+        { text: 'Kelvin değerini 2500K’ye indirirdim', ok: false,
+          fb: 'Kelvin’i daha da düşürmek makineye daha çok mavi ekletir; fotoğrafı daha da dondurur!' },
+        { text: 'ISO’yu 1600’e çıkarırdım', ok: false,
+          fb: 'ISO renk sıcaklığını düzeltmez, yalnızca gereksiz gürültü ekler.' },
+        { text: 'Noktasal ölçüm moduna geçerdim', ok: false,
+          fb: 'Ölçüm modu parlaklığı yönetir, mavi renk kaymasını çözmez.' }
+      ],
+      badExif: '50 mm · f/8 · 1/250 sn · WB: Ampul (3200K)',
+      goodExif: '50 mm · f/8 · 1/250 sn · WB: Gün Işığı / 6000K',
+      rule: 'İç mekândan dışarı çıktığında mutlaka Beyaz Ayarı ve ISO’nu kontrol et. Gün batımının sıcaklığını korumak için 5500–6500K idealdir.',
+      links: [
+        { label: 'Ders 20 · Beyaz Ayarı ve Kelvin', href: 'beyaz-ayari-ders-notu.html' },
+        { label: 'Saat & Kelvin Simülatörü ↗', href: 'saat-kelvin.html' }
+      ]
+    },
+    {
+      id: 11, cat: 'renk', title: 'Neon Gibi Patlayan Yapay Renkler', photoTitle: 'Renklerin Ortasında',
+      src: '../assets/photos/renklerin-ortasinda.jpg', defect: 'oversat',
+      exif: ['35 mm', 'f/4', '1/400 sn', 'ISO 200', 'Profil: Aşırı Canlı (+4 Sat)'],
+      note: 'Fotoğraf daha dikkat çekici olsun diye makinede Vivid (Canlı) profili açıp doygunluğu artırdım ama yüzler ve kumaşlar doğal durmuyor.',
+      q1: 'Histogramdaki renk kanallarına ve detaylara bakınca bu karede ne bozulmuş?',
+      opts1: [
+        { text: 'Aşırı doygunluk ve sert kontrast renk kanallarını patlatmış, cilt tonlarını ve ince dokuları bozmuş', ok: true,
+          fb: 'Doğru teşhis! Kırmızı ve sarı kanallar doygunluk sınırına çarpıp detayını kaybetmiş; koyu bölgeler ise sert kontrastla ezilmiş. Gerçek sahne zaten renkliyken aşırı Vivid profil doğallığı öldürür.' },
+        { text: 'Beyaz ayarı Ampul modunda kalmış', ok: false,
+          fb: 'Burada tek bir yöne (sadece mavi veya sadece sarı) kayma yok; tüm renkler aşırı şişirilmiş ve kontrast sertleşmiş.' },
+        { text: 'Odak kaçtığı için renkler karışmış', ok: false,
+          fb: 'Netlik yerinde; bozulan şey renk doygunluğu ve ton geçişleri.' },
+        { text: 'Enstantane 1/400 sn olduğu için renkler bozulmuş', ok: false,
+          fb: 'Enstantane renk doygunluğunu artırmaz.' }
+      ],
+      q2: 'Zaten renkli bir sahnede doğal ama güçlü tonlar için doğru yaklaşım nedir?',
+      opts2: [
+        { text: 'Standart/Doğal profille (tercihen RAW) çekip, gerekirse sonradan yalnızca hafif canlılık (Vibrance) verirdim', ok: true,
+          fb: 'Çok bilinçli bir karar! Doğal/Standart profil geçişleri ve cilt tonlarını korur. Canlılık (Vibrance) özellikle soluk tonları dengelerken cilt tonlarını korur.' },
+        { text: 'Doygunluğu daha da artırıp kontrastı en üst seviyeye çekerdim', ok: false,
+          fb: 'Bu, renk kanallarındaki patlamayı ve yapay görünümü daha da ağırlaştırır.' },
+        { text: 'Diyaframı f/16’ya kısardım', ok: false,
+          fb: 'Diyafram doygunluk profilini değiştirmez.' },
+        { text: 'ISO’yu 6400’e çıkarırdım', ok: false,
+          fb: 'Yüksek ISO renk saflığını ve dinamik aralığı daha da düşürür.' }
+      ],
+      badExif: '35 mm · f/4 · 1/400 sn · Profil: Aşırı Canlı (+4)',
+      goodExif: '35 mm · f/4 · 1/400 sn · Profil: Doğal / Standart (RAW)',
+      rule: 'Sahne zaten zenginse makinenin renk profilini sakin tut; aşırı doygunluk renk kanallarını tıkar ve fotoğrafı yapaylaştırır.',
+      links: [
+        { label: 'Ders 21 · Renk ve Kontrast', href: 'renk-kontrast-ders-notu.html' },
+        { label: 'Ders 28 · Temel Düzenleme', href: 'duzenleme-ders-notu.html' }
+      ]
+    },
+    {
+      id: 12, cat: 'optik', title: 'Suyu Sağa Dökülen Göl Manzarası', photoTitle: 'Gölün Aynası',
+      src: '../assets/photos/isik-kavramsal-14.jpg', defect: 'tilted_horizon',
+      exif: ['24 mm', 'f/8', '1/250 sn', 'ISO 100', 'Terazi: Kapalı'],
+      note: 'Pozlama, renk, yansıma her şey güzel görünüyor ama fotoğrafa bakınca nedense bir dengesizlik ve rahatsızlık hissi var.',
+      q1: '📐 Kadraj Izgarasını açtığında bu fotoğraftaki belirgin kusur nedir?',
+      opts1: [
+        { text: 'Eğik ufuk çizgisi — göl yüzeyi yataydan ~5° sağa eğik çekilmiş', ok: true,
+          fb: 'Gözün hemen yakaladı! 📐 Izgaradaki altın yatay terazi çizgisiyle kıyı hattını kıyasladığında suyun sağa doğru "aktığını" açıkça görüyorsun. Özellikle durgun su ve mimaride 2° eğim bile huzursuzluk yaratır.' },
+        { text: 'Fotoğraf aşırı pozlanmış', ok: false,
+          fb: 'Histograma bak: Ton dağılımı son derece dengeli. 📐 Izgara düğmesine basıp yatay çizgiye bak!' },
+        { text: '24 mm lens suyu bulanıklaştırmış', ok: false,
+          fb: 'Netlik gayet iyi; sorun optik değil kadraj açısında.' },
+        { text: 'Beyaz ayarı fazla soğuk kalmış', ok: false,
+          fb: 'Renkler doğal; rahatsızlık veren şey kadrajın yatay eksenden sapması.' }
+      ],
+      q2: 'Bu hatayı sahada daha deklanşöre basmadan nasıl önlersin?',
+      opts2: [
+        { text: 'Vizör/ekrandaki Elektronik Terazi (Level) ve Izgara çizgilerini açık tutup kıyı hattını sıfıra hizalarım', ok: true,
+          fb: 'Mükemmel alışkanlık! Çekim sırasında düzeltmek hem zaman kazandırır hem de sonradan döndürürken kenarlardan kadraj/çözünürlük kaybetmeni önler.' },
+        { text: 'Enstantaneyi 1/2000 sn’ye çıkarırım', ok: false,
+          fb: 'Enstantane kamerayı eğik tutmanı engellemez.' },
+        { text: 'Diyaframı f/2.8’e açarım', ok: false,
+          fb: 'Diyafram ufuk açısını düzeltmez.' },
+        { text: 'Polarize filtre takarım', ok: false,
+          fb: 'Polarize yansımaları kontrol eder ama eğik ufku düzleştirmez.' }
+      ],
+      badExif: '24 mm · f/8 · 1/250 sn · Elektronik Terazi: Kapalı',
+      goodExif: '24 mm · f/8 · 1/250 sn · Elektronik Terazi: Açık (0°)',
+      rule: 'Su, deniz ve mimari karelerde çekim öncesi elektronik teraziyi aç; sonradan çevirmek kadrajın kenarlarından parça koparır.',
+      links: [
+        { label: 'Ders 03 · Kompozisyon', href: 'kompozisyon-ders-notu.html' },
+        { label: 'Kadraj Analiz ile Düzelt ↗', href: '../kadraj-analyze.html' }
+      ]
+    },
+    {
+      id: 13, cat: 'optik', title: 'Süt Gibi Puslu ve Soluk Ters Işık', photoTitle: 'Güneşe Karşı Tapınak',
+      src: '../assets/photos/gunese-karsi-tapinak.jpg', defect: 'lens_flare',
+      exif: ['24 mm', 'f/8', '1/1000 sn', 'ISO 100', 'Parasoley: Takılı Değil'],
+      note: 'Hava tertemizdi ama güneş sol üstten merceğe vurunca fotoğrafın yarısı süt gibi sisli, siyahlar gri ve kontrast tamamen erimiş çıktı.',
+      q1: 'Histogramın sol tarafına ve karenin üzerindeki soluk perdeye bakınca ne olmuş?',
+      opts1: [
+        { text: 'Mercek parlaması (Veiling Glare / Lens Flare) — güneş ön cama eğik vurup siyahları griye kaldırmış', ok: true,
+          fb: 'Harika teşhis! Histogramın sol ucunda gerçek siyahların boşaldığını (sağa kaydığını) ve üst-sol köşeden sütlü bir perde indiğini görüyorsun. Suçlu, ön cama doğrudan vuran yan güneş ışığı.' },
+        { text: 'ISO 100 çok düşük kalmış', ok: false,
+          fb: 'ISO 100 en yüksek kontrastı ve dinamik aralığı verir; puslanmayı yaratan şey mercek içi ışık saçılmasıdır.' },
+        { text: 'Kamera titrediği için kontrast düşmüş', ok: false,
+          fb: '1/1000 sn’de titreşim olmaz; kenarlar keskin ama kontrast süt gibi açılmış.' },
+        { text: 'Fotoğraf yanlış netlenmiş', ok: false,
+          fb: 'Taş dokular net; sorun keskinlik değil, kontrastı yutan parlama (flare).' }
+      ],
+      q2: 'Güneşe yakın açılarda kontrastı anında geri kazanmak için sahada ilk ne yaparsın?',
+      opts2: [
+        { text: 'Parasoleyi (lens siperliğini) takar, yetmezse kadraja girmeden elimle/şapkayla üstten ön camı gölgelerim', ok: true,
+          fb: 'Usta hareketi! Parasoley sadece darbe koruması değil, kontrast koruyucudur. Ön camı gölgelediğin anda vizörde siyahların anında derinleştiğini gözünle görürsün.' },
+        { text: 'ISO’yu 3200’e yükseltirim', ok: false,
+          fb: 'ISO’yu artırmak mercekteki ışık saçılmasını hiç azaltmaz.' },
+        { text: 'Diyaframı f/2.8’e açarım', ok: false,
+          fb: 'Ön cama güneş vurmaya devam ettiği sürece puslu perde gitmez; ışık kaynağını fiziksel olarak perdelemek gerekir.' },
+        { text: 'Beyaz ayarını Ampul (3200K) yaparım', ok: false,
+          fb: 'Renk tonunu soğutmak puslu parlama perdesini ortadan kaldırmaz.' }
+      ],
+      badExif: '24 mm · f/8 · 1/1000 sn · Parasoley: Yok',
+      goodExif: '24 mm · f/8 · 1/1000 sn · Parasoley Takılı / Gölgeleme',
+      rule: 'Parasoleyi lensin üzerinde ters takılı gezdirme! Güneşe doğru çekerken ön camı gölgelemek fotoğrafın kontrastını iki katına çıkarır.',
+      links: [
+        { label: 'Ders 16 · Optik Kusurlar ve Filtreler', href: 'optik-ders-notu.html' },
+        { label: 'Ders 08 · Işığı Tanımak', href: 'isik-ders-notu.html' }
+      ]
+    },
+    {
+      id: 14, cat: 'optik', title: 'Ön Plan Parlak, Arka Plan Kapkaranlık', photoTitle: 'İlmek İlmek',
+      src: '../assets/photos/ilmek-ilmek.webp', defect: 'direct_flash',
+      exif: ['35 mm', 'f/5.6', '1/250 sn', 'ISO 100', 'Dahili Flaş: Doğrudan'],
+      note: 'İçerisi loş olduğu için makinenin kendi flaşını açtım ama ön kısım bembeyaz parlarken atölyenin tüm derinliği ve arka planı simsiyah oldu.',
+      q1: 'Ön planın aşırı parlak, arka planın ise aniden karanlığa gömülmesinin sebebi nedir?',
+      opts1: [
+        { text: 'Doğrudan flaş + ters kare yasası — hızlı enstantane ve düşük ISO ortam ışığını öldürürken flaş sadece yakını patlatmış', ok: true,
+          fb: 'Mükemmel ışık okuma! Makine üzerindeki doğrudan flaş mesafe arttıkça çok hızlı güç kaybeder. 1/250 sn ve ISO 100 de arka plandaki ortam ışığını tamamen silince "tünel/mağara" etkisi oluşur.' },
+        { text: 'Lensin odak uzaklığı 35 mm olduğu için arkası karanlık çıkmış', ok: false,
+          fb: 'Odak uzaklığı arka planı karartmaz; ışığı sadece ön plana yığan şey doğrudan flaş ve düşük ISO + hızlı enstantanedir.' },
+        { text: 'Netleme arka plana kaçmış', ok: false,
+          fb: 'Sorun netlikte değil, ön ile arka arasındaki sert ışık düşüşünde.' },
+        { text: 'Beyaz ayarı yanlış ayarlanmış', ok: false,
+          fb: 'Flaş ışığı soğuk olabilir ama arka planı simsiyah yapan şey ortam ışığının pozlanmamasıdır.' }
+      ],
+      q2: 'Doğal derinliği ve atölye atmosferini koruyarak bu kareyi nasıl düzeltirdin?',
+      opts2: [
+        { text: 'Flaşı kapatıp (veya tavandan/duvardan yumuşak yansıtıp) f/2.8, 1/60 sn, ISO 800 ile ortam ışığını içeri alırdım', ok: true,
+          fb: 'Harika! Fotoğrafta "diyafram/güç flaşı, enstantane + ISO ise ortam ışığını" yönetir. Ortam ışığına yer açtığında mekânın sıcaklığı ve derinliği geri gelir.' },
+        { text: 'Flaş gücünü maksimuma çıkarıp ISO’yu 100’de bırakırdım', ok: false,
+          fb: 'Bu, ön planı tamamen yakar ve ön-arka ışık farkını daha da sertleştirir.' },
+        { text: 'Diyaframı f/11’e kısardım', ok: false,
+          fb: 'f/11 ortam ışığını daha da yok eder.' },
+        { text: 'Enstantaneyi 1/250 sn’den 1/1000 sn’ye çıkarırdım', ok: false,
+          fb: 'Daha hızlı süre hem standart flaş senkron hızını aşar hem ortam ışığını iyice öldürür.' }
+      ],
+      badExif: '35 mm · f/5.6 · 1/250 sn · ISO 100 · Doğrudan Flaş',
+      goodExif: '35 mm · f/2.8 · 1/60 sn · ISO 800 · Ortam / Yansıtmalı Işık',
+      rule: 'Doğrudan flaş derinliği öldürür: Ortam ışığını görmek için ISO ve enstantaneyi dengele; flaş gerekiyorsa mutlaka duvar/tavandan yansıt.',
+      links: [
+        { label: 'Ders 22 · Yapay Işık ve Flaş', href: 'flas-ders-notu.html' },
+        { label: 'Portre ve Yapay Işık Stüdyosu ↗', href: 'portre-isigi.html' }
+      ]
+    },
+    {
+      id: 15, cat: 'optik', title: 'Kararmış Köşeler ve Mor Kenar Saçılması', photoTitle: 'Hanlar Sokağı',
+      src: '../assets/photos/hanlar-sokagi.webp', defect: 'vignette_ca',
+      exif: ['18 mm', 'f/3.5', '1/500 sn', 'ISO 100', '2 Filtre Üst Üste'],
+      note: 'Geniş açıda UV filtrenin üstüne polarize filtre takıp tam açık diyaframda çektim; dört köşe kararmış, yüksek kontrastlı kenarlarda da mor-yeşil çizgiler var.',
+      q1: 'Köşelerdeki sert kararmayı ve %100 Büyüteç’teki mor/yeşil kenar çizgilerini ne oluşturmuş?',
+      opts1: [
+        { text: 'Mekanik vinyet (üst üste iki filtre) + tam açık diyaframda renk saçılması (Kromatik Aberasyon)', ok: true,
+          fb: 'Süper klinik teşhis! Geniş açıda (18 mm) iki filtre üst üste binince filtre halkası görüş açısının köşelerini keser. Tam açık diyafram (f/3.5) ise kenarlardaki mor-yeşil renk saçılmasını belirginleştirir.' },
+        { text: 'Sensörün dört köşesi kirlenmiş', ok: false,
+          fb: 'Sensör tozu küçük yuvarlak lekeler bırakır; dört köşeyi simetrik karartan şey mekanik vinyettir.' },
+        { text: 'Enstantane 1/500 sn olduğu için köşeler karanlık kalmış', ok: false,
+          fb: '1/500 sn normal bir perde hızıdır ve dört köşeyi dairesel karartmaz.' },
+        { text: 'Beyaz ayarı mor tona kaymış', ok: false,
+          fb: 'Mor-yeşil çizgiler tüm karede değil, yalnızca yüksek kontrastlı kenarlarda (kromatik aberasyon) oluşur.' }
+      ],
+      q2: 'Aynı sokakta köşeleri temizleyip optik keskinliği artırmak için ilk ne yapardın?',
+      opts2: [
+        { text: 'Fazla filtreyi çıkarıp tek ince filtre kullanır, diyaframı 1–2 durak kısıp f/7.1–f/8’de çekerdim', ok: true,
+          fb: 'Kusursuz! Üst üste filtre takmamak mekanik kararmayı anında yok eder; diyaframı f/7.1–f/8’e kısmak da lensin en keskin bölgesine geçip renk saçılmasını ciddi biçimde azaltır.' },
+        { text: 'ISO’yu 1600’e çıkarırdım', ok: false,
+          fb: 'ISO fiziksel filtre kararmasını ve optik renk saçılmasını gidermez.' },
+        { text: 'Pozlama telafisini +2 EV yapardım', ok: false,
+          fb: 'Orta alan bembeyaz patlar ama filtrenin kestiği köşeler yine karanlık kalır.' },
+        { text: 'AF-S yerine AF-C seçerdim', ok: false,
+          fb: 'Netleme modu vinyeti ve kromatik aberasyonu değiştirmez.' }
+      ],
+      badExif: '18 mm · f/3.5 · 1/500 sn · 2 Filtre Üst Üste',
+      goodExif: '18 mm · f/7.1 · 1/125 sn · Tek Filtre / Temiz Optik',
+      rule: 'Geniş açıda filtreleri üst üste takma; mimari ve sokakta diyaframı 1–2 durak kısmak (f/5.6–f/8) hem vinyeti hem renk saçılmasını temizler.',
+      links: [
+        { label: 'Ders 16 · Optik Kusurlar ve Filtreler', href: 'optik-ders-notu.html' },
+        { label: 'Ders 13 · Objektifler', href: 'objektif-ders-notu.html' }
+      ]
+    },
+    {
+      id: 16, cat: 'optik', title: 'Nefes Alamayan Sıkışık Kadraj', photoTitle: 'Gize ve Yolcu',
+      src: '../assets/photos/gize-ve-yolcu.jpg', defect: 'tight_crop',
+      exif: ['105 mm (Fazla Zoom)', 'f/8', '1/500 sn', 'ISO 100', 'Dar Kadraj'],
+      note: 'Pozlama da netlik de çok iyi ama fotoğrafta ölçek duygusu ve mekânın büyüklüğü kaybolmuş, konu kenara sıkışmış gibi duruyor.',
+      q1: 'Teknik ayarlar doğru olmasına rağmen bu karenin etkisini zayıflatan temel hata nedir?',
+      opts1: [
+        { text: 'Aşırı sıkışık ve dengesiz kadraj — çevre bağlamı, ölçek ilişkisi ve nefes alma boşluğu kesilmiş', ok: true,
+          fb: 'Çok güçlü bir görme teşhisi! Her sorun teknik ayarda değildir. Konuya fazla yaklaşıp/zoom yapıp kenara sıkıştırdığında izleyici mekânın görkemini ve yolcunun ölçeğini kaybeder.' },
+        { text: '1/500 sn enstantane yetersiz kalmış', ok: false,
+          fb: 'Karede hareket bulanıklığı yok; teknik olarak net ve doğru pozlanmış. Sorun kadraj seçiminde.' },
+        { text: 'f/8 diyafram alanı fazla daraltmış', ok: false,
+          fb: 'f/8 geniş bir alan derinliği verir; fotoğrafı sıkıştıran şey diyafram değil kadraj/zoom tercihi.' },
+        { text: 'Histogramda aşırı parlama var', ok: false,
+          fb: 'Histogram dengeli. Eksik olan şey çevre boşluğu ve kompozisyon dengesi.' }
+      ],
+      q2: 'Hikâyeyi ve ölçek duygusunu güçlendirmek için sahada ne yapardın?',
+      opts2: [
+        { text: 'Biraz geri çekilir veya daha geniş odakla kadrajı açar, konuya hareket/bakış yönünde nefes boşluğu bırakırdım', ok: true,
+          fb: 'Mükemmel! Şimdi kıyaslama sürgüsünü çekip Düzeltilmiş kareye bak: Kadraj nefes aldığında hem piramitlerin devasa ölçeği hem de yolcunun hikâyesi bir anda ortaya çıkıyor.' },
+        { text: 'Daha fazla zoom yapıp yalnızca küçük bir ayrıntı bırakırdım', ok: false,
+          fb: 'Daha fazla daraltmak zaten kaybolmuş olan mekân bağlamını ve ölçek hissini iyice yok eder.' },
+        { text: 'ISO’yu 800’e yükseltirdim', ok: false,
+          fb: 'ISO kompozisyonu ve kadraj boşluğunu değiştirmez.' },
+        { text: 'Flaş açıp ön planı aydınlatırdım', ok: false,
+          fb: 'Gün ışığındaki geniş manzarada flaş kadraj sıkışıklığını çözmez.' }
+      ],
+      badExif: '105 mm (Sıkışık Zoom) · f/8 · 1/500 sn',
+      goodExif: '50 mm (Dengeli Bağlam) · f/8 · 1/500 sn',
+      rule: 'Her fotoğraf hatası ayar hatası değildir: Deklanşöre basmadan önce karenin dört kenarına bak ve konuna nefes alacağı boşluğu ver.',
+      links: [
+        { label: 'Ders 03 · Kompozisyon', href: 'kompozisyon-ders-notu.html' },
+        { label: 'Ders 14 · Perspektif ve Çekim Noktası', href: 'perspektif-ders-notu.html' }
+      ]
+    }
+  ];
+
+  // Her vaka ve adım için şıkları sabit-karışık sıraya diz (doğru şık hep A'da kalmasın)
+  function shuffleOpts(opts, seed) {
+    const arr = opts.slice();
+    let s = (seed * 2654435761) >>> 0;
+    for (let i = arr.length - 1; i > 0; i--) {
+      s = (s * 1664525 + 1013904223) >>> 0;
+      const j = s % (i + 1);
+      const tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+    }
+    return arr;
+  }
+  CASES.forEach(c => {
+    c.opts1 = shuffleOpts(c.opts1, c.id * 17 + 3);
+    c.opts2 = shuffleOpts(c.opts2, c.id * 29 + 11);
+  });
+
+  // =========================================================================
+  // DURUM (STATE) & DEPOLAMA
+  // =========================================================================
+  const STORE_KEY = 'ug_cekim_doktoru_v1';
+  let progress = {};
+  try { progress = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (_) { progress = {}; }
+  const saveProgress = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(progress)); } catch (_) {} };
+
+  let currentCat = 'all';
+  let currentId = 1;
+  let splitPct = 50; // 0..100: sol taraf hatalı %'si
+  let loupeOn = false;
+  let histOn = true;
+  let gridOn = false;
+  let zebraOn = false;
+  let isDraggingSplit = false;
+
+  // Offscreen buffers: cleanCanvas (Düzeltilmiş), badCanvas (Hatalı), workCanvas (Zebra vb.)
+  const W = 960, H = 640;
+  const mainCanvas = document.getElementById('mainCanvas');
+  const mainCtx = mainCanvas.getContext('2d', { willReadFrequently: true });
+  const cleanCanvas = document.createElement('canvas'); cleanCanvas.width = W; cleanCanvas.height = H;
+  const cleanCtx = cleanCanvas.getContext('2d', { willReadFrequently: true });
+  const badCanvas = document.createElement('canvas'); badCanvas.width = W; badCanvas.height = H;
+  const badCtx = badCanvas.getContext('2d', { willReadFrequently: true });
+  const tempCanvas = document.createElement('canvas'); tempCanvas.width = W; tempCanvas.height = H;
+  const tempCtx = tempCanvas.getContext('2d', { willReadFrequently: true });
+  const imgCache = new Map();
+
+  // DOM refs
+  const caseStrip = document.getElementById('caseStrip');
+  const solvedCountEl = document.getElementById('solvedCount');
+  const firstTryCountEl = document.getElementById('firstTryCount');
+  const caseBadge = document.getElementById('caseBadge');
+  const casePhotoName = document.getElementById('casePhotoName');
+  const loadingVeil = document.getElementById('loadingVeil');
+  const viewportWrap = document.getElementById('viewportWrap');
+  const tagBad = document.getElementById('tagBad');
+  const tagGood = document.getElementById('tagGood');
+  const gridOverlay = document.getElementById('gridOverlay');
+  const splitLine = document.getElementById('splitLine');
+  const splitHandle = document.getElementById('splitHandle');
+  const compareBar = document.getElementById('compareBar');
+  const splitSlider = document.getElementById('splitSlider');
+  const loupeBox = document.getElementById('loupeBox');
+  const loupeCanvas = document.getElementById('loupeCanvas');
+  const loupeCtx = loupeCanvas.getContext('2d');
+  const histBox = document.getElementById('histBox');
+  const histCanvas = document.getElementById('histCanvas');
+  const histCtx = histCanvas.getContext('2d');
+  const histModeLbl = document.getElementById('histModeLbl');
+  const clipLoEl = document.getElementById('clipLo');
+  const clipHiEl = document.getElementById('clipHi');
+  const exifPills = document.getElementById('exifPills');
+  const traineeNote = document.getElementById('traineeNote');
+  const diagKicker = document.getElementById('diagKicker');
+  const diagTitle = document.getElementById('diagTitle');
+  const step1Box = document.getElementById('step1Box');
+  const step1Status = document.getElementById('step1Status');
+  const step1Q = document.getElementById('step1Q');
+  const step1Opts = document.getElementById('step1Opts');
+  const step1Fb = document.getElementById('step1Fb');
+  const step2Box = document.getElementById('step2Box');
+  const step2Status = document.getElementById('step2Status');
+  const step2Q = document.getElementById('step2Q');
+  const step2Opts = document.getElementById('step2Opts');
+  const step2Fb = document.getElementById('step2Fb');
+  const rxCard = document.getElementById('rxCard');
+  const rxBadExif = document.getElementById('rxBadExif');
+  const rxGoodExif = document.getElementById('rxGoodExif');
+  const rxRule = document.getElementById('rxRule');
+  const rxLinks = document.getElementById('rxLinks');
+  const caseCounter = document.getElementById('caseCounter');
+
+  // =========================================================================
+  // HIZLI ÇAPRAZ TARAYICI GÖRSEL HATA MOTORU (SAFARI / CHROME / FIREFOX)
+  // =========================================================================
+  function clamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
+
+  // Çapraz tarayıcı yumuşak bulanıklık (downscale-upscale piramit + hafif box)
+  function makeBlurredCanvas(srcCanvas, radius) {
+    const out = document.createElement('canvas');
+    out.width = W; out.height = H;
+    const octx = out.getContext('2d');
+    const factor = Math.max(2, Math.round(radius * 1.45));
+    const sw = Math.max(24, Math.round(W / factor));
+    const sh = Math.max(16, Math.round(H / factor));
+    const s1 = document.createElement('canvas'); s1.width = sw; s1.height = sh;
+    const c1 = s1.getContext('2d');
+    c1.imageSmoothingEnabled = true; c1.imageSmoothingQuality = 'high';
+    c1.drawImage(srcCanvas, 0, 0, sw, sh);
+    // İkinci mikro geçiş ile pürüzsüzleştir
+    const sw2 = Math.max(18, Math.round(sw * 0.72));
+    const sh2 = Math.max(12, Math.round(sh * 0.72));
+    const s2 = document.createElement('canvas'); s2.width = sw2; s2.height = sh2;
+    const c2 = s2.getContext('2d');
+    c2.imageSmoothingEnabled = true; c2.imageSmoothingQuality = 'high';
+    c2.drawImage(s1, 0, 0, sw2, sh2);
+    octx.imageSmoothingEnabled = true; octx.imageSmoothingQuality = 'high';
+    octx.drawImage(s2, 0, 0, W, H);
+    return out;
+  }
+
+  function renderDefect(type) {
+    badCtx.clearRect(0, 0, W, H);
+    badCtx.drawImage(cleanCanvas, 0, 0);
+
+    if (type === 'motion_subject') {
+      // Hareket bulanıklığı: orta-hareket bölgesinde yönlü iz, kenarlar daha net
+      tempCtx.clearRect(0, 0, W, H);
+      const taps = 13;
+      tempCtx.globalAlpha = 1 / taps;
+      for (let i = 0; i < taps; i++) {
+        const t = (i / (taps - 1)) - 0.5;
+        tempCtx.drawImage(cleanCanvas, t * 28, t * -6);
+      }
+      tempCtx.globalAlpha = 1;
+      // Maskeli orta bölgeye uygula
+      const maskC = document.createElement('canvas'); maskC.width = W; maskC.height = H;
+      const mctx = maskC.getContext('2d');
+      mctx.drawImage(tempCanvas, 0, 0);
+      mctx.globalCompositeOperation = 'destination-in';
+      const grad = mctx.createRadialGradient(W * 0.52, H * 0.46, W * 0.14, W * 0.52, H * 0.46, W * 0.44);
+      grad.addColorStop(0, 'rgba(0,0,0,1)');
+      grad.addColorStop(0.65, 'rgba(0,0,0,.92)');
+      grad.addColorStop(1, 'rgba(0,0,0,0)');
+      mctx.fillStyle = grad;
+      mctx.fillRect(0, 0, W, H);
+      badCtx.drawImage(maskC, 0, 0);
+      return;
+    }
+
+    if (type === 'camera_shake') {
+      // Tüm karede tek yönde el titreşimi + hafif çift kenar izi
+      badCtx.clearRect(0, 0, W, H);
+      const pts = [
+        [-10, 6, 0.12], [-7, 4, 0.12], [-4, 2, 0.13], [-1, 0, 0.14],
+        [2, -1, 0.13], [5, -3, 0.12], [8, -5, 0.12], [11, -6, 0.12]
+      ];
+      badCtx.fillStyle = '#000';
+      badCtx.fillRect(0, 0, W, H);
+      pts.forEach(([dx, dy, a]) => {
+        badCtx.globalAlpha = a;
+        badCtx.drawImage(cleanCanvas, dx, dy);
+      });
+      // İkinci mikro geri sekme izi (çift kenar hissi)
+      badCtx.globalAlpha = 0.24;
+      badCtx.drawImage(cleanCanvas, 9, -5);
+      badCtx.globalAlpha = 1;
+      return;
+    }
+
+    if (type === 'focus_miss') {
+      // Merkezdeki yüz/konu flu, arka plan kenarları keskin
+      const blurred = makeBlurredCanvas(cleanCanvas, 7);
+      const maskC = document.createElement('canvas'); maskC.width = W; maskC.height = H;
+      const mctx = maskC.getContext('2d');
+      mctx.drawImage(blurred, 0, 0);
+      mctx.globalCompositeOperation = 'destination-in';
+      const grad = mctx.createRadialGradient(W * 0.5, H * 0.47, W * 0.15, W * 0.5, H * 0.47, W * 0.40);
+      grad.addColorStop(0, 'rgba(0,0,0,1)');
+      grad.addColorStop(0.68, 'rgba(0,0,0,.96)');
+      grad.addColorStop(1, 'rgba(0,0,0,0)');
+      mctx.fillStyle = grad;
+      mctx.fillRect(0, 0, W, H);
+      badCtx.drawImage(maskC, 0, 0);
+      return;
+    }
+
+    if (type === 'shallow_dof_pair') {
+      // Sol kişi keskin, sağ kişi netlik düzleminin dışında yumuşak flu
+      const blurred = makeBlurredCanvas(cleanCanvas, 6.5);
+      const maskC = document.createElement('canvas'); maskC.width = W; maskC.height = H;
+      const mctx = maskC.getContext('2d');
+      mctx.drawImage(blurred, 0, 0);
+      mctx.globalCompositeOperation = 'destination-in';
+      const grad = mctx.createLinearGradient(W * 0.44, 0, W * 0.64, 0);
+      grad.addColorStop(0, 'rgba(0,0,0,0)');
+      grad.addColorStop(1, 'rgba(0,0,0,1)');
+      mctx.fillStyle = grad;
+      mctx.fillRect(0, 0, W, H);
+      badCtx.drawImage(maskC, 0, 0);
+      return;
+    }
+
+    if (type === 'tilted_horizon') {
+      badCtx.save();
+      badCtx.translate(W / 2, H / 2);
+      badCtx.rotate(5.3 * Math.PI / 180);
+      badCtx.scale(1.135, 1.135);
+      badCtx.drawImage(cleanCanvas, -W / 2, -H / 2);
+      badCtx.restore();
+      return;
+    }
+
+    if (type === 'tight_crop') {
+      // Kötü sıkışık ve dengesiz kırpma (bağlamı ve nefes boşluğunu keser)
+      const cw = W * 0.54, ch = H * 0.54;
+      const sx = W * 0.34, sy = H * 0.34;
+      badCtx.clearRect(0, 0, W, H);
+      badCtx.drawImage(cleanCanvas, sx, sy, cw, ch, 0, 0, W, H);
+      return;
+    }
+
+    // Piksel tabanlı simülasyonlar
+    const imgData = badCtx.getImageData(0, 0, W, H);
+    const d = imgData.data;
+
+    if (type === 'overexposed_sky') {
+      for (let y = 0; y < H; y++) {
+        const skyBoost = 1 + Math.max(0, 1 - y / (H * 0.65)) * 0.45;
+        for (let x = 0; x < W; x++) {
+          const i = (y * W + x) * 4;
+          const lum = (0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]) / 255;
+          const gain = (2.15 + lum * 0.85) * skyBoost;
+          d[i]     = clamp(d[i] * gain + 26, 0, 255);
+          d[i + 1] = clamp(d[i + 1] * gain + 26, 0, 255);
+          d[i + 2] = clamp(d[i + 2] * gain + 26, 0, 255);
+        }
+      }
+      badCtx.putImageData(imgData, 0, 0);
+      return;
+    }
+
+    if (type === 'backlit_under') {
+      for (let i = 0; i < d.length; i += 4) {
+        const lum = (0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]) / 255;
+        // Parlak arka plan kalır, orta ve gölge tonlar ağır kararır
+        const f = lum > 0.72 ? (0.45 + (lum - 0.72) * 1.9) : Math.pow(lum + 0.02, 1.32) * 0.58;
+        const mult = lum > 0.005 ? (f / lum) : 0.35;
+        d[i]     = clamp(d[i] * mult, 0, 255);
+        d[i + 1] = clamp(d[i + 1] * mult, 0, 255);
+        d[i + 2] = clamp(d[i + 2] * mult, 0, 255);
+      }
+      badCtx.putImageData(imgData, 0, 0);
+      return;
+    }
+
+    if (type === 'snow_gray') {
+      for (let i = 0; i < d.length; i += 4) {
+        // %18 orta griye çekilen kar
+        d[i]     = clamp(d[i] * 0.57 + 12, 0, 255);
+        d[i + 1] = clamp(d[i + 1] * 0.58 + 13, 0, 255);
+        d[i + 2] = clamp(d[i + 2] * 0.60 + 15, 0, 255);
+      }
+      badCtx.putImageData(imgData, 0, 0);
+      return;
+    }
+
+    if (type === 'high_iso') {
+      // Gerçekçi ISO 25600 parlaklık + mor/yeşil renk gürültüsü
+      let seed = 133742;
+      const rand = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return (seed / 4294967296) - 0.5; };
+      for (let i = 0; i < d.length; i += 4) {
+        const lum = (0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]) / 255;
+        const shadowAmp = 1.45 - lum * 0.65;
+        const lNoise = (rand() + rand()) * 54 * shadowAmp;
+        const cR = rand() * 58 * shadowAmp;
+        const cG = rand() * 34 * shadowAmp;
+        const cB = rand() * 64 * shadowAmp;
+        // Siyah zemini hafif kaldır + kontrast kaybı
+        d[i]     = clamp(d[i] * 0.92 + 12 + lNoise + cR, 0, 255);
+        d[i + 1] = clamp(d[i + 1] * 0.92 + 11 + lNoise - cG * 0.5, 0, 255);
+        d[i + 2] = clamp(d[i + 2] * 0.92 + 14 + lNoise + cB, 0, 255);
+      }
+      badCtx.putImageData(imgData, 0, 0);
+      return;
+    }
+
+    if (type === 'wb_orange') {
+      for (let i = 0; i < d.length; i += 4) {
+        d[i]     = clamp(d[i] * 1.32 + 14, 0, 255);
+        d[i + 1] = clamp(d[i + 1] * 0.98 + 4, 0, 255);
+        d[i + 2] = clamp(d[i + 2] * 0.50, 0, 255);
+      }
+      badCtx.putImageData(imgData, 0, 0);
+      return;
+    }
+
+    if (type === 'wb_blue') {
+      for (let i = 0; i < d.length; i += 4) {
+        d[i]     = clamp(d[i] * 0.58, 0, 255);
+        d[i + 1] = clamp(d[i + 1] * 0.89, 0, 255);
+        d[i + 2] = clamp(d[i + 2] * 1.42 + 18, 0, 255);
+      }
+      badCtx.putImageData(imgData, 0, 0);
+      return;
+    }
+
+    if (type === 'oversat') {
+      for (let i = 0; i < d.length; i += 4) {
+        let r = d[i], g = d[i + 1], b = d[i + 2];
+        const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+        // Aşırı doygunluk + sert S-eğrisi kontrast
+        r = lum + (r - lum) * 2.15;
+        g = lum + (g - lum) * 2.15;
+        b = lum + (b - lum) * 2.15;
+        r = (r - 128) * 1.28 + 128;
+        g = (g - 128) * 1.28 + 128;
+        b = (b - 128) * 1.28 + 128;
+        d[i] = clamp(r, 0, 255);
+        d[i + 1] = clamp(g, 0, 255);
+        d[i + 2] = clamp(b, 0, 255);
+      }
+      badCtx.putImageData(imgData, 0, 0);
+      return;
+    }
+
+    if (type === 'lens_flare') {
+      for (let y = 0; y < H; y++) {
+        for (let x = 0; x < W; x++) {
+          const i = (y * W + x) * 4;
+          const dist = Math.hypot(x / W - 0.12, y / H - 0.08);
+          const veil = Math.max(0, 1 - dist * 0.92);
+          const lift = 34 + veil * 86;
+          const c = 0.72 - veil * 0.18;
+          d[i]     = clamp(d[i] * c + lift * 1.08, 0, 255);
+          d[i + 1] = clamp(d[i + 1] * c + lift * 1.00, 0, 255);
+          d[i + 2] = clamp(d[i + 2] * c + lift * 0.88, 0, 255);
+        }
+      }
+      badCtx.putImageData(imgData, 0, 0);
+      // İnce optik parlama halkaları
+      const g1 = badCtx.createRadialGradient(W * 0.14, H * 0.1, 10, W * 0.14, H * 0.1, W * 0.55);
+      g1.addColorStop(0, 'rgba(255,244,218,.48)');
+      g1.addColorStop(0.4, 'rgba(255,222,175,.16)');
+      g1.addColorStop(1, 'rgba(255,222,175,0)');
+      badCtx.fillStyle = g1;
+      badCtx.fillRect(0, 0, W, H);
+      badCtx.save();
+      badCtx.fillStyle = 'rgba(255,225,180,.13)';
+      badCtx.beginPath(); badCtx.arc(W * 0.48, H * 0.46, 56, 0, Math.PI * 2); badCtx.fill();
+      badCtx.fillStyle = 'rgba(180,235,205,.10)';
+      badCtx.beginPath(); badCtx.arc(W * 0.64, H * 0.64, 34, 0, Math.PI * 2); badCtx.fill();
+      badCtx.restore();
+      return;
+    }
+
+    if (type === 'direct_flash') {
+      for (let y = 0; y < H; y++) {
+        for (let x = 0; x < W; x++) {
+          const i = (y * W + x) * 4;
+          const dx = (x / W - 0.5) * 1.15;
+          const dy = (y / H - 0.58) * 1.25;
+          const r2 = dx * dx + dy * dy;
+          // Ön merkez aşırı parlak soğuk flaş, dış kenarlar aniden koyu karanlık
+          const falloff = Math.exp(-r2 * 3.8);
+          const gain = 0.24 + falloff * 1.72;
+          const flashLift = falloff * 32;
+          d[i]     = clamp(d[i] * gain + flashLift * 0.96, 0, 255);
+          d[i + 1] = clamp(d[i + 1] * gain + flashLift * 1.00, 0, 255);
+          d[i + 2] = clamp(d[i + 2] * gain + flashLift * 1.06, 0, 255);
+        }
+      }
+      badCtx.putImageData(imgData, 0, 0);
+      return;
+    }
+
+    if (type === 'vignette_ca') {
+      const srcCopy = new Uint8ClampedArray(d);
+      for (let y = 0; y < H; y++) {
+        const ny = (y / H - 0.5) * 2;
+        for (let x = 0; x < W; x++) {
+          const nx = (x / W - 0.5) * 2;
+          const rad = Math.hypot(nx, ny);
+          const i = (y * W + x) * 4;
+          // Yanal renk saçılması (Lateral CA): R dışa, B içe kayar
+          const shift = Math.round(rad * 3.2);
+          const rx = clamp(x + (nx >= 0 ? shift : -shift), 0, W - 1);
+          const bx = clamp(x - (nx >= 0 ? shift : -shift), 0, W - 1);
+          const ri = (y * W + rx) * 4;
+          const bi = (y * W + bx) * 4;
+          // Mekanik filtre vinyeti
+          const vig = rad < 0.72 ? 1 : Math.max(0.06, 1 - Math.pow((rad - 0.72) / 0.62, 1.9));
+          d[i]     = clamp(srcCopy[ri] * vig, 0, 255);
+          d[i + 1] = clamp(srcCopy[i + 1] * vig, 0, 255);
+          d[i + 2] = clamp(srcCopy[bi + 2] * vig, 0, 255);
+        }
+      }
+      badCtx.putImageData(imgData, 0, 0);
+      return;
+    }
+  }
+
+  // =========================================================================
+  // CANLI ÇİZİM, ZEBRA VE HİSTOGRAM
+  // =========================================================================
+  function isCaseSolved(id) {
+    const p = progress[id];
+    return Boolean(p && p.s1 && p.s2);
+  }
+
+  function redrawMain() {
+    const solved = isCaseSolved(currentId);
+    mainCtx.clearRect(0, 0, W, H);
+
+    if (!solved) {
+      mainCtx.drawImage(badCanvas, 0, 0);
+    } else {
+      const splitX = Math.round((splitPct / 100) * W);
+      // Sağ taraf: Düzeltilmiş
+      mainCtx.drawImage(cleanCanvas, 0, 0);
+      // Sol taraf: Hatalı
+      if (splitX > 0) {
+        mainCtx.save();
+        mainCtx.beginPath();
+        mainCtx.rect(0, 0, splitX, H);
+        mainCtx.clip();
+        mainCtx.drawImage(badCanvas, 0, 0);
+        mainCtx.restore();
+      }
+    }
+
+    // Zebra (Kırpma) uyarısı aktifse uygula
+    if (zebraOn) {
+      const img = mainCtx.getImageData(0, 0, W, H);
+      const px = img.data;
+      for (let y = 0; y < H; y++) {
+        for (let x = 0; x < W; x++) {
+          const i = (y * W + x) * 4;
+          const r = px[i], g = px[i + 1], b = px[i + 2];
+          if (r >= 250 && g >= 250 && b >= 250) {
+            if (((x + y) & 7) < 4) { px[i] = 238; px[i + 1] = 68; px[i + 2] = 62; }
+          } else if (r <= 6 && g <= 6 && b <= 6) {
+            if (((x - y + 1024) & 7) < 4) { px[i] = 66; px[i + 1] = 148; px[i + 2] = 250; }
+          }
+        }
+      }
+      mainCtx.putImageData(img, 0, 0);
+    }
+
+    if (histOn) drawHistogram(solved);
+  }
+
+  function drawHistogram(solved) {
+    // Hatalı veya çözülmüşse baskın tarafa göre histogram
+    const useGood = solved && splitPct <= 25;
+    const srcCtx = useGood ? cleanCtx : badCtx;
+    histModeLbl.textContent = useGood ? 'DÜZELTİLMİŞ' : 'HATALI';
+    const data = srcCtx.getImageData(0, 0, W, H).data;
+    const binsR = new Uint32Array(64);
+    const binsG = new Uint32Array(64);
+    const binsB = new Uint32Array(64);
+    const binsL = new Uint32Array(64);
+    let total = 0, hiClip = 0, loClip = 0;
+    // Hızlı örnekleme (her 4. piksel)
+    for (let i = 0; i < data.length; i += 16) {
+      const r = data[i], g = data[i + 1], b = data[i + 2];
+      const l = (0.299 * r + 0.587 * g + 0.114 * b) | 0;
+      binsR[r >> 2]++; binsG[g >> 2]++; binsB[b >> 2]++; binsL[l >> 2]++;
+      if (r >= 250 && g >= 250 && b >= 250) hiClip++;
+      if (r <= 6 && g <= 6 && b <= 6) loClip++;
+      total++;
+    }
+    let maxV = 1;
+    for (let k = 1; k < 63; k++) {
+      if (binsL[k] > maxV) maxV = binsL[k];
+      if (binsR[k] > maxV) maxV = binsR[k];
+      if (binsG[k] > maxV) maxV = binsG[k];
+      if (binsB[k] > maxV) maxV = binsB[k];
+    }
+    maxV *= 1.08;
+
+    const hw = histCanvas.width, hh = histCanvas.height;
+    histCtx.clearRect(0, 0, hw, hh);
+    histCtx.fillStyle = '#090b0a';
+    histCtx.fillRect(0, 0, hw, hh);
+    // Dikey referans çizgileri
+    histCtx.strokeStyle = 'rgba(255,255,255,.08)';
+    histCtx.lineWidth = 1;
+    for (let q = 1; q < 4; q++) {
+      const gx = (hw * q) / 4;
+      histCtx.beginPath(); histCtx.moveTo(gx, 0); histCtx.lineTo(gx, hh); histCtx.stroke();
+    }
+
+    const drawCurve = (bins, fill, stroke) => {
+      histCtx.beginPath();
+      histCtx.moveTo(0, hh);
+      for (let k = 0; k < 64; k++) {
+        const x = (k / 63) * hw;
+        const y = hh - Math.min(1, bins[k] / maxV) * (hh - 4);
+        histCtx.lineTo(x, y);
+      }
+      histCtx.lineTo(hw, hh);
+      histCtx.closePath();
+      histCtx.fillStyle = fill;
+      histCtx.fill();
+      if (stroke) {
+        histCtx.strokeStyle = stroke;
+        histCtx.lineWidth = 1.2;
+        histCtx.stroke();
+      }
+    };
+
+    drawCurve(binsR, 'rgba(235,88,78,.28)');
+    drawCurve(binsG, 'rgba(92,205,134,.24)');
+    drawCurve(binsB, 'rgba(84,158,245,.28)');
+    drawCurve(binsL, 'rgba(245,240,231,.22)', 'rgba(232,194,136,.85)');
+
+    const hiP = ((hiClip / total) * 100).toFixed(1);
+    const loP = ((loClip / total) * 100).toFixed(1);
+    clipHiEl.textContent = hiP + '%';
+    clipLoEl.textContent = loP + '%';
+    clipHiEl.className = parseFloat(hiP) >= 3.0 ? 'warn-hi' : '';
+    clipLoEl.className = parseFloat(loP) >= 8.0 ? 'warn-lo' : '';
+  }
+
+  // =========================================================================
+  // BÜYÜTEÇ (%100 LOUPE) VE KIYASLAMA SÜRGÜSÜ
+  // =========================================================================
+  function updateLoupe(clientX, clientY) {
+    if (!loupeOn || isDraggingSplit) { loupeBox.hidden = true; return; }
+    const rect = viewportWrap.getBoundingClientRect();
+    const x = clientX - rect.left;
+    const y = clientY - rect.top;
+    if (x < 0 || y < 0 || x > rect.width || y > rect.height) {
+      loupeBox.hidden = true;
+      return;
+    }
+    loupeBox.hidden = false;
+    loupeBox.style.left = x + 'px';
+    loupeBox.style.top = y + 'px';
+
+    const cx = (x / rect.width) * W;
+    const cy = (y / rect.height) * H;
+    const zoom = 2.6;
+    const sampleW = loupeCanvas.width / zoom;
+    const sampleH = loupeCanvas.height / zoom;
+    loupeCtx.fillStyle = '#080a09';
+    loupeCtx.fillRect(0, 0, loupeCanvas.width, loupeCanvas.height);
+    loupeCtx.imageSmoothingEnabled = true;
+    loupeCtx.drawImage(
+      mainCanvas,
+      cx - sampleW / 2, cy - sampleH / 2, sampleW, sampleH,
+      0, 0, loupeCanvas.width, loupeCanvas.height
+    );
+  }
+
+  function setSplit(pct) {
+    splitPct = clamp(Math.round(pct), 0, 100);
+    splitSlider.value = splitPct;
+    splitLine.style.left = splitPct + '%';
+    tagBad.hidden = splitPct < 10;
+    tagGood.hidden = splitPct > 90;
+    compareBar.querySelectorAll('.compare-btns button').forEach(b => {
+      b.classList.toggle('is-on', Number(b.dataset.split) === splitPct);
+    });
+    redrawMain();
+  }
+
+  viewportWrap.addEventListener('pointermove', e => {
+    if (isDraggingSplit && isCaseSolved(currentId)) {
+      const rect = viewportWrap.getBoundingClientRect();
+      const pct = ((e.clientX - rect.left) / rect.width) * 100;
+      setSplit(pct);
+      return;
+    }
+    updateLoupe(e.clientX, e.clientY);
+  });
+  viewportWrap.addEventListener('pointerleave', () => { loupeBox.hidden = true; });
+  splitHandle.addEventListener('pointerdown', e => {
+    if (!isCaseSolved(currentId)) return;
+    isDraggingSplit = true;
+    loupeBox.hidden = true;
+    splitHandle.setPointerCapture(e.pointerId);
+  });
+  window.addEventListener('pointerup', () => { isDraggingSplit = false; });
+
+  splitSlider.addEventListener('input', e => setSplit(e.target.value));
+  compareBar.querySelectorAll('.compare-btns button').forEach(b => {
+    b.addEventListener('click', () => setSplit(Number(b.dataset.split)));
+  });
+
+  // Araç düğmeleri
+  const btnLoupe = document.getElementById('btnLoupe');
+  const btnHist = document.getElementById('btnHist');
+  const btnGrid = document.getElementById('btnGrid');
+  const btnZebra = document.getElementById('btnZebra');
+
+  btnLoupe.addEventListener('click', () => {
+    loupeOn = !loupeOn;
+    btnLoupe.setAttribute('aria-pressed', String(loupeOn));
+    viewportWrap.classList.toggle('loupe-on', loupeOn);
+    if (!loupeOn) loupeBox.hidden = true;
+  });
+  btnHist.addEventListener('click', () => {
+    histOn = !histOn;
+    btnHist.setAttribute('aria-pressed', String(histOn));
+    histBox.hidden = !histOn;
+    if (histOn) drawHistogram(isCaseSolved(currentId));
+  });
+  btnGrid.addEventListener('click', () => {
+    gridOn = !gridOn;
+    btnGrid.setAttribute('aria-pressed', String(gridOn));
+    gridOverlay.hidden = !gridOn;
+  });
+  btnZebra.addEventListener('click', () => {
+    zebraOn = !zebraOn;
+    btnZebra.setAttribute('aria-pressed', String(zebraOn));
+    redrawMain();
+  });
+
+  // =========================================================================
+  // VAKA ŞERİDİ, FİLTRE VE İSTATİSTİKLER
+  // =========================================================================
+  function updateStats() {
+    let solved = 0, firstTry = 0;
+    CASES.forEach(c => {
+      const p = progress[c.id];
+      if (p && p.s1 && p.s2) {
+        solved++;
+        if (p.w1 === 0 && p.w2 === 0) firstTry++;
+      }
+    });
+    solvedCountEl.textContent = `${solved} / ${CASES.length}`;
+    firstTryCountEl.textContent = String(firstTry);
+    renderStrip();
+  }
+
+  function renderStrip() {
+    caseStrip.innerHTML = '';
+    CASES.forEach(c => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'case-chip' + (c.id === currentId ? ' is-cur' : '') + (isCaseSolved(c.id) ? ' is-done' : '');
+      btn.hidden = currentCat !== 'all' && c.cat !== currentCat;
+      btn.title = `Vaka ${String(c.id).padStart(2, '0')} · ${c.title}`;
+      btn.innerHTML = `<img src="${c.src}" alt="" loading="lazy"><span class="c-num">${String(c.id).padStart(2, '0')}</span>${isCaseSolved(c.id) ? '<span class="c-ok" aria-label="Çözüldü">✓</span>' : ''}`;
+      btn.addEventListener('click', () => loadCase(c.id));
+      caseStrip.appendChild(btn);
+    });
+  }
+
+  document.querySelectorAll('.cat-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      currentCat = btn.dataset.cat;
+      document.querySelectorAll('.cat-btn').forEach(b => {
+        const on = b === btn;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-selected', String(on));
+      });
+      renderStrip();
+      const visible = CASES.filter(c => currentCat === 'all' || c.cat === currentCat);
+      if (visible.length && !visible.some(c => c.id === currentId)) {
+        loadCase(visible[0].id);
+      }
+    });
+  });
+
+  // =========================================================================
+  // TEŞHİS AKIŞI & VAKA YÜKLEME
+  // =========================================================================
+  function getVisibleCases() {
+    return CASES.filter(c => currentCat === 'all' || c.cat === currentCat);
+  }
+
+  function loadImage(src) {
+    if (imgCache.has(src)) return Promise.resolve(imgCache.get(src));
+    return new Promise((resolve, reject) => {
+      const im = new Image();
+      im.decoding = 'async';
+      im.onload = () => { imgCache.set(src, im); resolve(im); };
+      im.onerror = reject;
+      im.src = src;
+    });
+  }
+
+  function renderOptions(container, opts, stepNum, caseObj) {
+    container.innerHTML = '';
+    const p = progress[caseObj.id] || { s1: false, s2: false, w1: 0, w2: 0, tried1: [], tried2: [] };
+    const solvedThis = stepNum === 1 ? p.s1 : p.s2;
+    const triedArr = stepNum === 1 ? (p.tried1 || []) : (p.tried2 || []);
+    const letters = ['A', 'B', 'C', 'D'];
+
+    opts.forEach((opt, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt-btn';
+      btn.innerHTML = `<span class="opt-key">${letters[idx]}</span><span>${opt.text}</span>`;
+
+      if (solvedThis) {
+        btn.disabled = true;
+        if (opt.ok) btn.classList.add('is-right');
+        else if (triedArr.includes(idx)) btn.classList.add('is-wrong');
+      } else if (triedArr.includes(idx)) {
+        btn.disabled = true;
+        btn.classList.add('is-wrong');
+      }
+
+      btn.addEventListener('click', () => handleAnswer(caseObj, stepNum, idx, opt));
+      container.appendChild(btn);
+    });
+  }
+
+  function handleAnswer(caseObj, stepNum, idx, opt) {
+    if (!progress[caseObj.id]) {
+      progress[caseObj.id] = { s1: false, s2: false, w1: 0, w2: 0, tried1: [], tried2: [] };
+    }
+    const p = progress[caseObj.id];
+    const fbEl = stepNum === 1 ? step1Fb : step2Fb;
+
+    if (opt.ok) {
+      if (stepNum === 1) p.s1 = true; else p.s2 = true;
+      fbEl.hidden = false;
+      fbEl.className = 'fb-box is-ok';
+      fbEl.innerHTML = `<b>✓ Doğru Teşhis</b>${opt.fb}`;
+    } else {
+      if (stepNum === 1) { p.w1++; p.tried1.push(idx); }
+      else { p.w2++; p.tried2.push(idx); }
+      fbEl.hidden = false;
+      fbEl.className = 'fb-box is-err';
+      fbEl.innerHTML = `<b>✕ Tekrar Muayene Et</b>${opt.fb}`;
+    }
+
+    saveProgress();
+    syncDiagnosisUI(caseObj);
+    updateStats();
+  }
+
+  function syncDiagnosisUI(c) {
+    const p = progress[c.id] || { s1: false, s2: false, w1: 0, w2: 0, tried1: [], tried2: [] };
+    const solvedAll = p.s1 && p.s2;
+
+    // Adım 1
+    step1Box.classList.toggle('is-solved', p.s1);
+    step1Status.textContent = p.s1 ? '✓ Tamamlandı' : 'Seçim yap';
+    renderOptions(step1Opts, c.opts1, 1, c);
+    if (p.s1) {
+      const right1 = c.opts1.find(o => o.ok);
+      step1Fb.hidden = false;
+      step1Fb.className = 'fb-box is-ok';
+      step1Fb.innerHTML = `<b>✓ Doğru Teşhis</b>${right1.fb}`;
+    }
+
+    // Adım 2
+    step2Box.classList.toggle('is-locked', !p.s1);
+    step2Box.classList.toggle('is-solved', p.s2);
+    step2Status.textContent = p.s2 ? '✓ Tamamlandı' : (p.s1 ? 'Seçim yap' : 'Önce Adım 1');
+    renderOptions(step2Opts, c.opts2, 2, c);
+    if (p.s2) {
+      const right2 = c.opts2.find(o => o.ok);
+      step2Fb.hidden = false;
+      step2Fb.className = 'fb-box is-ok';
+      step2Fb.innerHTML = `<b>✓ Doğru Müdahale</b>${right2.fb}`;
+    }
+
+    // Reçete & Öncesi/Sonrası Kıyaslama
+    rxCard.hidden = !solvedAll;
+    compareBar.hidden = !solvedAll;
+    splitLine.hidden = !solvedAll;
+
+    if (solvedAll) {
+      rxBadExif.textContent = c.badExif;
+      rxGoodExif.textContent = c.goodExif;
+      rxRule.innerHTML = `<b>Altın Kural:</b> ${c.rule}`;
+      rxLinks.innerHTML = c.links.map(l => `<a class="rx-link" href="${l.href}" target="_blank" rel="noopener noreferrer">${l.label}</a>`).join('');
+      setSplit(splitPct);
+    } else {
+      tagBad.hidden = false;
+      tagGood.hidden = true;
+      redrawMain();
+    }
+  }
+
+  async function loadCase(id) {
+    const c = CASES.find(x => x.id === id) || CASES[0];
+    currentId = c.id;
+    splitPct = 50;
+    loupeBox.hidden = true;
+
+    const numStr = String(c.id).padStart(2, '0');
+    caseBadge.textContent = `VAKA ${numStr} · ${CAT_LABELS[c.cat].toUpperCase()}`;
+    casePhotoName.textContent = c.photoTitle;
+    diagKicker.textContent = `VAKA ${numStr} / ${CASES.length} · ${CAT_LABELS[c.cat].toUpperCase()}`;
+    diagTitle.textContent = c.title;
+    step1Q.textContent = c.q1;
+    step2Q.textContent = c.q2;
+    step1Fb.hidden = true;
+    step2Fb.hidden = true;
+
+    exifPills.innerHTML = '<span class="exif-label">EXIF</span>' +
+      c.exif.map(v => `<span class="exif-chip is-suspect">${v}</span>`).join('');
+    traineeNote.innerHTML = `<b>Kursiyerin Notu:</b> “${c.note}”`;
+
+    const vis = getVisibleCases();
+    const pos = Math.max(0, vis.findIndex(x => x.id === c.id));
+    caseCounter.textContent = `${pos + 1} / ${vis.length}`;
+    document.getElementById('btnPrev').disabled = pos <= 0;
+    document.getElementById('btnNext').disabled = pos >= vis.length - 1;
+
+    renderStrip();
+    loadingVeil.hidden = false;
+
+    try {
+      const im = await loadImage(c.src);
+      cleanCtx.clearRect(0, 0, W, H);
+      // 3:2 çerçeveye temiz cover çizim
+      const ir = im.naturalWidth / im.naturalHeight;
+      const cr = W / H;
+      let sx = 0, sy = 0, sw = im.naturalWidth, sh = im.naturalHeight;
+      if (ir > cr) { sw = sh * cr; sx = (im.naturalWidth - sw) / 2; }
+      else { sh = sw / cr; sy = (im.naturalHeight - sh) / 2; }
+      cleanCtx.drawImage(im, sx, sy, sw, sh, 0, 0, W, H);
+      renderDefect(c.defect);
+    } catch (_) {
+      cleanCtx.fillStyle = '#1b1e1c'; cleanCtx.fillRect(0, 0, W, H);
+      badCtx.fillStyle = '#1b1e1c'; badCtx.fillRect(0, 0, W, H);
+    }
+
+    loadingVeil.hidden = true;
+    syncDiagnosisUI(c);
+  }
+
+  // Navigasyon düğmeleri
+  function goDelta(delta) {
+    const vis = getVisibleCases();
+    const idx = vis.findIndex(x => x.id === currentId);
+    const nextIdx = idx + delta;
+    if (nextIdx >= 0 && nextIdx < vis.length) loadCase(vis[nextIdx].id);
+  }
+
+  document.getElementById('btnPrev').addEventListener('click', () => goDelta(-1));
+  document.getElementById('btnNext').addEventListener('click', () => goDelta(1));
+  document.getElementById('btnNextSolved').addEventListener('click', () => {
+    const vis = getVisibleCases();
+    const unsolved = vis.find(c => !isCaseSolved(c.id) && c.id !== currentId);
+    if (unsolved) loadCase(unsolved.id);
+    else goDelta(1);
+  });
+
+  document.getElementById('btnRandom').addEventListener('click', () => {
+    const vis = getVisibleCases();
+    const pool = vis.filter(c => c.id !== currentId);
+    const unsolved = pool.filter(c => !isCaseSolved(c.id));
+    const pick = (unsolved.length ? unsolved : pool);
+    if (pick.length) loadCase(pick[Math.floor(Math.random() * pick.length)].id);
+  });
+
+  document.getElementById('btnReset').addEventListener('click', () => {
+    progress = {};
+    saveProgress();
+    updateStats();
+    loadCase(currentId);
+  });
+
+  // Başlangıç
+  updateStats();
+  loadCase(1);
+})();
+</script>
+</body>
+</html>

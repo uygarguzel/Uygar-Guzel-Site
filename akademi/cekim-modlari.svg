@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#191d1a"/>
+      <stop offset="100%" stop-color="#0e100f"/>
+    </linearGradient>
+    <radialGradient id="dialGrad" cx="45%" cy="38%" r="62%">
+      <stop offset="0%" stop-color="#353b36"/>
+      <stop offset="68%" stop-color="#1d211e"/>
+      <stop offset="100%" stop-color="#121513"/>
+    </radialGradient>
+    <filter id="sh" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000" flood-opacity=".55"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <g stroke="#fff" stroke-opacity=".035" stroke-width="1">
+    <path d="M0 90h800M0 180h800M0 270h800M0 360h800M160 0v450M320 0v450M480 0v450M640 0v450"/>
+  </g>
+
+  <!-- Left: Physical Camera Mode Dial (P / A / S / M) -->
+  <g transform="translate(228, 224)" filter="url(#sh)">
+    <!-- Knurled outer ring -->
+    <circle r="134" fill="#141715" stroke="#3c433d" stroke-width="3"/>
+    <circle r="126" fill="none" stroke="#e8c288" stroke-opacity=".22" stroke-width="4" stroke-dasharray="3 6"/>
+    <!-- Main metallic dial -->
+    <circle r="112" fill="url(#dialGrad)" stroke="#4d554e" stroke-width="2"/>
+    <circle r="54" fill="#151816" stroke="#333934" stroke-width="2"/>
+    <text x="0" y="-4" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" font-weight="700" fill="#9ea39b" letter-spacing=".12em">MOD</text>
+    <text x="0" y="15" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="800" fill="#e8c288">P·A·S·M</text>
+
+    <!-- Active Gold Index Triangle at top -->
+    <polygon points="0,-144 -9,-126 9,-126" fill="#e8c288"/>
+
+    <!-- Dial letters -->
+    <!-- A (Top - Active) -->
+    <circle cx="0" cy="-84" r="22" fill="#e8c288"/>
+    <text x="0" y="-77" text-anchor="middle" font-family="system-ui,sans-serif" font-size="22" font-weight="800" fill="#121412">A</text>
+    <!-- S (Right) -->
+    <text x="84" y="8" text-anchor="middle" font-family="system-ui,sans-serif" font-size="22" font-weight="700" fill="#e7e3da">S</text>
+    <!-- M (Bottom) -->
+    <text x="0" y="92" text-anchor="middle" font-family="system-ui,sans-serif" font-size="22" font-weight="700" fill="#e7e3da">M</text>
+    <!-- P (Left) -->
+    <text x="-84" y="8" text-anchor="middle" font-family="system-ui,sans-serif" font-size="22" font-weight="700" fill="#e7e3da">P</text>
+    <!-- Secondary small marks -->
+    <text x="58" y="-56" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" fill="#8f958d">Av</text>
+    <text x="58" y="64" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" fill="#8f958d">Tv</text>
+    <text x="-60" y="64" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="#8f958d">C1</text>
+    <text x="-60" y="-56" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="#8f958d">AUTO</text>
+  </g>
+
+  <!-- Right: Live Top Camera LCD showing YOU vs CAMERA control -->
+  <g transform="translate(414, 62)" filter="url(#sh)">
+    <rect width="330" height="326" rx="16" fill="#121513" stroke="#39403a" stroke-width="2"/>
+    <!-- LCD Header -->
+    <rect x="16" y="16" width="298" height="34" rx="8" fill="#1a1f1c"/>
+    <rect x="24" y="22" width="28" height="22" rx="5" fill="#e8c288"/>
+    <text x="38" y="37.5" text-anchor="middle" font-family="ui-monospace,monospace" font-size="13" font-weight="800" fill="#121412">A</text>
+    <text x="64" y="37" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#f5f1e8">DİYAFRAM ÖNCELİKLİ</text>
+    <text x="304" y="37" text-anchor="end" font-family="ui-monospace,monospace" font-size="11" fill="#6ec28f">Av</text>
+
+    <!-- Row 1: Diyafram (SEN) -->
+    <g transform="translate(16, 66)">
+      <rect width="298" height="62" rx="10" fill="#232018" stroke="#e8c288"/>
+      <text x="14" y="23" font-family="ui-monospace,monospace" font-size="10" font-weight="700" fill="#e8c288" letter-spacing=".08em">DİYAFRAM</text>
+      <text x="14" y="48" font-family="ui-monospace,monospace" font-size="24" font-weight="800" fill="#faf6ee">f/2.8</text>
+      <rect x="210" y="18" width="74" height="26" rx="13" fill="#e8c288"/>
+      <text x="247" y="35" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="800" fill="#141614">SEN SEÇ</text>
+    </g>
+
+    <!-- Row 2: Enstantane (MAKİNE) -->
+    <g transform="translate(16, 140)">
+      <rect width="298" height="62" rx="10" fill="#15211b" stroke="#4f8f69"/>
+      <text x="14" y="23" font-family="ui-monospace,monospace" font-size="10" font-weight="700" fill="#8de0ad" letter-spacing=".08em">ENSTANTANE</text>
+      <text x="14" y="48" font-family="ui-monospace,monospace" font-size="24" font-weight="800" fill="#dff8e8">1/1000 sn</text>
+      <rect x="200" y="18" width="84" height="26" rx="13" fill="#6ec28f"/>
+      <text x="242" y="35" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="800" fill="#0d1a12">MAKİNE</text>
+    </g>
+
+    <!-- Row 3: ISO + EV -->
+    <g transform="translate(16, 214)">
+      <rect width="144" height="52" rx="9" fill="#1a1e1b" stroke="#313832"/>
+      <text x="12" y="20" font-family="ui-monospace,monospace" font-size="9.5" fill="#a2a79f">ISO</text>
+      <text x="12" y="41" font-family="ui-monospace,monospace" font-size="17" font-weight="700" fill="#f5f1e8">ISO 200</text>
+      <rect x="154" width="144" height="52" rx="9" fill="#1a1e1b" stroke="#313832"/>
+      <text x="166" y="20" font-family="ui-monospace,monospace" font-size="9.5" fill="#a2a79f">TELAFİ (±EV)</text>
+      <text x="166" y="41" font-family="ui-monospace,monospace" font-size="17" font-weight="700" fill="#e8c288">+0.7 EV</text>
+    </g>
+
+    <!-- Bottom EV Meter -->
+    <g transform="translate(16, 280)">
+      <text x="0" y="12" font-family="ui-monospace,monospace" font-size="10" fill="#9ea39b">-3</text>
+      <rect x="24" y="6" width="250" height="7" rx="3.5" fill="#232824"/>
+      <rect x="148" y="3" width="2" height="13" fill="#fff"/>
+      <rect x="176" y="1" width="6" height="17" rx="2" fill="#e8c288"/>
+      <text x="298" y="12" text-anchor="end" font-family="ui-monospace,monospace" font-size="10" fill="#9ea39b">+3</text>
+    </g>
+  </g>
+</svg>

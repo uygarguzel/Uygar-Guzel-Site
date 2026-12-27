@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kadraj Analyze · Uygar Güzel</title><meta name="description" content="Kılavuzlarla kompozisyon, kırpma ve perspektif çalış.">
+<title>Kadraj Analiz · Uygar Güzel</title><meta name="description" content="Kılavuzlarla kompozisyon, kırpma ve perspektif çalış.">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101112;color:#f4f2ed;font:1rem/1.45 system-ui;color-scheme:dark;--gold:#efc68a;--line:#383938;--muted:#bcbdba;display:flex;flex-direction:column;height:100dvh}
 header,footer,.row,.brand,.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,footer{background:#181a19;padding:12px 2vw;border-bottom:1px solid var(--line)}.brand{margin-right:auto;line-height:1}.brand img{width:92px}.brand b{display:block;font:600 31px Georgia;letter-spacing:-1.2px}.brand em,.kicker,output,summary{color:var(--gold)}.kicker{font:600 11px system-ui;letter-spacing:.14em}
@@ -65,7 +65,7 @@ body.note #ugTop :is(summary,.ugTitle em){color:black}
 }
 </style><header id="ugTop" class=""><div class="ugHead">
  <a class="ugBack" href="./#uygulamalar"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg>Uygulamalar</a>
- <details class="modules"><summary><span class="ugTitle">Kadraj <em>Analyze</em></span></summary><div class="ugMenu"><a href="./kadraj-lab.html">Kadraj Lab</a><a href="./kadraj-analyze.html" aria-current="page">Kadraj Analyze</a><a href="./kadraj-exif.html">Kadraj EXIF</a><a href="./kadraj-social.html">Kadraj Social</a><a href="./kadraj-plan.html">Kadraj Plan</a></div></details>
+ <details class="modules"><summary><span class="ugTitle">Kadraj <em>Analiz</em></span></summary><div class="ugMenu"><a href="./kadraj-lab.html">Kadraj Lab</a><a href="./kadraj-analyze.html" aria-current="page">Kadraj Analiz</a><a href="./kadraj-exif.html">Kadraj EXIF</a><a href="./kadraj-social.html">Kadraj Paylaş</a><a href="./kadraj-plan.html">Kadraj Plan</a></div></details>
  <a class="ugHome" href="./" aria-label="Uygar Güzel · Ana sayfa"><span class="ug-name">Uygar Güzel</span></a></div><div class="ugTools"><button id="full">Sunum</button><button id="pick">Fotoğraf seç</button><input id="file" hidden type="file" accept="image/jpeg,image/png,image/webp,.heic,.heif,image/heic,image/heif"><button disabled class="primary" id="save">JPEG indir</button></div></header>
  <script>(()=>{const m=document.querySelector('#ugTop details');document.addEventListener('click',e=>{if(!m.contains(e.target)||e.target.closest('.ugMenu a'))m.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}})})()</script><div role="alert" id="message" hidden></div><style>
 #app{display:grid;grid-template-columns:minmax(0,1fr) 312px;grid-template-rows:minmax(0,1fr)}

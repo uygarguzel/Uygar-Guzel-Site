@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kadraj Social · Uygar Güzel</title><style>
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kadraj Paylaş · Uygar Güzel</title><style>
 *{box-sizing:border-box}body{margin:0;background:#101212;color:#f4f2ed;font:1rem/1.45 system-ui;color-scheme:dark;--gold:#efc68a;--line:#383938;--muted:#bcbdba;display:flex;flex-direction:column;min-height:100dvh}
 header,footer,.row,.brand,.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,footer{background:#161817;padding:12px 2vw;border-bottom:1px solid var(--line)}
 .kicker,output,summary{color:var(--gold)}.kicker{font:600 11px system-ui;letter-spacing:.14em}
@@ -37,7 +37,11 @@ dialog h2{margin:0;font-size:22px}dialog small{display:block;margin-top:5px}
 #desk{display:grid;grid-template-columns:minmax(0,1fr) 376px;flex:1;min-height:0}
 #visual{padding:14px 2vw;display:grid;min-width:0;grid-template-rows:auto minmax(0,1fr) auto;gap:14px}
 #area{display:grid;place-items:center;min-height:0;grid-template:minmax(0,1fr)/minmax(0,1fr)}
-#art{display:block;max-width:100%;max-height:100%;box-shadow:0 8px 38px #0006}
+#art{display:block;max-width:100%;max-height:100%;box-shadow:0 8px 38px #0006;touch-action:none}
+#art.is-drag{cursor:move}
+.wm-hint{font-size:11.5px;color:#efc68a;margin:4px 0 6px;display:block}
+.wm-mode-row{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+.wm-mode-row button{padding:7px 8px;font-size:12.5px}
 #rail{min-width:0;overflow:auto;padding:0 17px 22px;background:#1d1e20;border-left:1px solid var(--line);scrollbar-width:thin}
 #rail button{font-size:13px}#rail .row button{flex:auto}#pal button{height:28px;border-radius:4px}#rail p{font-size:12.5px;margin:6px 0}
 .rail-head{position:sticky;top:0;z-index:2;background:#1d1e20;padding:14px 0 10px;border-bottom:1px solid var(--line);margin-bottom:12px;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
@@ -102,7 +106,7 @@ dialog h2{margin:0;font-size:22px}dialog small{display:block;margin-top:5px}
 </style></head><body>
 <header id="ugTop" class=""><div class="ugHead">
  <a class="ugBack" href="./#uygulamalar"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg>Uygulamalar</a>
- <details class="modules"><summary><span class="ugTitle">Kadraj <em>Social</em></span></summary><div class="ugMenu"><a href="./kadraj-lab.html">Kadraj Lab</a><a href="./kadraj-analyze.html">Kadraj Analyze</a><a href="./kadraj-exif.html">Kadraj EXIF</a><a href="./kadraj-social.html" aria-current="page">Kadraj Social</a><a href="./kadraj-plan.html">Kadraj Plan</a></div></details>
+ <details class="modules"><summary><span class="ugTitle">Kadraj <em>Paylaş</em></span></summary><div class="ugMenu"><a href="./kadraj-lab.html">Kadraj Lab</a><a href="./kadraj-analyze.html">Kadraj Analiz</a><a href="./kadraj-exif.html">Kadraj EXIF</a><a href="./kadraj-social.html" aria-current="page">Kadraj Paylaş</a><a href="./kadraj-plan.html">Kadraj Plan</a></div></details>
  <a class="ugHome" href="./" aria-label="Uygar Güzel · Ana sayfa"><span class="ug-name">Uygar Güzel</span></a></div><div class="ugTools"><button id="pick">Fotoğraf ekle</button><input type="file" id="file" accept="image/jpeg,image/png,image/webp,.heic,.heif" multiple hidden><button id="export" class="primary" disabled>İndir</button></div></header>
 <script>(()=>{const m=document.querySelector('#ugTop details');document.addEventListener('click',e=>{if(!m.contains(e.target)||e.target.closest('.ugMenu a'))m.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}})})()</script>
 
@@ -162,18 +166,49 @@ dialog h2{margin:0;font-size:22px}dialog small{display:block;margin-top:5px}
   <div id="pal" class="row"></div>
 
   <hr>
-  <div class="sec-kicker">İmza ve filigran</div>
-  <input type="text" id="signature" placeholder="Adın veya @kullanıcı adın" aria-label="İmza" maxlength="80">
-  <div class="two">
-   <label>Yer<select id="where"><option>Sağ alt</option><option>Sol alt</option><option>Sağ üst</option><option>Sol üst</option><option>Orta</option></select></label>
-   <label>Yazı<select id="font"><option value="italic 500">İtalik</option><option value="600">Düz</option></select></label>
+  <div class="sec-kicker">İmza, logo ve filigran</div>
+  <input type="text" id="signature" placeholder="Adın, markan veya @kullanıcı adın" aria-label="İmza" maxlength="80">
+  <div class="row" style="margin-top:8px">
+   <button id="logoPick" type="button">🖼️ Logo / İmza yükle</button>
+   <input id="logo" type="file" accept="image/png,image/svg+xml,image/jpeg,image/webp" hidden>
+   <button id="clearLogo" type="button" hidden>Logoyu kaldır</button>
   </div>
-  <label>İmza boyutu<input type="range" min="50" max="180" id="scale" value="100"></label>
-  <label>Görünürlük<input type="range" min="10" max="100" id="alpha" value="90"></label>
-  <div class="row">
-   <button id="logoPick">Logo yükle</button>
-   <input id="logo" type="file" accept="image/png,image/jpeg,image/webp" hidden>
-   <button id="clearLogo" hidden>Logoyu kaldır</button>
+  <small class="muted" id="logoInfo" style="display:block;margin-top:4px">PNG veya SVG şeffaf logo/imza yükleyebilirsin.</small>
+
+  <div class="wm-mode-row" role="group" aria-label="Filigran biçimi">
+   <button id="wmSingleBtn" type="button" aria-pressed="true">Tek İmza / Logo</button>
+   <button id="wmTileBtn" type="button" aria-pressed="false">Çapraz Filigran</button>
+  </div>
+
+  <div id="wmSingleOpts">
+   <div class="two">
+    <label>Yer<select id="where"><option value="br">Sağ alt</option><option value="bl">Sol alt</option><option value="tr">Sağ üst</option><option value="tl">Sol üst</option><option value="c">Orta</option><option value="free">Serbest (Sürükle)</option></select></label>
+    <label>Yazı stili<select id="font"><option value="italic 500">İtalik</option><option value="600">Düz</option></select></label>
+   </div>
+   <div id="wmFreeCoords" hidden>
+    <span class="wm-hint">✋ İpucu: Önizleme fotoğrafı üzerinde sürükleyerek istediğin yere bırakabilirsin.</span>
+    <div class="two">
+     <label>Yatay konum<output id="wmXVal">%50</output><input type="range" min="4" max="96" id="wmX" value="85"></label>
+     <label>Dikey konum<output id="wmYVal">%88</output><input type="range" min="4" max="96" id="wmY" value="88"></label>
+    </div>
+   </div>
+  </div>
+
+  <div id="wmTileOpts" hidden>
+   <span class="wm-hint">🛡️ Tüm fotoğrafın üzerine silik çapraz koruma filigranı döşenir.</span>
+   <div class="two">
+    <label>Açı<output id="wmAngVal">-30°</output><input type="range" min="-60" max="60" id="wmAngle" value="-30"></label>
+    <label>Sıklık<output id="wmGapVal">Orta</output><input type="range" min="1" max="5" id="wmDensity" value="3"></label>
+   </div>
+  </div>
+
+  <div class="two">
+   <label>Boyut<output id="scaleVal">%100</output><input type="range" min="40" max="220" id="scale" value="100"></label>
+   <label>Görünürlük<output id="alphaVal">%90</output><input type="range" min="5" max="100" id="alpha" value="90"></label>
+  </div>
+  <div class="two">
+   <label>Yazı rengi<select id="sigColor"><option value="#ffffff">Beyaz</option><option value="#141414">Siyah</option><option value="#efc68a">Altın</option></select></label>
+   <label style="display:flex;align-items:center;padding-top:20px"><input type="checkbox" id="sigShadow" checked> Yumuşak gölge</label>
   </div>
 
   <hr>
@@ -315,7 +350,7 @@ const widthHints={
  '1440':'Yüksek yoğunluklu (Retina) ekranlar ve Threads için daha keskin sosyal medya çıktısı.',
  '2048':'Facebook HD, X (Twitter), LinkedIn ve web portföy paylaşımı için yüksek çözünürlük standardı.'
 };
-let items=[],current=null,img,logo,page=0,seq=0,lock=false,job=0;
+let items=[],current=null,img,logo,page=0,seq=0,lock=false,job=0,wmMode='single',draggingWm=false;
 const art=$('art'),exportDialog=$('exportDialog'),n=k=>+value(k),keys=Object.keys(fields),pan=()=>value('format')==='pan',count=()=>pan()?n('pieces'):1;
 
 for(let [k,t] of Object.entries(fields)){
@@ -406,8 +441,49 @@ function color(v){$('color').value=v;draw()}
 $('white').onclick=()=>color('#ffffff');
 $('black').onclick=()=>color('#101010');
 $('logoPick').onclick=()=>$('logo').click();
-$('logo').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{logo=await openPhoto({file:f,parsed:true});$('clearLogo').hidden=false;draw()}catch{say('Logo açılamadı.')}e.target.value=''};
-$('clearLogo').onclick=()=>{logo=null;$('clearLogo').hidden=true;draw()};
+$('logo').onchange=async e=>{
+ let f=e.target.files[0];if(!f)return;
+ try{
+  logo=await openPhoto({file:f,parsed:true});
+  $('clearLogo').hidden=false;
+  $('logoInfo').textContent='Yüklü logo: '+f.name;
+  draw();
+ }catch{say('Logo açılamadı. PNG, SVG, JPEG veya WebP dene.')}
+ e.target.value='';
+};
+$('clearLogo').onclick=()=>{logo=null;$('clearLogo').hidden=true;$('logoInfo').textContent='PNG veya SVG şeffaf logo/imza yükleyebilirsin.';draw()};
+
+function setWmMode(mode){
+ wmMode=mode;
+ pressed($('wmSingleBtn'),mode==='single');
+ pressed($('wmTileBtn'),mode==='tile');
+ $('wmSingleOpts').hidden=mode!=='single';
+ $('wmTileOpts').hidden=mode!=='tile';
+ if(mode==='tile'&&n('alpha')>45){$('alpha').value=20}
+ else if(mode==='single'&&n('alpha')<35){$('alpha').value=90}
+ draw();
+}
+$('wmSingleBtn').onclick=()=>setWmMode('single');
+$('wmTileBtn').onclick=()=>setWmMode('tile');
+
+function updateWmFromPointer(e){
+ if(!current||wmMode!=='single'||(!value('signature')&&!logo))return;
+ let r=art.getBoundingClientRect();
+ if(!r.width||!r.height)return;
+ let px=Math.max(4,Math.min(96,Math.round(((e.clientX-r.left)/r.width)*100)));
+ let py=Math.max(4,Math.min(96,Math.round(((e.clientY-r.top)/r.height)*100)));
+ $('where').value='free';
+ $('wmX').value=px;$('wmY').value=py;
+ draw();
+}
+art.addEventListener('pointerdown',e=>{
+ if(!current||wmMode!=='single'||(!value('signature')&&!logo))return;
+ draggingWm=true;art.setPointerCapture(e.pointerId);
+ updateWmFromPointer(e);
+});
+art.addEventListener('pointermove',e=>{if(draggingWm)updateWmFromPointer(e)});
+art.addEventListener('pointerup',()=>{draggingWm=false});
+art.addEventListener('pointercancel',()=>{draggingWm=false});
 
 function tech(o){return [[o.camera,o.lens].filter(Boolean).join('  ·  '),[o.focal,o.aperture,o.speed,o.iso].filter(Boolean).join('  |  ')].filter(Boolean)}
 
@@ -426,16 +502,77 @@ function compose(a,o,index,c){
   g.fillStyle=inside||dark?'white':'#1b1b1b';g.textAlign='center';g.textBaseline='middle';
   meta.forEach((text,i)=>{g.font=(i===0?'600 ':'400 ')+w*.025+'px sans-serif';g.fillText(text,w/2,y+w*(.037+.038*i),w-2*edge-w*.04)});
  }
- let sign=value('signature'),pos=$('where').selectedIndex;
- if((sign||logo)&&index===k-1){
-  let side=pos===0||pos===2?1:pos===4?.5:0,bottom=pos<2;let width=w*.88-edge*2;
-  g.save();g.globalAlpha=n('alpha')/100;g.fillStyle='white';g.textAlign=['left','center','right'][side*2];g.textBaseline='middle';
-  g.font=value('font')+' '+w*.031*n('scale')/100+'px '+(value('font').startsWith('italic')?'Georgia':'sans-serif');g.shadowColor='black';g.shadowBlur=w*.005;
-  let x1=Math.max(edge,X)+w*.024,x2=Math.min(w-edge,X+dw)-w*.024,x=x1+(x2-x1)*side;
-  if(x2<x1)x=w/2;
-  let lw=logo?Math.min(.16*w,.09*w*logo.width/logo.height)*n('scale')/100:0,lh=logo?lw*logo.height/logo.width:0;
-  let y=pos===4?h/2:bottom?low-(inside?band:0)-w*.043-(sign?0:lh/2):Math.max(edge,Y)+w*.044+lh;
-  if(sign)g.fillText(sign,x,y,width);if(logo)g.drawImage(logo,x-lw*side,y-(sign?lh+w*.025:lh/2),lw,lh);g.restore();
+ let sign=value('signature').trim(),whereVal=value('where');
+ if(sign||logo){
+  let sc=n('scale')/100,op=n('alpha')/100,useShadow=$('sigShadow').checked;
+  let fontSpec=value('font')+' '+Math.round(w*.031*sc)+'px '+(value('font').startsWith('italic')?'Georgia,serif':'system-ui,sans-serif');
+  let lw=logo?Math.min(.18*w,.095*w*logo.width/logo.height)*sc:0,lh=logo?lw*logo.height/logo.width:0;
+  let photoLeft=Math.max(0,Math.max(edge-index*w,X)),photoTop=Math.max(edge,Y);
+  let photoRight=Math.min(w,Math.min(w-(index===k-1?edge:0),X+dw)),photoBottom=Math.min(low-(inside?band:0),h-edge-pad);
+  let photoW=Math.max(1,photoRight-photoLeft),photoH=Math.max(1,photoBottom-photoTop);
+
+  if(wmMode==='tile'){
+   // Çapraz tüm fotoğrafın üzerine silik koruma filigranı (fotoğraf alanına kırpılı)
+   g.save();
+   g.beginPath();g.rect(photoLeft,photoTop,photoW,photoH);g.clip();
+   g.globalAlpha=op;
+   g.fillStyle=value('sigColor');
+   g.font=fontSpec;g.textAlign='center';g.textBaseline='middle';
+   if(useShadow){g.shadowColor='rgba(0,0,0,.45)';g.shadowBlur=w*.004}
+   let ang=n('wmAngle')*Math.PI/180;
+   let density=n('wmDensity'); // 1..5
+   let tw=sign?g.measureText(sign).width:0;
+   let itemW=Math.max(lw,tw,w*.12);
+   let itemH=Math.max(lh+(sign?w*.045*sc:0),w*.045*sc);
+   let gapMul=[2.5,2.0,1.55,1.22,0.95][density-1]||1.55;
+   let stepX=Math.max(w*.14,itemW*gapMul+w*.05);
+   let stepY=Math.max(w*.11,itemH*gapMul+w*.08);
+   let diag=Math.hypot(photoW,photoH);
+   g.translate(photoLeft+photoW/2,photoTop+photoH/2);
+   g.rotate(ang);
+   let rowIdx=0;
+   for(let yy=-diag*0.65;yy<=diag*0.65;yy+=stepY){
+    let stagger=(rowIdx++%2)?stepX*0.5:0;
+    for(let xx=-diag*0.65-stagger;xx<=diag*0.65+stagger;xx+=stepX){
+     if(logo&&sign){
+      g.drawImage(logo,xx-lw/2,yy-lh/2-w*.018*sc,lw,lh);
+      g.fillText(sign,xx,yy+lh/2+w*.012*sc);
+     }else if(logo){
+      g.drawImage(logo,xx-lw/2,yy-lh/2,lw,lh);
+     }else{
+      g.fillText(sign,xx,yy);
+     }
+    }
+   }
+   g.restore();
+  }else if(index===k-1){
+   // Tek imza / logo (köşe, orta veya serbest sürükleme konumu)
+   g.save();g.globalAlpha=op;g.fillStyle=value('sigColor');g.font=fontSpec;g.textBaseline='middle';
+   if(useShadow){g.shadowColor='rgba(0,0,0,.78)';g.shadowBlur=w*.006}
+   let maxW=w*.88-edge*2;
+   if(whereVal==='free'){
+    let fx=w*(n('wmX')/100),fy=h*(n('wmY')/100);
+    g.textAlign='center';
+    if(logo&&sign){
+     g.drawImage(logo,fx-lw/2,fy-lh-w*.012*sc,lw,lh);
+     g.fillText(sign,fx,fy+w*.014*sc,maxW);
+    }else if(logo){
+     g.drawImage(logo,fx-lw/2,fy-lh/2,lw,lh);
+    }else{
+     g.fillText(sign,fx,fy,maxW);
+    }
+   }else{
+    let side=(whereVal==='br'||whereVal==='tr')?1:(whereVal==='c'?0.5:0);
+    let bottom=(whereVal==='br'||whereVal==='bl');
+    g.textAlign=['left','center','right'][side*2];
+    let x1=Math.max(edge,X)+w*.024,x2=Math.min(w-edge,X+dw)-w*.024,x=x1+(x2-x1)*side;
+    if(x2<x1)x=w/2;
+    let y=whereVal==='c'?h/2:bottom?low-(inside?band:0)-w*.043-(sign?0:lh/2):Math.max(edge,Y)+w*.044+lh;
+    if(sign)g.fillText(sign,x,y,maxW);
+    if(logo)g.drawImage(logo,x-lw*side,y-(sign?lh+w*.022:lh/2),lw,lh);
+   }
+   g.restore();
+  }
  }
  return c;
 }
@@ -476,6 +613,14 @@ function draw(){
  $('panOpts').hidden=$('pages').hidden=$('panNote').hidden=!pan();
  $('adjust').hidden=value('fit')==='fit';
  $('thick').textContent='%'+value('edge');
+ $('scaleVal').textContent='%'+value('scale');
+ $('alphaVal').textContent='%'+value('alpha');
+ $('wmXVal').textContent='%'+value('wmX');
+ $('wmYVal').textContent='%'+value('wmY');
+ $('wmAngVal').textContent=value('wmAngle')+'°';
+ $('wmGapVal').textContent=['Çok seyrek','Seyrek','Orta','Sık','Çok sık'][n('wmDensity')-1]||'Orta';
+ $('wmFreeCoords').hidden=value('where')!=='free';
+ art.classList.toggle('is-drag',wmMode==='single'&&Boolean(value('signature').trim()||logo));
  page=Math.min(page,count()-1);
  $('pages').replaceChildren();
  if(pan())for(let i=0;i<count();i++){let b=node('button',i+1,$('pages'));pressed(b,i===page);b.onclick=()=>{page=i;draw()}}
@@ -529,7 +674,7 @@ $('batch').onclick=async()=>{
     bar.value++;
    }
   }
-  download(new Blob([fflate.zipSync(files,{level:0})],{type:'application/zip'}),'Kadraj-Social.zip');
+  download(new Blob([fflate.zipSync(files,{level:0})],{type:'application/zip'}),'Kadraj-Paylas.zip');
   say('ZIP paketi indirildi.');
  }catch{say('Paket hazırlanamadı. Dosyaları kontrol edip daha küçük bir grupla dene.')}
  finally{lock=false;bar.hidden=true;controls.forEach(b=>b.disabled=false);$('export').disabled=!current}

@@ -1,0 +1,1208 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kadraj Yolculuğu · İnteraktif Fotoğrafçılık Oyunu · Uygar Güzel</title>
+<meta name="description" content="12 seviyeli animasyonlu fotoğrafçılık oyunu: Manzara, portre, kar, sokak, mimari, makro, şelale, panning, uçan kuş, gece, HDR pozlama basamaklama ve odak basamaklama.">
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/g-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/g-32.png">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#101211;color:#f5f0e7;font:15px/1.48 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;overflow-x:clip;color-scheme:dark}
+:root{
+  --bg:#101211;--card:#181b19;--card2:#212522;--line:#2d322e;
+  --gold:#e8c288;--ink:#f5f0e7;--muted:#adb2ab;
+  --ok:#6ec28f;--err:#e4766c;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --serif:'Iowan Old Style',Baskerville,'Palatino Linotype',Georgia,serif;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* Sticky Üst Bar */
+#ugTop{position:sticky;top:0;isolation:isolate;z-index:60;width:100%;background:rgba(16,18,17,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #ffffff1c;box-shadow:0 6px 22px rgba(0,0,0,.32)}
+#ugTop .ugHead{display:grid;grid-template-columns:1fr minmax(0,auto) 1fr;align-items:center;gap:14px;width:100%;max-width:1460px;min-height:66px;padding:9px clamp(16px,3vw,42px);margin:auto}
+#ugTop .ugBack,#ugTop .ugHome{display:flex;align-items:center;padding:4px 0;white-space:nowrap}
+#ugTop .ugBack{justify-self:start;gap:9px;font:500 14px/1.3 system-ui;color:#cccac5}
+#ugTop .ugBack svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6}
+#ugTop .ugHome{justify-self:end}
+#ugTop .ug-name{color:#ddbf91;font:italic 400 clamp(20px,1.8vw,26px)/1.2 var(--serif);letter-spacing:-.02em}
+#ugTop .ugBack:hover,#ugTop .ugHome:hover .ug-name{color:#ffe1ac}
+#ugTop .modules{position:relative;justify-self:center;text-align:center}
+#ugTop summary{display:flex;align-items:center;justify-content:center;gap:10px;list-style:none;cursor:pointer}
+#ugTop summary::-webkit-details-marker{display:none}
+#ugTop summary:after{content:'';width:8px;height:8px;border:solid #dbbb88;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);flex:none}
+#ugTop details[open] summary:after{transform:translateY(3px) rotate(225deg)}
+#ugTop .ugTitle{margin:0;font:500 clamp(21px,2.3vw,33px)/1.12 var(--serif);letter-spacing:-.025em}
+#ugTop .ugTitle em{font-style:italic;color:#debf90}
+#ugTop .ugMenu{position:absolute;z-index:10;top:calc(100% + 8px);left:50%;transform:translateX(-50%);width:min(320px,90vw);padding:6px;background:#202320;border:1px solid #ffffff2b;box-shadow:0 16px 40px #0008;border-radius:10px}
+#ugTop .ugMenu a{display:block;text-align:left;font:14px/1.35 system-ui;color:#f2efe8;padding:10px 12px;border-radius:6px}
+#ugTop .ugMenu a:is(:hover,:focus,[aria-current]){color:#efcd98;background:#ffffff10}
+
+.wrap{max-width:1400px;margin:0 auto;padding:16px clamp(12px,2.6vw,30px) 56px}
+
+/* Üst Bilgi & Kontrol Çubuğu */
+.top-strip{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;margin-bottom:12px}
+.top-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mode-pill{padding:5px 11px;border-radius:999px;background:rgba(232,194,136,.15);border:1px solid rgba(232,194,136,.42);color:var(--gold);font:700 11px/1.2 var(--mono);letter-spacing:.08em}
+.star-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:var(--card);border:1px solid var(--line);font:600 12.5px/1.2 system-ui;color:#f2eee6}
+.star-pill b{color:#f5c868;font-family:var(--mono)}
+.top-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.tbtn{padding:6px 11px;border-radius:999px;border:1px solid #3a403b;background:#1b1f1c;color:#e4e0d8;font:600 12px/1.2 system-ui;transition:all .15s}
+.tbtn:hover{border-color:var(--gold);color:#fff}
+.tbtn[aria-pressed="true"]{background:rgba(232,194,136,.18);border-color:var(--gold);color:var(--gold)}
+
+/* 12 Bölümlük Rota Şeridi */
+.level-strip{display:flex;gap:6px;overflow-x:auto;padding:3px 2px 10px;margin-bottom:14px;scrollbar-width:thin}
+.lv-pill{flex:0 0 auto;display:flex;align-items:center;gap:7px;padding:7px 11px;border-radius:9px;border:1.5px solid #2b302c;background:#161917;color:#d8d4cb;font:600 12px/1.2 system-ui;transition:all .15s}
+.lv-pill:hover:not(:disabled){border-color:#7d7158;color:#fff}
+.lv-pill:disabled{opacity:.42;cursor:not-allowed}
+.lv-pill.is-cur{border-color:var(--gold);background:#252119;color:#fff;box-shadow:0 0 0 1px var(--gold)}
+.lv-pill.is-done{border-color:#427d59}
+.lv-pill .lv-n{font:700 11px/1 var(--mono);color:var(--gold)}
+.lv-pill .lv-st{font-size:11px;color:#f5c868}
+
+/* Ana Oyun Yerleşimi */
+.game-layout{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(330px,.95fr);gap:16px;align-items:start}
+.stage-card{background:#121513;border:1px solid #2e342f;border-radius:16px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.4)}
+
+/* Canvas Alanı (16:9) */
+.screen-wrap{position:relative;aspect-ratio:16/9;width:100%;background:#070808;overflow:hidden;user-select:none}
+.screen-wrap.is-click-shoot{cursor:crosshair}
+#gameCanvas{display:block;width:100%;height:100%}
+
+/* Deklanşör Perde Kararması */
+.shutter-flash{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:25;transition:opacity .08s ease}
+.shutter-flash.is-blink{opacity:.95}
+
+/* Vizör HUD Katmanı (Sadece Vizör modunda görünür) */
+.vf-hud{position:absolute;inset:0;pointer-events:none;z-index:10;display:flex;flex-direction:column;justify-content:space-between;padding:12px 14px}
+.vf-hud[hidden]{display:none}
+.vf-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.vf-badges{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.vf-chip{padding:3px 8px;border-radius:5px;background:rgba(12,14,13,.8);border:1px solid rgba(255,255,255,.22);font:700 11px/1.2 var(--mono);color:#f3efe6}
+.vf-chip.m-mode{background:var(--gold);border-color:var(--gold);color:#121412}
+.vf-chip.is-on{border-color:rgba(110,224,154,.7);color:#9bf2be}
+.vf-chip.is-warn{border-color:rgba(228,118,108,.75);color:#ffb3ac}
+
+/* Merkez AF + Elektronik Terazi */
+.vf-center{position:relative;flex:1;display:flex;align-items:center;justify-content:center}
+.vf-grid{position:absolute;inset:0;opacity:.22}
+.vf-grid svg{width:100%;height:100%}
+.af-reticle{width:64px;height:64px;position:relative;opacity:.82}
+.af-reticle:before,.af-reticle:after{content:'';position:absolute;inset:0;border:2px solid var(--gold);border-radius:4px;clip-path:polygon(0 0,28% 0,28% 100%,0 100%,0 0,100% 0,100% 28%,0 28%)}
+.af-reticle.is-lock:before,.af-reticle.is-lock:after{border-color:#6ee09a}
+
+/* Elektronik Terazi Göstergesi (Mimari) */
+.level-gauge{position:absolute;width:190px;height:26px;display:flex;align-items:center;justify-content:center}
+.level-gauge[hidden]{display:none}
+.level-bar{width:140px;height:2.5px;background:#e4766c;border-radius:2px;box-shadow:0 0 8px rgba(0,0,0,.8);transition:background .12s}
+.level-bar.is-flat{background:#6ee09a;box-shadow:0 0 10px rgba(110,224,154,.7)}
+.level-deg{position:absolute;top:-18px;padding:1px 6px;border-radius:4px;background:rgba(12,14,13,.84);font:700 10.5px/1.2 var(--mono);color:#f2eee6}
+
+/* Alt Vizör Bilgi & Canlı Pozometre (-3 .. 0 .. +3 EV) */
+.vf-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 12px;border-radius:9px;background:rgba(10,12,11,.84);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.15)}
+.vf-nums{display:flex;align-items:center;gap:14px;font:700 13.5px/1.2 var(--mono);color:#faf6ee}
+.vf-nums span b{color:var(--gold)}
+.ev-meter{display:flex;align-items:center;gap:8px;min-width:210px}
+.ev-scale{position:relative;width:144px;height:20px;display:flex;align-items:center}
+.ev-ticks{width:100%;height:7px;background:repeating-linear-gradient(to right,#888c86 0 1px,transparent 1px 12px);position:relative;border-bottom:1px solid #555a55}
+.ev-zero{position:absolute;left:50%;top:0;bottom:0;width:2px;background:#faf6ee;transform:translateX(-50%)}
+.ev-target-zone{position:absolute;top:2px;height:14px;background:rgba(110,224,154,.28);border:1px solid rgba(110,224,154,.65);border-radius:3px}
+.ev-needle{position:absolute;top:1px;width:5px;height:18px;border-radius:2px;background:var(--gold);transform:translateX(-50%);box-shadow:0 0 8px rgba(232,194,136,.8);transition:left .08s}
+.ev-needle.is-ok{background:#6ee09a;box-shadow:0 0 10px rgba(110,224,154,.9)}
+.ev-needle.is-bad{background:#e4766c}
+.ev-val{font:700 12px/1 var(--mono);min-width:52px;text-align:right;color:var(--gold)}
+
+/* Alt Yürüyüş & Etkileşim Barı */
+.stage-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:11px 14px;background:#161a17;border-top:1px solid var(--line)}
+.walk-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:100%;justify-content:space-between}
+.walk-btns{display:flex;align-items:center;gap:7px}
+.wbtn{padding:9px 14px;border-radius:9px;border:1px solid #3c433d;background:#222623;color:#f5f0e7;font:600 13px/1.2 system-ui;user-select:none}
+.wbtn:hover{border-color:var(--gold)}
+.wbtn.gold{background:var(--gold);border-color:var(--gold);color:#131514;font-weight:700}
+.wbtn.gold:hover{background:#f5d5a0}
+.wbtn:disabled{opacity:.42;cursor:not-allowed}
+
+/* Panning Kaydırma Çubuğu (Sadece Bölüm 8) */
+.pan-bar{display:flex;align-items:center;gap:10px;width:100%;padding:2px 0}
+.pan-bar[hidden]{display:none}
+.pan-bar label{font:700 12px/1.2 system-ui;color:var(--gold);white-space:nowrap}
+.pan-bar input{flex:1;accent-color:var(--gold);cursor:pointer;margin:0}
+
+/* Basamaklama 3-Kare Çubuğu (HDR & Focus Stack) */
+.bracket-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 14px;background:#141816;border-top:1px solid var(--line)}
+.bracket-strip[hidden]{display:none}
+.b-slot{display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:9px;border:1px dashed #424a44;background:#1a1e1b}
+.b-slot.is-filled{border-style:solid;border-color:#539c6f;background:#15241b}
+.b-slot img{width:54px;height:36px;object-fit:cover;border-radius:5px;background:#0c0e0d;border:1px solid #333834}
+.b-slot .b-empty{width:54px;height:36px;border-radius:5px;background:#0e100f;border:1px solid #2b302c;display:flex;align-items:center;justify-content:center;font:700 11px var(--mono);color:#6e746e}
+.b-slot div{min-width:0}
+.b-slot strong{display:block;font:700 11.5px/1.25 system-ui;color:#f5f0e7}
+.b-slot small{display:block;font:500 10.5px/1.2 var(--mono);color:#a7ada6}
+
+/* Sağ Panel: Kamera Gövdesi Kontrolleri */
+.cam-panel{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.mission-box{padding:14px 16px;background:#151816;border-bottom:1px solid var(--line)}
+.m-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.m-badge{font:700 10.5px/1.2 var(--mono);letter-spacing:.1em;color:var(--gold);text-transform:uppercase}
+.m-diff{padding:2px 8px;border-radius:999px;background:#232824;border:1px solid #3a403b;font:600 10.5px/1.2 system-ui;color:#d6d2c9}
+.mission-box h2{margin:0 0 6px;font:400 22px/1.18 var(--serif);color:#faf6ee}
+.mission-box p{margin:0;font-size:13.5px;line-height:1.48;color:#d3d0c8}
+.hint-row{margin-top:9px}
+.hint-btn{background:transparent;border:0;padding:0;color:var(--gold);font:600 12px/1.2 system-ui;text-decoration:underline;text-underline-offset:3px}
+.hint-text{margin-top:6px;padding:8px 10px;border-radius:8px;background:#231f16;border-left:3px solid var(--gold);font-size:12.5px;line-height:1.45;color:#f4e6c9}
+.hint-text[hidden]{display:none}
+
+/* Kamera Kadranları */
+.dials-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:12px}
+.dials-body.is-walk-mode{opacity:.58;pointer-events:none}
+.dial-row{display:flex;flex-direction:column;gap:5px;padding:10px 12px;border-radius:10px;background:#141715;border:1px solid #292e2a}
+.dial-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dial-head label{font:700 11px/1.2 var(--mono);letter-spacing:.08em;color:#a8ada6;text-transform:uppercase}
+.dial-val{font:700 15px/1 var(--mono);color:var(--gold)}
+.dial-ctrl{display:flex;align-items:center;gap:8px}
+.step-btn{width:30px;height:30px;border-radius:7px;border:1px solid #3a403b;background:#212522;color:#f5f0e7;font:700 15px/1 system-ui;flex:none}
+.step-btn:hover{border-color:var(--gold);color:var(--gold)}
+.dial-ctrl input[type=range]{flex:1;accent-color:var(--gold);cursor:pointer;margin:0}
+
+/* Odak / Terazi Ek Kontrolleri */
+.sub-pills{display:flex;gap:6px;margin-top:2px}
+.sub-pills button{flex:1;padding:5px 6px;border-radius:6px;border:1px solid #343a35;background:#1d211e;color:#d6d3cb;font:600 11.5px/1.2 system-ui}
+.sub-pills button:hover,.sub-pills button.is-on{border-color:var(--gold);background:rgba(232,194,136,.16);color:var(--gold)}
+
+/* AF / Tripod / ND Anahtarları */
+.toggles-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cam-toggle{display:flex;align-items:center;justify-content:space-between;padding:9px 11px;border-radius:10px;border:1px solid #323833;background:#161a17;font:600 12.5px/1.2 system-ui;color:#dbd8d0}
+.cam-toggle span:last-child{font:700 10.5px/1 var(--mono);padding:3px 7px;border-radius:999px;background:#252a26;color:#9da39b}
+.cam-toggle[aria-pressed="true"]{border-color:#539c6f;background:#15241b;color:#fff}
+.cam-toggle[aria-pressed="true"] span:last-child{background:#6ec28f;color:#0e1b13}
+
+.af-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.af-btn{padding:7px 6px;border-radius:8px;border:1px solid #343a35;background:#1a1e1b;font:700 12px/1.2 var(--mono);color:#c8c4bc}
+.af-btn.is-on{background:var(--gold);border-color:var(--gold);color:#121412}
+
+/* Deklanşör Düğmesi */
+.shutter-area{display:flex;align-items:center;gap:10px;padding:12px 16px 15px;border-top:1px solid var(--line);background:#141715}
+.btn-shutter{flex:1;display:flex;align-items:center;justify-content:center;gap:9px;padding:13px 16px;border-radius:12px;border:2px solid #f08a7e;background:linear-gradient(180deg,#d94c3f 0%,#b8382c 100%);color:#fff;font:700 15px/1.2 system-ui;box-shadow:0 6px 20px rgba(217,76,63,.35);transition:transform .1s,filter .15s}
+.btn-shutter:hover{filter:brightness(1.08)}
+.btn-shutter:active{transform:scale(.98)}
+.btn-shutter:disabled{opacity:.42;cursor:not-allowed;filter:grayscale(.6)}
+.btn-shutter .dot{width:14px;height:14px;border-radius:999px;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.28)}
+.btn-back-walk{padding:13px 12px;border-radius:12px;border:1px solid #3c423d;background:#1f2320;color:#e5e1d8;font:600 13px/1.2 system-ui;white-space:nowrap}
+.btn-back-walk:hover{border-color:var(--gold);color:var(--gold)}
+
+/* Canlı Mesaj Toast */
+.toast-msg{margin:0 16px 12px;padding:9px 11px;border-radius:8px;background:#261b19;border-left:3px solid var(--err);font-size:12.5px;line-height:1.45;color:#ffd8d3}
+.toast-msg.is-ok{background:#16241b;border-left-color:var(--ok);color:#d7f7e3}
+.toast-msg[hidden]{display:none}
+
+/* Sonuç & Albüm Modal */
+dialog{background:#181c19;color:#f5f0e7;border:1px solid #39403b;border-radius:16px;padding:0;width:min(94vw,760px);max-height:92dvh;overflow:auto;box-shadow:0 24px 70px rgba(0,0,0,.78)}
+dialog::backdrop{background:rgba(6,8,7,.82);backdrop-filter:blur(5px)}
+.mod-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 20px;border-bottom:1px solid var(--line);background:#141715}
+.mod-head h3{margin:0;font:400 22px/1.2 var(--serif);color:#faf6ee}
+.mod-close{width:32px;height:32px;border-radius:999px;border:1px solid #3f4640;background:#202421;color:#e8e4db;font-size:16px}
+.mod-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:14px}
+.res-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:start}
+.res-photo{border-radius:10px;overflow:hidden;border:1px solid #383f39;background:#0a0b0a}
+.res-photo img{display:block;width:100%;height:auto}
+.res-exif{padding:7px 10px;background:#121513;font:600 11.5px/1.3 var(--mono);color:var(--gold);text-align:center}
+.res-stars{font-size:26px;letter-spacing:4px;color:#f5c868;line-height:1}
+.res-verdict{font:600 15px/1.35 system-ui;margin:4px 0 8px}
+.res-verdict.ok{color:#8be4ad}
+.res-verdict.bad{color:#ffada5}
+.chk-list{display:flex;flex-direction:column;gap:7px}
+.chk-item{padding:8px 10px;border-radius:8px;font-size:13px;line-height:1.4;border-left:3px solid var(--ok);background:#15211a;color:#dff5e7}
+.chk-item.is-no{border-left-color:var(--err);background:#251817;color:#fcd6d2}
+.chk-item b{display:block;font-size:12px;margin-bottom:2px}
+.res-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;padding-top:6px;border-top:1px solid var(--line)}
+
+/* Albüm Grid */
+.album-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.album-card{background:#131614;border:1px solid #2e342f;border-radius:10px;overflow:hidden}
+.album-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.album-meta{padding:8px 10px}
+.album-meta strong{display:block;font:600 13px/1.25 system-ui;color:#faf6ee}
+.album-meta small{display:block;font:500 11px/1.3 var(--mono);color:var(--gold);margin-top:2px}
+
+.foot-note{margin-top:20px;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:#8e948c}
+
+@media(max-width:1040px){
+  .game-layout{grid-template-columns:1fr}
+}
+@media(max-width:740px){
+  #ugTop .ugHead{grid-template-columns:1fr 1fr;gap:2px 6px;padding:6px 14px 10px}
+  #ugTop .ugHome{grid-area:1/2}
+  #ugTop .ug-name{font-size:18px}
+  #ugTop .modules{grid-area:2/1/3/3}
+  #ugTop .ugTitle{font-size:clamp(20px,5.6vw,25px)}
+  .res-grid{grid-template-columns:1fr}
+  .vf-nums{gap:8px;font-size:12px}
+  .ev-meter{min-width:160px}
+  .ev-scale{width:112px}
+  .bracket-strip{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header id="ugTop"><div class="ugHead">
+  <a class="ugBack" href="../index.html#interaktif"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg>İnteraktif Atölyeler</a>
+  <details class="modules">
+    <summary><h1 class="ugTitle">Kadraj <em>Yolculuğu</em></h1></summary>
+    <div class="ugMenu">
+      <a href="../akademi/testler.html">Konuyu Öğrendik mi?</a>
+      <a href="../akademi/atolye.html">Sen Olsan Nasıl Çekerdin?</a>
+      <a href="../akademi/makine-rehberi.html">Makine Rehberi</a>
+      <a href="../akademi/cekim-doktoru.html">Çekim Doktoru</a>
+      <a href="../akademi/deklansor-oyunu.html" aria-current="page">Kadraj Yolculuğu (Oyun)</a>
+    </div>
+  </details>
+  <a class="ugHome" href="../index.html" aria-label="Uygar Güzel · Ana sayfa"><span class="ug-name">Uygar Güzel</span></a>
+</div></header>
+
+<main class="wrap">
+  <div class="top-strip">
+    <div class="top-left">
+      <span class="mode-pill" id="modeBadge">KEŞİF MODU · YÜRÜYÜŞ</span>
+      <span class="star-pill">★ Yıldız <b id="totalStars">0 / 36</b></span>
+      <span class="star-pill">Bölüm <b id="lvProgress">1 / 12</b></span>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="tbtn" id="btnFreeMode" aria-pressed="false" title="Tüm 12 bölümü kilitsiz aç (Eğitmen sunumu için)">🔓 Eğitmen / Serbest Mod</button>
+      <button type="button" class="tbtn" id="btnAlbum">🖼️ Albümüm (<span id="albumCount">0</span>)</button>
+      <button type="button" class="tbtn" id="btnSound" aria-pressed="true">🔊 Ses Açık</button>
+      <button type="button" class="tbtn" id="btnResetGame">Sıfırla</button>
+    </div>
+  </div>
+
+  <!-- 12 Seviye Şeridi -->
+  <div class="level-strip" id="levelStrip" aria-label="12 oyun bölümü"></div>
+
+  <div class="game-layout">
+    <!-- SOL: OYUN & VİZÖR SAHNESİ -->
+    <section class="stage-card" aria-label="Oyun ve kamera vizörü ekranı">
+      <div class="screen-wrap" id="screenWrap">
+        <canvas id="gameCanvas" width="960" height="540"></canvas>
+        <div class="shutter-flash" id="shutterFlash"></div>
+
+        <!-- VİZÖR HUD -->
+        <div class="vf-hud" id="vfHud" hidden>
+          <div class="vf-top">
+            <div class="vf-badges">
+              <span class="vf-chip m-mode">M</span>
+              <span class="vf-chip" id="hudAf">AF-S</span>
+              <span class="vf-chip" id="hudTripod" hidden>TRIPOD</span>
+              <span class="vf-chip" id="hudNd" hidden>ND64 (−6 EV)</span>
+              <span class="vf-chip is-warn" id="hudShake" hidden>⚠ ELDE TİTREŞİM</span>
+            </div>
+            <span class="vf-chip" id="hudSceneTag">BÖLÜM 01</span>
+          </div>
+          <div style="display:flex;justify-content:center;margin-top:4px">
+            <span class="vf-chip" id="hudPanHint" hidden>⇄ Fareyle takip et · Vizöre TIKLA veya SPACE ile çek</span>
+          </div>
+
+          <div class="vf-center">
+            <div class="vf-grid">
+              <svg viewBox="0 0 300 168" preserveAspectRatio="none">
+                <g stroke="#fff" stroke-width=".6">
+                  <line x1="100" y1="0" x2="100" y2="168"/><line x1="200" y1="0" x2="200" y2="168"/>
+                  <line x1="0" y1="56" x2="300" y2="56"/><line x1="0" y1="112" x2="300" y2="112"/>
+                </g>
+              </svg>
+            </div>
+            <div class="af-reticle" id="afReticle"></div>
+            <div class="level-gauge" id="levelGauge" hidden>
+              <span class="level-deg" id="levelDeg">+4.2°</span>
+              <div class="level-bar" id="levelBar"></div>
+            </div>
+          </div>
+
+          <div class="vf-bottom">
+            <div class="vf-nums">
+              <span id="hudSh">1/250</span>
+              <span id="hudAp"><b>f/8.0</b></span>
+              <span id="hudIso">ISO 100</span>
+            </div>
+            <div class="ev-meter" aria-label="Canlı pozometre">
+              <span style="font:700 10px var(--mono);color:#9da39b">-3</span>
+              <div class="ev-scale">
+                <div class="ev-ticks"></div>
+                <div class="ev-target-zone" id="evTargetZone"></div>
+                <div class="ev-zero"></div>
+                <div class="ev-needle" id="evNeedle" style="left:50%"></div>
+              </div>
+              <span style="font:700 10px var(--mono);color:#9da39b">+3</span>
+              <span class="ev-val" id="hudEv">0.0 EV</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Basamaklama 3-Kare Çubuğu (HDR & Focus Stack) -->
+      <div class="bracket-strip" id="bracketStrip" hidden></div>
+
+      <!-- Alt Çubuk: Yürüyüş veya Panning Kontrolü -->
+      <div class="stage-footer">
+        <div class="walk-controls" id="walkControls">
+          <div class="walk-btns">
+            <button type="button" class="wbtn" id="btnWalkL">◀ Geri Yürü</button>
+            <button type="button" class="wbtn" id="btnWalkR">İleri Yürü ▶</button>
+          </div>
+          <span style="font-size:12.5px;color:#9ea39b" id="walkStatus">← → tuşlarıyla sahneye yürü, sonra makineyi kaldır</span>
+          <button type="button" class="wbtn gold" id="btnRaiseCam">📷 Makineyi Kaldır (Space)</button>
+        </div>
+
+        <div class="pan-bar" id="panBar" hidden>
+          <label for="panSlider">⇄ VİZÖR TAKİP:</label>
+          <input type="range" id="panSlider" min="0" max="100" value="50">
+          <span style="font-size:11.5px;color:#e8c288;font-weight:600">Vizörde fareyle takip et → doğrudan vizöre TIKLA (veya Space)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SAĞ: GÖREV & MANUEL KAMERA KONTROLLERİ -->
+    <aside class="cam-panel" aria-label="Görev ve manuel kamera ayarları">
+      <div class="mission-box">
+        <div class="m-top">
+          <span class="m-badge" id="mBadge">BÖLÜM 01 · BAŞLANGIÇ</span>
+          <span class="m-diff" id="mDiff">Kolay</span>
+        </div>
+        <h2 id="mTitle">Güneşli Manzara</h2>
+        <p id="mBrief"></p>
+        <div class="hint-row">
+          <button type="button" class="hint-btn" id="btnHint">💡 Hocanın ipucunu göster</button>
+          <div class="hint-text" id="hintText" hidden></div>
+        </div>
+      </div>
+
+      <div class="dials-body is-walk-mode" id="dialsBody">
+        <!-- Diyafram -->
+        <div class="dial-row">
+          <div class="dial-head"><label for="slAp">DİYAFRAM (ALAN DERİNLİĞİ)</label><span class="dial-val" id="valAp">f/8.0</span></div>
+          <div class="dial-ctrl">
+            <button type="button" class="step-btn" data-dial="ap" data-d="-1">−</button>
+            <input type="range" id="slAp" min="0" max="8" value="5">
+            <button type="button" class="step-btn" data-dial="ap" data-d="1">+</button>
+          </div>
+        </div>
+
+        <!-- Enstantane -->
+        <div class="dial-row">
+          <div class="dial-head"><label for="slSh">ENSTANTANE (HAREKET &amp; SÜRE)</label><span class="dial-val" id="valSh">1/250</span></div>
+          <div class="dial-ctrl">
+            <button type="button" class="step-btn" data-dial="sh" data-d="-1">−</button>
+            <input type="range" id="slSh" min="0" max="14" value="10">
+            <button type="button" class="step-btn" data-dial="sh" data-d="1">+</button>
+          </div>
+        </div>
+
+        <!-- ISO -->
+        <div class="dial-row">
+          <div class="dial-head"><label for="slIso">ISO (IŞIK HASSASİYETİ)</label><span class="dial-val" id="valIso">ISO 100</span></div>
+          <div class="dial-ctrl">
+            <button type="button" class="step-btn" data-dial="iso" data-d="-1">−</button>
+            <input type="range" id="slIso" min="0" max="7" value="0">
+            <button type="button" class="step-btn" data-dial="iso" data-d="1">+</button>
+          </div>
+        </div>
+
+        <!-- Odak Halkası (Portre, Makro, Focus Stack) -->
+        <div class="dial-row" id="focusRow" hidden>
+          <div class="dial-head"><label for="slFocus">ODAK HALKASI (MESAFE)</label><span class="dial-val" id="valFocus">Orta</span></div>
+          <div class="dial-ctrl">
+            <input type="range" id="slFocus" min="0" max="100" value="50">
+          </div>
+          <div class="sub-pills">
+            <button type="button" data-fpreset="12">Yakın (0.3 m)</button>
+            <button type="button" data-fpreset="50">Orta (3 m)</button>
+            <button type="button" data-fpreset="90">Uzak (∞)</button>
+          </div>
+        </div>
+
+        <!-- Elektronik Terazi (Mimari) -->
+        <div class="dial-row" id="tiltRow" hidden>
+          <div class="dial-head"><label for="slTilt">ELEKTRONİK TERAZİ (EĞİM)</label><span class="dial-val" id="valTilt">+4.2°</span></div>
+          <div class="dial-ctrl">
+            <input type="range" id="slTilt" min="-60" max="60" value="42">
+          </div>
+        </div>
+
+        <!-- AF Modları -->
+        <div class="af-row" role="group" aria-label="Netleme modu">
+          <button type="button" class="af-btn is-on" data-af="AF-S">AF-S</button>
+          <button type="button" class="af-btn" data-af="AF-C">AF-C</button>
+          <button type="button" class="af-btn" data-af="MF">MF</button>
+        </div>
+
+        <!-- Tripod & ND Filtre -->
+        <div class="toggles-grid">
+          <button type="button" class="cam-toggle" id="btnTripod" aria-pressed="false"><span>🗼 Tripod</span><span>KAPALI</span></button>
+          <button type="button" class="cam-toggle" id="btnNd" aria-pressed="false"><span>🕶️ ND64 Filtre</span><span>KAPALI</span></button>
+        </div>
+      </div>
+
+      <div class="toast-msg" id="toastMsg" hidden role="status"></div>
+
+      <div class="shutter-area">
+        <button type="button" class="btn-back-walk" id="btnBackWalk" hidden>← Yürü</button>
+        <button type="button" class="btn-shutter" id="btnShutter" disabled><span class="dot"></span><span id="shutterLbl">Önce Makineyi Kaldır</span></button>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="foot-note">
+    <span>TRAFOK · Kadraj Yolculuğu · 12 Seviyeli İnteraktif Fotoğrafçılık Oyunu</span>
+    <span>Klavye: ← → Yürü / Pan · Space: Makineyi Kaldır / Çek · Esc: Yürüyüşe Dön</span>
+  </footer>
+</main>
+
+<!-- ÇEKİM SONUCU DİYALOĞU -->
+<dialog id="resultDialog">
+  <div class="mod-head">
+    <h3 id="resTitle">Çekim Değerlendirmesi</h3>
+    <button type="button" class="mod-close" id="resClose" aria-label="Kapat">✕</button>
+  </div>
+  <div class="mod-body">
+    <div class="res-grid">
+      <div class="res-photo">
+        <img id="resImg" alt="Çekilen fotoğraf">
+        <div class="res-exif" id="resExif"></div>
+      </div>
+      <div>
+        <div class="res-stars" id="resStars">★★★</div>
+        <div class="res-verdict" id="resVerdict"></div>
+        <div class="chk-list" id="resChecks"></div>
+      </div>
+    </div>
+    <div class="res-actions">
+      <button type="button" class="wbtn" id="btnRetry">↺ Tekrar Çek</button>
+      <button type="button" class="wbtn gold" id="btnNextLevel" hidden>Sonraki Bölüme Yürü →</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- FOTOĞRAF ALBÜMÜ DİYALOĞU -->
+<dialog id="albumDialog">
+  <div class="mod-head">
+    <h3>🖼️ Çektiğim Fotoğraflar (Oyun Albümü)</h3>
+    <button type="button" class="mod-close" id="albumClose" aria-label="Kapat">✕</button>
+  </div>
+  <div class="mod-body">
+    <div class="album-grid" id="albumGrid"></div>
+  </div>
+</dialog>
+
+<script src="deklansor-oyunu-motor.js?v=2"></script>
+<script>
+(() => {
+  'use strict';
+  const E = window.DeklansorEngine;
+  const SPACING = 260;
+  const STORE_KEY = 'ug_deklansor_oyunu_v1';
+
+  // Üst menü kapatma
+  const topDetails = document.querySelector('#ugTop details');
+  if (topDetails) {
+    document.addEventListener('click', e => {
+      if (!topDetails.contains(e.target) || e.target.closest('.ugMenu a')) topDetails.open = false;
+    });
+  }
+
+  // Kayıtlı ilerleme
+  let saved = { maxUnlocked: 0, stars: {}, album: {} };
+  try {
+    const raw = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+    if (raw) saved = { maxUnlocked: raw.maxUnlocked || 0, stars: raw.stars || {}, album: raw.album || {} };
+  } catch (_) {}
+  const saveStore = () => {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(saved)); } catch (_) {}
+  };
+
+  // Oyun durumu
+  const state = {
+    mode: 'walk', // 'walk' | 'raising' | 'viewfinder'
+    curIdx: 0,
+    maxUnlocked: saved.maxUnlocked,
+    freeMode: false,
+    stars: saved.stars,
+    album: saved.album,
+    playerX: 180,
+    targetX: null,
+    facing: 1,
+    walkPhase: 0,
+    raisingCam: 0,
+    keys: { left: false, right: false },
+    cam: { apIdx: 5, shIdx: 10, isoIdx: 0, af: 'AF-S', focus: 80, tripod: false, ndOn: false, tilt: 0, panX: 0.5 },
+    bracketSlots: [null, null, null]
+  };
+
+  // DOM
+  const canvas = document.getElementById('gameCanvas');
+  const ctx = canvas.getContext('2d');
+  const screenWrap = document.getElementById('screenWrap');
+  const shutterFlash = document.getElementById('shutterFlash');
+  const vfHud = document.getElementById('vfHud');
+  const modeBadge = document.getElementById('modeBadge');
+  const totalStarsEl = document.getElementById('totalStars');
+  const lvProgressEl = document.getElementById('lvProgress');
+  const albumCountEl = document.getElementById('albumCount');
+  const levelStrip = document.getElementById('levelStrip');
+  const walkControls = document.getElementById('walkControls');
+  const walkStatus = document.getElementById('walkStatus');
+  const btnRaiseCam = document.getElementById('btnRaiseCam');
+  const panBar = document.getElementById('panBar');
+  const panSlider = document.getElementById('panSlider');
+  const bracketStrip = document.getElementById('bracketStrip');
+  const dialsBody = document.getElementById('dialsBody');
+  const toastMsg = document.getElementById('toastMsg');
+  const btnShutter = document.getElementById('btnShutter');
+  const shutterLbl = document.getElementById('shutterLbl');
+  const btnBackWalk = document.getElementById('btnBackWalk');
+
+  const mBadge = document.getElementById('mBadge');
+  const mDiff = document.getElementById('mDiff');
+  const mTitle = document.getElementById('mTitle');
+  const mBrief = document.getElementById('mBrief');
+  const hintText = document.getElementById('hintText');
+
+  const slAp = document.getElementById('slAp');
+  const slSh = document.getElementById('slSh');
+  const slIso = document.getElementById('slIso');
+  const slFocus = document.getElementById('slFocus');
+  const slTilt = document.getElementById('slTilt');
+  const valAp = document.getElementById('valAp');
+  const valSh = document.getElementById('valSh');
+  const valIso = document.getElementById('valIso');
+  const valFocus = document.getElementById('valFocus');
+  const valTilt = document.getElementById('valTilt');
+  const focusRow = document.getElementById('focusRow');
+  const tiltRow = document.getElementById('tiltRow');
+  const btnTripod = document.getElementById('btnTripod');
+  const btnNd = document.getElementById('btnNd');
+
+  const hudAf = document.getElementById('hudAf');
+  const hudTripod = document.getElementById('hudTripod');
+  const hudNd = document.getElementById('hudNd');
+  const hudShake = document.getElementById('hudShake');
+  const hudSceneTag = document.getElementById('hudSceneTag');
+  const hudPanHint = document.getElementById('hudPanHint');
+  const hudSh = document.getElementById('hudSh');
+  const hudAp = document.getElementById('hudAp');
+  const hudIso = document.getElementById('hudIso');
+  const hudEv = document.getElementById('hudEv');
+  const evNeedle = document.getElementById('evNeedle');
+  const evTargetZone = document.getElementById('evTargetZone');
+  const afReticle = document.getElementById('afReticle');
+  const levelGauge = document.getElementById('levelGauge');
+  const levelBar = document.getElementById('levelBar');
+  const levelDeg = document.getElementById('levelDeg');
+
+  const resultDialog = document.getElementById('resultDialog');
+  const albumDialog = document.getElementById('albumDialog');
+
+  function stationX(idx) { return 180 + idx * SPACING; }
+  function isUnlocked(idx) { return state.freeMode || idx <= state.maxUnlocked; }
+
+  function showToast(msg, ok) {
+    toastMsg.hidden = false;
+    toastMsg.className = 'toast-msg' + (ok ? ' is-ok' : '');
+    toastMsg.textContent = msg;
+  }
+  function clearToast() { toastMsg.hidden = true; }
+
+  // =========================================================================
+  // BÖLÜM & ARAYÜZ SENKRONİZASYONU
+  // =========================================================================
+  function updateHeaderStats() {
+    const sum = Object.values(state.stars).reduce((a, b) => a + b, 0);
+    totalStarsEl.textContent = `${sum} / ${E.LEVELS.length * 3}`;
+    lvProgressEl.textContent = `${state.curIdx + 1} / ${E.LEVELS.length}`;
+    albumCountEl.textContent = String(Object.keys(state.album).length);
+    renderLevelStrip();
+  }
+
+  function renderLevelStrip() {
+    levelStrip.innerHTML = '';
+    E.LEVELS.forEach((lv, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      const st = state.stars[lv.id] || 0;
+      btn.className = 'lv-pill' + (idx === state.curIdx ? ' is-cur' : '') + (st > 0 ? ' is-done' : '');
+      btn.disabled = !isUnlocked(idx);
+      btn.innerHTML = `<span class="lv-n">${String(lv.id).padStart(2, '0')}</span><span>${lv.short}</span>${st > 0 ? `<span class="lv-st">${'★'.repeat(st)}</span>` : ''}`;
+      btn.addEventListener('click', () => jumpToLevel(idx, state.mode === 'viewfinder'));
+      levelStrip.appendChild(btn);
+    });
+  }
+
+  function loadLevelConfig(idx) {
+    state.curIdx = idx;
+    const lv = E.LEVELS[idx];
+    state.cam = Object.assign({ panX: 0.5 }, lv.startCam);
+    state.bracketSlots = [null, null, null];
+    clearToast();
+    hintText.hidden = true;
+
+    mBadge.textContent = lv.badge;
+    mDiff.textContent = lv.diff;
+    mTitle.textContent = lv.name;
+    mBrief.textContent = lv.brief;
+    hintText.textContent = lv.hint;
+
+    focusRow.hidden = !lv.features.focus;
+    tiltRow.hidden = !lv.features.tilt;
+    levelGauge.hidden = !lv.features.tilt;
+    bracketStrip.hidden = !(state.mode === 'viewfinder' && lv.features.bracket);
+    panBar.hidden = !(state.mode === 'viewfinder' && lv.features.pan);
+
+    syncCameraUI();
+    renderBracketStrip();
+    updateHeaderStats();
+  }
+
+  function jumpToLevel(idx, openVfDirectly) {
+    if (!isUnlocked(idx)) return;
+    loadLevelConfig(idx);
+    if (openVfDirectly) {
+      state.playerX = stationX(idx);
+      enterViewfinder();
+    } else {
+      exitViewfinder();
+      state.targetX = stationX(idx);
+    }
+  }
+
+  function enterViewfinder() {
+    const lv = E.LEVELS[state.curIdx];
+    state.mode = 'viewfinder';
+    state.raisingCam = 1;
+    vfHud.hidden = false;
+    walkControls.hidden = true;
+    dialsBody.classList.remove('is-walk-mode');
+    btnShutter.disabled = false;
+    btnBackWalk.hidden = false;
+    panBar.hidden = !lv.features.pan;
+    hudPanHint.hidden = !lv.features.pan;
+    screenWrap.classList.toggle('is-click-shoot', Boolean(lv.features.pan || lv.features.timing));
+    bracketStrip.hidden = !lv.features.bracket;
+    modeBadge.textContent = `VİZÖR MODU · ${lv.name.toUpperCase()}`;
+    shutterLbl.textContent = lv.features.bracket === 'hdr'
+      ? 'Basamak Karesi Çek (Space)'
+      : (lv.features.bracket === 'focus' ? 'Odak Katmanı Çek (Space)' : 'DEKLANŞÖRE BAS (Space)');
+    E.Sound.focusBeep();
+    syncCameraUI();
+    renderBracketStrip();
+  }
+
+  function exitViewfinder() {
+    state.mode = 'walk';
+    state.raisingCam = 0;
+    vfHud.hidden = true;
+    walkControls.hidden = false;
+    panBar.hidden = true;
+    hudPanHint.hidden = true;
+    screenWrap.classList.remove('is-click-shoot');
+    bracketStrip.hidden = true;
+    dialsBody.classList.add('is-walk-mode');
+    btnShutter.disabled = true;
+    btnBackWalk.hidden = true;
+    shutterLbl.textContent = 'Önce Makineyi Kaldır';
+    modeBadge.textContent = 'KEŞİF MODU · YÜRÜYÜŞ';
+    clearToast();
+  }
+
+  function syncCameraUI() {
+    const lv = E.LEVELS[state.curIdx];
+    const ap = E.APERTURES[state.cam.apIdx];
+    const sh = E.SHUTTERS[state.cam.shIdx];
+    const iso = E.ISOS[state.cam.isoIdx];
+    const ev = E.calcMeterEV(lv, state.cam);
+
+    slAp.value = state.cam.apIdx;
+    slSh.value = state.cam.shIdx;
+    slIso.value = state.cam.isoIdx;
+    slFocus.value = state.cam.focus;
+    slTilt.value = Math.round((state.cam.tilt || 0) * 10);
+    panSlider.value = Math.round((state.cam.panX || 0.5) * 100);
+
+    valAp.textContent = `f/${ap.toFixed(ap < 10 ? 1 : 0)}`;
+    valSh.textContent = sh.lbl + (sh.lbl.includes('"') ? '' : ' sn');
+    valIso.textContent = `ISO ${iso}`;
+    valFocus.textContent = state.cam.focus <= 26 ? 'Yakın (0.3 m)' : (state.cam.focus <= 65 ? 'Orta (3 m)' : 'Uzak (∞)');
+    valTilt.textContent = `${state.cam.tilt >= 0 ? '+' : ''}${(state.cam.tilt || 0).toFixed(1)}°`;
+
+    document.querySelectorAll('.af-btn').forEach(b => b.classList.toggle('is-on', b.dataset.af === state.cam.af));
+    document.querySelectorAll('[data-fpreset]').forEach(b => {
+      b.classList.toggle('is-on', Math.abs(Number(b.dataset.fpreset) - state.cam.focus) <= 12);
+    });
+
+    btnTripod.setAttribute('aria-pressed', String(state.cam.tripod));
+    btnTripod.lastElementChild.textContent = state.cam.tripod ? 'AÇIK' : 'KAPALI';
+    btnNd.setAttribute('aria-pressed', String(state.cam.ndOn));
+    btnNd.lastElementChild.textContent = state.cam.ndOn ? 'AÇIK' : 'KAPALI';
+
+    // HUD
+    hudAf.textContent = state.cam.af;
+    hudTripod.hidden = !state.cam.tripod;
+    hudTripod.className = 'vf-chip is-on';
+    hudNd.hidden = !state.cam.ndOn;
+    hudNd.className = 'vf-chip is-on';
+    const shakeRisk = !state.cam.tripod && sh.v > (1 / 59) && lv.key !== 'panning';
+    hudShake.hidden = !shakeRisk;
+    hudSceneTag.textContent = `BÖLÜM ${String(lv.id).padStart(2, '0')} · ${lv.short.toUpperCase()}`;
+    hudSh.textContent = sh.lbl;
+    hudAp.innerHTML = `<b>f/${ap.toFixed(ap < 10 ? 1 : 0)}</b>`;
+    hudIso.textContent = `ISO ${iso}`;
+
+    // Pozometre iğnesi (-3..+3 EV -> 0%..100%)
+    const clampedEv = E.clamp(ev, -3.2, 3.2);
+    const pct = ((clampedEv + 3.2) / 6.4) * 100;
+    evNeedle.style.left = pct + '%';
+    hudEv.textContent = `${ev >= 0 ? '+' : ''}${ev.toFixed(1)} EV`;
+
+    // Hedef bölgeyi pozometrede işaretle (HDR'de dinamik)
+    const [tLo, tHi] = lv.targetEV;
+    const zL = ((E.clamp(tLo, -3.2, 3.2) + 3.2) / 6.4) * 100;
+    const zR = ((E.clamp(tHi, -3.2, 3.2) + 3.2) / 6.4) * 100;
+    evTargetZone.style.left = zL + '%';
+    evTargetZone.style.width = Math.max(4, zR - zL) + '%';
+    evTargetZone.hidden = lv.features.bracket === 'hdr';
+
+    const evInZone = lv.features.bracket === 'hdr'
+      ? (Math.abs(ev + 2) <= 0.55 || Math.abs(ev) <= 0.55 || Math.abs(ev - 2) <= 0.55)
+      : (ev >= tLo && ev <= tHi);
+    evNeedle.className = 'ev-needle ' + (evInZone ? 'is-ok' : (Math.abs(ev) > 1.8 ? 'is-bad' : ''));
+
+    // Terazi
+    if (lv.features.tilt) {
+      const flat = Math.abs(state.cam.tilt) <= 0.7;
+      levelDeg.textContent = `${state.cam.tilt >= 0 ? '+' : ''}${state.cam.tilt.toFixed(1)}°`;
+      levelBar.style.transform = `rotate(${state.cam.tilt * 2.2}deg)`;
+      levelBar.classList.toggle('is-flat', flat);
+    }
+  }
+
+  function renderBracketStrip() {
+    const lv = E.LEVELS[state.curIdx];
+    if (!lv.features.bracket) return;
+    const meta = lv.features.bracket === 'hdr'
+      ? [
+          { t: '1 · Gökyüzü', s: '−2.0 EV (Koyu)' },
+          { t: '2 · Orta Ton', s: '0.0 EV (Normal)' },
+          { t: '3 · Kemer İçi', s: '+2.0 EV (Açık)' }
+        ]
+      : [
+          { t: '1 · Yakın Odak', s: 'Gelincik (0.3 m)' },
+          { t: '2 · Orta Odak', s: 'Kulübe (3 m)' },
+          { t: '3 · Uzak Odak', s: 'Karlı Zirve (∞)' }
+        ];
+    bracketStrip.innerHTML = meta.map((m, i) => {
+      const slot = state.bracketSlots[i];
+      return `<div class="b-slot ${slot ? 'is-filled' : ''}">
+        ${slot ? `<img src="${slot.dataUrl}" alt="${m.t}">` : `<div class="b-empty">${i + 1}/3</div>`}
+        <div><strong>${slot ? '✓ ' : ''}${m.t}</strong><small>${slot ? slot.info : m.s}</small></div>
+      </div>`;
+    }).join('');
+  }
+
+  // =========================================================================
+  // DEKLANŞÖR ÇEKİMİ & SONUÇ EKRANI
+  // =========================================================================
+  function captureSnapshot(lv, cam, t, extraOpts) {
+    const snapC = document.createElement('canvas');
+    snapC.width = 640; snapC.height = 360;
+    const sctx = snapC.getContext('2d');
+    E.renderViewfinderScene(sctx, 640, 360, lv, cam, t, Object.assign({ snapshot: true }, extraOpts));
+    return snapC.toDataURL('image/jpeg', 0.86);
+  }
+
+  function triggerShutter(nowSec) {
+    if (state.mode !== 'viewfinder') return;
+    const lv = E.LEVELS[state.curIdx];
+    const sh = E.SHUTTERS[state.cam.shIdx];
+    const ap = E.APERTURES[state.cam.apIdx];
+    const iso = E.ISOS[state.cam.isoIdx];
+
+    // Ses + perde animasyonu
+    E.Sound.shutter(sh.v);
+    shutterFlash.classList.add('is-blink');
+    setTimeout(() => shutterFlash.classList.remove('is-blink'), Math.min(260, Math.max(95, sh.v * 180)));
+
+    // Basamaklama bölümleri (11: HDR, 12: Focus Stack)
+    if (lv.features.bracket) {
+      const res = E.evaluateBracketShot(lv, state.cam, state.bracketSlots);
+      if (!res.ok) {
+        E.Sound.fail();
+        showToast(res.msg, false);
+        return;
+      }
+      const dataUrl = captureSnapshot(lv, state.cam, nowSec, { noShake: true });
+      const info = lv.features.bracket === 'hdr'
+        ? `${res.meterEV >= 0 ? '+' : ''}${res.meterEV.toFixed(1)} EV · ${sh.lbl}`
+        : `${valFocus.textContent} · f/${ap}`;
+      state.bracketSlots[res.slotIdx] = { dataUrl, info };
+      renderBracketStrip();
+
+      const doneCount = state.bracketSlots.filter(Boolean).length;
+      if (doneCount < 3) {
+        E.Sound.focusBeep();
+        showToast(`✓ ${doneCount}/3 basamak karesi alındı! Şimdi kalan ${3 - doneCount} kareyi tamamla.`, true);
+        return;
+      }
+
+      // 3/3 TAMAMLANDI -> OTOMATİK BİRLEŞTİRME!
+      const mergedUrl = captureSnapshot(lv, state.cam, nowSec, {
+        noShake: true,
+        hdrMerged: lv.features.bracket === 'hdr',
+        stackMerged: lv.features.bracket === 'focus'
+      });
+      const isHdr = lv.features.bracket === 'hdr';
+      const checks = isHdr
+        ? [
+            { ok: true, label: '−2 EV Gökyüzü Katmanı', msg: 'Parlak gün batımı bulutları patlamadan kaydedildi.' },
+            { ok: true, label: '0 EV Orta Ton Katmanı', msg: 'Doğal kontrast ve renk geçişleri korundu.' },
+            { ok: true, label: '+2 EV Kemer Gölgesi Katmanı', msg: 'Karanlık taş duvar dokusu tertemiz açıldı ve HDR birleştirildi!' }
+          ]
+        : [
+            { ok: true, label: 'Yakın Odak Katmanı (Gelincik)', msg: '20 cm ön plandaki çiçek jilet gibi kaydedildi.' },
+            { ok: true, label: 'Orta Odak Katmanı (Kulübe)', msg: 'Orta plandaki dağ kulübesi kusursuz netlendi.' },
+            { ok: true, label: 'Uzak Odak Katmanı (Karlı Zirve)', msg: 'Üç odak düzlemi baştan sona keskin Focus-Stack karede birleşti!' }
+          ];
+      finishLevelResult(lv, { passed: true, stars: 3, checks }, mergedUrl,
+        isHdr ? `HDR BİRLEŞTİRME (−2 / 0 / +2 EV) · f/${ap} · ISO ${iso}` : `ODAK BASAMAKLAMA (3 Katman) · f/${ap} · ${sh.lbl} · ISO ${iso}`);
+      return;
+    }
+
+    // Tek kare bölümleri (1..10)
+    const motion = E.getSceneMotion(lv, nowSec);
+    const evalRes = E.evaluateShot(lv, state.cam, motion);
+    const snapUrl = captureSnapshot(lv, state.cam, nowSec);
+    const exifLine = `M · f/${ap} · ${sh.lbl} sn · ISO ${iso} · ${state.cam.af}` + (state.cam.tripod ? ' · Tripod' : '') + (state.cam.ndOn ? ' · ND64' : '');
+    finishLevelResult(lv, evalRes, snapUrl, exifLine);
+  }
+
+  function finishLevelResult(lv, evalRes, photoUrl, exifLine) {
+    if (evalRes.passed) {
+      E.Sound.win();
+      state.stars[lv.id] = Math.max(state.stars[lv.id] || 0, evalRes.stars);
+      state.album[lv.id] = { title: lv.name, badge: lv.badge, url: photoUrl, exif: exifLine, stars: evalRes.stars };
+      if (state.curIdx + 1 > state.maxUnlocked && state.curIdx + 1 < E.LEVELS.length) {
+        state.maxUnlocked = state.curIdx + 1;
+      }
+      saved.maxUnlocked = state.maxUnlocked;
+      saved.stars = state.stars;
+      saved.album = state.album;
+      saveStore();
+      updateHeaderStats();
+    } else {
+      E.Sound.fail();
+    }
+
+    document.getElementById('resTitle').textContent = `${lv.name} · Çekim Karnesi`;
+    document.getElementById('resImg').src = photoUrl;
+    document.getElementById('resExif').textContent = exifLine;
+    document.getElementById('resStars').textContent = '★'.repeat(evalRes.stars) + '☆'.repeat(3 - evalRes.stars);
+    const vd = document.getElementById('resVerdict');
+    vd.className = 'res-verdict ' + (evalRes.passed ? 'ok' : 'bad');
+    vd.textContent = evalRes.passed
+      ? (state.curIdx === E.LEVELS.length - 1 ? '🏆 Tebrikler! 12 Bölümü de Ustalıkla Tamamladın!' : 'Harika Çekim! Kare albüme eklendi, yeni bölüm açıldı.')
+      : 'Henüz tam oturmadı — aşağıdaki ipuçlarına bakıp tekrar dene!';
+
+    document.getElementById('resChecks').innerHTML = evalRes.checks.map(c =>
+      `<div class="chk-item ${c.ok ? '' : 'is-no'}"><b>${c.ok ? '✓' : '✕'} ${c.label}</b>${c.msg}</div>`
+    ).join('');
+
+    const nextBtn = document.getElementById('btnNextLevel');
+    nextBtn.hidden = !(evalRes.passed && state.curIdx < E.LEVELS.length - 1);
+    resultDialog.showModal();
+  }
+
+  // =========================================================================
+  // KONTROL OLAYLARI (KADRANLAR, KLAVYE, PANNING, DİYALOGLAR)
+  // =========================================================================
+  function bindDial(sl, key, max) {
+    sl.addEventListener('input', () => {
+      state.cam[key] = Number(sl.value);
+      E.Sound.dial();
+      syncCameraUI();
+    });
+  }
+  bindDial(slAp, 'apIdx', E.APERTURES.length - 1);
+  bindDial(slSh, 'shIdx', E.SHUTTERS.length - 1);
+  bindDial(slIso, 'isoIdx', E.ISOS.length - 1);
+
+  document.querySelectorAll('.step-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      const map = { ap: ['apIdx', E.APERTURES.length - 1], sh: ['shIdx', E.SHUTTERS.length - 1], iso: ['isoIdx', E.ISOS.length - 1] };
+      const [key, max] = map[b.dataset.dial];
+      state.cam[key] = E.clamp(state.cam[key] + Number(b.dataset.d), 0, max);
+      E.Sound.dial();
+      syncCameraUI();
+    });
+  });
+
+  slFocus.addEventListener('input', () => { state.cam.focus = Number(slFocus.value); syncCameraUI(); });
+  document.querySelectorAll('[data-fpreset]').forEach(b => {
+    b.addEventListener('click', () => {
+      state.cam.focus = Number(b.dataset.fpreset);
+      E.Sound.dial();
+      syncCameraUI();
+    });
+  });
+
+  slTilt.addEventListener('input', () => { state.cam.tilt = Number(slTilt.value) / 10; syncCameraUI(); });
+  panSlider.addEventListener('input', () => { state.cam.panX = Number(panSlider.value) / 100; });
+
+  // Vizör üzerinde fare/dokunma ile doğrudan Panning takibi
+  screenWrap.addEventListener('pointermove', e => {
+    const lv = E.LEVELS[state.curIdx];
+    if (state.mode !== 'viewfinder' || !lv.features.pan) return;
+    const rect = screenWrap.getBoundingClientRect();
+    state.cam.panX = E.clamp((e.clientX - rect.left) / rect.width, 0, 1);
+    panSlider.value = Math.round(state.cam.panX * 100);
+  });
+
+  document.querySelectorAll('.af-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      state.cam.af = b.dataset.af;
+      E.Sound.dial();
+      syncCameraUI();
+    });
+  });
+  btnTripod.addEventListener('click', () => { state.cam.tripod = !state.cam.tripod; E.Sound.dial(); syncCameraUI(); });
+  btnNd.addEventListener('click', () => { state.cam.ndOn = !state.cam.ndOn; E.Sound.dial(); syncCameraUI(); });
+
+  document.getElementById('btnHint').addEventListener('click', () => { hintText.hidden = !hintText.hidden; });
+
+  // Yürüyüş düğmeleri (basılı tutma + tıklama)
+  const holdWalk = (btn, dir) => {
+    const on = () => { state.targetX = null; state.keys[dir] = true; };
+    const off = () => { state.keys[dir] = false; };
+    btn.addEventListener('pointerdown', on);
+    btn.addEventListener('pointerup', off);
+    btn.addEventListener('pointerleave', off);
+    btn.addEventListener('pointercancel', off);
+  };
+  holdWalk(document.getElementById('btnWalkL'), 'left');
+  holdWalk(document.getElementById('btnWalkR'), 'right');
+
+  // Canvas tıklama: Yürüyüşte istasyona git, Vizörde (Panning/Sokak/Kuş) doğrudan DEKLANŞÖR!
+  canvas.addEventListener('click', e => {
+    if (state.mode === 'viewfinder') {
+      const lv = E.LEVELS[state.curIdx];
+      if (lv.features.pan || lv.features.timing) {
+        if (lv.features.pan) {
+          const rect = screenWrap.getBoundingClientRect();
+          state.cam.panX = E.clamp((e.clientX - rect.left) / rect.width, 0, 1);
+          panSlider.value = Math.round(state.cam.panX * 100);
+        }
+        triggerShutter(latestT);
+      }
+      return;
+    }
+    if (state.mode !== 'walk') return;
+    const rect = canvas.getBoundingClientRect();
+    const cx = ((e.clientX - rect.left) / rect.width) * canvas.width;
+    const camX = state.playerX - canvas.width * 0.36;
+    const worldClick = cx + camX;
+    // En yakın açık istasyonu bul
+    let bestIdx = state.curIdx, bestD = 1e9;
+    E.LEVELS.forEach((lv, i) => {
+      if (!isUnlocked(i)) return;
+      const d = Math.abs(worldClick - stationX(i));
+      if (d < bestD) { bestD = d; bestIdx = i; }
+    });
+    if (Math.abs(state.playerX - stationX(bestIdx)) < 58 && bestIdx === state.curIdx) {
+      startRaiseCamera();
+    } else {
+      state.targetX = stationX(bestIdx);
+    }
+  });
+
+  function startRaiseCamera() {
+    if (state.mode !== 'walk' || !isUnlocked(state.curIdx)) return;
+    state.mode = 'raising';
+    state.raisingCam = 0;
+  }
+
+  btnRaiseCam.addEventListener('click', startRaiseCamera);
+  btnBackWalk.addEventListener('click', exitViewfinder);
+
+  let latestT = 0;
+  btnShutter.addEventListener('click', () => triggerShutter(latestT));
+
+  // Klavye kısayolları
+  document.addEventListener('keydown', e => {
+    if (resultDialog.open || albumDialog.open) return;
+    if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+      state.targetX = null; state.keys.left = true;
+    } else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+      state.targetX = null; state.keys.right = true;
+    } else if (e.key === ' ') {
+      e.preventDefault();
+      if (document.activeElement && document.activeElement !== document.body) {
+        document.activeElement.blur();
+      }
+      if (state.mode === 'walk') startRaiseCamera();
+      else if (state.mode === 'viewfinder') triggerShutter(latestT);
+    } else if (e.key === 'Escape' && state.mode === 'viewfinder') {
+      exitViewfinder();
+    }
+  });
+  document.addEventListener('keyup', e => {
+    if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') state.keys.left = false;
+    if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') state.keys.right = false;
+  });
+
+  // Üst araç düğmeleri
+  const btnFreeMode = document.getElementById('btnFreeMode');
+  btnFreeMode.addEventListener('click', () => {
+    state.freeMode = !state.freeMode;
+    btnFreeMode.setAttribute('aria-pressed', String(state.freeMode));
+    renderLevelStrip();
+  });
+
+  const btnSound = document.getElementById('btnSound');
+  btnSound.addEventListener('click', () => {
+    const next = !E.Sound.isEnabled();
+    E.Sound.setEnabled(next);
+    btnSound.setAttribute('aria-pressed', String(next));
+    btnSound.textContent = next ? '🔊 Ses Açık' : '🔇 Sessiz';
+  });
+
+  document.getElementById('btnResetGame').addEventListener('click', () => {
+    saved = { maxUnlocked: 0, stars: {}, album: {} };
+    state.maxUnlocked = 0; state.stars = {}; state.album = {};
+    saveStore();
+    exitViewfinder();
+    state.playerX = stationX(0);
+    state.targetX = null;
+    loadLevelConfig(0);
+  });
+
+  // Sonuç diyaloğu
+  document.getElementById('resClose').addEventListener('click', () => resultDialog.close());
+  document.getElementById('btnRetry').addEventListener('click', () => {
+    resultDialog.close();
+    state.bracketSlots = [null, null, null];
+    renderBracketStrip();
+    clearToast();
+  });
+  document.getElementById('btnNextLevel').addEventListener('click', () => {
+    resultDialog.close();
+    const nextIdx = Math.min(E.LEVELS.length - 1, state.curIdx + 1);
+    exitViewfinder();
+    loadLevelConfig(nextIdx);
+    state.targetX = stationX(nextIdx);
+  });
+
+  // Albüm diyaloğu
+  document.getElementById('btnAlbum').addEventListener('click', () => {
+    const grid = document.getElementById('albumGrid');
+    const items = E.LEVELS.map(lv => state.album[lv.id]).filter(Boolean);
+    if (!items.length) {
+      grid.innerHTML = '<p style="color:#adb2ab;grid-column:1/-1;margin:8px 0">Henüz albümde fotoğraf yok. İlk bölümü başarıyla çektiğinde fotoğrafın burada sergilenir!</p>';
+    } else {
+      grid.innerHTML = items.map(it => `<div class="album-card">
+        <img src="${it.url}" alt="${it.title}">
+        <div class="album-meta"><strong>${it.title} · ${'★'.repeat(it.stars)}</strong><small>${it.exif}</small></div>
+      </div>`).join('');
+    }
+    albumDialog.showModal();
+  });
+  document.getElementById('albumClose').addEventListener('click', () => albumDialog.close());
+
+  // =========================================================================
+  // ANA 60 FPS OYUN DÖNGÜSÜ
+  // =========================================================================
+  let prevMs = performance.now();
+  function loop(nowMs) {
+    const dt = Math.min(0.05, (nowMs - prevMs) / 1000);
+    prevMs = nowMs;
+    const t = nowMs / 1000;
+    latestT = t;
+
+    const maxIdx = state.freeMode ? (E.LEVELS.length - 1) : state.maxUnlocked;
+    const maxX = stationX(maxIdx) + 34;
+
+    if (state.mode === 'walk') {
+      let vx = 0;
+      if (state.keys.left) vx -= 230;
+      if (state.keys.right) vx += 230;
+      if (state.targetX !== null && vx === 0) {
+        const diff = state.targetX - state.playerX;
+        if (Math.abs(diff) < 5) {
+          state.playerX = state.targetX;
+          state.targetX = null;
+        } else {
+          vx = Math.sign(diff) * 280;
+        }
+      }
+      if (vx !== 0) {
+        state.playerX = E.clamp(state.playerX + vx * dt, stationX(0) - 24, maxX);
+        state.facing = vx > 0 ? 1 : -1;
+        state.walkPhase += dt * 11;
+      }
+
+      // En yakın açık istasyonu otomatik aktif et
+      const nearIdx = E.clamp(Math.round((state.playerX - 180) / SPACING), 0, maxIdx);
+      if (nearIdx !== state.curIdx && Math.abs(state.playerX - stationX(nearIdx)) < 75) {
+        loadLevelConfig(nearIdx);
+      }
+      const atStation = Math.abs(state.playerX - stationX(state.curIdx)) < 58;
+      btnRaiseCam.disabled = !atStation;
+      walkStatus.textContent = atStation
+        ? `📍 ${E.LEVELS[state.curIdx].name} noktasındasın — makineyi kaldırıp çekime geç!`
+        : '← → tuşlarıyla sahne noktasına yürü veya istasyona tıkla';
+
+      E.drawOverworld(ctx, canvas.width, canvas.height, state, t);
+    } else if (state.mode === 'raising') {
+      state.raisingCam += dt * 3.4;
+      E.drawOverworld(ctx, canvas.width, canvas.height, state, t);
+      // Sinematik vizör kararma geçişi
+      const fade = E.clamp((state.raisingCam - 0.55) / 0.45, 0, 1);
+      if (fade > 0) {
+        ctx.fillStyle = `rgba(8,10,9,${fade})`;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      }
+      if (state.raisingCam >= 1) enterViewfinder();
+    } else if (state.mode === 'viewfinder') {
+      const lv = E.LEVELS[state.curIdx];
+      // Panning bölümünde klavye ile de vizör kaydırma (bisiklet hızına uyumlu)
+      if (lv.features.pan) {
+        if (state.keys.left) { state.cam.panX = E.clamp(state.cam.panX - dt * 0.34, 0, 1); panSlider.value = Math.round(state.cam.panX * 100); }
+        if (state.keys.right) { state.cam.panX = E.clamp(state.cam.panX + dt * 0.34, 0, 1); panSlider.value = Math.round(state.cam.panX * 100); }
+      }
+      E.renderViewfinderScene(ctx, canvas.width, canvas.height, lv, state.cam, t);
+      // AF kilit görseli
+      const mot = E.getSceneMotion(lv, t);
+      const panLocked = lv.key === 'panning' && Math.abs((mot.bikeX || 0) - state.cam.panX) <= 0.15 && mot.inZone;
+      if (lv.features.pan) {
+        hudPanHint.className = 'vf-chip ' + (panLocked ? 'is-on' : '');
+        hudPanHint.textContent = panLocked
+          ? '✓ KİLİTLENDİ — ŞİMDİ VİZÖRE TIKLA (veya SPACE)!'
+          : '⇄ Fareyle bisikletliyi takip et · Vizöre TIKLA veya SPACE ile çek';
+      }
+      const locked = (lv.key === 'street' && mot.inBeam)
+        || (lv.key === 'bird' && mot.inZone && state.cam.af === 'AF-C')
+        || panLocked
+        || (lv.key === 'portrait' && state.cam.focus >= 38 && state.cam.focus <= 62)
+        || (lv.key === 'macro' && state.cam.focus <= 26);
+      afReticle.classList.toggle('is-lock', locked);
+    }
+
+    requestAnimationFrame(loop);
+  }
+
+  // Başlangıç
+  loadLevelConfig(0);
+  exitViewfinder();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

@@ -9,7 +9,11 @@ button,a,select{color:inherit;font:500 .85rem system-ui;text-decoration:none;bor
 button:hover,a:hover{border-color:var(--gold)}button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:#efc68a14}
 .primary{background:var(--gold);color:#181919;border-color:transparent;font-weight:650}button:disabled{opacity:.4;cursor:default}
 [hidden]{display:none!important}main{flex:1;min-height:0}
-#empty{margin:auto;max-width:640px;padding:24px 14px;text-align:center}#empty svg{width:54px;stroke:var(--gold);fill:none;stroke-width:1.3}
+#empty{margin:auto;max-width:640px;padding:24px 14px;text-align:center}
+.empty-sample{display:inline-block;position:relative;cursor:pointer;border:0;padding:0;background:none;margin:10px 0 12px;transition:transform .2s ease}
+.empty-sample:hover{transform:translateY(-3px) scale(1.01)}
+.empty-sample img{display:block;max-width:92vw;width:210px;aspect-ratio:2/3;object-fit:cover;border:6px solid #f4f2ed;border-radius:4px;box-shadow:0 12px 32px #0008;transform:rotate(-2.5deg)}
+.empty-sample span{position:absolute;bottom:14px;left:50%;transform:translateX(-50%) rotate(-2.5deg);white-space:nowrap;padding:4px 10px;border-radius:999px;background:rgba(16,18,17,.88);border:1px solid rgba(239,198,138,.6);color:var(--gold);font:600 11px/1.2 system-ui;letter-spacing:.04em}
 h1,h2{font:normal 30px Georgia;margin:14px 0 8px}p,footer,small{color:var(--muted)}.empty-actions{display:grid;grid-template-columns:repeat(2,minmax(0,180px));justify-content:center;gap:10px;margin:18px 0 14px}.empty-actions button{width:100%;padding:11px 18px;margin:0;font-size:14.5px;border-radius:7px}
 #message{padding:7px;text-align:center;background:#432f1e;font-size:13.5px}
 footer{justify-content:center;border-top:1px solid var(--line);border-bottom:0;font-size:12.5px;padding:8px}
@@ -100,14 +104,19 @@ dd{text-align:right;margin:0;color:#f1efe9;overflow-wrap:anywhere;font-variant-n
 </style></head><body>
 <header id="ugTop" class=""><div class="ugHead">
  <a class="ugBack" href="./#uygulamalar"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg>Uygulamalar</a>
- <details class="modules"><summary><span class="ugTitle">Kadraj <em>EXIF</em></span></summary><div class="ugMenu"><a href="./kadraj-lab.html">Kadraj Lab</a><a href="./kadraj-analyze.html">Kadraj Analyze</a><a href="./kadraj-exif.html" aria-current="page">Kadraj EXIF</a><a href="./kadraj-social.html">Kadraj Social</a><a href="./kadraj-plan.html">Kadraj Plan</a></div></details>
- <a class="ugHome" href="./" aria-label="Uygar Güzel · Ana sayfa"><span class="ug-name">Uygar Güzel</span></a></div><div class="ugTools"><button id="full">Sunum</button><button id="pick">Fotoğraf seç</button><input id="file" hidden type="file" accept=".jpg,.jpeg,.png,.webp,.heic,.heif,.tif,.tiff,.arw,.raf,.dng,.nef,.cr2,.orf,.rw2"></div></header>
+ <details class="modules"><summary><span class="ugTitle">Kadraj <em>EXIF</em></span></summary><div class="ugMenu"><a href="./kadraj-lab.html">Kadraj Lab</a><a href="./kadraj-analyze.html">Kadraj Analiz</a><a href="./kadraj-exif.html" aria-current="page">Kadraj EXIF</a><a href="./kadraj-social.html">Kadraj Paylaş</a><a href="./kadraj-plan.html">Kadraj Plan</a></div></details>
+ <a class="ugHome" href="./" aria-label="Uygar Güzel · Ana sayfa"><span class="ug-name">Uygar Güzel</span></a></div><div class="ugTools"><button id="full">Sunum</button><button id="pick">Fotoğraf seç</button><button id="pickExample">Örnekle dene</button><input id="file" hidden type="file" accept=".jpg,.jpeg,.png,.webp,.heic,.heif,.tif,.tiff,.arw,.raf,.dng,.nef,.cr2,.orf,.rw2"></div></header>
 <script>(()=>{const m=document.querySelector('#ugTop details');document.addEventListener('click',e=>{if(!m.contains(e.target)||e.target.closest('.ugMenu a'))m.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}})})()</script>
 <div role="alert" id="message" hidden></div>
 
-<div id="empty"><svg viewBox="0 0 48 48"><path d="M5 12h10l3-5h12l3 5h10v28H5Z"/><circle cx="24" cy="25" r="10"/><path d="M24 23v8m0-13v2m-2 3h2m-3 8h6"/></svg>
-<h1>Çekim bilgilerini incele</h1><p>Makine, objektif, çekim ayarları, tarih, saat ve varsa GPS konumu.<br>Fotoğrafını buraya sürükle veya cihazından seç.</p>
-<div class="empty-actions"><button id="choose" class="primary">Fotoğraf seç</button><button id="example">Örnekle dene</button></div><small>JPEG, PNG, WebP, HEIC, TIFF ve desteklenen RAW dosyaları</small></div>
+<div id="empty">
+ <button type="button" class="empty-sample" id="sampleThumb" title="Örnek fotoğrafın EXIF bilgilerini incele">
+  <img src="assets/photos/sensorun-dogusu.jpg" alt="Sensörün Doğuşu · Fujifilm X-H2 örnek fotoğrafı" width="210" height="315">
+  <span>Fujifilm X-H2 · Örnek EXIF</span>
+ </button>
+ <h1>Çekim bilgilerini incele</h1><p>Makine, objektif, çekim ayarları, tarih, saat ve varsa GPS konumu.<br>Fotoğrafını buraya sürükle, cihazından seç veya örnekle hemen dene.</p>
+ <div class="empty-actions"><button id="choose" class="primary">Fotoğraf seç</button><button id="example">Örnekle dene</button></div><small>JPEG, PNG, WebP, HEIC, TIFF ve desteklenen RAW dosyaları</small>
+</div>
 
 <main id="app" hidden>
  <div id="preview"><img id="image" alt="Seçtiğin fotoğraf"><p id="noPreview" hidden>Bu dosyada tarayıcı önizlemesi yok.</p><div id="fileInfo"></div></div>
@@ -190,7 +199,7 @@ function closeFile(){
 }
 $('remove').onclick=closeFile;
 $('change').onclick=$('choose').onclick=()=>$('file').click();
-$('example').onclick=async()=>{
+async function loadExample(){
  note('Örnek fotoğraf yükleniyor…');
  try{
   const res=await fetch('assets/photos/sensorun-dogusu-orijinal.jpg');
@@ -198,7 +207,8 @@ $('example').onclick=async()=>{
   const blob=await res.blob();
   choose(new File([blob],'Sensörün Doğuşu (Fujifilm X-H2).jpg',{type:'image/jpeg'}));
  }catch{note('Örnek fotoğraf yüklenemedi.')}
-};
+}
+$('example').onclick=$('pickExample').onclick=$('sampleThumb').onclick=loadExample;
 
 function node(parent,tag,t,cls){
  let a=document.createElement(tag);

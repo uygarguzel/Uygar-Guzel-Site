@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#191c19"/>
+      <stop offset="100%" stop-color="#0f1110"/>
+    </linearGradient>
+    <linearGradient id="skyBad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7f4ec"/>
+      <stop offset="65%" stop-color="#e7decb"/>
+      <stop offset="100%" stop-color="#9e8e75"/>
+    </linearGradient>
+    <linearGradient id="skyGood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c4a63"/>
+      <stop offset="55%" stop-color="#c97b4c"/>
+      <stop offset="100%" stop-color="#e9b778"/>
+    </linearGradient>
+    <clipPath id="cardClip">
+      <rect x="74" y="54" width="440" height="292" rx="12"/>
+    </clipPath>
+    <clipPath id="leftHalf">
+      <rect x="74" y="54" width="220" height="292"/>
+    </clipPath>
+    <clipPath id="rightHalf">
+      <rect x="294" y="54" width="220" height="292"/>
+    </clipPath>
+    <clipPath id="loupeClip">
+      <circle cx="318" cy="198" r="66"/>
+    </clipPath>
+    <filter id="softBlur">
+      <feGaussianBlur stdDeviation="2.6"/>
+    </filter>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity=".55"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <!-- Subtle technical grid -->
+  <g stroke="#ffffff" stroke-opacity=".035" stroke-width="1">
+    <path d="M0 90h800M0 180h800M0 270h800M0 360h800M160 0v450M320 0v450M480 0v450M640 0v450"/>
+  </g>
+
+  <!-- Main Inspection Photo Frame -->
+  <g filter="url(#shadow)">
+    <rect x="74" y="54" width="440" height="292" rx="12" fill="#141614" stroke="#3c413c" stroke-width="1.5"/>
+  </g>
+
+  <g clip-path="url(#cardClip)">
+    <!-- Left side: Defective (overexposed/blurred/tilted feel) -->
+    <g clip-path="url(#leftHalf)">
+      <rect x="74" y="54" width="440" height="292" fill="url(#skyBad)"/>
+      <g filter="url(#softBlur)" opacity=".88">
+        <path d="M60 258 L175 162 L270 220 L380 148 L520 250 L520 360 L60 360 Z" fill="#6f6659"/>
+        <path d="M60 282 L195 225 L310 264 L520 235 L520 360 L60 360 Z" fill="#4f4840"/>
+        <circle cx="152" cy="120" r="34" fill="#ffffff"/>
+      </g>
+      <!-- Zebra clipping stripes in top-left sky -->
+      <g stroke="#e06c62" stroke-opacity=".42" stroke-width="2">
+        <path d="M84 95l36-36M104 105l46-46M128 112l52-52M152 118l56-56M180 120l54-54"/>
+      </g>
+    </g>
+
+    <!-- Right side: Cured / Balanced -->
+    <g clip-path="url(#rightHalf)">
+      <rect x="74" y="54" width="440" height="292" fill="url(#skyGood)"/>
+      <circle cx="395" cy="138" r="24" fill="#ffe4a8" opacity=".9"/>
+      <path d="M60 252 L175 162 L275 212 L378 144 L455 198 L525 170 L525 360 L60 360 Z" fill="#2d3a40"/>
+      <path d="M60 285 L215 232 L338 258 L460 218 L525 244 L525 360 L60 360 Z" fill="#182124"/>
+      <path d="M294 294 L514 294" stroke="#e9b778" stroke-opacity=".35" stroke-width="1.5"/>
+    </g>
+
+    <!-- Split comparison divider -->
+    <line x1="294" y1="54" x2="294" y2="346" stroke="#e8c288" stroke-width="2.2"/>
+    <circle cx="294" cy="316" r="14" fill="#181b18" stroke="#e8c288" stroke-width="2"/>
+    <path d="M289 316l-3-3m3 3l-3 3M299 316l3-3m-3 3l3 3" stroke="#e8c288" stroke-width="1.7" stroke-linecap="round"/>
+
+    <!-- Labels inside photo -->
+    <rect x="88" y="68" width="72" height="22" rx="11" fill="#141614cc" stroke="#e06c6288"/>
+    <text x="124" y="83" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#f5a19a" letter-spacing=".06em">HATALI</text>
+    <rect x="410" y="68" width="90" height="22" rx="11" fill="#141614cc" stroke="#6ec28f99"/>
+    <text x="455" y="83" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#9be4b7" letter-spacing=".06em">DÜZELTİLMİŞ</text>
+  </g>
+
+  <!-- Optical Diagnostic Loupe -->
+  <g filter="url(#shadow)">
+    <line x1="366" y1="246" x2="416" y2="296" stroke="#c8a268" stroke-width="11" stroke-linecap="round"/>
+    <line x1="366" y1="246" x2="416" y2="296" stroke="#2c2418" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="318" cy="198" r="68" fill="#101312" stroke="#e8c288" stroke-width="4.5"/>
+  </g>
+  <g clip-path="url(#loupeClip)">
+    <rect x="250" y="130" width="68" height="136" fill="#d9ceb9"/>
+    <rect x="318" y="130" width="68" height="136" fill="#2d4c63"/>
+    <path d="M250 220 L318 168 L386 218 L386 270 L250 270 Z" fill="#1f2a2d"/>
+    <line x1="318" y1="130" x2="318" y2="266" stroke="#e8c288" stroke-width="1.8"/>
+    <!-- Crosshair inside loupe -->
+    <circle cx="318" cy="198" r="18" fill="none" stroke="#e8c288" stroke-opacity=".75" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <path d="M318 172v10M318 214v10M292 198h10M334 198h10" stroke="#e8c288" stroke-width="1.4"/>
+  </g>
+
+  <!-- Right Clinical Diagnosis Panel -->
+  <g transform="translate(542, 54)">
+    <rect width="192" height="292" rx="12" fill="#1a1e1b" stroke="#303631" stroke-width="1.4"/>
+    <text x="16" y="26" font-family="system-ui,sans-serif" font-size="10" font-weight="700" fill="#e8c288" letter-spacing=".12em">TEŞHİS RAPORU</text>
+
+    <!-- Mini Histogram Card -->
+    <rect x="14" y="38" width="164" height="72" rx="8" fill="#111412" stroke="#2a302b"/>
+    <path d="M24 98 C44 96, 58 64, 78 68 C98 72, 114 48, 134 62 C150 74, 160 88, 168 98 Z" fill="#e8c288" fill-opacity=".28" stroke="#e8c288" stroke-width="1.5"/>
+    <path d="M24 98 C50 94, 74 74, 96 78 C120 82, 142 58, 168 48 L168 98 Z" fill="#e06c62" fill-opacity=".25"/>
+    <line x1="166" y1="44" x2="166" y2="98" stroke="#e06c62" stroke-width="2"/>
+    <text x="24" y="54" font-family="ui-monospace,monospace" font-size="9" fill="#9da39b">HISTOGRAM</text>
+    <text x="160" y="54" text-anchor="end" font-family="ui-monospace,monospace" font-size="9" fill="#f08980">CLIP!</text>
+
+    <!-- Diagnosis checklist rows -->
+    <g transform="translate(14, 124)">
+      <rect width="164" height="36" rx="7" fill="#251d1c" stroke="#e06c6266"/>
+      <circle cx="16" cy="18" r="6" fill="#e06c62"/>
+      <path d="M13.5 15.5l5 5m0-5l-5 5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+      <text x="30" y="15" font-family="system-ui,sans-serif" font-size="10" font-weight="700" fill="#f5b4ae">BELİRTİ</text>
+      <text x="30" y="28" font-family="ui-monospace,monospace" font-size="10" fill="#e7e1d6">1/10 sn · +2.0 EV</text>
+    </g>
+
+    <g transform="translate(14, 170)">
+      <rect width="164" height="36" rx="7" fill="#18241d" stroke="#6ec28f66"/>
+      <circle cx="16" cy="18" r="6" fill="#6ec28f"/>
+      <path d="M13 18l2.2 2.2 4-4.2" fill="none" stroke="#101812" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="30" y="15" font-family="system-ui,sans-serif" font-size="10" font-weight="700" fill="#9ee5b9">REÇETE</text>
+      <text x="30" y="28" font-family="ui-monospace,monospace" font-size="10" fill="#e7e1d6">1/500 sn · 0 EV</text>
+    </g>
+
+    <!-- Bottom Pill Badges -->
+    <g transform="translate(14, 222)">
+      <rect width="78" height="24" rx="6" fill="#232824" stroke="#383f39"/>
+      <text x="39" y="15.5" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9.5" fill="#e8c288">16 VAKA</text>
+      <rect x="86" width="78" height="24" rx="6" fill="#232824" stroke="#383f39"/>
+      <text x="125" y="15.5" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9.5" fill="#d8d4cb">%100 LUP</text>
+    </g>
+    <g transform="translate(14, 254)">
+      <rect width="164" height="24" rx="6" fill="#e8c288"/>
+      <text x="82" y="15.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#151715">TEŞHİS KOY &amp; DÜZELT</text>
+    </g>
+  </g>
+
+  <!-- Bottom EXIF Strip -->
+  <g transform="translate(74, 366)">
+    <rect width="660" height="38" rx="9" fill="#171a18" stroke="#2d332e"/>
+    <text x="16" y="23" font-family="ui-monospace,monospace" font-size="11.5" fill="#e8c288" font-weight="700">EXIF</text>
+    <text x="64" y="23" font-family="ui-monospace,monospace" font-size="11.5" fill="#d4d0c7">70 mm   ·   f/2.8   ·   1/1000 sn   ·   ISO 800   ·   AF-C   ·   Noktasal Ölçüm</text>
+    <circle cx="638" cy="19" r="5" fill="#6ec28f"/>
+  </g>
+</svg>
