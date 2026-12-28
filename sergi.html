@@ -107,23 +107,53 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 .splash-btn.ghost:hover{background:rgba(232,194,136,.12)}
 
 /* Mobil Dokunmatik D-Pad */
-.touch-pad{position:fixed;left:16px;bottom:108px;z-index:25;display:none;gap:6px}
-.touch-pad button{width:42px;height:42px;border-radius:50%;background:var(--panel);border:1px solid var(--line);color:#f5f2eb;font-size:16px;backdrop-filter:blur(8px)}
+.touch-pad{position:fixed;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:25;display:none;grid-template-columns:repeat(3,40px);gap:5px;transition:opacity .22s ease}
+.touch-pad button{width:40px;height:40px;border-radius:11px;background:var(--panel);border:1px solid var(--line);color:#f5f2eb;font-size:16px;backdrop-filter:blur(8px);display:grid;place-items:center}
+.touch-pad button[data-move=fwd]{grid-column:2;grid-row:1}
+.touch-pad button[data-move=left]{grid-column:1;grid-row:2}
+.touch-pad button[data-move=back]{grid-column:2;grid-row:2}
+.touch-pad button[data-move=right]{grid-column:3;grid-row:2}
 
+.room-hud{transition:opacity .22s ease}
+#btnMap{display:none}
 .load-pill{position:fixed;top:62px;left:50%;transform:translateX(-50%);z-index:26;padding:4px 12px;border-radius:999px;background:rgba(18,20,19,.82);border:1px solid rgba(232,194,136,.35);font:600 11px/1.3 system-ui;color:#dfd8c8;pointer-events:none;transition:opacity .3s}
 
 @media(max-width:960px){
- .top-bar{flex-wrap:wrap;gap:6px}
- .room-nav{order:3;max-width:100%;width:100%;justify-content:flex-start}
- .minimap-wrap{right:10px;bottom:10px;padding:5px}
- #miniMap{width:136px;height:154px}
- .room-hud{left:10px;bottom:10px}
- .art-card{left:10px!important;top:auto!important;bottom:10px;width:calc(100vw - 166px)!important;padding:9px 30px 9px 12px;gap:6px}
+ .top-bar{flex-wrap:wrap;gap:6px;padding:8px 10px 6px}
+ .room-nav{order:3;max-width:100%;width:100%;justify-content:flex-start;padding:3px}
+ .room-btn{padding:5px 10px;font-size:11.5px}
+ #btnMap{display:inline-flex;align-items:center;gap:4px}
+ .minimap-wrap{display:none;position:fixed;top:96px;right:10px;bottom:auto;z-index:40;padding:6px;box-shadow:0 16px 40px rgba(0,0,0,.6)}
+ body.is-map-open .minimap-wrap{display:block}
+ #miniMap{width:148px;height:168px}
+ .room-hud{left:10px;bottom:max(10px,env(safe-area-inset-bottom));max-width:calc(100vw - 166px)}
+ .room-badge{padding:6px 10px;border-radius:10px}
+ .room-badge small{font-size:9px}
+ .room-badge strong{font-size:14.5px}
+ .room-badge span{font-size:10.5px}
+ .art-card{left:10px!important;right:10px!important;top:auto!important;bottom:max(10px,env(safe-area-inset-bottom))!important;width:auto!important;padding:10px 34px 10px 14px;gap:7px}
+ .art-meta h2{font-size:15px}
+ .art-btn{padding:7px 10px;font-size:12px}
+ body.has-art-card .room-hud,body.has-art-card .touch-pad{opacity:0;pointer-events:none}
  .hint-chip{display:none}
- .splash-grid{grid-template-columns:1fr}
+ .load-pill{top:96px}
+ .splash-card{padding:20px 18px 18px}
+ .splash-grid{grid-template-columns:1fr;gap:6px}
+}
+@media(max-width:600px){
+ .brand-title span,#btnFull,.room-badge span{display:none}
+ .brand-title strong{font-size:17px}
+ .back-btn,.tool-btn{padding:6px 10px;font-size:11.5px}
+ .art-card{padding:9px 32px 9px 12px}
+ .art-actions{gap:5px}
+ .art-btn{padding:7px 9px;font-size:11.5px}
+ .art-btn.primary{padding:7px 11px}
+}
+@media(max-width:420px){
+ .brand-title{display:none}
 }
 @media(hover:none) and (pointer:coarse){
- .touch-pad{display:flex}
+ .touch-pad{display:grid}
 }
 </style>
 </head>
@@ -142,6 +172,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
  </div>
  <nav class="room-nav" id="roomNav" aria-label="Sergi alanına git"></nav>
  <div class="tools-row">
+  <button type="button" class="tool-btn" id="btnMap" aria-pressed="false">🗺 Kroki</button>
   <button type="button" class="tool-btn" id="btnTour" aria-pressed="false">▶ Rehberli Tur</button>
   <button type="button" class="tool-btn" id="btnFull">⛶ Tam Ekran</button>
  </div>
@@ -1203,12 +1234,21 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
     };
   }
 
+  const btnMap = document.getElementById('btnMap');
+  function setMobileMap(open) {
+    document.body.classList.toggle('is-map-open', open);
+    if (btnMap) btnMap.setAttribute('aria-pressed', String(open));
+  }
+  if (btnMap) btnMap.addEventListener('click', () => setMobileMap(!document.body.classList.contains('is-map-open')));
+
   function prepareCard(art) {
     // Sadece fotoğrafın türü ve adı (foto numarası ve EXIF yok)
     document.getElementById('artCat').textContent = art.catName;
     document.getElementById('artTitle').textContent = art.work.title;
     artCardEl.classList.remove('is-vis');
     artCardEl.hidden = false;
+    document.body.classList.add('has-art-card');
+    setMobileMap(false);
     cardRevealPending = true;
   }
 
@@ -1224,14 +1264,20 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
     cardRevealPending = false;
     artCardEl.classList.remove('is-vis');
     artCardEl.hidden = true;
+    document.body.classList.remove('has-art-card');
     selectedArt = null;
   }
 
   function focusArtwork(art) {
     const wasSwitching = Boolean(selectedArt && selectedArt !== art);
     selectedArt = art;
-    // Hem yatay hem dikey fotoğrafların altında 2 satırlı kart için ferah boşluk bırakacak mesafe ve açı
-    let dist = Math.max(3.05, art.fh * 1.84, art.fw * 1.24);
+    // Hem masaüstü hem dikey telefon ekranında yatay/dikey eserin tamamı ve alt kartı rahatça sığsın
+    const aspect = (canvas.width || window.innerWidth || 1280) / Math.max(1, canvas.height || window.innerHeight || 720);
+    const tanV = Math.tan(29 * Math.PI / 180);
+    const tanH = Math.max(0.24, tanV * aspect);
+    const needH = (art.fw * 0.62) / tanH;
+    const needV = (art.fh * (aspect < 0.9 ? 0.86 : 0.72)) / tanV;
+    let dist = Math.max(3.05, art.fh * 1.84, art.fw * 1.24, needH, needV);
     let tx = art.cx + art.nx * dist;
     let tz = art.cz + art.nz * dist;
     while (!canStand(tx, tz) && dist > 1.35) {
@@ -1242,7 +1288,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
     const tyaw = Math.atan2(-art.nx, art.nz);
 
     pulseTransitionVeil(wasSwitching ? 480 : 360);
-    glideTo(tx, tz, tyaw, -0.04);
+    glideTo(tx, tz, tyaw, aspect < 0.9 ? -0.06 : -0.04);
     prepareCard(art);
   }
 
@@ -1494,6 +1540,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
     if (canStand(wx, wz)) {
       stopTour();
       hideCardSmooth();
+      setMobileMap(false);
       glideTo(wx, wz, cam.yaw, 0);
     }
   });

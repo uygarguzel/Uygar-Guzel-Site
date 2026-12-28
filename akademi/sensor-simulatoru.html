@@ -133,6 +133,23 @@ main{max-width:1380px;margin:0 auto;padding:18px clamp(14px,2.8vw,32px) 56px}
   .dual-view{grid-template-columns:1fr}
   .mission-body{grid-template-columns:1fr}
 }
+
+/* === MOBIL SABIT ONIZLEME === */
+@media(max-width:1040px){
+  #ugTop{position:static}
+  .stage>section.panel{position:sticky;top:0;z-index:25;box-shadow:0 12px 26px rgba(0,0,0,.62)}
+}
+@media(max-width:700px){
+  .wrap{padding:10px 10px 36px}
+  .stage>section.panel{margin-inline:-10px;border-radius:0 0 12px 12px;border-left:0;border-right:0}
+  .dual-view{grid-template-columns:1fr 1fr!important;gap:6px;padding:8px}
+  .dual-view canvas{max-height:20dvh;object-fit:contain}
+  .mm-section{padding:6px 10px 8px}
+  .mm-head{margin-bottom:4px}
+  .mm-head strong,.mm-head small{font-size:10.5px}
+  #mmCanvas{height:64px}
+}
+
 </style>
 </head>
 <body>

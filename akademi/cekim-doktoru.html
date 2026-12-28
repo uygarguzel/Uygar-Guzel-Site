@@ -241,6 +241,19 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
   .exif-diff{grid-template-columns:1fr}
   #loupeBox{width:136px;height:136px}
 }
+
+/* === MOBIL SABIT ONIZLEME === */
+@media(max-width:1020px){
+  #ugTop{position:static}
+  .clinic-grid>section.panel{position:sticky;top:0;z-index:25;box-shadow:0 12px 26px rgba(0,0,0,.62)}
+}
+@media(max-width:760px){
+  .wrap{padding:10px 10px 36px}
+  .clinic-grid>section.panel{margin-inline:-10px;border-radius:0 0 12px 12px;border-left:0;border-right:0}
+  #viewportWrap,.viewport-wrap{max-height:36dvh}
+  #viewportWrap canvas,.viewport-wrap canvas{max-height:36dvh;object-fit:contain}
+}
+
 </style>
 </head>
 <body>

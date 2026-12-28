@@ -176,6 +176,20 @@ footer{max-width:1360px;margin:0 auto;padding:18px clamp(14px,3vw,36px) 32px;bor
  .cmp-grid{grid-template-columns:1fr}
  .ask-search{width:100%}
 }
+
+/* === MOBIL SABIT ONIZLEME === */
+@media(max-width:1040px){
+  #ugTop{position:static}
+  .stage>.panel:first-child{position:sticky;top:0;z-index:25;box-shadow:0 12px 26px rgba(0,0,0,.62)}
+}
+@media(max-width:760px){
+  .wrap{padding:10px 10px 36px}
+  .stage>.panel:first-child{margin-inline:-10px;border-radius:0 0 12px 12px;border-left:0;border-right:0}
+  #camStage,.cam-stage{min-height:0;padding:8px}
+  #camSvgWrap svg{max-height:30dvh;width:auto;max-width:100%}
+  .cam-hint{display:none}
+}
+
 </style>
 </head>
 <body>

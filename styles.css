@@ -1180,10 +1180,13 @@ body{overflow-x:clip}
  .workshop-grid{grid-template-columns:1fr}
 }
 @media(max-width:760px){
- .filter-bar{gap:16px;flex-wrap:nowrap;overflow-x:auto;padding:12px 0}
+ .filter-bar{gap:16px;flex-wrap:nowrap;overflow-x:auto;padding:12px 0;-webkit-overflow-scrolling:touch}
+ .edu-mod-bar{flex-wrap:wrap;overflow-x:visible;gap:8px 14px}
+ .edu-progress-pill{margin-left:0;font-size:11px;padding:4px 10px}
  .filter-button{font-size:12.5px;padding:6px 0 9px}
  .filter-button sup{font-size:10.5px}
  #portfoy .filter-bar{margin-inline:-20px;padding:12px 20px}
+ a.sergi-cta{font-size:12.5px;padding:6px 0 9px 14px}
  .lesson-index{grid-template-columns:1fr}
  .sim-panel-grid{grid-template-columns:1fr}
  .workshop-banner{grid-template-columns:120px minmax(0,1fr)}

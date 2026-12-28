@@ -200,6 +200,19 @@ footer a{color:var(--gold)}
  .floor-row{grid-template-columns:1fr}
  .mission-body{grid-template-columns:1fr}
 }
+
+/* === MOBIL SABIT ONIZLEME === */
+@media(max-width:1120px){
+  #ugTop{position:static}
+  .stage>.studio-panel{position:sticky;top:0;z-index:25;box-shadow:0 12px 26px rgba(0,0,0,.62)}
+}
+@media(max-width:760px){
+  .wrap{padding:10px 10px 36px}
+  .stage>.studio-panel{margin-inline:-10px;border-radius:0 0 12px 12px;border-left:0;border-right:0}
+  .view-stage,.viewStage{max-height:35dvh}
+  .studio-panel canvas{max-height:31dvh;object-fit:contain}
+}
+
 </style>
 </head>
 <body>
