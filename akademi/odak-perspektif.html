@@ -1,31 +1,60 @@
 <!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Odak Uzaklığı ve Perspektif Simülatörü · Uygar Güzel</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <style>
-
-header.ugbar{position:relative;z-index:40;background:#151715;color:#faf8f2;display:flex;align-items:center;gap:12px;padding:12px max(2%,calc((100% - 1460px)/2));flex-wrap:wrap;min-height:0;justify-content:flex-start;overflow:visible;font:14px Arial,sans-serif}
-.ugbar .mark img{display:block;width:100px;height:auto;max-height:60px;object-fit:contain;border:none;padding:0}
-.ugbar .modules{position:relative;margin:0 auto 0 0;text-align:left}
-.ugbar summary{display:block;list-style:none;cursor:pointer}
-.ugbar summary:after{display:none}
-.ugbar summary small{display:block;color:#d6b88b;font:10px Arial,sans-serif;letter-spacing:.13em}
-.ugbar .modules h1{margin:3px 0 0;font:400 clamp(22px,2.5vw,38px)/1.1 Georgia,serif;color:white;letter-spacing:-.03em}
-.ugbar h1 em{color:#d6b88b;font-style:italic}
-.ugbar h1:after{content:" ▾";font-size:16px;color:#d6b88b}
-.ugbar aside{position:absolute;top:calc(100% + 9px);left:0;width:min(310px,72vw);background:#151715;padding:8px;box-shadow:0 10px 30px #0004;box-sizing:border-box;max-height:65vh;overflow:auto;display:block}
-.ugbar aside a{display:block;color:white;text-decoration:none;padding:11px;font:14px Arial}
-.ugbar aside a:hover,.ugbar aside a:focus,.ugbar aside a[aria-current]{color:#e7c28d;background:#ffffff14}
-.ugbar button,.ugbar .return{border:1px solid #d6b88b70;background:transparent;color:white;font:13px Arial,sans-serif;border-radius:22px;padding:9px 13px;text-decoration:none;margin:0;cursor:pointer;min-width:0;min-height:0;height:auto}
-.ugbar button:hover,.ugbar .return:hover{color:#151715;background:#d6b88b}
-@media(max-width:850px){header.ugbar{gap:7px;justify-content:center}.ugbar .mark img{width:60px}.ugbar .modules{width:calc(100% - 74px);margin:0}.ugbar summary small{font-size:8px}.ugbar button,.ugbar .return{font-size:12px;padding:8px}.ugbar .modules h1{font-size:20px}}
-
-*{box-sizing:border-box}body{--bg:#101211;--ink:#f4f1ea;--hint:#b3b6ae;--line:#ffffff23;--gold:#eac28b;--panel:#1b1e1c;background:var(--bg);color:var(--ink);margin:0;font:14px/1.45 Arial,sans-serif}
-body.light{--bg:#eeeae2;--ink:#24251f;--hint:#605e54;--line:#0002;--gold:#845620;--panel:#fffdf8}
-button,select{font:inherit;color:inherit;border:1px solid var(--line);background:var(--panel);border-radius:24px;padding:8px 14px;cursor:pointer}button[aria-pressed=true],main button:hover{background:var(--gold);color:var(--bg)}:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-main,footer{width:min(1190px,94%);margin:20px auto}main{display:grid;grid-template-columns:1fr 350px;gap:20px}
-section{display:flex;flex-direction:column;min-width:0}.bar,.row,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.bar{margin-bottom:12px}.bar span{margin-left:auto;font-size:12px;color:var(--hint)}
-article{background:var(--panel);padding:20px;border-radius:14px;align-self:start}h2{font:26px Georgia;margin:0 0 14px}.row{justify-content:space-between}button{padding:8px 11px}select{width:100%;border-radius:7px;margin:5px 0 14px}input{accent-color:var(--gold);cursor:pointer}input[type=range]{width:100%;height:24px;margin:6px 0}output,a,b{color:var(--gold)}output{font-variant-numeric:tabular-nums}.group{margin:17px 0}.group button{flex:1;padding:6px}.small,footer,#tip{color:var(--hint)}.small,footer{font-size:13px}footer{justify-content:space-between;border-top:1px solid var(--line);padding:14px 0}canvas{width:100%;height:auto;border-radius:9px;display:block}#stage{display:grid;gap:8px}#stage.duo{grid-template-columns:1fr 1fr}figure{margin:0;min-width:0}figcaption{margin-top:7px;font-size:13px}#tip{margin:12px 0}#metrics{padding-top:12px;border-top:1px solid var(--line);line-height:1.9}.bar select{width:auto;margin:0}button:disabled{opacity:.5;cursor:default}#ruler{margin:12px 0;height:46px;position:relative;border-bottom:2px solid var(--line)}#camera{position:absolute;bottom:2px;color:var(--gold);font-size:12px}#ruler span{position:absolute;bottom:2px;font-size:12px}#ruler span:last-child{right:0}
-@media(max-width:960px){main{grid-template-columns:1fr 305px}.bar button,.bar select{font-size:12px;padding:8px}.bar{gap:4px}}
-@media(max-width:780px){main{display:block;margin:12px auto}.bar select{flex:auto}article{padding:14px}.group{margin:10px 0}h2{font-size:22px}#stage.duo{grid-template-columns:1fr 1fr}figcaption{font-size:11px}#tip{font-size:13px}.bar{flex-wrap:wrap}#stage.duo canvas{border-radius:4px}}
+:root{--sans:'DM Sans',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--serif:'Iowan Old Style','Baskerville','Palatino Linotype',Georgia,serif}
+*{box-sizing:border-box;font-size:inherit}
+html{background:#151715}
+body{--bg:#151715;--ink:#f7f6f1;--hint:#c2c1ba;--line:#ffffff30;--gold:#d6b88b;--panel:#212420;background:var(--bg);color:var(--ink);margin:0;min-height:100dvh;font:clamp(12px,1.54vh,14px)/1.36 var(--sans);color-scheme:dark}
+body.light{--bg:#efeee9;--ink:#151715;--hint:#585a53;--line:#181a172b;--gold:#835d2e;--panel:#f7f6f1;color-scheme:light}
+button,select{font:inherit;font-weight:500;color:var(--ink);border:1px solid var(--line);background:var(--panel);border-radius:2px;padding:clamp(4px,.6vh,7px) 10px;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+option{background:var(--panel);color:var(--ink)}
+button[aria-pressed=true],main button:hover{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+main,.help-wrap{width:min(1400px,96%);margin:14px auto}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(260px,24vw,330px);gap:14px;align-items:stretch}
+section{display:flex;flex-direction:column;min-width:0}
+.bar,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bar{margin-bottom:10px}
+.bar span{margin-left:auto;font-size:12px;color:var(--hint)}
+article{background:var(--panel);border:1px solid var(--line);padding:clamp(12px,1.6vh,18px);border-radius:2px;display:flex;flex-direction:column}
+h2{font:400 clamp(20px,2vw,26px)/1.12 var(--serif);letter-spacing:-.025em;margin:0 0 12px;color:var(--ink)}
+.row{justify-content:space-between}
+select{width:100%;border-radius:2px;margin:4px 0 12px;background:var(--bg)}
+.bar select{width:auto;margin:0;background:var(--panel)}
+input{accent-color:var(--gold);cursor:pointer}
+input[type=range]{width:100%;height:18px;margin:5px 0;display:block}
+output,a,b{color:var(--gold)}
+output{font-variant-numeric:tabular-nums;font-weight:600}
+.group{margin:12px 0}
+.group button{flex:1;padding:5px 6px}
+.small,#tip{color:var(--hint)}
+.small{font-size:12.5px}
+canvas{width:100%;height:auto;border-radius:2px;display:block}
+#stage{display:grid;gap:10px}
+#stage.duo{grid-template-columns:1fr 1fr}
+figure{margin:0;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:2px;overflow:hidden}
+figcaption{padding:8px 11px;font-size:12.5px;border-top:1px solid var(--line)}
+#tip{margin:10px 0 0;padding:10px 13px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:2px;color:var(--ink);line-height:1.5;flex:1}
+#metrics{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);line-height:1.95}
+button:disabled{opacity:.45;cursor:default}
+#ruler{margin:12px 0;height:44px;position:relative;border-bottom:2px solid var(--line)}
+#camera{position:absolute;bottom:2px;color:var(--gold);font-size:12px;font-style:normal;font-weight:600}
+#ruler span{position:absolute;bottom:2px;font-size:12px}
+#ruler span:last-child{right:0}
+.help-box{margin:0 auto 24px;width:min(1400px,96%);background:var(--panel);border:1px solid var(--line);border-radius:2px;padding:10px 14px}
+.help-box summary{cursor:pointer;font-weight:500;color:var(--gold)}
+.help-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:18px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.help-col h3{margin:0 0 8px;font:500 16px/1.25 var(--serif);color:var(--gold)}
+.help-col ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;line-height:1.48}
+.help-col dl{margin:0;display:grid;gap:7px}
+.help-col dt{font-weight:700;color:var(--gold);font-size:13px}
+.help-col dd{margin:1px 0 0;opacity:.92;line-height:1.45;font-size:13px}
+@media(max-width:960px){main{grid-template-columns:1fr 290px}.bar button,.bar select{font-size:12px;padding:6px 8px}.bar{gap:5px}}
+@media(max-width:780px){main{display:block;margin:12px auto}.bar select{flex:auto}article{padding:14px;margin-top:12px}.group{margin:10px 0}h2{font-size:21px}#stage.duo{grid-template-columns:1fr 1fr}figcaption{font-size:11px}#tip{font-size:13px}.bar{flex-wrap:wrap}.help-grid{grid-template-columns:1fr}}
 </style><style>.ug-name{display:inline-block;white-space:nowrap;color:#d9bd92;font:italic 400 24px/1.2 'Iowan Old Style','Baskerville','Palatino Linotype',Georgia,serif;letter-spacing:-.025em;text-transform:none}
 header .mark,.note .bar a:first-child{text-decoration:none}
 @media(max-width:850px){.ug-name{font-size:20px}header.ugbar .modules{width:auto;flex:1;min-width:140px}header.ugbar .modules h1{font-size:18px}header.ugbar aside{left:auto;right:0;max-width:78vw}}
@@ -95,7 +124,28 @@ body.note #ugTop :is(summary,.ugTitle em){color:black}
 <div class="group"><label class="row" for="f"><span id="fl">Odak uzaklığı</span> <output id="fv"></output></label><input type="range" id="f" min="16" max="200" value="35" step="0.5"><div class="row" id="stops"></div></div>
 <div id="move"><label class="row" for="d">Konuya uzaklık <output id="dv"></output></label><input id="d" type="range" min="1" max="48" step="0.01" value="4"><div class="small" id="hint"></div><div id="ruler"><i id="camera">Kamera</i><span id="subject">Can simidi</span><span>Fener</span></div></div>
 <div id="metrics"><div class="row">Tam kare eşdeğeri <output id="eq"></output></div><div class="row">Yatay görüş açısı <output id="angle"></output></div><div class="row" id="width">Konudaki alan genişliği <output id="area"></output></div></div>
-</article></main><footer><a href="objektif-ders-notu.html">Objektifler ve Odak Uzaklığı</a><a href="perspektif-ders-notu.html">Perspektif</a><a href="sensor-ders-notu.html">Sensör Boyutları ve Çarpan Faktörü</a></footer>
+</article></main><details class="help-box"><summary>Yardım · Simülatör Kılavuzu &amp; Terimler Sözlüğü</summary>
+<div class="help-grid">
+ <div class="help-col">
+  <h3>Nasıl Kullanılır?</h3>
+  <ul>
+   <li><b>Deney seç:</b> Sağ panelden <em>Can simidinin boyunu koru</em> (geri yürüyerek arka plan sıkışmasını gör), <em>Kamera sabit</em> (yerinden kıpırdamadan zoom yap) veya <em>Serbest hareket</em> seç.</li>
+   <li><b>Kareyi tut &amp; kıyasla:</b> Önce 24 mm’de <em>Kareyi tut</em>’a bas, sonra 85 mm veya 135 mm’ye geç; iki kareyi yan yana inceleyerek deniz fenerinin nasıl büyüdüğünü gör.</li>
+   <li><b>Gerçek fotoğraf kırpması:</b> Üst listeden <em>Yol · 8 mm</em> veya <em>Gize · 17,5 mm</em> seçerek sabit noktadan kırpma ile perspektifin neden değişmediğini gör.</li>
+   <li><b>Sensör değiştir:</b> Tam kare, APS-C ve 2× çarpanlı sensörlerde 35 mm eşdeğer odağın ve görüş açısının değişimini izle.</li>
+  </ul>
+ </div>
+ <div class="help-col">
+  <h3>Temel Fotoğraf Terimleri</h3>
+  <dl>
+   <div><dt>Perspektif Sıkışması</dt><dd>Perspektifi aslında objektifin mm’si değil, <b>kameranın konuya uzaklığı</b> belirler. Uzun odakla konuyu aynı boyda tutmak için geri yürüdüğünde arka plan büyümüş ve yakınlaşmış görünür.</dd></div>
+   <div><dt>Geniş Açı Bozulması</dt><dd>Kısa odakla konuya çok yaklaştığında ön plandaki nesne (ör. portrede burun veya can simidi) arka plana göre abartılı büyür.</dd></div>
+   <div><dt>Görüş Açısı &amp; Alan Genişliği</dt><dd>Odak uzaklığı kısaldıkça kadraja daha geniş bir açı ve metre cinsinden daha geniş bir sahne sığar.</dd></div>
+   <div><dt>İlgili Ders Notları</dt><dd><a href="objektif-ders-notu.html">Objektifler ve Odak Uzaklığı</a> · <a href="perspektif-ders-notu.html">Perspektif</a> · <a href="sensor-ders-notu.html">Sensör Boyutları</a></dd></div>
+  </dl>
+ </div>
+</div>
+</details>
 <script>
 const $=id=>document.getElementById(id),ctx=$('view').getContext('2d'),fmt=n=>n.toLocaleString('tr-TR',{maximumFractionDigits:2}),tau=Math.PI*2;
 function pier(mm,d){

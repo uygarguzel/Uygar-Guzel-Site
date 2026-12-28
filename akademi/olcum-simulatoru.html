@@ -4,13 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ölçüm Modları Simülatörü · Uygar Güzel</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <meta name="description" content="Çoklu, Merkez Ağırlıklı, Noktasal ve Parlaklık Ağırlıklı ışık ölçüm modlarını, %18 gri mantığını, EV telafisini, AE-L kilidini ve canlı histogramı gerçek fotoğraflarda deneyimle.">
-<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
-<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/g-192.png">
-<link rel="icon" type="image/png" sizes="48x48" href="../assets/icons/g-48.png">
-<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/g-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/g-16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
 <style>
 *{box-sizing:border-box}
 :root{
@@ -208,6 +206,7 @@ footer{max-width:1380px;margin:0 auto;padding:18px clamp(14px,2.8vw,34px) 32px;b
 }
 
 </style>
+<link rel="stylesheet" href="sim-ortak.css">
 </head>
 <body>
 <header id="ugTop">
@@ -234,6 +233,7 @@ footer{max-width:1380px;margin:0 auto;padding:18px clamp(14px,2.8vw,34px) 32px;b
   <button type="button" id="modeFree" aria-pressed="true">Serbest Deneme</button>
   <button type="button" id="modeMission" aria-pressed="false">7 Pratik Görev</button>
   <button type="button" id="btnReset">Sıfırla</button>
+  <button type="button" onclick="document.body.classList.toggle('light')">◐ Tema</button>
   <button type="button" id="btnFull">⛶ Sunum</button>
  </div>
 </header>
@@ -421,10 +421,28 @@ footer{max-width:1380px;margin:0 auto;padding:18px clamp(14px,2.8vw,34px) 32px;b
 </main>
 
 <button type="button" id="topBtn" class="topbtn" hidden aria-label="Yukarı çık">↑ YUKARI</button>
-<footer>
- <span>TRAFOK · Temel Fotoğrafçılık · Ölçüm Modları Simülatörü</span>
- <span>Fotoğraflar © Uygar Güzel · Gerçek piksel parlaklığı üzerinden canlı hesaplanır</span>
-</footer>
+<details class="help-box"><summary>Yardım · Simülatör Kılavuzu &amp; Terimler Sözlüğü</summary>
+<div class="help-grid">
+ <div class="help-col">
+  <h3>Nasıl Kullanılır?</h3>
+  <ul>
+   <li><b>Sahne seç:</b> Açıklı-koyulu <em>Stüdyo Bibloları</em> çizim sahnesini veya 6 gerçek fotoğraf sahnesinden (kar, ters ışık, sahne spotu vb.) birini seç.</li>
+   <li><b>Ölçüm modunu değiştir:</b> <b>Çoklu (Matris), Merkez Ağırlıklı, Noktasal (Spot)</b> ve <b>Parlaklık Ağırlıklı</b> modları arasında geçip pozlamanın nasıl değiştiğini gör.</li>
+   <li><b>Spot noktasını taşı:</b> Görsel üzerine tıklayarak ölçüm noktasını koyu veya parlak bölgelere götür; kameranın o noktayı %18 orta griye çekme refleksini izle.</li>
+   <li><b>Pozlama telafisi (±EV) &amp; AE-L:</b> Telafi sürgüsüyle karı beyaz, geceyi siyah tutmayı dene; <em>7 Pratik Görev</em> ile bilgini sına.</li>
+  </ul>
+ </div>
+ <div class="help-col">
+  <h3>Temel Işık Ölçümü Terimleri</h3>
+  <dl>
+   <div><dt>%18 Orta Gri Kuralı</dt><dd>Makinenin pozometresi baktığı alanı orta gri tonunda varsayar. Bu yüzden bembeyaz karı griye (+EV gerekir), simsiyah fonda konuyu ise griye (−EV gerekir) çekmeye çalışır.</dd></div>
+   <div><dt>Çoklu (Değerlendirmeli / Matris) Ölçüm</dt><dd>Tüm kadrajı onlarca bölgeye ayırıp genel denge kurar; günlük çekimlerin çoğunda en güvenli başlangıçtır.</dd></div>
+   <div><dt>Noktasal (Spot) Ölçüm</dt><dd>Sadece kadrajın %2–4’lük küçücük bir alanından ışık okur. Ters ışık portrelerde yüze veya karanlık sahnede tek bir konuya pozlamak için mükemmeldir.</dd></div>
+   <div><dt>AE-L (Pozlama Kilidi)</dt><dd>Ölçtüğün pozlamayı kilitleyip kadrajı yeniden kurmanı sağlar; spot ölçümle birlikte çok etkilidir.</dd></div>
+  </dl>
+ </div>
+</div>
+</details>
 
 <script>
 (() => {

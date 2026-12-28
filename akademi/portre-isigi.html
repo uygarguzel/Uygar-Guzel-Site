@@ -4,13 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Portre ve Yapay Işık (Stüdyo) Simülatörü · Uygar Güzel</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <meta name="description" content="Mona Lisa bel planı stüdyosunda Anahtar, Dolgu, Kontur ve Arka Plan ışıklarını yerleştirip kaldır; Siyah, Gri ve Beyaz kağıt fonda Rembrandt, Split, Kelebek, Loop, Broad/Short, Jaluzi, Tiyatro Spotu, Low-Key ve High-Key aydınlatmalarını canlı dene.">
-<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
-<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/g-192.png">
-<link rel="icon" type="image/png" sizes="48x48" href="../assets/icons/g-48.png">
-<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/g-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/g-16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
 <style>
 *{box-sizing:border-box}
 :root{
@@ -214,6 +212,7 @@ footer a{color:var(--gold)}
 }
 
 </style>
+<link rel="stylesheet" href="sim-ortak.css">
 </head>
 <body>
 <header id="ugTop">
@@ -243,6 +242,7 @@ footer a{color:var(--gold)}
   <button type="button" id="btnAllOn">4 Işığı Aç</button>
   <button type="button" id="btnKeyOnly">Sadece Anahtar</button>
   <button type="button" id="btnReset">Sıfırla</button>
+  <button type="button" onclick="document.body.classList.toggle('light')">◐ Tema</button>
   <button type="button" id="btnFull">⛶ Sunum</button>
  </div>
 </header>
@@ -460,10 +460,29 @@ footer a{color:var(--gold)}
 </main>
 
 <button type="button" id="topBtn" class="topbtn" hidden aria-label="Yukarı çık">↑ YUKARI</button>
-<footer>
- <span>TRAFOK · <a href="isik-ders-notu.html">Ders 08: Işık</a> · <a href="flas-ders-notu.html">Ders 22: Yapay Işık ve Flaş</a></span>
- <span>Mona Lisa 3B Stüdyo Relighting Motoru · Gerçek Zamanlı 4 Işık, Kağıt Fon &amp; Gobo Simülasyonu</span>
-</footer>
+<details class="help-box"><summary>Yardım · Simülatör Kılavuzu &amp; Terimler Sözlüğü</summary>
+<div class="help-grid">
+ <div class="help-col">
+  <h3>Nasıl Kullanılır?</h3>
+  <ul>
+   <li><b>Hazır aydınlatma stilleri:</b> Rembrandt, Split, Kelebek (Paramount), Loop, Geniş/Dar Işık, Low-Key, High-Key veya Jaluzi (Gobo) gibi 18 stilden birini seçip ışık yerleşimini anında gör.</li>
+   <li><b>4 ışığı tek tek yönet:</b> <b>Anahtar, Dolgu, Kontur</b> ve <b>Arka Plan</b> ışıklarını aç/kapat; güç, yön, yükseklik ve ışık şekillendiricisini (Softbox, Şemsiye, Snoot, Reflektör) değiştir.</li>
+   <li><b>Kuşbakışı stüdyo haritası:</b> Üstten plandaki ışık kaynaklarını sürükleyerek modelin etrafında döndür ve yüzdeki gölge üçgenini canlı izle.</li>
+   <li><b>Kağıt fon &amp; 7 Görev:</b> Siyah, gri veya beyaz fonu dene; <em>7 Pratik Görev</em> moduyla istenen aydınlatma stilini kendi ellerinle kur.</li>
+  </ul>
+ </div>
+ <div class="help-col">
+  <h3>Temel Stüdyo Işığı Terimleri</h3>
+  <dl>
+   <div><dt>Anahtar Işık (Key Light)</dt><dd>Sahnenin ana karakterini ve gölge yönünü belirleyen temel ışıktır; genellikle modelin 30°–45° yanından ve göz hizasının biraz üstünden verilir.</dd></div>
+   <div><dt>Dolgu Işığı (Fill Light)</dt><dd>Anahtar ışığın bıraktığı koyu gölgeleri yumuşatmak için karşı taraftan daha düşük güçte (veya reflektörle) verilen yardımcı ışıktır.</dd></div>
+   <div><dt>Kontur / Saç Işığı (Rim Light)</dt><dd>Modelin arkasından omuz ve saç kenarlarına vurarak konuyu arka fondan ayırır ve üç boyutlu derinlik katar.</dd></div>
+   <div><dt>Low-Key &amp; High-Key</dt><dd><b>Low-Key</b> koyu fon ve yüksek kontrastlı dramatik gölgeler kullanır; <b>High-Key</b> aydınlık beyaz fon ve minimum gölgeyle ferah tonlar üretir.</dd></div>
+   <div><dt>İlgili Ders Notları</dt><dd><a href="isik-ders-notu.html">Ders 08: Işığı Tanımak</a> · <a href="flas-ders-notu.html">Ders 22: Yapay Işık ve Flaş</a></dd></div>
+  </dl>
+ </div>
+</div>
+</details>
 
 <script>
 (() => {

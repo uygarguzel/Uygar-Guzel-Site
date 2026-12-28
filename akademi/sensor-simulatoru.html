@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sensör Boyutları ve Çarpan Faktörü Simülatörü · Uygar Güzel</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <meta name="description" content="Orta Format, Full Frame, APS-C (1.5× / 1.6×), Micro Four Thirds, 1 inç ve telefon sensörlerinde gerçek görüş açısı, eşdeğer odak ve alan derinliği farkını canlı incele.">
-<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
-<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/g-192.png">
-<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/g-32.png">
 <style>
 *{box-sizing:border-box}
 :root{
@@ -151,6 +152,7 @@ main{max-width:1380px;margin:0 auto;padding:18px clamp(14px,2.8vw,32px) 56px}
 }
 
 </style>
+<link rel="stylesheet" href="sim-ortak.css">
 </head>
 <body>
 <header id="ugTop"><div class="ugHead">
@@ -177,6 +179,8 @@ main{max-width:1380px;margin:0 auto;padding:18px clamp(14px,2.8vw,32px) 56px}
 <div class="ugTools">
   <button type="button" id="btnMissionToggle" aria-pressed="true">🎯 6 Görev Modu</button>
   <button type="button" id="btnShowAll" aria-pressed="true">📐 Tüm Çerçeveleri Üst Üste Göster</button>
+  <button type="button" onclick="document.body.classList.toggle('light')">◐ Tema</button>
+  <button type="button" onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()">⛶ Sunum</button>
   <a href="sensor-ders-notu.html" target="_blank" rel="noopener noreferrer" style="padding:5px 11px;border-radius:6px;border:1px solid #ffffff2e;background:#ffffff08;font:500 12px/1.3 system-ui;color:#ebca94">Ders 15’i Oku ↗</a>
 </div>
 </header>
@@ -284,10 +288,28 @@ main{max-width:1380px;margin:0 auto;padding:18px clamp(14px,2.8vw,32px) 56px}
     </aside>
   </div>
 
-  <footer class="foot-note">
-    <span>TRAFOK · Temel Fotoğrafçılık Akademisi · Sensör Boyutları ve Çarpan Faktörü Simülatörü</span>
-    <span>Çarpan = Full Frame Çaprazı (43.27 mm) / Sensör Çaprazı · Orta Format (0.79×) Full Frame’den DAHA GENİŞ görür</span>
-  </footer>
+  <details class="help-box"><summary>Yardım · Simülatör Kılavuzu &amp; Terimler Sözlüğü</summary>
+<div class="help-grid">
+ <div class="help-col">
+  <h3>Nasıl Kullanılır?</h3>
+  <ul>
+   <li><b>Sensör seç:</b> <b>Orta Format (0,79×), Full Frame (1×), APS-C (1,5× / 1,6×), Micro Four Thirds (2×)</b> ve <b>1 inç (2,7×)</b> sensörleri arasında geçiş yap.</li>
+   <li><b>Aynı objektifle görüş farkını gör:</b> Odak uzaklığını ve diyaframı değiştirerek aynı lensin küçük sensörde kadrajı nasıl daralttığını (kırptığını) canlı incele.</li>
+   <li><b>Çerçeveleri üst üste gör:</b> Üst çubuktaki <em>Tüm Çerçeveleri Üst Üste Göster</em> düğmesiyle bütün sensör boyutlarının aynı sahnedeki kadraj sınırlarını tek bakışta kıyasla.</li>
+   <li><b>6 Görev Modu:</b> Eşdeğer odak uzaklığı, sensör alanı ve eşdeğer alan derinliği (bokeh) kavramlarını 6 pratik görevle pekiştir.</li>
+  </ul>
+ </div>
+ <div class="help-col">
+  <h3>Temel Sensör Terimleri</h3>
+  <dl>
+   <div><dt>Çarpan Faktörü (Crop Factor)</dt><dd>Sensörün köşegeninin Full Frame’e (36×24 mm) oranıdır. Çarpan büyüdükçe aynı lens daha dar (yakınlaşmış) bir görüş açısı verir.</dd></div>
+   <div><dt>35 mm Eşdeğer Odak</dt><dd>Objektifin odak uzaklığı × çarpan faktörüdür. Örneğin APS-C (1,5×) gövdedeki 35 mm lens, Full Frame’de ~52,5 mm’lik bir görüş açısı sunar.</dd></div>
+   <div><dt>Orta Format (0,79×)</dt><dd>Full Frame’den daha büyük sensördür; bu yüzden aynı odak uzaklığındaki objektifle Full Frame’den daha <b>geniş</b> görür.</dd></div>
+   <div><dt>Eşdeğer Alan Derinliği</dt><dd>Aynı kadrajı elde etmek için küçük sensörde geri yürümek veya daha kısa odak kullanmak gerekir; bu nedenle büyük sensörler aynı f değerinde daha sığ alan derinliği (daha güçlü bokeh) verir.</dd></div>
+  </dl>
+ </div>
+</div>
+</details>
 </main>
 
 <button type="button" id="toTop" aria-label="Yukarı çık">↑</button>

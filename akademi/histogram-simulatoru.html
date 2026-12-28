@@ -4,13 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Histogram ve Detay Kaybı Simülatörü · Uygar Güzel</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <meta name="description" content="Pozlama değiştikçe histogramın sağa ve sola hareketini, gölge ve parlak alanlarda detay kaybını ve RAW ile JPEG kurtarma farkını canlı fotoğraflarda incele.">
-<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
-<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/g-192.png">
-<link rel="icon" type="image/png" sizes="48x48" href="../assets/icons/g-48.png">
-<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/g-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/g-16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
 <style>
 *{box-sizing:border-box}
 :root{
@@ -203,6 +201,7 @@ footer{max-width:1380px;margin:0 auto;padding:18px clamp(14px,2.8vw,34px) 32px;b
 }
 
 </style>
+<link rel="stylesheet" href="sim-ortak.css">
 </head>
 <body>
 <header id="ugTop">
@@ -229,6 +228,7 @@ footer{max-width:1380px;margin:0 auto;padding:18px clamp(14px,2.8vw,34px) 32px;b
   <button type="button" id="modeFree" aria-pressed="true">Serbest Deneme</button>
   <button type="button" id="modeMission" aria-pressed="false">7 Pratik Görev</button>
   <button type="button" id="btnReset">Sıfırla</button>
+  <button type="button" onclick="document.body.classList.toggle('light')">◐ Tema</button>
   <button type="button" id="btnFull">⛶ Sunum</button>
  </div>
 </header>
@@ -394,10 +394,28 @@ footer{max-width:1380px;margin:0 auto;padding:18px clamp(14px,2.8vw,34px) 32px;b
 </main>
 
 <button type="button" id="topBtn" class="topbtn" hidden aria-label="Yukarı çık">↑ YUKARI</button>
-<footer>
- <span>TRAFOK · Temel Fotoğrafçılık · Histogram ve Detay Kaybı Simülatörü</span>
- <span>Kısayol: J = Kırpma Uyarısı · Ok tuşları = Pozlamayı 1/3 durak kaydır</span>
-</footer>
+<details class="help-box"><summary>Yardım · Simülatör Kılavuzu &amp; Terimler Sözlüğü</summary>
+<div class="help-grid">
+ <div class="help-col">
+  <h3>Nasıl Kullanılır?</h3>
+  <ul>
+   <li><b>Sahne seç:</b> 5 tonlu çizim sahnesini veya yüksek kontrastlı gerçek fotoğraflardan birini aç.</li>
+   <li><b>Pozlamayı kaydır:</b> Pozlama sürgüsünü (veya klavye <b>← / →</b> ok tuşlarını) oynatıp histogram grafiğinin sola (gölgelere) ve sağa (parlak alanlara) nasıl aktığını izle.</li>
+   <li><b>Kırpma uyarısını (J) aç:</b> Kırmızı (patlayan beyazlar) ve mavi (ezilen siyahlar) uyarılarını açarak detay kaybının tam hangi noktada başladığını gör.</li>
+   <li><b>RAW vs JPEG kurtarma:</b> Aynı patlamış veya karanlık kareyi düzenlemede geri çekerek RAW’ın JPEG’e göre ne kadar daha fazla kurtarma payı sunduğunu kıyasla.</li>
+  </ul>
+ </div>
+ <div class="help-col">
+  <h3>Temel Histogram Terimleri</h3>
+  <dl>
+   <div><dt>Histogram (0 → 255)</dt><dd>Fotoğraftaki piksellerin parlaklık dağılımıdır. Sol uç tam siyah (0), orta bölüm orta tonlar (128), sağ uç tam beyazdır (255).</dd></div>
+   <div><dt>Parlak Alan Kırpması (Sağ Duvar)</dt><dd>Grafik sağ duvara çarpıp tırmandığında beyaz alanlar tamamen bilgi kaybeder (patlar); bu bölgeler düzenlemede geri gelmez.</dd></div>
+   <div><dt>Gölge Kırpması (Sol Duvar)</dt><dd>Grafik sol duvara yaslandığında koyu gölgeler simsiyah bloklara dönüşür; sonradan açmaya çalışınca yoğun kumlanma çıkar.</dd></div>
+   <div><dt>Doğru Histogram Şekli Var mı?</dt><dd>Tek bir “doğru” tepe yoktur; gece karesi sola, kar veya High-Key portre sağa yaslanır. Önemli olan istemeden duvarlara çarpmamaktır.</dd></div>
+  </dl>
+ </div>
+</div>
+</details>
 
 <script>
 (() => {

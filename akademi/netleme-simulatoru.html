@@ -4,13 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Netleme ve Konu Takibi Simülatörü · Uygar Güzel</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <meta name="description" content="AF-S, AF-C, MF netleme modları ile Tek Nokta, Genişletilmiş Nokta, Bölge, Geniş ve Konu Takibi (Göz AF) farklarını canlı vizörde deneyimle.">
-<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
-<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/g-192.png">
-<link rel="icon" type="image/png" sizes="48x48" href="../assets/icons/g-48.png">
-<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/g-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/g-16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
 <style>
 *{box-sizing:border-box}
 :root{
@@ -212,6 +210,7 @@ footer{max-width:1380px;margin:0 auto;padding:18px clamp(14px,2.8vw,34px) 32px;b
 }
 
 </style>
+<link rel="stylesheet" href="sim-ortak.css">
 </head>
 <body>
 <header id="ugTop">
@@ -238,6 +237,7 @@ footer{max-width:1380px;margin:0 auto;padding:18px clamp(14px,2.8vw,34px) 32px;b
   <button type="button" id="modeFree" aria-pressed="true">Serbest Deneme</button>
   <button type="button" id="modeMission" aria-pressed="false">6 Pratik Görev</button>
   <button type="button" id="btnReset">Sıfırla</button>
+  <button type="button" onclick="document.body.classList.toggle('light')">◐ Tema</button>
   <button type="button" id="btnFull">⛶ Sunum</button>
  </div>
 </header>
@@ -414,10 +414,28 @@ footer{max-width:1380px;margin:0 auto;padding:18px clamp(14px,2.8vw,34px) 32px;b
 </main>
 
 <button type="button" id="topBtn" class="topbtn" hidden aria-label="Yukarı çık">↑ YUKARI</button>
-<footer>
- <span>TRAFOK · Temel Fotoğrafçılık · Netleme ve Konu Takibi Simülatörü</span>
- <span>Kısayollar: Vizöre tıkla = Nokta taşı · Boşluk = Yarım bas · Enter = Çek</span>
-</footer>
+<details class="help-box"><summary>Yardım · Simülatör Kılavuzu &amp; Terimler Sözlüğü</summary>
+<div class="help-grid">
+ <div class="help-col">
+  <h3>Nasıl Kullanılır?</h3>
+  <ul>
+   <li><b>Sahne seç:</b> Portre, uçan kuş, koşucu, sokak, makro veya kalabalık sahnesinden birini seç.</li>
+   <li><b>AF Modu &amp; Alanı belirle:</b> Sol/sağ kontrollerden <b>AF-S, AF-C</b> veya <b>MF</b> ile <b>Tek Nokta, Bölge, Geniş</b> veya <b>Göz/Konu Takibi</b> seçeneklerini dene.</li>
+   <li><b>Vizörde test et:</b> Vizörde istediğin yere tıklayarak netlik noktasını taşı; <b>Boşluk</b> (yarım deklanşör) ile netle ve <b>Enter</b> (veya Çek) ile fotoğrafı yakala.</li>
+   <li><b>6 Pratik Görev:</b> Üst çubuktan görev modunu açıp hangi sahnede neden Tek Nokta, neden Bölge veya AF-C gerektiğini deneyerek öğren.</li>
+  </ul>
+ </div>
+ <div class="help-col">
+  <h3>Temel Netleme Terimleri</h3>
+  <dl>
+   <div><dt>AF-S (Tek Çekim / One-Shot)</dt><dd>Deklanşöre yarım bastığında netliği bir kez bulup kilitler. Sabit portre, mimari ve manzara için idealdir.</dd></div>
+   <div><dt>AF-C (Sürekli Netleme / AI Servo)</dt><dd>Deklanşöre yarım basılı tuttuğun sürece hareket eden konuyu kesintisiz takip eder. Spor, kuş ve yürüyen konular için şarttır.</dd></div>
+   <div><dt>Tek Nokta vs Bölge / Geniş AF</dt><dd><b>Tek Nokta</b> tam istediğin göze veya çiçeğe hassas kilitlenir; <b>Bölge/Geniş</b> ise gökyüzünde hızlı hareket eden kuş gibi konularda takibi kolaylaştırır.</dd></div>
+   <div><dt>MF (Manuel Netleme)</dt><dd>Makro, gece gökyüzü veya cam/tel örgü arkasındaki konularda otomatik netleme yanıldığında kontrolü tamamen sana verir.</dd></div>
+  </dl>
+ </div>
+</div>
+</details>
 
 <script>
 (() => {

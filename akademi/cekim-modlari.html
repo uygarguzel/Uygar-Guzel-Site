@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Çekim Modları Simülatörü (P / A / S / M) · Uygar Güzel</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <meta name="description" content="P, A/Av, S/Tv ve M çekim modlarında senin değiştirdiğin ayara karşılık makinenin hangi değeri otomatik hesapladığını canlı sahnelerde ve 6 görevle öğren.">
-<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
-<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/g-192.png">
-<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/g-32.png">
 <style>
 *{box-sizing:border-box}
 :root{
@@ -174,6 +175,7 @@ main{max-width:1380px;margin:0 auto;padding:18px clamp(14px,2.8vw,32px) 56px}
 }
 
 </style>
+<link rel="stylesheet" href="sim-ortak.css">
 </head>
 <body>
 <header id="ugTop"><div class="ugHead">
@@ -200,6 +202,8 @@ main{max-width:1380px;margin:0 auto;padding:18px clamp(14px,2.8vw,32px) 56px}
 <div class="ugTools">
   <button type="button" id="btnMissionToggle" aria-pressed="true">🎯 6 Görev Modu</button>
   <button type="button" id="btnReset">Sıfırla</button>
+  <button type="button" onclick="document.body.classList.toggle('light')">◐ Tema</button>
+  <button type="button" onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()">⛶ Sunum</button>
   <a href="cekim-modlari-ders-notu.html" target="_blank" rel="noopener noreferrer" style="padding:5px 11px;border-radius:6px;border:1px solid #ffffff2e;background:#ffffff08;font:500 12px/1.3 system-ui;color:#ebca94">Ders 18’i Oku ↗</a>
 </div>
 </header>
@@ -339,10 +343,28 @@ main{max-width:1380px;margin:0 auto;padding:18px clamp(14px,2.8vw,32px) 56px}
     </aside>
   </div>
 
-  <footer class="foot-note">
-    <span>TRAFOK · Temel Fotoğrafçılık Akademisi · Çekim Modları Simülatörü</span>
-    <span>P (Program) · A/Av (Diyafram Öncelikli) · S/Tv (Enstantane Öncelikli) · M (Manuel)</span>
-  </footer>
+  <details class="help-box"><summary>Yardım · Simülatör Kılavuzu &amp; Terimler Sözlüğü</summary>
+<div class="help-grid">
+ <div class="help-col">
+  <h3>Nasıl Kullanılır?</h3>
+  <ul>
+   <li><b>Mod kadranını çevir:</b> <b>P, A/Av, S/Tv</b> veya <b>M</b> modunu seç ve hangi ayarların kilitli/otomatik, hangilerinin senin kontrolünde olduğunu gör.</li>
+   <li><b>Bir ayarı oynat, makinenin tepkisini izle:</b> Örneğin A/Av modunda diyaframı kıstığında makinenin doğru pozlamayı korumak için enstantaneyi nasıl yavaşlattığını (veya Oto ISO’yu nasıl yükselttiğini) canlı izle.</li>
+   <li><b>Pozlama telafisi (±EV):</b> P, A ve S modlarında görüntüyü bilinçli açmak veya koyulaştırmak için ±EV sürgüsünü dene.</li>
+   <li><b>6 Görev Modu:</b> Farklı çekim sahnelerinde en doğru modu ve ayarı seçerek 6 pratik görevi tamamla.</li>
+  </ul>
+ </div>
+ <div class="help-col">
+  <h3>Temel Çekim Modları</h3>
+  <dl>
+   <div><dt>P (Program Modu)</dt><dd>Makine hem diyaframı hem enstantaneyi seçer; sen ISO, beyaz dengesi ve ±EV telafisini yönetirsin.</dd></div>
+   <div><dt>A / Av (Diyafram Öncelikli)</dt><dd>Sen diyaframı (alan derinliğini) belirlersin, makine doğru pozlama için enstantaneyi otomatik hesaplar. Portre, manzara ve sokakta en sık kullanılan moddur.</dd></div>
+   <div><dt>S / Tv (Enstantane Öncelikli)</dt><dd>Sen çekim hızını belirlersin (hareketi dondurmak veya akıtmak), makine uygun diyaframı seçer. Spor ve aksiyon çekimlerinde pratiktir.</dd></div>
+   <div><dt>M (Manuel Mod)</dt><dd>Diyafram, enstantane ve ISO tamamen senin elindedir. Stüdyo flaşı, gece uzun pozlama ve ışığın sabit olduğu sahnelerde tam tutarlılık verir.</dd></div>
+  </dl>
+ </div>
+</div>
+</details>
 </main>
 
 <button type="button" id="toTop" aria-label="Yukarı çık">↑</button>

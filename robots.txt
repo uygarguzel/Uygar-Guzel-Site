@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://uygarguzel.github.io/Uygar-Guzel-Site/sitemap.xml

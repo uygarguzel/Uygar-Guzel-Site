@@ -1,0 +1,153 @@
+/* Ortak Simülatör Tasarım Dili — Alan Derinliği / Enstantane / ISO / Pozlama Üçgeni ile birebir uyumlu */
+:root{
+  --sans:'DM Sans',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --serif:'Iowan Old Style','Baskerville','Palatino Linotype',Georgia,serif;
+  --bg:#151715;
+  --panel:#212420;
+  --card:#212420;
+  --card2:#1a1d1a;
+  --surface:#212420;
+  --fg:#f7f6f1;
+  --ink:#f7f6f1;
+  --muted:#c2c1ba;
+  --gold:#d6b88b;
+  --accent:#d6b88b;
+  --line:#ffffff30;
+}
+html{background:var(--bg)}
+body{
+  background:var(--bg)!important;
+  color:var(--ink)!important;
+  font:clamp(12.5px,1.54vh,14px)/1.38 var(--sans)!important;
+  color-scheme:dark;
+}
+body.light{
+  --bg:#efeee9;
+  --panel:#f7f6f1;
+  --card:#f7f6f1;
+  --card2:#e9e7df;
+  --surface:#f7f6f1;
+  --fg:#151715;
+  --ink:#151715;
+  --muted:#585a53;
+  --gold:#835d2e;
+  --accent:#835d2e;
+  --line:#181a172b;
+  color-scheme:light;
+}
+body.light html{background:#efeee9}
+
+/* Ana kap ve panel ritmi */
+main{
+  width:min(1400px,96%)!important;
+  max-width:1400px!important;
+  margin:0 auto 24px!important;
+  padding:14px 0 24px!important;
+}
+main h2,main h3{
+  font-family:var(--serif);
+  letter-spacing:-.025em;
+}
+main .panel,main .card,main .mission-bar,main .stage-card,main .ctrl-card,main .info-card,main .box,main .teach-card,main .readout-card,main .meter-card,main .scene-card{
+  background:var(--card);
+  border-color:var(--line);
+  border-radius:2px;
+}
+
+/* Açık temada koyu yazılı/arka planlı elemanların okunabilirliği */
+body.light main h1,
+body.light main h2,
+body.light main h3,
+body.light main h4,
+body.light main strong,
+body.light main .mission-body h2,
+body.light main .sec-title,
+body.light main .panel-title{
+  color:var(--ink)!important;
+}
+body.light main p,
+body.light main .mission-body p,
+body.light main .sub,
+body.light main .hint{
+  color:var(--muted)!important;
+}
+body.light main .mission-bar,
+body.light main .mission-status,
+body.light main .panel,
+body.light main .card,
+body.light main aside,
+body.light main section.card{
+  background:var(--card)!important;
+  border-color:var(--line)!important;
+}
+body.light main button:not(.is-on):not(.active):not([aria-pressed="true"]):not(.primary):not(.btn-gold),
+body.light main select,
+body.light main input[type="number"],
+body.light main input[type="text"]{
+  background:var(--card2)!important;
+  color:var(--ink)!important;
+  border-color:var(--line)!important;
+}
+body.light main button.is-on,
+body.light main button.active,
+body.light main button[aria-pressed="true"]{
+  background:var(--gold)!important;
+  color:#faf8f3!important;
+  border-color:var(--gold)!important;
+}
+body.light main .mission-status.ok{background:#e3f3e8!important;color:#145c36!important;border-color:#53a974!important}
+body.light main .mission-status.warn{background:#faeedc!important;color:#7a4b12!important;border-color:#c98a3b!important}
+
+/* Ortak .ugTools bar (eksik olan sayfalarda da aynı stil) */
+#ugTop .ugTools{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;width:100%;padding:6px 10px;background:#1a1c1a;border-top:1px solid #ffffff12}
+#ugTop .ugTools button{min-height:30px;padding:5px 11px;font:500 12px/1.3 var(--sans);border-radius:6px;background:#ffffff08;color:#f2eee7;border:1px solid #ffffff2e;cursor:pointer}
+#ugTop .ugTools button:hover{background:#e1c291;color:#121412;border-color:#e1c291}
+#ugTop .ugTools button[aria-pressed=true]{background:#d6b88b;color:#141614;border-color:#d6b88b;font-weight:650}
+
+/* Alt Yardım · Simülatör Kılavuzu & Terimler Sözlüğü (ortak blok) */
+.help-box{
+  margin-top:16px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:2px;
+  padding:10px 14px;
+  color:var(--ink);
+}
+.help-box summary{
+  cursor:pointer;
+  font-weight:500;
+  color:var(--gold);
+}
+.help-grid{
+  display:grid;
+  grid-template-columns:1fr 1.25fr;
+  gap:18px;
+  margin-top:12px;
+  padding-top:10px;
+  border-top:1px solid var(--line);
+}
+.help-col h3{
+  margin:0 0 8px;
+  font:500 16px/1.25 var(--serif);
+  color:var(--gold)!important;
+}
+.help-col ul{
+  margin:0;
+  padding-left:18px;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  line-height:1.48;
+}
+.help-col li,
+.help-col dd{
+  color:var(--ink);
+  opacity:.92;
+  font-size:13px;
+  line-height:1.46;
+}
+.help-col b{color:var(--gold)}
+.help-col dl{margin:0;display:grid;gap:7px}
+.help-col dt{font-weight:700;color:var(--gold);font-size:13px}
+.help-col dd{margin:1px 0 0}
+@media(max-width:780px){.help-grid{grid-template-columns:1fr}}

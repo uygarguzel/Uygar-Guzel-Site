@@ -356,7 +356,12 @@ if(eduInput&&eduOut){
  document.querySelectorAll('.workshop-grid .workshop-banner').forEach(el=>{
   const title=el.querySelector('h4')?.textContent.trim()||'';
   const desc=el.querySelector('p')?.textContent.trim()||'';
-  items.push({tag:'ATÖLYE',cls:'t-work',title,desc,href:el.getAttribute('href'),keys:normTr('atolye '+title+' '+desc+' sony canon nikon fujifilm exif test hata doktor')});
+  const href=el.getAttribute('href')||'';
+  const extra=href.includes('netleme-planlama')?'bolgesel zone focusing gobek hizasi sokak hiperfokal sonsuza netleme mf mesafe koridoru adim':
+              href.includes('makine-rehberi')?'sony canon nikon fujifilm a6000 r6 z6 xh2 dugme menu':
+              href.includes('cekim-doktoru')?'hata teshis exif buyutec histogram doktor':
+              href.includes('testler')?'test soru sinav kavram':'atolye karar exif';
+  items.push({tag:'ATÖLYE',cls:'t-work',title,desc,href,keys:normTr('atolye '+title+' '+desc+' '+extra)});
  });
  const gameEl=document.querySelector('.game-spotlight');
  if(gameEl){

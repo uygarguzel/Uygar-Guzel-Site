@@ -1,10 +1,5 @@
 <!doctype html><html lang=tr><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Alan Derinliği Simülatörü — Uygar Güzel Fotoğraf Akademisi</title>
-<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
-<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/g-192.png">
-<link rel="icon" type="image/png" sizes="48x48" href="../assets/icons/g-48.png">
-<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/g-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/g-16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
 
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -32,6 +27,23 @@ i{display:inline-block;width:30px;height:30px;background:repeating-conic-gradien
 .diff{border-left:3px solid var(--gold);padding-left:4px}
 .special{display:grid;grid-template-columns:1fr 1fr;gap:6px;text-align:center}.special button{width:100%}output{display:block;color:var(--gold);margin-top:3px}
 .tools{margin-top:var(--gap);background:var(--panel);border-radius:9px;padding:8px;display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:12px}.tools label{display:block}.tools input{margin-top:6px}.tools select{width:65%}.tools b{font-weight:500}.tools .pos{display:inline}
+aside:last-child section{position:relative;cursor:help;transition:background .15s}
+aside:last-child section:hover,aside:last-child section:focus-visible{background:rgba(214,184,139,.1);outline:none}
+.row-lbl{display:inline-flex;align-items:center;gap:5px}
+.row-q{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;border:1px solid var(--line);font:700 10px/1 var(--sans);color:var(--gold);opacity:.78;flex:none}
+aside:last-child section:hover .row-q{opacity:1;border-color:var(--gold)}
+#metricTip{position:fixed;z-index:90;max-width:290px;padding:10px 13px;border-radius:8px;background:#141614f5;color:#f7f4ec;border:1px solid #d6b88b88;box-shadow:0 14px 36px rgba(0,0,0,.55);font:12.5px/1.48 var(--sans);pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .14s ease,transform .14s ease}
+#metricTip.is-show{opacity:1;transform:translateY(0)}
+#metricTip strong{display:block;padding:0 0 4px;font:600 13px/1.25 var(--sans);color:#efc584}
+body.light #metricTip{background:#1b1d1af5;color:#faf6ee}
+.help-box{background:var(--panel);padding:10px 14px;border-radius:7px}
+.help-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:18px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.help-col h3{margin:0 0 8px;font:500 16px/1.25 var(--serif);color:var(--gold)}
+.help-col ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;line-height:1.48}
+.help-col dl{margin:0;display:grid;gap:7px}
+.help-col dt{font-weight:700;color:var(--gold);font-size:13px}
+.help-col dd{margin:1px 0 0;opacity:.92;line-height:1.45;font-size:13px}
+@media(max-width:780px){.help-grid{grid-template-columns:1fr}}
 body>details{background:var(--panel);padding:7px 12px;border-radius:7px}footer{display:none}
 main.dual article{grid-template-columns:1fr 1fr;align-content:start;gap:8px}main.dual figure{grid-row:1;grid-column:1/-1}main.dual .view,main.dual .ruler{width:min(100%,max(340px,calc((100dvh - 655px)*1.45)))}
 main.dual aside:first-child{gap:4px}main.dual aside:last-child section{padding:4px 0}
@@ -90,16 +102,7 @@ aside:last-child section b{color:var(--fg);font-weight:600}
 @media(max-width:990px){header{gap:14px}.actions{gap:4px}.actions button,.back{padding:6px}.logo img{height:48px}.identity>a{font-size:9px;letter-spacing:.12em}.modules h1{font-size:28px}.view,.ruler{width:100%}}
 @media(max-width:810px){header{padding:10px 3%;gap:8px 14px}.actions{width:100%;justify-content:space-between}.logo img{height:40px}.identity{padding:0}.modules h1{font-size:clamp(21px,5vw,30px)}.identity>a{letter-spacing:.08em;font-size:8px}.modules summary{gap:9px}.catalog{left:auto;right:0;width:min(310px,75vw)}.actions button,.back{border:0}nav button:last-child{margin:0}}
 @media(max-width:460px){.logo img{height:30px}.logo{padding-right:8px}.identity{flex:1}.modules h1{font-size:20px}.identity>a{font-size:7px}.catalog{width:70vw}.catalog small{float:none;display:block}.modules summary:after{width:6px;height:6px}}
- .special button{padding-inline:2px}.zoneOpen,.applyZone{background:var(--gold);color:var(--bg);font-weight:700}
-dialog{background:var(--panel);color:var(--fg);border:1px solid var(--line);padding:clamp(16px,3vw,30px);width:min(570px,94vw);max-height:92dvh;line-height:1.45;font-size:14px}
-dialog::backdrop{background:#0b100eca;backdrop-filter:blur(3px)}
-dialog h2{font:32px var(--serif);margin:0}dialog p{margin:7px 0 14px}
-dialog .entry{display:flex;flex-wrap:wrap;gap:10px;margin-block:12px}
-dialog .entry label{display:grid;gap:4px;flex:1;min-width:90px}dialog input{width:100%}
-dialog .result{border-left:3px solid var(--gold);background:var(--bg);padding:13px;margin:12px 0}
-dialog .result strong{font:25px var(--serif);padding:0 0 6px}
-dialog section{flex-wrap:wrap}dialog button{padding:7px 10px}
-dialog button:disabled{opacity:.45;cursor:default}
+ .special button{padding-inline:2px}
 </style>
 <body><link rel="stylesheet" href="ortak.css"><style>.ug-name{display:inline-block;white-space:nowrap;color:#d9bd92;font:italic 400 24px/1.2 'Iowan Old Style','Baskerville','Palatino Linotype',Georgia,serif;letter-spacing:-.025em;text-transform:none}
 header .mark,.note .bar a:first-child{text-decoration:none}
@@ -162,75 +165,84 @@ body.note #ugTop :is(summary,.ugTitle em){color:black}
  <a class="ugHome" href="../index.html" aria-label="Uygar Güzel · Ana sayfa"><span class="ug-name">Uygar Güzel</span></a></div><div class="ugTools"><button onclick="document.body.classList.toggle('light')">◐ Tema</button><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">⛶ Sunum</button><button onclick="resetAll()">Sıfırla</button></div></header>
  <script>(()=>{const m=document.querySelector('#ugTop details');document.addEventListener('click',e=>{if(!m.contains(e.target)||e.target.closest('.ugMenu a'))m.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}})})()</script>
 <nav><button id=compare onclick="dual=!dual;build()">A / B karşılaştır</button><button id=copyB onclick="states[1]=structuredClone(states[0]);build()">A → B kopyala</button><select aria-label=Karşılaştırma onchange="pair(this.selectedIndex);this.selectedIndex=0"><option>Hazır karşılaştırmalar</option><option>f/2.8 • f/11</option><option>16 • 55 mm</option><option>2 • 10 m</option><option>APS-C • FF / aynı odak</option><option>APS-C • FF / aynı görüş</option><option>Geniş açı • tele</option><option>Aynı kadraj / farklı mesafe</option></select><button onclick="save()">Kaydet</button><select id=saved aria-label=Kayıtlar onchange="restore(this.value)"></select><button onclick="png()">PNG indir</button></nav>
-<main></main><details><summary>Yardım · Optik formüller ve varsayımlar</summary>
-<p>Netleme planla ile yakın ve uzak sınırları gir. Önerilen mesafe, iki sınırın harmonik ortalamasıdır. Netlik noktasını listeden veya çizimden seç. Yeşil kare seçilen nesneyi gösterir. Nesne kadraj dışındaysa daha kısa bir odak uzaklığı dene. Kamerayı ileri ve geri hareket ettirdiğinde seçtiğin nesne net kalır. Alt ölçekteki noktaları sürükleyerek nesneleri taşıyabilirsin. Görsel, etkileri anlatmak için sadeleştirilmiştir. Sayısal değerler gerçek mesafeler üzerinden hesaplanır.</p><p>f gerçek odak uzaklığı, s netleme mesafesi, N diyafram sayısı, c kabul edilebilir bulanıklık çemberi (CoC). Hesaplar mm cinsinden. K = f²/(Nc), H = K + f. Yakın = Ks/(K+s−f), uzak = Ks/(K−s+f). s ≥ H ise uzak sınır ∞. Sonsuza netlemede yakın sınır K. Görüş açısı = 2 atan(sensör kenarı / 2f). Giriş pupili ≈ f/N.</p>
-<p>CoC baskı boyutuna, bakış mesafesine ve keskinlik beklentisine bağlıdır. Vizör temsili ve parlaklığı sabittir. İnce mercek modeli makroda, içten netlemeli objektiflerde ve kırınımın belirgin olduğu açıklıklarda sınırlıdır. Objektiflerin minimum netleme mesafeleri modellenmez. Aynı kamera konumunda zoom görüş açısını değiştirir. Aynı kadraj için kamerayı taşımak perspektifi de değiştirir.</p></details>
-<dialog id="plan" aria-labelledby="planTitle">
-<section><h2 id="planTitle">Nereye netlemeliyim?</h2><button data-close aria-label="Kapat">✕</button></section>
-<p data-setting></p>
-<section><button data-mode="zone">Belirli bir aralık</button><button data-mode="hyp">Hiperfokal</button><button data-mode="inf">Sonsuz</button></section>
-<p data-help style="margin-top:14px"></p>
-<div data-range><div class="entry"><label>Yakın sınır (m)<input inputmode="decimal" value="1,5"></label><label>Uzak sınır (m)<input inputmode="decimal" value="5"></label></div>
-<button data-demo>Sokak örneği · APS-C, 23 mm, f/8</button></div>
-<div class="result" aria-live="polite"></div>
-<p data-tip></p>
-<section><button data-close>Vazgeç</button><button class="applyZone">Uygula</button></section>
-</dialog><footer>Uygar Güzel · Fotoğraf Eğitimi</footer>
+<main></main><div id="metricTip" role="tooltip" hidden></div><details class="help-box"><summary>Yardım · Simülatör Kılavuzu &amp; Terimler Sözlüğü</summary>
+<div class="help-grid">
+ <div class="help-col">
+  <h3>Nasıl Kullanılır?</h3>
+  <ul>
+   <li><b>Ayarları değiştir:</b> Sol panelden sensör boyutunu (büyükten küçüğe), odak uzaklığını, diyaframı ve netleme mesafesini ayarla.</li>
+   <li><b>Konu seç:</b> Üstteki çizimde <em>Çiçek, Deniz, Ece, Ağaç, Ev</em> veya <em>Dağ</em> üzerine tıklayarak doğrudan o nesneye netle (yeşil kare aktif netlik noktasını gösterir).</li>
+   <li><b>Alt ölçekte sürükle:</b> Mesafe şeridindeki nesne noktalarını ileri-geri taşıyabilir; <b>altın kamera simgesini</b> de ileri-geri ve yukarı-aşağı (sola-sağa) sürükleyerek sahneye yaklaşabilir veya yana kayabilirsin — alttaki sürgülerle çift yönlü eşzamanlı çalışır.</li>
+   <li><b>A / B karşılaştır:</b> Üst çubuktan iki farklı kurulumu (ör. f/2.8 ile f/11 ya da APS-C ile Full Frame) yan yana kıyasla.</li>
+   <li><b>Hesapları oku:</b> Sağ sütundaki her terimin üzerine fareyle gel (mobilde dokun); o değerin pratikte ne işe yaradığını hemen gör.</li>
+  </ul>
+ </div>
+ <div class="help-col">
+  <h3>Temel Fotoğraf Terimleri</h3>
+  <dl>
+   <div><dt>Alan Derinliği (DoF)</dt><dd>Fotoğrafta gözümüze kabul edilebilir düzeyde keskin görünen en yakın ve en uzak nokta arasındaki mesafedir. Diyaframı açtıkça daralır, kıstıkça genişler.</dd></div>
+   <div><dt>Hiperfokal Mesafe</dt><dd>Kamerayı bu özel mesafeye netlediğinde, hiperfokal mesafenin yaklaşık yarısından sonsuza (ufka) kadar her yer net görünür. Manzara çekimlerinde maksimum keskinlik verir.</dd></div>
+   <div><dt>Sonsuza Netleme (∞)</dt><dd>Ufuk, uzak dağlar veya gece yıldızlar gibi çok uzak nesnelerde en yüksek keskinliği hedefler; yakın ön plan bulanık kalabilir.</dd></div>
+   <div><dt>Giriş Pupili &amp; Bokeh</dt><dd>Objektifin önünden bakıldığında diyafram açıklığının gerçek fiziksel çapıdır (odak / f). Bu çap büyüdükçe arka plan bulanıklığı ve bokeh topları güçlenir.</dd></div>
+   <div><dt>35 mm Eşdeğer Odak &amp; Çarpan</dt><dd>Farklı boyutlu sensörlerin görüş açısını kıyaslamak için kullanılan standart ölçüdür. Sensör küçüldükçe aynı objektif daha dar bir açı görür.</dd></div>
+   <div><dt>Bulanıklık Çemberi (CoC)</dt><dd>İnsan gözünün normal izleme mesafesinde hâlâ “net” kabul ettiği en büyük bulanıklık noktası çapıdır; simülatör bunu seçtiğin sensöre göre arka planda otomatik hesaplar.</dd></div>
+  </dl>
+ </div>
+</div>
+</details>
+<footer>Uygar Güzel · Fotoğraf Eğitimi</footer>
 <script>
-const sensors=[['APS-C • 1,5×',23.5,15.6,.02],['Full Frame',36,24,.03],['Orta format',44,33,.037],['APS-C • 1,6×',22.3,14.9,.019],['Micro Four Thirds',17.3,13,.015],['1 inç',13.2,8.8,.011],['Özel',36,24,.03]]
+// Sensörler büyükten küçüğe sıralı (her sensörün standart CoC değeri arka planda otomatik uygulanır)
+const sensors=[
+ ['Orta format · 0,79×',44,33,.037],
+ ['Full Frame · 1×',36,24,.03],
+ ['APS-C · 1,5×',23.5,15.6,.02],
+ ['APS-C · 1,6× (Canon)',22.3,14.9,.019],
+ ['Micro Four Thirds · 2×',17.3,13,.015],
+ ['1 inç · 2,7×',13.2,8.8,.011],
+ ['Özel sensör',36,24,.03]
+]
 const stops=[1,1.1,1.2,1.4,1.6,1.8,2,2.2,2.5,2.8,3.2,3.5,4,4.5,5,5.6,6.3,7.1,8,9,10,11,13,14,16,18,20,22,25,29,32]
 const names=['Çiçek','Deniz','Ece','Ağaç','Ev','Dağ'], lessons=['Portre','Manzara','Sokak','Grup','Yakın çekim','Hiperfokal','Arka planı erit'], sets=[[55,2.8,3],[16,11,12],[23,8,4],[35,8,6],[55,4,.55],[16,8,2],[140,2.8,5]]
-const fresh=()=>({sensor:0,side:0,travel:0,title:"Serbest çekim",w:23.5,h:15.6,c:.02,f:55,n:2.8,s:3,z:[1.4,3,6,12,35,260],note:'Diyaframı f/11’e kıs. Netlik sınırları nasıl değişiyor?'})
+const ROW_TIPS={
+ 'Yakın sınır':'Netliğin başladığı en yakın mesafe. Kameraya bundan daha yakın duran nesneler bulanıklaşmaya başlar.',
+ 'Uzak sınır':'Netliğin bittiği en uzak mesafe. Bu sınırın arkasındaki arka plan yumuşakça bulanıklaşır (∞ ise ufka kadar nettir).',
+ 'Hiperfokal':'Bu mesafeye netlersen, mesafenin yarısından sonsuza kadar her yer kabul edilebilir netlikte çıkar. Manzara için altın noktadır.',
+ 'Ön alan':'Netlediğin konunun önündeki (kameraya doğru) netlik payı. Yakın çekimde daralır, uzaklaştıkça büyür.',
+ 'Arka alan':'Netlediğin konunun arkasındaki netlik payı. Genellikle ön alandan daha geniştir.',
+ 'Ön / arka':'Toplam alan derinliğinin yüzde kaçının konunun önünde, yüzde kaçının arkasında dağıldığını gösterir.',
+ 'Sensör (mm)':'Makinenin ışığı yakalayan sensörünün milimetre cinsinden gerçek en × boy ölçüsü.',
+ 'Çarpan':'Full Frame’e göre kırpma oranı. Sayı büyüdükçe aynı lens daha dar (yakınlaştırılmış) bir kadraj verir.',
+ '35 mm eşdeğer':'Kullandığın objektifin Full Frame bir makinede hangi mm’lik görüş açısına denk geldiğini gösterir.',
+ 'Yatay / dikey':'Objektifin bu sensörde sağdan sola (yatay) ve yukarıdan aşağıya (dikey) kaç derecelik açı gördüğü. Açı büyüdükçe kadraj genişler.',
+ 'Kadraj eni ≈':'Netlediğin mesafede fotoğrafın sol kenarından sağ kenarına gerçek dünyada kaç metrelik alanın sığdığını gösterir (ör. 1,5 m ise göğüs/bel portre, 6 m ise geniş grup).',
+ 'Giriş pupili':'Objektifin önünden bakıldığında diyafram açıklığının gerçek fiziksel çapı (odak / f). Arka plandaki bokeh toplarının büyüklüğünü ve erime gücünü bu çap belirler.'
+}
+const fresh=()=>({sensor:2,side:0,travel:0,title:"Serbest çekim",w:23.5,h:15.6,c:.02,f:55,n:2.8,s:3,z:[1.4,3,6,12,35,260],note:'Diyaframı f/11’e kıs. Netlik sınırları nasıl değişiyor?'})
 let states=[fresh(),fresh()],dual=false,records={},main=document.querySelector('main')
-try{records=JSON.parse(localStorage.ug3Save||'{}');if(localStorage.ug4Now)[states,dual]=JSON.parse(localStorage.ug4Now)}catch{}
+try{records=JSON.parse(localStorage.ug3Save||'{}');if(localStorage.ug5Now)[states,dual]=JSON.parse(localStorage.ug5Now)}catch{}
 const fmt=(v,d=2)=>isFinite(v)?v.toLocaleString('tr-TR',{maximumFractionDigits:d}):'∞',m=v=>isFinite(v)?(v>0&&v<.01?fmt(v*1000)+' mm':v>0&&v<1?fmt(v*100)+' cm':fmt(v)+' m'):'∞'
 function calc({w,h,c,f,n,s}){
 let k=f*f/n/c,H=(k+f)/1000,S=s*1000,a=s?k*s/(k+S-f):k/1000,b=!s||s>=H-1e-12?Infinity:k*s/(k-S+f),D=b-a,r=Math.hypot(36,24)/Math.hypot(w,h),ang=x=>fmt(360/Math.PI*Math.atan(x/2/f),1)+'°'
 return {a,b,D,H,rows:{'Yakın sınır':m(a),'Uzak sınır':m(b),'Hiperfokal':m(H),'Ön alan':s?m(s-a):'—','Arka alan':s?m(b-s):'—','Ön / arka':isFinite(D)?fmt(100*(s-a)/D,1)+'% / '+fmt(100*(b-s)/D,1)+'%':'—','Sensör (mm)':fmt(w)+' × '+fmt(h),'Çarpan':fmt(r)+'×','35 mm eşdeğer':fmt(f*r,1)+' mm','Yatay / dikey':ang(w)+' / '+ang(h),'Kadraj eni ≈':m(s?s*w/f:Infinity),'Giriş pupili':fmt(f/n)+' mm'}}}
-function solveZone(p,L,U){
- if(!Number.isFinite(L)||!Number.isFinite(U)||L<.2||U>1000||U<=L||L*1000<=p.f)return null
- const s=2*L*U/(L+U),required=p.f*p.f*(U-L)/((L+U)*p.c*(s*1000-p.f))
- const min=stops.find(n=>n>=required-1e-10),ok=p.n>=required-1e-10
- const n=ok?p.n:min,actual=calc({...p,s}),proposed=n?calc({...p,s,n}):null
- return {s,required,min,n,ok,actual,proposed}
+const tipEl=document.getElementById('metricTip')
+function showTip(title,text,anchorEl){
+ if(!tipEl||!text)return
+ tipEl.innerHTML='<strong>'+title+'</strong>'+text
+ tipEl.hidden=false
+ const r=anchorEl.getBoundingClientRect(),tw=tipEl.offsetWidth||270,th=tipEl.offsetHeight||76
+ let left=r.left-tw-12
+ if(left<10)left=Math.min(window.innerWidth-tw-10,Math.max(10,r.left))
+ let top=r.top+(r.height-th)/2
+ if(left>=r.left-20)top=r.top-th-8
+ if(top<10)top=r.bottom+8
+ top=Math.min(window.innerHeight-th-10,Math.max(10,top))
+ tipEl.style.left=Math.round(left)+'px';tipEl.style.top=Math.round(top)+'px'
+ tipEl.classList.add('is-show')
 }
-function planner(p,i){
- const d=document.querySelector('#plan'),get=q=>d.querySelector(q),[near,far]=d.querySelectorAll('input')
- let mode='zone',base={...p},next
- const apply=get('.applyZone'),span=r=>m(r.a)+' – '+m(r.b)
- function update(){
- next=null;apply.disabled=true;apply.textContent='Uygula'
- get('[data-setting]').textContent='AB'[i]+'  /  '+sensors[base.sensor][0]+'  ·  '+fmt(base.f)+' mm  ·  f/'+fmt(base.n)+'  ·  CoC '+fmt(base.c,4)+' mm'
- d.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('active',mode===x.dataset.mode))
- get('[data-range]').hidden=mode!=='zone'
- const res=get('.result'),help=get('[data-help]'),tip=get('[data-tip]')
- tip.textContent='';res.textContent=''
- if(mode==='zone'){
- help.textContent='Sokakta önceden netlemek istediğin en yakın ve en uzak mesafeyi gir. Hesap, iki sınırdaki bulanıklığı dengeler.'
- let z=solveZone(base,Number(near.value.replace(',','.')),Number(far.value.replace(',','.')))
- if(!z){res.textContent='0,2–1000 m arasında iki mesafe gir. Uzak sınır daha büyük, yakın sınır odak uzaklığından uzun olmalı.';return}
- res.innerHTML='<strong>'+m(z.s)+' mesafeye netle</strong>f/'+fmt(base.n)+' ile '+span(z.actual)+'<br>'
- if(!z.n){res.innerHTML+='<b>Bu aralık f/32 ile bile kapsanamıyor.</b>';tip.textContent='Daha kısa odak uzaklığı seç veya hedef aralığı daralt.';return}
- res.innerHTML+=z.ok?'<b>Aralığın tamamı kapsanıyor.</b> En açık uygun kademe f/'+fmt(z.min)+'.':'<b>Mevcut diyafram yetmiyor.</b> f/'+fmt(z.n)+' ile '+span(z.proposed)+'.'
- tip.textContent='Bu mesafedeki bir noktaya netle ve MF ile sabitle. Sınırdaki konular için pay bırak. Hareketli kişileri donduracak enstantaneyi ayrıca kontrol et.'
- next={...base,s:z.s,n:z.n,title:'Bölgesel netleme'}
- apply.textContent='f/'+fmt(z.n)+' ve '+m(z.s)+' uygula'
- }else{
- let hyp=mode==='hyp',s=hyp?calc(base).H:0,r=calc({...base,s})
- help.textContent=hyp?'Yakındaki konuları da kapsamak ve sonsuzu kabul edilebilir netlikte tutmak istiyorum.':'Ufuk ya da yıldızlar gibi çok uzaktaki konularda en yüksek netliği istiyorum.'
- res.innerHTML='<strong>'+(hyp?m(s)+' mesafeye netle':'Sonsuza netle (∞)')+'</strong>Kabul edilebilir netlik aralığı　'+span(r)
- tip.textContent=hyp?'Net alan hiperfokal mesafenin yarısında başlar. Sonsuz, kabul edilebilir keskinliğin sınırındadır.':'Net alan daha uzaktan başlar. Gerçek çekimde uzaktaki bir noktayı büyüterek netliği kontrol et.'
- next={...base,s,title:hyp?'Hiperfokal':'Sonsuza netleme'}
- }
- apply.disabled=false
- }
- d.querySelectorAll('[data-close]').forEach(x=>x.onclick=()=>d.close())
- d.querySelectorAll('[data-mode]').forEach(x=>x.onclick=()=>{mode=x.dataset.mode;base={...p};update()})
- near.oninput=far.oninput=update
- get('[data-demo]').onclick=()=>{base={...p,sensor:0,w:23.5,h:15.6,c:.02,f:23,n:8};near.value='1,5';far.value='5';update()}
- apply.onclick=()=>{if(next){states[i]=next;d.close();build()}}
- update();d.showModal()
-}
+function hideTip(){if(!tipEl)return;tipEl.classList.remove('is-show');tipEl.hidden=true}
+document.addEventListener('click',e=>{if(!e.target.closest('aside:last-child section'))hideTip()})
+window.addEventListener('scroll',hideTip,{passive:true})
 function resetAll(){states=[fresh(),fresh()];dual=false;build()}
 function pair(i){if(!i)return;let A=fresh(),B=fresh();B.note=A.note='Altın şerit değişen ayarı gösterir.'
 if(i==1)B.n=11;if(i==2)A.f=16;if(i==3){A.s=2;B.s=10}
@@ -238,18 +250,25 @@ if(i==4||i==5){Object.assign(B,{sensor:1,w:36,h:24,c:.03});if(i==5)B.f=55*36/23.
 if(i==6){A.f=16;B.f=140}
 if(i==7){A.f=35;B.f=105;B.s=9;B.travel=-6;B.z=B.z.map(x=>x+6);B.note='Kamera 6 m geriye taşındı. Deniz aynı boyda, arka planın göreli boyutu değişti.'}
 let titles=[[],['Açık diyafram','Kısık diyafram'],['Kısa odak','Uzun odak'],['Yakına netleme','Uzağa netleme'],['APS-C · aynı odak','Full Frame · aynı odak'],['APS-C · aynı yatay görüş','Full Frame · aynı yatay görüş'],['Geniş açı','Tele'],['Yakın kamera','6 m geriden']][i];A.title=titles[0];B.title=titles[1];states=[A,B];dual=true;build()}
-function opts(arr,i){return arr.map((x,j)=>'<option '+(x=='APS-C • 1,5×'&&j==3?'hidden ':'')+(i==j?'selected':'')+'>'+x+'</option>').join('')}
+function opts(arr,i){return arr.map((x,j)=>'<option '+(i==j?'selected':'')+'>'+x+'</option>').join('')}
+function applyTravel(p,targetTravel){
+ const clamped=Math.max(-6,Math.min(1,targetTravel))
+ const delta=Math.min(clamped-p.travel,Math.min(...p.z)-Math.max(.2,p.f/1000+.03))
+ const j=p.z.indexOf(p.s)
+ p.z=p.z.map(z=>z-delta)
+ p.travel+=delta
+ if(j>=0)p.s=p.z[j]
+}
 function build(){
 compare.textContent=dual?'← A çekim ayarları':'A / B karşılaştır';main.innerHTML='';main.className=dual?'dual':'';copyB.hidden=!dual;compare.className=dual?'active':''
 saved.replaceChildren(new Option('Kayıtlar',''),...Object.keys(records).map(k=>new Option(k,k)))
 states.slice(0,dual?2:1).forEach((p,i)=>{
 let el=document.createElement('article');main.append(el)
 let lo=8,hi=800,F=stops,field=(k,t,l,h)=>'<section>'+t+'<input aria-label="'+t+'" data-k="'+k+'" data-min="'+l+'" data-max="'+h+'" value="'+String(p[k]).replace('.',',')+'"></section>'
-el.innerHTML='<aside><b>'+('AB'[i])+'　/　Çekim ayarları</b><label>Sensör<select>'+opts(sensors.map(x=>x[0]),p.sensor)+'</select></label>'+(p.sensor==sensors.length-1?field('w','En mm',1,200)+field('h','Boy mm',1,200):'')+'<details><summary>İleri · CoC</summary>'+field('c','CoC mm',.001,.2)+'</details>'+field('f','Odak uzaklığı (mm)',lo,hi)+'<div class=eq></div>' +'<input aria-label="Zoom" type=range min='+lo+' max='+hi+' step=1 value='+p.f+' '+(lo==hi?'disabled':'')+'><section><i></i>Diyafram <b></b></section><input type=range aria-label=Diyafram min=0 max='+(F.length-1)+' value='+F.indexOf(p.n)+'>'+ '<label>Netlik noktası<select aria-label="Netlik noktası" class=target></select></label>'+field('s' ,'Netleme (m)',.2,1000)+'<input aria-label=Mesafe type=range min=0 max=10000><div class=special><div><button>Sonsuza netle</button><output></output></div><div><button>Hiperfokale netle</button><output></output></div></div><button class=zoneOpen>Netleme planla　↗</button><label>Ders seç<select>'+opts(['Örnek çekimler',...lessons],lessons.indexOf(p.title)+1)+'</select></label></aside><figure><div class=view><canvas width=960 height=470></canvas><div class=hud></div></div><canvas class=ruler width=960 height=190></canvas><div class=tools><label>Geri ↔ İleri　<b class=travel></b><input aria-label=İleri type=range min=-6 max=1 step=.01 value='+p.travel+'></label><label>Sol ↔ Sağ　<b class=side></b><input aria-label=Yanal type=range min=-1 max=1 step=.01 value='+p.side+'></label><div><select aria-label="Taşınacak nesne">'+opts(names,1)+'</select> <div class=pos></div><input aria-label=Nesne type=range min=0 max=1000></div></div></figure><aside></aside>'
+el.innerHTML='<aside><b>'+('AB'[i])+'　/　Çekim ayarları</b><label>Sensör<select>'+opts(sensors.map(x=>x[0]),p.sensor)+'</select></label>'+(p.sensor==sensors.length-1?field('w','En mm',1,200)+field('h','Boy mm',1,200):'')+field('f','Odak uzaklığı (mm)',lo,hi)+'<div class=eq></div>' +'<input aria-label="Zoom" type=range min='+lo+' max='+hi+' step=1 value='+p.f+' '+(lo==hi?'disabled':'')+'><section><i></i>Diyafram <b></b></section><input type=range aria-label=Diyafram min=0 max='+(F.length-1)+' value='+F.indexOf(p.n)+'>'+ '<label>Netlik noktası<select aria-label="Netlik noktası" class=target></select></label>'+field('s' ,'Netleme (m)',.2,1000)+'<input aria-label=Mesafe type=range min=0 max=10000><div class=special><div><button>Sonsuza netle</button><output></output></div><div><button>Hiperfokale netle</button><output></output></div></div><label>Ders seç<select>'+opts(['Örnek çekimler',...lessons],lessons.indexOf(p.title)+1)+'</select></label></aside><figure><div class=view><canvas width=960 height=470></canvas><div class=hud></div></div><canvas class=ruler width=960 height=190></canvas><div class=tools><label>Geri ↔ İleri　<b class=travel></b><input aria-label=İleri type=range min=-6 max=1 step=.01 value='+p.travel+'></label><label>Sol ↔ Sağ　<b class=side></b><input aria-label=Yanal type=range min=-1 max=1 step=.01 value='+p.side+'></label><div><select aria-label="Taşınacak nesne">'+opts(names,1)+'</select> <div class=pos></div><input aria-label=Nesne type=range min=0 max=1000></div></div></figure><aside></aside>'
 let [sensor,target,lesson,item]=el.querySelectorAll('select'),[zoom,iris,dist,travel,side,move]=el.querySelectorAll('[type=range]'),[inf,hyp]=el.querySelectorAll('button'),cv=el.querySelector('.ruler'),view=el.querySelector('canvas')
 sensor.onchange=()=>{p.sensor=sensor.selectedIndex;[,p.w,p.h,p.c]=sensors[p.sensor];build()}
 if(dual){let edit=document.createElement('button');edit.className='editbtn';edit.textContent='AB'[i]+' ayarlarını aç';edit.onclick=()=>{let on=el.classList.toggle('edit');edit.textContent='AB'[i]+(on?' ayarlarını kapat':' ayarlarını aç')};el.insertBefore(edit,el.lastChild)}
-el.querySelector('.zoneOpen').onclick=()=>planner(p,i)
 inf.title='En uzak konuyu en net görmek için'
 hyp.title='Ön plandan sonsuza kadar kabul edilebilir netlik için'
 let special='',stamp='',key=()=>[p.sensor,p.c,p.w,p.h,p.f,p.n,p.s].join('/')
@@ -261,16 +280,40 @@ function position(){let j=item.selectedIndex;move.value=1000*Math.log(p.z[j]/.2)
 item.onchange=position
 move.oninput=()=>{let j=item.selectedIndex;p.note='Nesne taşındı.';p.s=p.z[j]=Math.max(p.f/1000+.02,.2*5000**(move.value/1000));draw()}
 side.oninput=()=>{p.side=+side.value;draw()}
-travel.oninput=()=>{let delta=Math.min(+travel.value-p.travel,Math.min(...p.z)-Math.max(.2,p.f/1000+.03));let j=p.z.indexOf(p.s);p.z=p.z.map(z=>z-delta);p.travel+=delta;travel.value=p.travel;if(j>=0)p.s=p.z[j];draw()}
+travel.oninput=()=>{applyTravel(p,+travel.value);travel.value=p.travel;draw()}
 lesson.onchange=()=>{let j=lesson.selectedIndex-1;if(j<0)return;[p.f,p.n,p.s]=sets[j];if(j==5)p.s=calc(p).H;p.title=lessons[j];p.side=p.travel=0;p.z=fresh().z;if(j==1)p.z[3]=16;if(j!=5){p.z[1]=p.s;if(j==4){p.z[0]=p.s;p.z[1]=3;p.side=-.21;}if(j==3)p.z[2]=6.3;}p.note=lessons[j]+' · '+['Açık diyafram konuyu çevresinden ayırır.','Kısa odak ve kısık diyafram geniş bir alanı kapsar.','Önceden netleme hızlı çekimi kolaylaştırır.','İki kişinin de netlik bandında olup olmadığını kontrol et.','Yaklaştıkça net alan daralır.','Yaklaşık H/2’den sonsuza kadar kabul edilebilir netlik.','Arka plan uzaklaştıkça bulanıklık artar.'][j];build()}
 inf.onclick=()=>{p.s=0;mark('inf')};hyp.onclick=()=>{p.s=calc(p).H;mark('hyp')}
 zoom.oninput=()=>{p.f=Math.round(+zoom.value);draw()};iris.oninput=()=>{let old=calc(p).D,n=p.n;p.n=F[iris.value];p.note='f/'+n+' → f/'+p.n+' · '+(p.n>n?'Açıklık küçüldü.':'Açıklık büyüdü.')+' Net alan '+m(old)+' → '+m(calc(p).D);draw()}
 dist.oninput=()=>{p.note='Netleme mesafesi değişti.';p.s=.2*5000**(dist.value/10000);draw()}
 el.querySelectorAll('[data-k]').forEach(x=>{x.onkeydown=e=>{if(e.key=='Enter')x.blur()};x.onchange=()=>{let v=Number(x.value.replace(',','.'));if(v>=+x.dataset.min&&v<=+x.dataset.max&&(x.dataset.k!='s'||v*1000>p.f)&&(x.dataset.k!='f'||!p.s||v<p.s*1000))p[x.dataset.k]=v;else alert('Aralık '+x.dataset.min+' – '+x.dataset.max+'. Netleme mesafesi odak uzaklığından büyük olmalı.');draw()}})
-let drag=-1,xy=e=>[(e.clientX-cv.getBoundingClientRect().left)*960/cv.clientWidth,(e.clientY-cv.getBoundingClientRect().top)*190/cv.clientHeight]
-cv.onpointerdown=e=>{let [x,y]=xy(e);drag=near(cv.hit,x,y,45);if(drag>=0){cv.setPointerCapture(e.pointerId);p.s=p.z[drag];p.note='Seçili nesne · '+names[drag];draw()}}
-cv.onpointermove=e=>{if(drag>=0){p.s=p.z[drag]=Math.max(.2,p.f/1000+.01,Math.min(1000,.2*5000**((xy(e)[0]-80)/840)));draw()}}
-cv.onpointerup=cv.onpointercancel=()=>drag=-1
+// Alt ölçekte hem nesneleri hem de altın kamerayı (ileri-geri & sol-sağ) doğrudan sürükleme
+let drag=-1,dragCam=false,xy=e=>[(e.clientX-cv.getBoundingClientRect().left)*960/cv.clientWidth,(e.clientY-cv.getBoundingClientRect().top)*190/cv.clientHeight]
+cv.onpointerdown=e=>{
+ let [x,y]=xy(e)
+ if(cv.camHit&&Math.hypot(x-cv.camHit[0],y-cv.camHit[1])<34){
+  dragCam=true;cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing';return
+ }
+ drag=near(cv.hit,x,y,45)
+ if(drag>=0){cv.setPointerCapture(e.pointerId);p.s=p.z[drag];p.note='Seçili nesne · '+names[drag];draw()}
+}
+cv.onpointermove=e=>{
+ let [x,y]=xy(e)
+ if(dragCam){
+  // Yatay sürükleme (24..78 px -> travel -6..+1 m), dikey sürükleme (64..136 px -> side -1..+1 m)
+  const targetT=-6+Math.max(0,Math.min(1,(x-24)/54))*7
+  const targetS=-1+Math.max(0,Math.min(1,(y-64)/72))*2
+  applyTravel(p,targetT)
+  p.side=+targetS.toFixed(2)
+  draw();return
+ }
+ if(drag>=0){
+  p.s=p.z[drag]=Math.max(.2,p.f/1000+.01,Math.min(1000,.2*5000**((x-105)/815)));draw();return
+ }
+ const overCam=cv.camHit&&Math.hypot(x-cv.camHit[0],y-cv.camHit[1])<34
+ const overObj=cv.hit&&near(cv.hit,x,y,45)>=0
+ cv.style.cursor=(overCam||overObj)?'grab':'crosshair'
+}
+cv.onpointerup=cv.onpointercancel=()=>{drag=-1;dragCam=false;cv.style.cursor='crosshair'}
 let originalKey=key()
 el.redraw=()=>{
 if(originalKey!==key()&&['Hiperfokal','Sonsuza netleme','Bölgesel netleme'].includes(p.title)){p.title='Serbest çekim';lesson.selectedIndex=0}
@@ -280,12 +323,21 @@ el.querySelectorAll('[data-k]').forEach(x=>{let k=x.dataset.k;x.value=k=='s'&&!p
 ;[sensor,target,iris].forEach((x,j)=>{let k=['sensor','s','n'][j];x.classList.toggle('diff',dual&&p[k]!=states[1-i][k])})
 zoom.value=p.f;dist.value=p.s?10000*Math.log(p.s/.2)/Math.log(5000):10000
 iris.previousSibling.querySelector('b').textContent='f/'+p.n;el.querySelector('i').style.setProperty('--iris',Math.min(45,50-44/p.n)+'%')
-el.lastChild.innerHTML='<small>'+('AB'[i])+'　/　ALAN DERİNLİĞİ</small><br><strong>'+m(D)+'</strong>'+Object.entries(rows).map(([k,v])=>'<section>'+k+'<b>'+v+'</b></section>').join('')
+el.lastChild.innerHTML='<small>'+('AB'[i])+'　/　ALAN DERİNLİĞİ</small><br><strong>'+m(D)+'</strong>'+Object.entries(rows).map(([k,v])=>'<section tabindex="0" data-tip-key="'+k+'"><span class="row-lbl">'+k+'<span class="row-q" aria-hidden="true">?</span></span><b>'+v+'</b></section>').join('')
+el.lastChild.querySelectorAll('section[data-tip-key]').forEach(sec=>{
+ const k=sec.dataset.tipKey,txt=ROW_TIPS[k]
+ sec.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')showTip(k,txt,sec)})
+ sec.addEventListener('pointerleave',hideTip)
+ sec.addEventListener('focus',()=>showTip(k,txt,sec))
+ sec.addEventListener('blur',hideTip)
+ sec.addEventListener('click',e=>{e.stopPropagation();showTip(k,txt,sec)})
+})
 if(stamp!==key())special=''
 let [o1,o2]=el.querySelectorAll('output')
 o1.textContent=special=='inf'?'Yakın '+m(a):''
 o2.textContent=special=='hyp'?'H = '+m(H):''
 inf.classList.toggle('active',special=='inf');hyp.classList.toggle('active',special=='hyp')
+travel.value=p.travel;side.value=p.side
 el.querySelector('.travel').textContent=fmt(p.travel)+' m'
 el.querySelector('.side').textContent=fmt(p.side)+' m'
 el.querySelector('.eq').textContent=p.sensor==1?'': '('+fmt(p.f*Math.hypot(36,24)/Math.hypot(p.w,p.h),1)+' mm Full Frame eşdeğeri)'
@@ -294,17 +346,33 @@ position()
 el.querySelector('.hud').innerHTML='<b>'+('AB'[i])+'　'+p.title+'</b><br>'+sensors[p.sensor][0]+'　'+fmt(p.f)+' mm　f/'+fmt(p.n)+'　'+m(p.s||Infinity)
 scene(cv,p,a,b,view)}
 });draw()}
-function draw(){for(let el of main.children)el.redraw();try{localStorage.ug4Now=JSON.stringify([states,dual])}catch{}}
+function draw(){for(let el of main.children)el.redraw();try{localStorage.ug5Now=JSON.stringify([states,dual])}catch{}}
 function scene(cv,p,a,b,v){
 let g=cv.getContext('2d'),green='#9caab3',gold='#ffce84'
-let X=d=>Math.min(920,Math.max(80,80+840*Math.log(d/.2)/Math.log(5000)))
+let X=d=>Math.min(925,Math.max(105,105+815*Math.log(d/.2)/Math.log(5000)))
 g.fillStyle='#141a1e';g.fillRect(0,0,960,190)
 function text(t,x,y,c='#faf6ef',sz=20){g.font='500 '+sz+'px system-ui';g.fillStyle=c;g.textAlign='center';g.fillText(t,x,y)}
-text('Net alan   '+m(a)+' – '+m(b),226,28,green,23);text('Mesafe  ·  m  /  logaritmik',780,28)
+text('Net alan   '+m(a)+' – '+m(b),256,28,green,22);text('Kamerayı veya nesneleri sürükle · m (log)',735,28,'#cfd4cf',16)
+// Kamera hareket alanı (sol-sağ ve geri-ileri kılavuz kutusu)
+g.strokeStyle='rgba(255,206,132,0.24)';g.setLineDash([4,4]);g.lineWidth=1.5
+g.strokeRect(8,50,90,100)
+g.setLineDash([])
+text('Sol',53,45,'#b5afa3',12);text('Sağ',53,164,'#b5afa3',12)
+// Kamera konumu (merkez: travel -6..+1 -> x: 24..78, side -1..+1 -> y: 64..136)
+const camX=24+((p.travel+6)/7)*54
+const camY=64+((p.side+1)/2)*72
+cv.camHit=[camX,camY]
+// Kamera görüş konisi (kameradan sahneye uzanan yumuşak altın ışık açısı)
+g.fillStyle='rgba(255,206,132,0.08)'
+g.beginPath();g.moveTo(camX+17,camY);g.lineTo(935,Math.max(36,camY-54));g.lineTo(935,Math.min(158,camY+54));g.closePath();g.fill()
+// Net alan çizgileri (Yakın, Netlik, Uzak)
 for(let x of [a,b,p.s||Infinity]){g.fillStyle=x==p.s||!p.s&&x===Infinity?gold:green;g.fillRect(X(x),42,2,110)}
-g.fillStyle=gold;g.fillRect(15,91,33,23);g.fillRect(48,95,10,14)
-for(let d of [.2,.5,1,2,5,10,20,50,100,250,1000])text(fmt(d),X(d),178,'#ddd',18)
-cv.hit=p.z.map((d,j)=>{let x=X(d),y=j%2?118:65,c=d==p.s?gold:'#fff';g.fillStyle=c;g.beginPath();g.arc(x,y-8,6,0,7);g.fill();text(names[j],x,y+17,c,18);return [x,y]})
+// Sürüklenebilir altın kamera simgesi (merkezli)
+g.fillStyle='rgba(255,206,132,0.22)';g.beginPath();g.arc(camX,camY,20,0,7);g.fill()
+g.fillStyle=gold;g.fillRect(camX-14,camY-10,24,20);g.fillRect(camX+10,camY-6,7,12)
+g.fillStyle='#141a1e';g.fillRect(camX-8,camY-13,10,3.5)
+for(let d of [.2,.5,1,2,5,10,20,50,100,250,1000])text(fmt(d),X(d),178,'#ddd',17)
+cv.hit=p.z.map((d,j)=>{let x=X(d),y=j%2?118:65,c=d==p.s?gold:'#fff';g.fillStyle=c;g.beginPath();g.arc(x,y-8,6,0,7);g.fill();text(names[j],x,y+17,c,17);return [x,y]})
 paint(v,p)
 }
 function paint(cv,p){
@@ -337,7 +405,7 @@ g.lineWidth=6;g.strokeStyle='#12301c';g.strokeRect(x-21,y-21,42,42);g.strokeStyl
 }
 function save(){let k=prompt('Senaryo adı');if(!k)return;records[k]=structuredClone([states,dual]);try{localStorage.ug3Save=JSON.stringify(records)}catch{alert('Tarayıcı kalıcı kayda izin vermedi.')}build()}
 function restore(k){if(k){[states,dual]=structuredClone(records[k]);build()}}
-function png(){let c=document.createElement('canvas'),g=c.getContext('2d');c.width=dual?1920:960;c.height=1480;g.fillStyle='#161719';g.fillRect(0,0,c.width,c.height);main.querySelectorAll('.view canvas').forEach((v,i)=>{g.drawImage(v,960*i,0,960,470);g.drawImage(v.parentElement.nextElementSibling,960*i,470);let p=states[i],r=calc(p);g.fillStyle='#efc584';g.font='27px system-ui';[p.title+'   '+fmt(p.f)+' mm  f/'+fmt(p.n)+'   '+m(p.s||Infinity), 'Uygar Güzel Fotoğraf Akademisi    /    '+('AB'[i])+'    ·    '+sensors[p.sensor][0]+'    CoC '+fmt(p.c,4),'Alan derinliği   '+m(r.D),...Object.entries(r.rows).map(x=>x.join('    '))].forEach((t,j)=>g.fillText(t,i*960+42,770+42*j))});let a=document.createElement('a');a.download='UG-Alan-Derinligi.png';a.href=c.toDataURL();a.click()}
+function png(){let c=document.createElement('canvas'),g=c.getContext('2d');c.width=dual?1920:960;c.height=1480;g.fillStyle='#161719';g.fillRect(0,0,c.width,c.height);main.querySelectorAll('.view canvas').forEach((v,i)=>{g.drawImage(v,960*i,0,960,470);g.drawImage(v.parentElement.nextElementSibling,960*i,470);let p=states[i],r=calc(p);g.fillStyle='#efc584';g.font='27px system-ui';[p.title+'   '+fmt(p.f)+' mm  f/'+fmt(p.n)+'   '+m(p.s||Infinity), 'Uygar Güzel Fotoğraf Akademisi    /    '+('AB'[i])+'    ·    '+sensors[p.sensor][0],'Alan derinliği   '+m(r.D),...Object.entries(r.rows).map(x=>x.join('    '))].forEach((t,j)=>g.fillText(t,i*960+42,770+42*j))});let a=document.createElement('a');a.download='UG-Alan-Derinligi.png';a.href=c.toDataURL();a.click()}
 build()
 const menu=document.querySelector('.modules')
 document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.open=false})

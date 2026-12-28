@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#191d1b"/>
+      <stop offset="100%" stop-color="#0f1210"/>
+    </linearGradient>
+    <linearGradient id="cone" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0%" stop-color="#e8c288" stop-opacity=".28"/>
+      <stop offset="100%" stop-color="#e8c288" stop-opacity=".03"/>
+    </linearGradient>
+    <linearGradient id="zoneGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6ec28f" stop-opacity=".14"/>
+      <stop offset="50%" stop-color="#6ec28f" stop-opacity=".34"/>
+      <stop offset="100%" stop-color="#6ec28f" stop-opacity=".14"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#151817"/>
+      <stop offset="50%" stop-color="#292e2b"/>
+      <stop offset="100%" stop-color="#151817"/>
+    </linearGradient>
+    <filter id="blurSoft"><feGaussianBlur stdDeviation="3.5"/></filter>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <g stroke="#ffffff" stroke-opacity=".04" stroke-width="1">
+    <path d="M0 90h800M0 180h800M0 270h800M0 360h800M160 0v450M320 0v450M480 0v450M640 0v450"/>
+  </g>
+
+  <!-- Camera view cone -->
+  <polygon points="154,205 760,56 760,340" fill="url(#cone)"/>
+
+  <!-- Sharp focus corridor (Zone) -->
+  <polygon points="318,164 562,104 562,292 318,246" fill="url(#zoneGrad)"/>
+  <line x1="318" y1="90" x2="318" y2="306" stroke="#6ec28f" stroke-width="2.5" stroke-dasharray="7 5"/>
+  <line x1="562" y1="90" x2="562" y2="306" stroke="#6ec28f" stroke-width="2.5" stroke-dasharray="7 5"/>
+  <!-- Focus plane (gold) -->
+  <line x1="432" y1="84" x2="432" y2="312" stroke="#e8c288" stroke-width="3"/>
+  <circle cx="432" cy="205" r="7" fill="#e8c288"/>
+
+  <!-- Blurred near silhouette (outside zone) -->
+  <g filter="url(#blurSoft)" opacity=".55" fill="#9ea6a0">
+    <circle cx="240" cy="176" r="14"/>
+    <path d="M222 194 h36 l6 54 h-48 z"/>
+  </g>
+
+  <!-- Tack-sharp street walker INSIDE zone -->
+  <g transform="translate(432,202)">
+    <ellipse cx="0" cy="64" rx="26" ry="6" fill="#000" opacity=".4"/>
+    <path d="M-8 14 L-18 60 M8 14 L20 60" stroke="#222a32" stroke-width="10" stroke-linecap="round"/>
+    <path d="M-18 -46 L18 -46 L24 18 L-24 18 Z" fill="#c95b3c"/>
+    <path d="M-12 -42 L15 2" stroke="#e8c288" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="0" cy="-64" r="15" fill="#ebb98f"/>
+    <path d="M-15 -68 A16 16 0 0 1 16 -68 Z" fill="#231915"/>
+    <!-- Sharp green focus frame around subject -->
+    <path d="M-36 -86 h14 M-36 -86 v14 M36 -86 h-14 M36 -86 v14 M-36 70 h14 M-36 70 v-14 M36 70 h-14 M36 70 v-14" stroke="#6ec28f" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- Blurred distant city skyline (∞) -->
+  <g filter="url(#blurSoft)" opacity=".45" fill="#6b7a8c">
+    <rect x="615" y="138" width="28" height="128"/>
+    <rect x="650" y="114" width="38" height="152"/>
+    <rect x="696" y="148" width="34" height="118"/>
+    <rect x="736" y="126" width="32" height="140"/>
+  </g>
+
+  <!-- Waist-level Camera Icon (left) -->
+  <g transform="translate(82,175)">
+    <rect x="0" y="10" width="54" height="38" rx="6" fill="#e8c288"/>
+    <rect x="54" y="18" width="18" height="22" rx="3" fill="#cfa66a"/>
+    <rect x="14" y="2" width="22" height="9" rx="2" fill="#e8c288"/>
+    <circle cx="27" cy="29" r="10" fill="#181b19"/>
+    <circle cx="27" cy="29" r="5" fill="#e8c288" opacity=".45"/>
+  </g>
+
+  <!-- Top badges -->
+  <g font-family="system-ui,sans-serif" font-weight="700" font-size="14" text-anchor="middle">
+    <rect x="266" y="42" width="104" height="30" rx="15" fill="#15271d" stroke="#6ec28f" stroke-width="1.5"/>
+    <text x="318" y="62" fill="#9ef0bb">1,5 m</text>
+    <rect x="380" y="34" width="104" height="32" rx="16" fill="#252017" stroke="#e8c288" stroke-width="1.8"/>
+    <text x="432" y="55" fill="#e8c288">f/8 · 2,2 m</text>
+    <rect x="510" y="42" width="104" height="30" rx="15" fill="#15271d" stroke="#6ec28f" stroke-width="1.5"/>
+    <text x="562" y="62" fill="#9ef0bb">4,0 m</text>
+  </g>
+
+  <!-- Bottom mechanical lens distance ring -->
+  <g transform="translate(0,342)">
+    <rect x="38" y="0" width="724" height="74" rx="10" fill="url(#ring)" stroke="#39403b" stroke-width="1.5"/>
+    <rect x="295" y="16" width="210" height="42" rx="4" fill="#6ec28f" fill-opacity=".18"/>
+    <g stroke="#d4d0c7" stroke-width="2">
+      <line x1="120" y1="42" x2="120" y2="54"/><line x1="210" y1="42" x2="210" y2="54"/>
+      <line x1="305" y1="42" x2="305" y2="54"/><line x1="400" y1="38" x2="400" y2="56" stroke="#e8c288" stroke-width="3"/>
+      <line x1="495" y1="42" x2="495" y2="54"/><line x1="590" y1="42" x2="590" y2="54"/>
+      <line x1="680" y1="42" x2="680" y2="54"/>
+    </g>
+    <g font-family="system-ui,sans-serif" font-weight="600" font-size="14" fill="#ebe6dc" text-anchor="middle">
+      <text x="120" y="32">0,7m</text><text x="210" y="32">1m</text>
+      <text x="305" y="32" fill="#9ef0bb">1,5m</text><text x="400" y="30" fill="#e8c288" font-weight="800">2,2m</text>
+      <text x="495" y="32" fill="#9ef0bb">4m</text><text x="590" y="32">10m</text>
+      <text x="680" y="33" fill="#e8c288" font-size="18">∞</text>
+    </g>
+    <polygon points="400,58 393,69 407,69" fill="#e8c288"/>
+  </g>
+</svg>

@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Saat ve Kelvin (Beyaz Dengesi) · Simülatör · Uygar Güzel</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <meta name="description" content="Günün saatine göre değişen ışık rengi (Kelvin), gölge sertliği ve fotoğraf makinesindeki Beyaz Dengesi (WB) ters telafi mantığını canlı deneyimle.">
 <style>
 *{box-sizing:border-box}
@@ -169,6 +173,7 @@ footer{max-width:1360px;margin:0 auto;padding:18px clamp(14px,3vw,36px) 32px;bor
 }
 
 </style>
+<link rel="stylesheet" href="sim-ortak.css">
 </head>
 <body>
 <header id="ugTop">
@@ -190,6 +195,10 @@ footer{max-width:1360px;margin:0 auto;padding:18px clamp(14px,3vw,36px) 32px;bor
    </div>
   </details>
   <a class="ugHome" href="../index.html" aria-label="Uygar Güzel · Ana sayfa"><span class="ug-name">Uygar Güzel</span></a>
+ </div>
+ <div class="ugTools">
+  <button type="button" onclick="document.body.classList.toggle('light')">◐ Tema</button>
+  <button type="button" onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()">⛶ Sunum</button>
  </div>
 </header>
 
@@ -327,10 +336,28 @@ footer{max-width:1360px;margin:0 auto;padding:18px clamp(14px,3vw,36px) 32px;bor
 </main>
 
 <button type="button" id="topBtn" class="topbtn" hidden aria-label="Yukarı çık">↑ YUKARI</button>
-<footer>
- <span>TRAFOK · Temel Fotoğrafçılık · Saat ve Kelvin Simülatörü</span>
- <span>Doğru nötrleme: Makine Kelvin = Ortam Kelvin</span>
-</footer>
+<details class="help-box"><summary>Yardım · Simülatör Kılavuzu &amp; Terimler Sözlüğü</summary>
+<div class="help-grid">
+ <div class="help-col">
+  <h3>Nasıl Kullanılır?</h3>
+  <ul>
+   <li><b>Günün saatini ve ışığını seç:</b> <em>Ortam Işığı (Doğadaki Kelvin)</em> sürgüsünü oynat veya hazır saat/ışık çiplerinden (mum, gün batımı, öğle, bulutlu, mavi saat) birine tıkla.</li>
+   <li><b>Makine Kelvin’ini ayarla:</b> İkinci sürgüyle kameradaki Kelvin değerini değiştirerek fotoğrafın nasıl soğuduğunu veya ısındığını canlı izle.</li>
+   <li><b>Ters mantığı test et:</b> 2800K sıcak ampul ışığını nötrlemek için makineyi 2800K’ya çektiğinde kameranın mavi eklediğini, 7500K’ya çektiğinde ise iyice turuncuya kaydığını gör.</li>
+   <li><b>6 Pratik Görev:</b> Sağ üstten görev modunu açıp farklı ışıklarda hem nötr hem yaratıcı atmosfer kararları ver.</li>
+  </ul>
+ </div>
+ <div class="help-col">
+  <h3>Temel Beyaz Dengesi Terimleri</h3>
+  <dl>
+   <div><dt>Renk Sıcaklığı (Kelvin · K)</dt><dd>Işığın renk tonunu ölçer. Doğada düşük Kelvin (2000–3200K) sıcak turuncu, yüksek Kelvin (6500–9000K) soğuk mavi ışıktır.</dd></div>
+   <div><dt>Makinedeki Ters Mantık</dt><dd>Makineye 3000K dediğinde “ortam çok turuncu, mavi ekleyip dengele” demiş olursun; 8000K dediğinde ise “ortam çok mavi, turuncu ekle” komutu verirsin.</dd></div>
+   <div><dt>Doğru Nötrleme Kuralı</dt><dd>Gerçek beyaz ton almak için <b>Makine Kelvin = Ortam Kelvin</b> yapılır. Sıcak atmosfer (altın saat) için ortamdan daha yüksek, soğuk atmosfer için daha düşük Kelvin seçilir.</dd></div>
+   <div><dt>AWB vs Manuel Kelvin</dt><dd>AWB gün batımındaki altın rengi fazla nötrleyip söndürebilir; gün ışığı (~5500K) veya elle Kelvin seçmek atmosferi korur.</dd></div>
+  </dl>
+ </div>
+</div>
+</details>
 
 <script>
 (() => {

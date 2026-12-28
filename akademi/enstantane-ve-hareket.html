@@ -1,28 +1,88 @@
 <!DOCTYPE html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Enstantane ve Hareket · Uygar Güzel Fotoğraf Akademisi</title>
-<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
-<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/g-192.png">
-<link rel="icon" type="image/png" sizes="48x48" href="../assets/icons/g-48.png">
-<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/g-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/g-16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
-
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <style>
-*{box-sizing:border-box}body{margin:0;--paper:#f7f6f1;--bg:#efeee9;--ink:#151715;--rule:#8886;--ac:#88412a;background:var(--bg);color:var(--ink);font:14px/1.42 'DM Sans',system-ui,sans-serif;--serif:'Iowan Old Style',Baskerville,Georgia,serif}
-body.dark{--paper:#242622;--bg:#151715;--ink:#f7f6f1;--ac:#eac58b;color-scheme:dark}header{background:#151715;color:white}header>div,main{width:min(94%,1400px);margin:auto}header>div,nav,.row,footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header>div{padding:12px 0;gap:24px}img{width:146px;border-right:1px solid #d6b88b66;padding-right:18px}small{letter-spacing:.16em;font-size:10px;font-weight:700}header small,em{color:#d6b88b}h1,h2{font:400 clamp(28px,3vw,48px)/1.07 var(--serif);letter-spacing:-.045em;margin:3px 0}button,select{font:inherit;border:1px solid var(--rule);padding:7px 12px;background:transparent;color:inherit;border-radius:3px;cursor:pointer}option{color:var(--ink);background:var(--paper)}button:hover,button.on{background:var(--ink);color:var(--paper)}header button:hover{background:#d6b88b;color:black}nav{margin:14px 0}.push{margin-left:auto}.grid{display:grid;grid-template-columns:235px minmax(0,1fr);gap:18px}aside,article{background:var(--paper);border:1px solid var(--rule);padding:16px}aside{display:flex;flex-direction:column;gap:14px}label{display:block}.row,footer{justify-content:space-between}input{width:100%;accent-color:var(--ac);margin:10px 0 0}aside select{width:100%;margin-top:5px}b,output{color:var(--ac);font-weight:650}hr{border:0;border-top:1px solid var(--rule);margin:0}#views{display:flex;gap:12px;align-items:start;min-width:0}article{flex:1;min-width:0;padding:0}svg{width:100%;display:block}article>div{padding:11px 15px}article .controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}article .controls select{width:100%;margin-top:5px}article h2{font-size:24px}article .visual{padding:0;position:relative;background:#c9c8b9}.meta{display:flex;gap:8px;justify-content:space-between;border-top:1px solid var(--rule);flex-wrap:wrap}p{margin:0}.hint{padding:12px 15px;background:var(--paper);border-left:3px solid var(--ac);margin-top:12px}footer{border-top:1px solid var(--rule);margin:14px 0;padding-top:10px}summary{cursor:pointer}details p{max-width:85ch;margin:8px 0}.single{max-width:min(100%,calc( (100dvh - 354px) * 2.25 ));margin:auto}.single article{min-width:min(100%,430px)}
-@media(max-width:1100px){.grid{grid-template-columns:1fr}aside{display:grid;grid-template-columns:repeat(4,1fr)}aside hr,aside p,aside small{display:none}.single{max-width:100%}}
-@media(max-width:760px){header>div{gap:10px}img{width:82px;padding-right:8px}header small{font-size:8px}h1{font-size:23px}header .push{margin-left:0}#views{display:grid;grid-template-columns:1fr}aside{grid-template-columns:1fr 1fr}nav{gap:5px}button,select{padding:6px;font-size:13px}.single{width:100%}.controls label{min-width:0}nav .push{margin:0}}
-#views{width:100%}#views article{overflow:hidden}#views .visual{padding:0}#views .meta{font-size:13px}#views h2{font-size:clamp(18px,1.65vw,26px)}.line{display:flex;align-items:center;justify-content:space-between;gap:8px}#views .line b{white-space:nowrap}#views svg{aspect-ratio:1080/480}aside output{font-size:19px;display:block}aside input{cursor:pointer}#ticks{display:flex;justify-content:space-between;font-size:11px}aside p{font-size:13px}#views .meta span{flex:auto}.grid>div{min-width:0}article .visual{background:#a3bfc4}.hint{line-height:1.6}
-@media(min-width:1101px){.grid{grid-template-columns:212px minmax(0,1fr)}}
-@media(max-width:1100px){aside{grid-template-columns:1fr 1fr}}
-@media(max-width:760px){#views{grid-template-columns:minmax(0,1fr)}.grid{gap:10px}aside{padding:9px}aside output{font-size:16px}nav small{display:none}}
-[hidden]{display:none!important}#views .line select{color:var(--ac);font-weight:650} #models{display:flex;gap:12px;min-width:0}#models .line{padding:12px;gap:4px}#models h2{font-size:clamp(17px,1.5vw,23px)}#models select{font-weight:600;color:var(--ac)}#models .visual{padding:0}#models .meta{justify-content:space-between}.scenes{padding-bottom:12px;border-bottom:1px solid var(--rule)}.scenes small{margin-right:8px}.scenes button{border-color:transparent}#models svg{aspect-ratio:1080/480}#ratio{font-weight:600;color:var(--ac)}#extra .grid>div{min-width:0}#extra aside{align-content:start}#extra footer p{max-width:85ch}#extra .meta b{white-space:nowrap}
-@media(max-width:1100px){#extra aside{grid-template-columns:1fr 1fr;align-items:center}#extra aside #ratio{display:block}}@media(max-width:760px){#models{display:grid;grid-template-columns:minmax(0,1fr)}.scenes{gap:3px}#models .line{padding:6px 12px}#extra aside{gap:10px}}
+:root{--sans:'DM Sans',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--serif:'Iowan Old Style','Baskerville','Palatino Linotype',Georgia,serif}
+*{box-sizing:border-box;font-size:inherit}
+html{background:#151715}
+body{margin:0;min-height:100dvh;--bg:#151715;--panel:#212420;--fg:#f7f6f1;--gold:#d6b88b;--line:#ffffff30;--gap:clamp(6px,1.1vh,12px);background:var(--bg);color:var(--fg);font:clamp(12px,1.54vh,14px)/1.35 var(--sans);color-scheme:dark}
+body.light{--bg:#efeee9;--panel:#f7f6f1;--fg:#151715;--gold:#835d2e;--line:#181a172b;color-scheme:light}
+main{width:min(1400px,96%);margin:0 auto 24px}
+nav,.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+small{letter-spacing:.16em;font-size:10px;font-weight:700;text-transform:uppercase;color:var(--gold)}
+em,summary{color:var(--gold)}
+h1,h2{font:400 clamp(20px,2vw,28px)/1.12 var(--serif);letter-spacing:-.03em;margin:0;color:var(--fg)}
+button,select{font:inherit;font-weight:500;border:1px solid var(--line);padding:clamp(4px,.6vh,7px) 10px;background:var(--panel);color:var(--fg);border-radius:2px;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+option{color:var(--fg);background:var(--panel)}
+button:hover,button.on{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+nav{margin:clamp(8px,1.2vh,14px) 0}
+.push{margin-left:auto}
+.scenes{padding-bottom:10px;border-bottom:1px solid var(--line)}
+.scenes small{margin-right:6px}
+.grid{display:grid;grid-template-columns:clamp(212px,18vw,258px) minmax(0,1fr);gap:12px;align-items:stretch}
+.grid>div{min-width:0;display:flex;flex-direction:column}
+aside,article{background:var(--panel);border:1px solid var(--line);border-radius:2px;padding:clamp(10px,1.4vh,15px)}
+aside{display:flex;flex-direction:column;gap:clamp(8px,1.2vh,13px)}
+label{display:block;color:var(--fg)}
+.row{justify-content:space-between}
+input[type=range]{width:100%;accent-color:var(--gold);margin:8px 0 0;padding:0;height:16px;cursor:pointer;display:block}
+aside select{width:100%;margin-top:5px}
+b,output{color:var(--gold);font-weight:600}
+aside output{font-family:var(--serif);font-size:clamp(20px,2.9vh,28px);letter-spacing:-.02em;font-weight:400;display:block;margin-top:2px;color:var(--fg)}
+hr{border:0;border-top:1px solid var(--line);margin:0}
+#ticks{display:flex;justify-content:space-between;font-size:11px;opacity:.82;margin-top:2px}
+aside p{font-size:clamp(11.5px,1.4vh,13px);margin:0;opacity:.92;line-height:1.45}
+#ratio{font-weight:600;color:var(--gold);opacity:1}
+#views,#models{display:flex;gap:12px;align-items:start;min-width:0;width:100%}
+article{flex:1;min-width:0;padding:0;overflow:hidden}
+article>div{padding:10px 14px}
+article .visual{padding:0;position:relative;background:#a3bfc4}
+svg{width:100%;display:block}
+#views svg,#models svg{aspect-ratio:1080/480}
+.line{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.line b{white-space:nowrap}
+#views h2,#models h2{font-size:clamp(18px,1.75vw,24px)}
+#views .line select,#models select{color:var(--gold);font-weight:600;background:var(--bg)}
+.meta{display:flex;gap:8px;justify-content:space-between;border-top:1px solid var(--line);flex-wrap:wrap;font-size:clamp(12px,1.45vh,13px)}
+#views .meta span{flex:auto}
+#extra .meta b{white-space:nowrap}
+p{margin:0}
+.hint{padding:11px 14px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:2px;margin-top:12px;line-height:1.52;flex:1}
+.help-box{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:2px;padding:10px 14px}
+.help-box summary{cursor:pointer;font-weight:500}
+.help-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:18px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.help-col h3{margin:0 0 8px;font:500 16px/1.25 var(--serif);color:var(--gold)}
+.help-col ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;line-height:1.48}
+.help-col dl{margin:0;display:grid;gap:7px}
+.help-col dt{font-weight:700;color:var(--gold);font-size:13px}
+.help-col dd{margin:1px 0 0;opacity:.92;line-height:1.45;font-size:13px}
+[hidden]{display:none!important}
+@media(max-width:1100px){
+  .grid{grid-template-columns:1fr}
+  aside{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;align-items:center}
+  aside hr,aside p,aside small{display:none}
+  #extra aside #ratio{display:block}
+}
+@media(max-width:780px){
+  .help-grid{grid-template-columns:1fr}
+  #views,#models{display:grid;grid-template-columns:minmax(0,1fr)}
+  .grid{gap:10px}
+  aside{padding:10px}
+  aside output{font-size:18px}
+  nav{gap:5px}
+  nav small{display:none}
+  button,select{padding:6px 8px;font-size:13px}
+  nav .push{margin:0}
+  .scenes{gap:4px}
+}
 </style>
 <link rel="stylesheet" href="ortak.css"><style>.ug-name{display:inline-block;white-space:nowrap;color:#d9bd92;font:italic 400 24px/1.2 'Iowan Old Style','Baskerville','Palatino Linotype',Georgia,serif;letter-spacing:-.025em;text-transform:none}
 header .mark,.note .bar a:first-child{text-decoration:none}
 @media(max-width:850px){.ug-name{font-size:20px}header.ugbar .modules{width:auto;flex:1;min-width:140px}header.ugbar .modules h1{font-size:18px}header.ugbar aside{left:auto;right:0;max-width:78vw}}
 @media(max-width:850px){header.ugbar .modules{position:static}header.ugbar .modules aside{left:3%;right:auto;top:100%;width:min(350px,94vw);max-width:none}}
-</style><body class="dark"><style>#ugTop{position:relative;isolation:isolate;z-index:45;box-sizing:border-box;display:block;flex:none;width:100%;height:auto;min-height:0;max-width:none;margin:0;padding:0;background:#141614;color:#faf8f3;border:0;border-bottom:1px solid #ffffff1c;overflow:visible;letter-spacing:normal;text-transform:none;font:14px/1.3 system-ui,sans-serif}
+</style><body><style>#ugTop{position:relative;isolation:isolate;z-index:45;box-sizing:border-box;display:block;flex:none;width:100%;height:auto;min-height:0;max-width:none;margin:0;padding:0;background:#141614;color:#faf8f3;border:0;border-bottom:1px solid #ffffff1c;overflow:visible;letter-spacing:normal;text-transform:none;font:14px/1.3 system-ui,sans-serif}
 #ugTop *{box-sizing:border-box}
 #ugTop .ugHead{display:grid;grid-template-columns:1fr minmax(0,auto) 1fr;align-items:center;gap:15px;width:100%;max-width:1600px;min-height:72px;padding:11px clamp(16px,3vw,50px);margin:auto}
 #ugTop .ugHome,#ugTop .ugBack{margin:0;border:0;background:none;display:flex;align-items:center;padding:4px 0;text-decoration:none;white-space:nowrap;min-height:34px;width:auto}
@@ -79,17 +139,37 @@ body.note #ugTop :is(summary,.ugTitle em){color:black}
  <a class="ugHome" href="../index.html" aria-label="Uygar Güzel · Ana sayfa"><span class="ug-name">Uygar Güzel</span></a></div><div class="ugTools"><button id=theme>◐ Tema</button><button id=full>⛶ Sunum</button><button id=reset>Sıfırla</button></div></header>
  <script>(()=>{const m=document.querySelector('#ugTop details');document.addEventListener('click',e=>{if(!m.contains(e.target)||e.target.closest('.ugMenu a'))m.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}})})()</script><script>(()=>{const el=document.querySelector('.modules');document.addEventListener('click',e=>{if(!el.contains(e.target))el.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape')el.open=false})})()</script>
 <main><nav class="scenes" aria-label="Sahne seç"><small>SAHNE SEÇ</small><button id="tabbike" class="on">Bisiklet</button><button id="tabfall">Şelale</button><button id="tabwalk">Sokak</button><button id="tabnight">Gece trafiği</button><button id="tablight">Işıkla boyama</button><button id="tabbee">Arı</button></nav><nav id="bikeNav"><small>02　/　UYGULAMA</small><button id="direction">Hareket yönü</button><button id="freeze">Enstantane farkı</button><button id="pan">Pan tekniği</button><button class="push" id="play">▶ Hareketi başlat</button></nav>
-<div class="grid" id="bikeGrid"><aside><small>ÇEKİM AYARLARI</small><label>Bisiklet hızı<output id="speedVal"></output><input id="speed" type="range" min="0" max="60" value="24"><span id="ticks"><span>0</span><span>60</span></span></label><label id="common">Enstantane<output id="timeVal"></output><input id="time" type="range" min="0" max="14" value="8"><span style="display:flex;justify-content:space-between;font-size:11px"><span>1/8000</span><span>1/2 sn</span></span></label>
+<div class="grid" id="bikeGrid"><aside><small>ÇEKİM AYARLARI</small><label>Bisiklet hızı<output id="speedVal"></output><input id="speed" type="range" min="0" max="60" value="24"><span id="ticks"><span>0</span><span>60</span></span></label><label id="common">Enstantane<output id="timeVal"></output><input id="time" type="range" min="0" max="14" value="6"><span style="display:flex;justify-content:space-between;font-size:11px"><span>1/2 sn</span><span>1/8000</span></span></label>
 <hr><p>Bir poz boyunca alınan yol</p><output id="pathVal"></output><p>APS-C　·　35 mm　·　8 m<br>Parlaklık sabit</p></aside>
 <div><div id="views"></div><p class="hint" id="hint"></p></div></div>
-<footer id="bikeFoot"><details><summary>Hareket izi nasıl okunur?</summary>
-<p>Her iki sahne aynı ölçekte, 1080 piksel genişliğinde hesaplanır. Hareket izi, gösterim boyutundan bağımsız olarak bu ölçekteki yaklaşık yer değiştirmedir. Gerçek fotoğrafta keskinlik, çözünürlük ve izleme boyutuna da bağlıdır.</p>
-<p>Yandan geçişte iz ≈ 1080 × (odak uzaklığı / sensör genişliği) × (alınan yol / mesafe). Kameraya yaklaşırken görüntü merkezindeki bir nokta yer değiştirmez. Kenarlar merkezden uzaklaşır. Sağda örnek olarak gidon ucunun yatay kayması gösterilir. Ölçüler başlangıç kadrajındaki 8 m mesafe içindir. Canlandırma sırasında sayısal değerler bu referans kadraja aittir.</p>
-<p>Görseller temsili. Yatay iz Gauss bulanıklığıyla, yaklaşma ise farklı ölçeklerdeki görüntülerin birleşimiyle modellenir. Çok büyük izler çizimde sınırlanır. Pan ideal takip varsayar. Tekerlek ve bacakların kendi hareketlerinden kaynaklanan bulanıklık, netlik kaybı ve makine sarsıntısı hesaba katılmaz. Canlandırma yavaşlatılmıştır. Durdurduğunda başlangıç kadrajına dönülür.</p></details><small>UYGAR GÜZEL　/　FOTOĞRAF EĞİTİMİ</small></footer><section id="extra" hidden><nav><small>02　/　ENSTANTANE FARKI</small><button id="swap">A ⇄ B değiştir</button><button id="animate" class="push">▶ Hareketi başlat</button></nav>
-<div class="grid"><aside><small>ÇEKİM AYARLARI</small><label><span id="label"></span><output id="amt"></output><input type="range" id="amount"></label><hr><p id="ratio"></p><p id="sideNote"></p></aside><div><div id="models"></div><p id="advice" class="hint"></p></div></div>
-<footer><details><summary>Bu sahne nasıl hesaplanıyor?</summary><p id="science"></p><p>Görüntüler eğitim amaçlı temsili çizimlerdir. Parlaklık sabit tutulur. Canlandırma zaman ölçeği gözlem için ayarlanmıştır. Sayısal sonuçlar seçilen gerçek poz süresine aittir.</p></details><small>UYGAR GÜZEL　/　FOTOĞRAF EĞİTİMİ</small></footer></section></main>
+<section id="extra" hidden><nav><small>02　/　ENSTANTANE FARKI</small><button id="swap">A ⇄ B değiştir</button><button id="animate" class="push">▶ Hareketi başlat</button></nav>
+<div class="grid"><aside><small>ÇEKİM AYARLARI</small><label><span id="label"></span><output id="amt"></output><input type="range" id="amount"></label><hr><p id="ratio"></p><p id="sideNote"></p></aside><div><div id="models"></div><p id="advice" class="hint"></p></div></div></section>
+<details class="help-box"><summary>Yardım · Simülatör Kılavuzu &amp; Terimler Sözlüğü</summary>
+<div class="help-grid">
+ <div class="help-col">
+  <h3>Nasıl Kullanılır?</h3>
+  <ul>
+   <li><b>Sahne seç:</b> Üst çubuktan <em>Bisiklet, Şelale, Sokak, Gece trafiği, Işıkla boyama</em> veya <em>Arı</em> sahnelerinden birini seç.</li>
+   <li><b>Bisiklet modları:</b> <em>Hareket yönü</em> (yandan geçiş ile yaklaşma farkı), <em>Enstantane farkı</em> (A ve B karelerine ayrı süre ver) ve <em>Pan tekniği</em> (sabit kamera ile takip çekimi) arasında geç.</li>
+   <li><b>Hız ve süreyi değiştir:</b> Sol panelden konunun hızını ve enstantane süresini oynatarak hareket izinin nasıl büyüyüp küçüldüğünü canlı gör.</li>
+   <li><b>Hareketi canlandır:</b> Sağ üstteki <em>▶ Hareketi başlat</em> düğmesiyle konunun akışını izle; <em>A ⇄ B değiştir</em> ile iki süreyi yer değiştirip kıyasla.</li>
+   <li><b>Parlaklık sabit tutulur:</b> Simülatör yalnızca hareket etkisini görmen için pozlama parlaklığını sabit tutar; gerçekte süre kısaldıkça daha fazla ışık (açık diyafram veya yüksek ISO) gerekir.</li>
+  </ul>
+ </div>
+ <div class="help-col">
+  <h3>Temel Fotoğraf Terimleri</h3>
+  <dl>
+   <div><dt>Enstantane (Poz Süresi)</dt><dd>Perdenin sensöre ışık düşmesi için açık kaldığı süredir. 1/2000 sn gibi çok kısa süreler hareketi dondurur; 1/15 sn veya 2 sn gibi uzun süreler hareket izi bırakır.</dd></div>
+   <div><dt>Hareketi Dondurma</dt><dd>Hızlı hareket eden bir konuyu (bisikletli, yürüyen kişi, kanat çırpan arı) keskin yakalamak için yüksek enstantane (ör. 1/500 – 1/4000 sn) kullanmaktır.</dd></div>
+   <div><dt>Hareket Yönünün Etkisi</dt><dd>Kameraya paralel (yandan) geçen nesne sensörde en hızlı yer değiştirir ve daha hızlı enstantane ister; doğrudan kameraya yaklaşan nesne aynı hızda daha az iz bırakır.</dd></div>
+   <div><dt>Pan (Takip) Tekniği</dt><dd>Nispeten yavaş enstantanede (ör. 1/30 – 1/60 sn) kamerayı hareketli konuyla aynı hızda çevirerek çekmektir. Konu net kalırken arka plan hız çizgileri hâlinde akar.</dd></div>
+   <div><dt>Uzun Pozlama &amp; ND Filtre</dt><dd>Şelaleyi ipeksi yapmak veya gece trafik ışık çizgileri çizmek için saniyeler süren pozlama gerekir. Sabitlik için tripod, gündüz ışığını kısmak için ND filtre kullanılır.</dd></div>
+  </dl>
+ </div>
+</div>
+</details></main>
 <script>
-const $=id=>document.getElementById(id),fmt=x=>x.toLocaleString('tr-TR',{maximumFractionDigits:2}),stops=[8000,4000,2000,1000,500,250,125,100,60,30,15,8,6,4,2]
+const $=id=>document.getElementById(id),fmt=x=>x.toLocaleString('tr-TR',{maximumFractionDigits:2}),stops=[2,4,6,8,15,30,60,100,125,250,500,1000,2000,4000,8000]
 function illustration(i){
 let repeat=(n,fn)=>Array.from({length:n},(_,j)=>fn(j)).join('')
 let buildings=repeat(36,j=>{let y=195+Math.sin(j*12.32)*25;return '<g transform="translate('+(-980+j*91)+' '+y+')"><path fill="'+['#c17051','#e7b87e','#f5d798','#8eaba1'][j%4]+'" d="M0 0h92v123H0Z"/><path fill="#6e4942" d="M-5 1L40 -23 96 1Z"/>'+repeat(6,k=>'<rect x="'+(9+k%3*28)+'" y="'+(10+Math.floor(k/3)*32)+'" width="12" height="20" fill="#39555b"/>')+'</g>'})
@@ -180,8 +260,8 @@ function stop(){cancelAnimationFrame(raf);pos=last=0;running=false;$('play').tex
 $('play').onclick=()=>{if(running){stop();draw()}else{running=true;$('play').textContent='■ Merkeze dön';raf=requestAnimationFrame(tick)}}
 for(let id of ['direction','freeze','pan'])$(id).onclick=()=>layout(id)
 for(let id of ['speed','time'])$(id).oninput=()=>{if(!+$('speed').value)stop();update()}
-$('reset').onclick=()=>{times=[60,1000];$('speed').value=24;$('time').value=8;layout('direction')}
-$('theme').onclick=()=>document.body.classList.toggle('dark')
+$('reset').onclick=()=>{times=[60,1000];$('speed').value=24;$('time').value=6;layout('direction')}
+$('theme').onclick=()=>document.body.classList.toggle('light')
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
 layout('direction')
 const lessons={
@@ -244,18 +324,18 @@ let n=Math.min(96,Math.ceil(240*v*T)+1)
 s+=many(n,j=>{let a=-8+43*Math.sin(turn*(t*.7+Math.min(1,v*T)*((j+.5)/n-.5)));return '<g transform="translate(20 -37) rotate('+a+')" opacity="'+(1-Math.pow(.18,1/n))+'"><path d="M0 0 Q-223 -12 -266 -79 Q-295 -183 -158 -137 Q-71 -103 0 0" fill="#e2faf4" stroke="#f9ffff" stroke-width="5"/>'+line('M0 0L-240 -105 M-83 -37L-150 -125 M-138 -61L-219 -43','#688b87',3)+'</g>'})+'</g>'
 }
 return {svg:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 480" role="img" aria-label="'+lessons[kind][0]+'"><defs><linearGradient id="'+id+'" x2="0" y2="1"><stop stop-color="'+top+'"/><stop offset="1" stop-color="'+bot+'"/></linearGradient></defs>'+box(0,0,1080,480,'url(#'+id+')')+s+'</svg>',metric,value}}
-const ranges={fall:[1000,500,250,125,60,30,15,8,4,2,1,.5,.25],walk:[1000,500,250,125,60,30,15,8,4,2,1],night:[250,125,60,30,15,8,4,2,1,.5,.25,.125,.1,1/15,1/30],light:[30,15,8,4,2,1,.5,1/3,.25,.2,.125,.1,1/15,1/30],bee:[32000,16000,8000,4000,2000,1000,500,250,125,60,30]}
+const ranges={fall:[.25,.5,1,2,4,8,15,30,60,125,250,500,1000],walk:[1,2,4,8,15,30,60,125,250,500,1000],night:[1/30,1/15,.1,.125,.25,.5,1,2,4,8,15,30,60,125,250],light:[1/30,1/15,.1,.125,.2,.25,1/3,.5,1,2,4,8,15,30],bee:[30,60,125,250,500,1000,2000,4000,8000,16000,32000]}
 let active='bike',timer=0,elapsed=0
 const data=Object.fromEntries(Object.entries(lessons).map(([k,a])=>[k,{speed:a[4],q:a.slice(6,8)}]))
 function changeScene(kind){
 stop();halt();active=kind
-for(let x of ['bikeNav','bikeGrid','bikeFoot'])$(x).hidden=kind!=='bike'
+for(let x of ['bikeNav','bikeGrid'])$(x).hidden=kind!=='bike'
 $('extra').hidden=kind==='bike'
 for(let x of ['bike',...Object.keys(lessons)])$('tab'+x).classList.toggle('on',x===kind)
 if(kind==='bike'){draw();return}
 let a=lessons[kind],p=data[kind]
 $('label').textContent=a[1];$('amount').min=a[2];$('amount').max=a[3];$('amount').value=p.speed
-$('advice').textContent=a[8];$('science').textContent=a[9]
+$('advice').textContent=a[8]
 $('sideNote').textContent=({fall:'Kamera sabit. Suyun akışı değişirken kayaların netliğine bak.',walk:'Kamera sabit. Yaya soldan sağa ilerliyor.',night:'Beyaz ışıklar ön farları, kırmızı ışıklar arka lambaları gösteriyor.',light:'Kamera sabit. Işık kaynağı tek bir deseni tekrar çiziyor.',bee:'Gövde sabit. 1 Hz, saniyede bir tam kanat çevrimidir.'})[kind]
 $('models').innerHTML=[0,1].map(i=>'<article><div class="line"><h2>'+('AB'[i])+' · Enstantane</h2><select aria-label="'+('AB'[i])+' poz süresi" id="pick'+i+'">'+ranges[kind].map(k=>'<option value="'+k+'" '+(p.q[i]===k?'selected':'')+'>'+(k>1?'1/'+k:fmt(1/k))+' sn</option>').join('')+'</select></div><div class="visual" id="img'+i+'"></div><div class="meta" id="result'+i+'"></div></article>').join('')
 for(let i of [0,1])$('pick'+i).onchange=()=>{p.q[i]=+$('pick'+i).value;refresh()}
