@@ -572,7 +572,7 @@
       const ry = getRoadY(wx, H);
       const unlocked = state.freeMode || idx <= state.maxUnlocked;
       const stars = state.stars[lv.id] || 0;
-      const isNear = Math.abs(state.playerX - wx) < 62;
+      const isNear = Math.abs(state.playerX - wx) <= 36;
       const isCur = idx === state.curIdx;
 
       ctx.save();
@@ -695,7 +695,7 @@
     // 12. YAKIN İSTASYON ÜSTÜNDE YÜZEN "MAKİNEYİ KALDIR" ÇAĞRI BALONU (Karakterin başının üstünde, temiz boşlukla!)
     const nearWx = stationX(state.curIdx);
     const nearUnlocked = state.freeMode || state.curIdx <= state.maxUnlocked;
-    if (Math.abs(state.playerX - nearWx) < 62 && nearUnlocked && state.raisingCam < 0.15) {
+    if (Math.abs(state.playerX - nearWx) <= 36 && nearUnlocked && state.raisingCam < 0.15) {
       const bx = nearWx - camX;
       const bob = Math.sin(t * 5.2) * 4.5;
       const by = Math.max(84, roadPy - 114 - jumpY * 0.4 + bob);

@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sahada Hızlı Başvuru Cep Kartları · Uygar Güzel Fotoğraf Akademisi</title>
+<meta name="description" content="Manzara, portre, kar, sokak, mimari, makro, şelale, panning, kuş, gece, ters ışık ve basamaklama için sahada 1 saniyede bakılacak ayar reçeteleri ve yazdırılabilir cep kartları.">
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/g-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/g-32.png">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#111312;color:#f5f0e7;font:15px/1.52 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color-scheme:dark;overflow-x:clip}
+:root{
+  --bg:#111312;--card:#181b19;--card2:#202421;--line:#2d332e;
+  --gold:#e8c288;--terra:#d97b59;--ok:#72cc95;--ink:#f5f0e7;--muted:#adb2ab;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --serif:'Iowan Old Style',Baskerville,'Palatino Linotype',Georgia,serif;
+}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* Sticky Üst Bar */
+#ugTop{position:sticky;top:0;isolation:isolate;z-index:60;width:100%;background:rgba(17,19,18,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #ffffff1c;box-shadow:0 6px 22px rgba(0,0,0,.32)}
+#ugTop .ugHead{display:grid;grid-template-columns:1fr minmax(0,auto) 1fr;align-items:center;gap:14px;width:100%;max-width:1400px;min-height:66px;padding:9px clamp(16px,3vw,40px);margin:auto}
+#ugTop .ugBack,#ugTop .ugHome{display:flex;align-items:center;padding:4px 0;white-space:nowrap}
+#ugTop .ugBack{justify-self:start;gap:9px;font:500 14px/1.3 system-ui;color:#cccac5}
+#ugTop .ugBack svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6}
+#ugTop .ugHome{justify-self:end}
+#ugTop .ug-name{color:#ddbf91;font:italic 400 clamp(20px,1.8vw,26px)/1.2 var(--serif);letter-spacing:-.02em}
+#ugTop .ugBack:hover,#ugTop .ugHome:hover .ug-name{color:#ffe1ac}
+#ugTop .modules{position:relative;justify-self:center;text-align:center}
+#ugTop summary{display:flex;align-items:center;justify-content:center;gap:10px;list-style:none;cursor:pointer}
+#ugTop summary::-webkit-details-marker{display:none}
+#ugTop summary:after{content:'';width:8px;height:8px;border:solid #dbbb88;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);flex:none}
+#ugTop details[open] summary:after{transform:translateY(3px) rotate(225deg)}
+#ugTop .ugTitle{margin:0;font:500 clamp(20px,2.2vw,31px)/1.12 var(--serif);letter-spacing:-.025em}
+#ugTop .ugTitle em{font-style:italic;color:#debf90}
+#ugTop .ugMenu{position:absolute;z-index:10;top:calc(100% + 8px);left:50%;transform:translateX(-50%);width:min(320px,90vw);padding:6px;background:#202320;border:1px solid #ffffff2b;box-shadow:0 16px 40px #0008;border-radius:10px}
+#ugTop .ugMenu a{display:block;text-align:left;font:14px/1.35 system-ui;color:#f2efe8;padding:10px 12px;border-radius:6px}
+#ugTop .ugMenu a:is(:hover,:focus,[aria-current]){color:#efcd98;background:#ffffff10}
+
+.wrap{max-width:1320px;margin:0 auto;padding:24px clamp(14px,3vw,36px) 64px}
+
+/* Üst Başlık & Araçlar */
+.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.hero-kicker{margin:0 0 6px;font:700 11px/1.2 var(--mono);letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.hero h2{margin:0 0 8px;font:400 clamp(28px,3.2vw,42px)/1.1 var(--serif);letter-spacing:-.025em;color:#faf6ee}
+.hero h2 em{font-style:italic;color:var(--gold)}
+.hero p{margin:0;max-width:64ch;color:#c9c6be;font-size:14.5px}
+.hero-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.btn-print{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1px solid var(--gold);background:var(--gold);color:#141614;font:700 13px/1.2 system-ui;transition:background .15s}
+.btn-print:hover{background:#f5d5a0}
+.btn-fav-only{display:inline-flex;align-items:center;gap:7px;padding:10px 14px;border-radius:999px;border:1px solid #3c433d;background:#1a1e1b;color:#e8e4db;font:600 13px/1.2 system-ui;transition:all .15s}
+.btn-fav-only:hover{border-color:var(--gold)}
+.btn-fav-only[aria-pressed="true"]{background:rgba(232,194,136,.18);border-color:var(--gold);color:var(--gold)}
+
+/* Arama & Kategori Filtre Barı */
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.search-wrap{position:relative;flex:1;min-width:240px;max-width:420px}
+.search-wrap svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:#9ea39b;fill:none;stroke-width:2;pointer-events:none}
+.search-input{width:100%;padding:10px 36px 10px 38px;border-radius:10px;border:1px solid #353c36;background:#171a18;color:#faf6ee;font-size:14px}
+.search-input::placeholder{color:#8c9189}
+.search-input:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 2px rgba(232,194,136,.2)}
+.search-clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;border:0;background:#2a2f2b;color:#d6d2c9;font-size:12px;display:grid;place-items:center}
+.search-clear[hidden]{display:none}
+.cat-chips{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.chip{padding:7px 12px;border-radius:999px;border:1px solid #323833;background:#171a18;color:#d2cfc6;font:600 12px/1.2 system-ui;transition:all .15s}
+.chip:hover{border-color:#7d7158;color:#fff}
+.chip[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#141614}
+
+/* 12 Saha Cep Kartı Grid */
+.cards-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.recipe-card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:border-color .18s,transform .18s}
+.recipe-card:hover{border-color:#6e634f;transform:translateY(-2px)}
+.recipe-card[hidden]{display:none!important}
+.rc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:14px 16px 11px;background:linear-gradient(180deg,#1d211e 0%,#181b19 100%);border-bottom:1px solid var(--line)}
+.rc-title-wrap{display:flex;align-items:flex-start;gap:11px;min-width:0}
+.rc-ico{width:38px;height:38px;border-radius:10px;background:rgba(232,194,136,.12);border:1px solid rgba(232,194,136,.32);display:grid;place-items:center;font-size:19px;flex:none}
+.rc-meta small{display:block;font:700 10px/1.2 var(--mono);letter-spacing:.1em;color:var(--gold);text-transform:uppercase;margin-bottom:3px}
+.rc-meta h3{margin:0;font:500 19px/1.18 var(--serif);color:#faf6ee}
+.fav-btn{width:30px;height:30px;border-radius:8px;border:1px solid #353b36;background:#141715;color:#8e948c;font-size:15px;display:grid;place-items:center;flex:none;transition:all .15s}
+.fav-btn:hover{border-color:var(--gold);color:var(--gold)}
+.fav-btn[aria-pressed="true"]{background:rgba(232,194,136,.18);border-color:var(--gold);color:#f5c868}
+
+/* 4'lü Ayar Reçetesi Izgarası */
+.rc-specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:12px 14px;background:#131614;border-bottom:1px solid #242925}
+.spec{padding:7px 9px;border-radius:8px;background:#1a1e1b;border:1px solid #292f2a}
+.spec span{display:block;font:700 9.5px/1.15 var(--mono);letter-spacing:.08em;color:#979c94;text-transform:uppercase;margin-bottom:2px}
+.spec strong{display:block;font:700 13px/1.25 var(--mono);color:var(--gold)}
+.spec.is-wide{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#19211c;border-color:#2e4738}
+.spec.is-wide strong{color:#8ce2ad;font-size:12px}
+
+/* Alt İpucu & Dikkat Bölümü */
+.rc-body{padding:12px 15px 14px;display:flex;flex-direction:column;gap:9px;flex:1}
+.rc-tip{margin:0;font-size:13px;line-height:1.48;color:#d8d5cd}
+.rc-warn{margin:0;padding:7px 10px;border-radius:8px;background:#241c17;border-left:3px solid var(--terra);font-size:12.2px;line-height:1.42;color:#f3d7c6}
+.rc-warn b{color:#f5a482}
+.rc-links{margin-top:auto;padding-top:8px;border-top:1px solid #252a26;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rc-link{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;background:#212522;border:1px solid #353b36;font:600 11.5px/1.2 system-ui;color:#dfdace;transition:all .15s}
+.rc-link:hover{border-color:var(--gold);color:var(--gold)}
+
+.empty-state{grid-column:1/-1;text-align:center;padding:38px 20px;background:var(--card);border:1px dashed #3e453f;border-radius:14px;color:#b8bcb5}
+.empty-state[hidden]{display:none}
+
+/* Alt Acil Saha Kılavuzları (4 Hızlı Tablo) */
+.cheat-sec{margin-top:34px;padding-top:26px;border-top:1px solid var(--line)}
+.cheat-sec h2{margin:0 0 6px;font:400 clamp(22px,2.4vw,30px)/1.15 var(--serif);color:#faf6ee}
+.cheat-sec>p{margin:0 0 18px;color:#b5b8b1;font-size:14px}
+.cheat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cheat-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.cheat-card small{display:block;font:700 10px/1.2 var(--mono);letter-spacing:.12em;color:var(--gold);text-transform:uppercase;margin-bottom:4px}
+.cheat-card h3{margin:0 0 10px;font:500 19px/1.2 var(--serif);color:#faf6ee}
+.cheat-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
+.cheat-list li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:7px;border-bottom:1px solid #252a26;font-size:13px;color:#d6d3cb}
+.cheat-list li:last-child{border-bottom:0;padding-bottom:0}
+.cheat-list b{color:var(--gold);font-family:var(--mono);font-size:12.5px;white-space:nowrap}
+.kelvin-bar{height:8px;border-radius:999px;background:linear-gradient(90deg,#ff8c3a 0%,#ffd27d 32%,#ffffff 55%,#9fd0ff 80%,#5c9cff 100%);margin:6px 0 12px}
+
+.foot-note{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:#8e948c}
+
+@media(max-width:1080px){
+  .cards-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:740px){
+  #ugTop .ugHead{grid-template-columns:1fr 1fr;gap:2px 6px;padding:6px 14px 10px}
+  #ugTop .ugHome{grid-area:1/2}
+  #ugTop .ug-name{font-size:18px}
+  #ugTop .modules{grid-area:2/1/3/3}
+  #ugTop .ugTitle{font-size:clamp(19px,5.4vw,24px)}
+  .wrap{padding:16px 12px 44px}
+  .cards-grid,.cheat-grid{grid-template-columns:1fr}
+  .search-wrap{max-width:none}
+}
+
+/* YAZDIRMA / PDF CEP KARTI DÜZENİ (Açık renk, mürekkep dostu, sayfa başına temiz 2 sütun) */
+@media print{
+  html,body{background:#fff!important;color:#151715!important;font-size:12px}
+  #ugTop,.hero-actions,.toolbar,.fav-btn,.rc-links,.foot-note{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .hero{padding-bottom:10px;margin-bottom:12px;border-color:#ccc}
+  .hero h2,.rc-meta h3,.cheat-sec h2,.cheat-card h3{color:#111!important}
+  .hero p,.rc-tip,.cheat-list li{color:#333!important}
+  .hero-kicker,.rc-meta small,.spec strong,.cheat-card small,.cheat-list b{color:#7a3e22!important}
+  .cards-grid{grid-template-columns:repeat(2,1fr)!important;gap:10px!important}
+  .recipe-card,.cheat-card{background:#fff!important;border:1px solid #bbb!important;break-inside:avoid;page-break-inside:avoid}
+  .rc-head,.rc-specs,.spec,.rc-warn{background:#f7f5ef!important;border-color:#d4cfc4!important;color:#222!important}
+  .spec.is-wide{background:#eef6f0!important}
+  .spec.is-wide strong{color:#1d5936!important}
+  .rc-warn b{color:#8c321b!important}
+  .cheat-grid{grid-template-columns:repeat(2,1fr)!important;gap:10px!important}
+}
+</style>
+</head>
+<body>
+<header id="ugTop"><div class="ugHead">
+  <a class="ugBack" href="../index.html#egitim"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg>Eğitim Bölümü</a>
+  <details class="modules">
+    <summary><h1 class="ugTitle">Saha <em>Cep Kartları</em></h1></summary>
+    <div class="ugMenu">
+      <a href="../index.html#temel">30 Derslik Temel Müfredat</a>
+      <a href="../akademi/saha-kartlari.html" aria-current="page">Sahada Hızlı Başvuru Cep Kartları</a>
+      <a href="../akademi/testler.html">Konuyu Öğrendik mi?</a>
+      <a href="../akademi/atolye.html">Sen Olsan Nasıl Çekerdin?</a>
+      <a href="../akademi/makine-rehberi.html">Makine Rehberi</a>
+      <a href="../akademi/cekim-doktoru.html">Çekim Doktoru</a>
+      <a href="../akademi/deklansor-oyunu.html">Kadraj Yolculuğu (Oyun)</a>
+    </div>
+  </details>
+  <a class="ugHome" href="../index.html" aria-label="Uygar Güzel · Ana sayfa"><span class="ug-name">Uygar Güzel</span></a>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <p class="hero-kicker">TRAFOK · SAHADA HIZLI BAŞVURU REHBERİ</p>
+      <h2>Çekim Anında <em>Cep Kartları</em></h2>
+      <p>Sahaya çıktığında “Şelale kaç saniyeydi, karda kaç EV veriyorduk, kuşta hangi AF?” diye düşünme. 12 temel çekim senaryosunun başlangıç reçetesine telefonda anında bak, favorilerini yıldızla veya tek tıkla PDF olarak çantana yazdır.</p>
+    </div>
+    <div class="hero-actions">
+      <button type="button" class="btn-fav-only" id="btnFavFilter" aria-pressed="false">★ Favorilerim (<span id="favCount">0</span>)</button>
+      <button type="button" class="btn-print" id="btnPrint">🖨 Yazdır / PDF Kaydet</button>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <div class="search-wrap">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+      <input type="search" id="cardSearch" class="search-input" placeholder="Sahne veya ayar ara (ör. şelale, kar, portre, ND, gece…)" autocomplete="off">
+      <button type="button" id="clearSearch" class="search-clear" hidden aria-label="Aramayı temizle">✕</button>
+    </div>
+    <div class="cat-chips" id="catChips" role="group" aria-label="Kart kategorisi">
+      <button type="button" class="chip" data-cat="all" aria-pressed="true">Tümü (12)</button>
+      <button type="button" class="chip" data-cat="doga" aria-pressed="false">Doğa &amp; Manzara</button>
+      <button type="button" class="chip" data-cat="insan" aria-pressed="false">Portre &amp; Sokak</button>
+      <button type="button" class="chip" data-cat="hareket" aria-pressed="false">Hareket &amp; Spor</button>
+      <button type="button" class="chip" data-cat="isik" aria-pressed="false">Işık &amp; Gece</button>
+      <button type="button" class="chip" data-cat="teknik" aria-pressed="false">Teknik &amp; Makro</button>
+    </div>
+  </div>
+
+  <section class="cards-grid" id="cardsGrid" aria-label="12 sahada hızlı başvuru kartı"></section>
+
+  <!-- ACİL SAHA KONTROL TABLOLARI -->
+  <section class="cheat-sec" aria-label="Acil saha kontrol tabloları">
+    <h2>Acil Saha Kontrol &amp; Altın Kurallar</h2>
+    <p>Çekime başlamadan önce 30 saniyede göz atılacak temel eşikler ve hızlı arıza çözümleri.</p>
+    <div class="cheat-grid">
+      <article class="cheat-card">
+        <small>01 · ÇEKİM ÖNCESİ</small>
+        <h3>30 Saniyelik Saha Kontrolü</h3>
+        <ul class="cheat-list">
+          <li><span>Pil doluluğu &amp; yedek pil</span><b>%100 + 1 Yedek</b></li>
+          <li><span>Hafıza kartı makinede biçimlendirilmiş</span><b>Boş &amp; Hazır</b></li>
+          <li><span>Kayıt formatı (kritik çekimlerde)</span><b>RAW veya RAW+JPG</b></li>
+          <li><span>Pozlama telafisi (önceki çekimden kalmış mı?)</span><b>0.0 EV Sıfırla</b></li>
+          <li><span>ISO &amp; Beyaz Ayarı kontrolü</span><b>ISO 100 / Oto WB</b></li>
+        </ul>
+      </article>
+
+      <article class="cheat-card">
+        <small>02 · KESKİNLİK FORMÜLÜ</small>
+        <h3>Elde Çekim Güvenli Enstantane</h3>
+        <ul class="cheat-list">
+          <li><span>Temel kural (titreme olmaması için)</span><b>1 / (mm × çarpan)</b></li>
+          <li><span>24 mm geniş açı (APS-C 1.5×)</span><b>≥ 1/40 – 1/60 sn</b></li>
+          <li><span>50 mm standart (APS-C 1.5×)</span><b>≥ 1/80 – 1/125 sn</b></li>
+          <li><span>200 mm telefoto (APS-C 1.5×)</span><b>≥ 1/320 – 1/500 sn</b></li>
+          <li><span>Yürüyen insan / koşan çocuk</span><b>≥ 1/250 / 1/1000 sn</b></li>
+        </ul>
+      </article>
+
+      <article class="cheat-card">
+        <small>03 · BEYAZ DENGESİ</small>
+        <h3>Kelvin Hızlı Referansı</h3>
+        <div class="kelvin-bar" aria-hidden="true"></div>
+        <ul class="cheat-list">
+          <li><span>Mum ışığı / şömine</span><b>1800 – 2200 K</b></li>
+          <li><span>Ev ampulü (Tungsten / sıcak LED)</span><b>2800 – 3200 K</b></li>
+          <li><span>Gün doğumu / Altın saat</span><b>3500 – 4500 K</b></li>
+          <li><span>Öğle güneş ışığı / Flaş</span><b>5200 – 5600 K</b></li>
+          <li><span>Bulutlu hava / Açık gölge</span><b>6200 – 7800 K</b></li>
+        </ul>
+      </article>
+
+      <article class="cheat-card">
+        <small>04 · ANINDA TEŞHİS</small>
+        <h3>Kare Kötü Çıktıysa Ne Yap?</h3>
+        <ul class="cheat-list">
+          <li><span>Fotoğrafın tamamı flu (sarsılmış)</span><b>Enstantaneyi hızlandır</b></li>
+          <li><span>Arka plan net, konu bulanık</span><b>AF noktasını konuya taşı</b></li>
+          <li><span>Gökyüzü bembeyaz patlamış</span><b>−1 EV ver / Noktasal ölç</b></li>
+          <li><span>Kar kirli gri görünüyor</span><b>+1.0 / +1.5 EV ekle</b></li>
+          <li><span>Fotoğraf çok kumlu (grenli)</span><b>ISO düşür, diyaframı aç</b></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <footer class="foot-note">
+    <span>TRAFOK · Uygar Güzel Fotoğraf Akademisi · Sahada Hızlı Başvuru Cep Kartları</span>
+    <span>İpucu: Telefonda Ana Ekrana Ekle diyerek internetsiz gibi hızlıca açabilirsin</span>
+  </footer>
+</main>
+
+<script>
+(() => {
+  'use strict';
+
+  // Üst menü kapatma
+  const topDetails = document.querySelector('#ugTop details');
+  if (topDetails) {
+    document.addEventListener('click', e => {
+      if (!topDetails.contains(e.target) || e.target.closest('.ugMenu a')) topDetails.open = false;
+    });
+  }
+
+  const CARDS = [
+    {
+      id: 'manzara', cat: 'doga', icon: '🏔️', tag: 'DOĞA · MANZARA', title: 'Güneşli Manzara',
+      mode: 'A / Av veya M', ap: 'f/8 – f/11', sh: '1/125 – 1/500 sn', iso: 'ISO 100 – 200',
+      extra: 'AF-S · Çoklu Ölçüm · 1/3 Mesafeye Netle',
+      tip: 'Ön plandan ufka kadar netlik için objektifin en keskin olduğu f/8–f/11 aralığını seç; kadrajın yaklaşık alt 1/3 derinliğindeki bir noktaya netle.',
+      warn: 'f/22’ye kadar kısma — kırınım (difraksiyon) yüzünden detaylar yumuşar.',
+      keys: 'manzara doğa vadi dağ geniş açı ufuk hiperfokal keskinlik',
+      links: [
+        { lbl: 'Ders 25: Manzara', href: 'manzara-ders-notu.html' },
+        { lbl: 'Alan Derinliği Sim.', href: 'alan-derinligi.html' }
+      ]
+    },
+    {
+      id: 'portre', cat: 'insan', icon: '🧑', tag: 'PORTRE · BOKEH', title: 'Dış Mekân Portre',
+      mode: 'A / Av (veya M)', ap: 'f/1.8 – f/2.8', sh: '≥ 1/250 – 1/1000 sn', iso: 'ISO 100 – 400',
+      extra: 'AF-S · Göz AF / Tek Nokta · 50–135 mm',
+      tip: 'Netliği daima kameraya yakın göze kilitle. Modeli arka plandan en az 2–3 metre öne alırsan f/2.8 bile krem gibi bokeh verir.',
+      warn: '2+ kişilik grup portresinde f/1.8 kullanma; herkesin net çıkması için f/4 – f/5.6’ya kıs.',
+      keys: 'portre insan bokeh fluluk açık diyafram göz netleme 85mm 50mm',
+      links: [
+        { lbl: 'Ders 24: Portre', href: 'portre-ders-notu.html' },
+        { lbl: 'Portre Işığı Sim.', href: 'portre-isigi.html' }
+      ]
+    },
+    {
+      id: 'kar', cat: 'doga', icon: '❄️', tag: 'ÖLÇÜM · %18 GRİ', title: 'Karlı Sahne',
+      mode: 'A / Av (+EV) veya M', ap: 'f/8 – f/11', sh: '1/500 – 1/2000 sn', iso: 'ISO 100',
+      extra: 'Pozlama Telafisi: +1.0 ile +1.7 EV · Histogramı Kontrol Et',
+      tip: 'Pozometre bembeyaz karı %18 orta griye çekmek ister. Karın kirli gri değil gerçek beyaz görünmesi için +1 ile +1.5 durak fazla pozla.',
+      warn: 'Histogram sağ duvara yapışıp kırpılmasın (zebra / parlak uyarısını aç).',
+      keys: 'kar kış beyaz gri pozlama telafisi +1 ev histogram ölçüm',
+      links: [
+        { lbl: 'Ders 17: Işık Ölçümü', href: 'olcum-ders-notu.html' },
+        { lbl: 'Ölçüm Modları Sim.', href: 'olcum-simulatoru.html' }
+      ]
+    },
+    {
+      id: 'sokak', cat: 'insan', icon: '🚶', tag: 'SOKAK · KARAR ANI', title: 'Sokak Fotoğrafçılığı',
+      mode: 'A / Av + Oto ISO', ap: 'f/5.6 – f/8', sh: '≥ 1/250 – 1/500 sn', iso: 'Oto ISO (üst 3200)',
+      extra: 'AF-C (Bölge) veya Alan Netleme · 28–50 mm',
+      tip: 'Işığın güzel düştüğü bir duvar/köşe bul, ayarını önceden sabitle ve insanın o ışık hüzmesine girmesini bekle. f/8 ani anlarda hata payı tanır.',
+      warn: 'Minimum enstantane sınırını 1/250 altına bırakma; yürüyen adımlar flu çıkar.',
+      keys: 'sokak belgesel yürüyen yaya karar anı oto iso ışık hüzmesi 35mm',
+      links: [
+        { lbl: 'Ders 26: Sokak', href: 'sokak-ders-notu.html' },
+        { lbl: 'Çekim Modları Sim.', href: 'cekim-modlari.html' }
+      ]
+    },
+    {
+      id: 'mimari', cat: 'teknik', icon: '🏛️', tag: 'MİMARİ · DİKEYLER', title: 'Mimari & Taş Cephe',
+      mode: 'A / Av veya M', ap: 'f/8 – f/11', sh: '1/60 – 1/250 sn', iso: 'ISO 100 – 200',
+      extra: 'Elektronik Terazi 0.0° · Mümkünse Geniş Açı + Paralel Sensör',
+      tip: 'Binaların geriye devrilmemesi için makineyi yukarı eğmek yerine birkaç adım geri çekilip gövdeyi yere tam paralel (0°) tut.',
+      warn: 'Karanlık iç mekânlarda elde 1/15 sn zorlama — tripod veya yüksek ISO kullan.',
+      keys: 'mimari bina cephe terazi perspektif dikey çizgi geniş açı iç mekan',
+      links: [
+        { lbl: 'Ders 14: Perspektif', href: 'perspektif-ders-notu.html' },
+        { lbl: 'Odak & Perspektif', href: 'odak-perspektif.html' }
+      ]
+    },
+    {
+      id: 'makro', cat: 'teknik', icon: '🐝', tag: 'MAKRO · MİLİMETRİK', title: 'Makro (Çiçek & Böcek)',
+      mode: 'M veya A / Av', ap: 'f/5.6 – f/11', sh: '1/500 – 1/1000 sn', iso: 'ISO 200 – 800',
+      extra: 'MF (Manuel Netleme) + Focus Peaking · Hafif İleri-Geri Hareket',
+      tip: 'Çok yakın mesafede alan derinliği milimetreye iner! f/2.8 yerine f/8 seç; odağı yakına sabitleyip gövdeni milimetre milimetre ileri-geri oynatarak netle.',
+      warn: 'Rüzgârlı havada 1/125 sn yetmez; çiçek ve kanatlar için ≥ 1/500 sn seç.',
+      keys: 'makro çiçek arı böcek yakın çekim mf odak halkası focus peaking',
+      links: [
+        { lbl: 'Ders 19: Netleme', href: 'netleme-ders-notu.html' },
+        { lbl: 'Netleme Sim.', href: 'netleme-simulatoru.html' }
+      ]
+    },
+    {
+      id: 'selale', cat: 'doga', icon: '💧', tag: 'UZUN POZLAMA · ND', title: 'İpeksi Şelale & Deniz',
+      mode: 'M (veya S / Tv)', ap: 'f/8 – f/11', sh: '1/2" – 2" (deniz: 10–30")', iso: 'ISO 100',
+      extra: '🗼 Tripod ŞART · 🕶️ ND64 (−6 EV) / ND1000 · 2 sn Zamanlayıcı',
+      tip: 'Gündüz suyu tül gibi akıtmak için ND filtre tak, tripodu sabitle ve deklanşöre basarken makine sallanmasın diye 2 saniyelik zamanlayıcı aç.',
+      warn: 'Tripod üstündeyken objektif/gövde titreşim engelleyicisini (IBIS/VR/IS) kapat.',
+      keys: 'şelale su deniz uzun pozlama nd filtre nd64 nd1000 tripod tül ipeksi',
+      links: [
+        { lbl: 'Ders 10: Enstantane', href: 'enstantane-ders-notu.html' },
+        { lbl: 'Enstantane Sim.', href: 'enstantane-ve-hareket.html' }
+      ]
+    },
+    {
+      id: 'panning', cat: 'hareket', icon: '🚴', tag: 'HIZ TAKİBİ · PANNING', title: 'Panning (Hareket İzi)',
+      mode: 'S / Tv (veya M)', ap: 'f/8 – f/16 (ışığa göre)', sh: '1/30 – 1/60 sn', iso: 'ISO 100',
+      extra: 'AF-C + Seri Çekim · Belden Yumuşak Yatay Takip',
+      tip: 'Bisikletli veya aracı vizörde yakalayıp aynı hızla belinden dönerek takip et; deklanşöre basarken kolunu DURDURMA, çekimden sonra da takibi sürdür.',
+      warn: '1/500 sn seçersen arka plan da donar; hız çizgisi için mutlaka 1/30–1/60 sn!',
+      keys: 'panning pan bisiklet araba hız takibi hareket izi 1/30 1/60 seri çekim',
+      links: [
+        { lbl: 'Ders 10: Enstantane', href: 'enstantane-ders-notu.html' },
+        { lbl: 'Kadraj Yolculuğu (Bölüm 8)', href: 'deklansor-oyunu.html' }
+      ]
+    },
+    {
+      id: 'kus', cat: 'hareket', icon: '🦅', tag: 'YABAN HAYATI · SPOR', title: 'Uçan Kuş & Hızlı Spor',
+      mode: 'S / Tv veya M + Oto ISO', ap: 'f/2.8 – f/5.6', sh: '1/2000 – 1/4000 sn', iso: 'ISO 400 – 1600',
+      extra: 'AF-C (Sürekli + Konu Takibi) · Yüksek Seri Çekim (CH)',
+      tip: 'Kanat uçlarını ve sıçrayan damlaları jilet gibi dondurmak için en az 1/2000 sn ver; ışığı telafi etmek için diyaframı aç ve ISO’nun yükselmesinden korkma.',
+      warn: 'AF-S modunda kalırsan kuş yaklaştığı anda netlikten çıkar — daima AF-C!',
+      keys: 'kuş atmaca spor aksiyon dondurma af-c hızlı enstantane 1/2000 telefoto',
+      links: [
+        { lbl: 'Ders 19: Netleme', href: 'netleme-ders-notu.html' },
+        { lbl: 'Netleme Sim.', href: 'netleme-simulatoru.html' }
+      ]
+    },
+    {
+      id: 'gece', cat: 'isik', icon: '🌃', tag: 'GECE · IŞIK İZLERİ', title: 'Gece Şehri & Işık İzleri',
+      mode: 'M (Manuel)', ap: 'f/8 – f/11', sh: '4" – 15"', iso: 'ISO 100 – 200',
+      extra: '🗼 Tripod ŞART · 2 sn Zamanlayıcı · Uzun Pozlama Gürültü Azaltma',
+      tip: 'f/8–f/11 sokak lambalarında zarif yıldız etkisi yaratır ve 5–10 sn sürede araç farları kesintisiz kırmızı-beyaz ışık nehirlerine dönüşür.',
+      warn: 'Yüksek ISO (3200+) yerine düşük ISO + uzun süre kullan; gece gölgeleri tertemiz çıkar.',
+      keys: 'gece şehir köprü far ışık izleri yıldız etkisi uzun pozlama tripod iso',
+      links: [
+        { lbl: 'Ders 11: ISO & Gürültü', href: 'iso-ders-notu.html' },
+        { lbl: 'ISO Simülatörü', href: 'iso.html' }
+      ]
+    },
+    {
+      id: 'siluet', cat: 'isik', icon: '🌅', tag: 'TERS IŞIK · SİLUET', title: 'Gün Batımı & Siluet',
+      mode: 'A / Av (−EV) veya M', ap: 'f/5.6 – f/8', sh: '1/500 – 1/2000 sn', iso: 'ISO 100',
+      extra: 'Noktasal Ölçüm (gökyüzünün parlak kısmından) · AE-L Kilidi',
+      tip: 'Dramatik siyah siluet için ışığı insanın yüzünden değil, arkasındaki parlak gün batımı gökyüzünden ölç (gerekirse −1 EV ver) ve AE-L ile kilitle.',
+      warn: 'Konunun arka plandan ayrılması için sade bir ufuk/gökyüzü önünde konumlan.',
+      keys: 'siluet gün batımı ters ışık kontrast noktasal ölçüm ae-l altın saat',
+      links: [
+        { lbl: 'Ders 08: Işığı Okumak', href: 'isik-ders-notu.html' },
+        { lbl: 'Saat & Kelvin Sim.', href: 'saat-kelvin.html' }
+      ]
+    },
+    {
+      id: 'basamak', cat: 'teknik', icon: '🎚️', tag: 'USTALIK · BASAMAKLAMA', title: 'HDR & Odak Basamaklama',
+      mode: 'M (Sabit Diyafram)', ap: 'f/8 sabit', sh: 'HDR: ±2 EV değiştir', iso: 'ISO 100 sabit',
+      extra: '🗼 Tripod ŞART · HDR: Yalnız Enstantane · Odak Stack: MF 3 Düzlem',
+      tip: 'Çok yüksek kontrastta (HDR) diyaframı f/8 sabit tutup −2 / 0 / +2 EV 3 kare çek. Yakın-orta-uzak her yer net olsun istiyorsan (Odak Stack) pozlamayı sabit tutup 3 odak düzlemi çek.',
+      warn: 'HDR’de diyaframı değiştirirsen alan derinliği kayar; sadece enstantaneyi değiştir!',
+      keys: 'hdr aeb pozlama basamaklama odak basamaklama focus stack tripod birleştirme',
+      links: [
+        { lbl: 'Histogram Sim.', href: 'histogram-simulatoru.html' },
+        { lbl: 'Kadraj Yolculuğu (Bölüm 11–12)', href: 'deklansor-oyunu.html' }
+      ]
+    }
+  ];
+
+  const FAV_KEY = 'ug_saha_kart_favs_v1';
+  let favs = new Set();
+  try {
+    const arr = JSON.parse(localStorage.getItem(FAV_KEY) || '[]');
+    if (Array.isArray(arr)) favs = new Set(arr);
+  } catch (_) {}
+  const saveFavs = () => { try { localStorage.setItem(FAV_KEY, JSON.stringify([...favs])); } catch (_) {} };
+
+  function normTr(s) {
+    return String(s || '')
+      .replace(/İ/g, 'i').replace(/I/g, 'i').replace(/ı/g, 'i')
+      .replace(/Ş/g, 's').replace(/ş/g, 's')
+      .replace(/Ğ/g, 'g').replace(/ğ/g, 'g')
+      .replace(/Ü/g, 'u').replace(/ü/g, 'u')
+      .replace(/Ö/g, 'o').replace(/ö/g, 'o')
+      .replace(/Ç/g, 'c').replace(/ç/g, 'c')
+      .toLowerCase();
+  }
+
+  let activeCat = 'all';
+  let onlyFavs = false;
+  let query = '';
+
+  const grid = document.getElementById('cardsGrid');
+  const favCountEl = document.getElementById('favCount');
+  const btnFavFilter = document.getElementById('btnFavFilter');
+  const searchInput = document.getElementById('cardSearch');
+  const clearSearch = document.getElementById('clearSearch');
+
+  function renderCards() {
+    grid.innerHTML = '';
+    const q = normTr(query.trim());
+    let shown = 0;
+
+    CARDS.forEach(c => {
+      const matchCat = activeCat === 'all' || c.cat === activeCat;
+      const matchFav = !onlyFavs || favs.has(c.id);
+      const hay = normTr([c.title, c.tag, c.ap, c.sh, c.iso, c.extra, c.tip, c.warn, c.keys].join(' '));
+      const matchQ = !q || q.split(/\s+/).every(tok => hay.includes(tok));
+      const visible = matchCat && matchFav && matchQ;
+      if (visible) shown++;
+
+      const isFav = favs.has(c.id);
+      const el = document.createElement('article');
+      el.className = 'recipe-card';
+      el.hidden = !visible;
+      el.innerHTML = `
+        <div class="rc-head">
+          <div class="rc-title-wrap">
+            <span class="rc-ico" aria-hidden="true">${c.icon}</span>
+            <div class="rc-meta">
+              <small>${c.tag}</small>
+              <h3>${c.title}</h3>
+            </div>
+          </div>
+          <button type="button" class="fav-btn" data-fav="${c.id}" aria-pressed="${isFav}" title="Favorilere ekle/çıkar" aria-label="${c.title} favori">${isFav ? '★' : '☆'}</button>
+        </div>
+        <div class="rc-specs">
+          <div class="spec"><span>Çekim Modu</span><strong>${c.mode}</strong></div>
+          <div class="spec"><span>Diyafram</span><strong>${c.ap}</strong></div>
+          <div class="spec"><span>Enstantane</span><strong>${c.sh}</strong></div>
+          <div class="spec"><span>ISO</span><strong>${c.iso}</strong></div>
+          <div class="spec is-wide"><span>AF · Ekipman</span><strong>${c.extra}</strong></div>
+        </div>
+        <div class="rc-body">
+          <p class="rc-tip">${c.tip}</p>
+          <p class="rc-warn"><b>Dikkat:</b> ${c.warn}</p>
+          <div class="rc-links">
+            ${c.links.map(l => `<a class="rc-link" href="${l.href}">${l.lbl} ↗</a>`).join('')}
+          </div>
+        </div>
+      `;
+      grid.appendChild(el);
+    });
+
+    const empty = document.createElement('div');
+    empty.className = 'empty-state';
+    empty.hidden = shown > 0;
+    empty.innerHTML = onlyFavs && favs.size === 0
+      ? 'Henüz favori cep kartı eklemedin. Hafta sonu çekimin için istediğin kartların sağ üstündeki ☆ yıldızına tıkla!'
+      : 'Bu filtre/arama için cep kartı bulunamadı. Farklı bir kelime dene veya "Tümü" seçeneğine dön.';
+    grid.appendChild(empty);
+
+    favCountEl.textContent = String(favs.size);
+  }
+
+  grid.addEventListener('click', e => {
+    const btn = e.target.closest('[data-fav]');
+    if (!btn) return;
+    const id = btn.dataset.fav;
+    if (favs.has(id)) favs.delete(id); else favs.add(id);
+    saveFavs();
+    renderCards();
+  });
+
+  document.getElementById('catChips').addEventListener('click', e => {
+    const b = e.target.closest('.chip');
+    if (!b) return;
+    activeCat = b.dataset.cat;
+    document.querySelectorAll('#catChips .chip').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    renderCards();
+  });
+
+  btnFavFilter.addEventListener('click', () => {
+    onlyFavs = !onlyFavs;
+    btnFavFilter.setAttribute('aria-pressed', String(onlyFavs));
+    renderCards();
+  });
+
+  searchInput.addEventListener('input', () => {
+    query = searchInput.value;
+    clearSearch.hidden = !query;
+    renderCards();
+  });
+  clearSearch.addEventListener('click', () => {
+    searchInput.value = '';
+    query = '';
+    clearSearch.hidden = true;
+    searchInput.focus();
+    renderCards();
+  });
+
+  document.getElementById('btnPrint').addEventListener('click', () => window.print());
+
+  renderCards();
+})();
+</script>
+</body>
+</html>

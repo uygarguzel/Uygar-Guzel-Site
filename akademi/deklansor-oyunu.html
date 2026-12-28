@@ -65,8 +65,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .lv-pill .lv-n{font:700 11px/1 var(--mono);color:var(--gold)}
 .lv-pill .lv-st{font-size:11px;color:#f5c868}
 
-/* Ana Oyun Yerleşimi */
-.game-layout{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(330px,.95fr);gap:16px;align-items:start}
+/* Ana Oyun Yerleşimi (Sol: Sahne + Altında Görev Kutusu, Sağ: Kompakt Kamera Kontrolleri) */
+.game-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(290px,.80fr);gap:14px;align-items:start}
+.stage-col{display:flex;flex-direction:column;gap:12px;min-width:0}
 .stage-card{background:#121513;border:1px solid #2e342f;border-radius:16px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.4)}
 
 /* Canvas Alanı (16:9) */
@@ -117,11 +118,12 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .ev-needle.is-bad{background:#e4766c}
 .ev-val{font:700 12px/1 var(--mono);min-width:52px;text-align:right;color:var(--gold)}
 
-/* Alt Yürüyüş & Etkileşim Barı */
-.stage-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:11px 14px;background:#161a17;border-top:1px solid var(--line)}
-.walk-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:100%;justify-content:space-between}
-.walk-btns{display:flex;align-items:center;gap:7px}
-.wbtn{padding:9px 14px;border-radius:9px;border:1px solid #3c433d;background:#222623;color:#f5f0e7;font:600 13px/1.2 system-ui;user-select:none}
+/* Alt Yürüyüş & Etkileşim Barı (3 sabit sütun: sol yürüyüş, orta durum, sağ makineyi kaldır -> asla kaymaz!) */
+.stage-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;background:#161a17;border-top:1px solid var(--line)}
+.walk-controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;width:100%}
+.walk-btns{display:flex;align-items:center;gap:7px;flex:none}
+.walk-status{min-width:0;text-align:center;font-size:12.5px;line-height:1.3;color:#a8ada6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wbtn{padding:9px 13px;border-radius:9px;border:1px solid #3c433d;background:#222623;color:#f5f0e7;font:600 13px/1.2 system-ui;user-select:none;white-space:nowrap}
 .wbtn:hover{border-color:var(--gold)}
 .wbtn.gold{background:var(--gold);border-color:var(--gold);color:#131514;font-weight:700}
 .wbtn.gold:hover{background:#f5d5a0}
@@ -144,59 +146,64 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .b-slot strong{display:block;font:700 11.5px/1.25 system-ui;color:#f5f0e7}
 .b-slot small{display:block;font:500 10.5px/1.2 var(--mono);color:#a7ada6}
 
-/* Sağ Panel: Kamera Gövdesi Kontrolleri */
-.cam-panel{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-.mission-box{padding:14px 16px;background:#151816;border-bottom:1px solid var(--line)}
+/* Görev & Hocanın İpucu Kutusu (Fotoğrafın altında temiz yatay kart) */
+.mission-box{padding:13px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px}
 .m-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
 .m-badge{font:700 10.5px/1.2 var(--mono);letter-spacing:.1em;color:var(--gold);text-transform:uppercase}
 .m-diff{padding:2px 8px;border-radius:999px;background:#232824;border:1px solid #3a403b;font:600 10.5px/1.2 system-ui;color:#d6d2c9}
-.mission-box h2{margin:0 0 6px;font:400 22px/1.18 var(--serif);color:#faf6ee}
-.mission-box p{margin:0;font-size:13.5px;line-height:1.48;color:#d3d0c8}
-.hint-row{margin-top:9px}
+.mission-box h2{margin:0 0 5px;font:400 20px/1.18 var(--serif);color:#faf6ee}
+.mission-box p{margin:0;font-size:13px;line-height:1.48;color:#d3d0c8}
+.hint-row{margin-top:8px}
 .hint-btn{background:transparent;border:0;padding:0;color:var(--gold);font:600 12px/1.2 system-ui;text-decoration:underline;text-underline-offset:3px}
-.hint-text{margin-top:6px;padding:8px 10px;border-radius:8px;background:#231f16;border-left:3px solid var(--gold);font-size:12.5px;line-height:1.45;color:#f4e6c9}
+.hint-text{margin-top:6px;padding:7px 10px;border-radius:8px;background:#231f16;border-left:3px solid var(--gold);font-size:12.5px;line-height:1.45;color:#f4e6c9}
 .hint-text[hidden]{display:none}
 
-/* Kamera Kadranları */
-.dials-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:12px}
+/* Sağ Panel: Kompakt Kamera Gövdesi Kontrolleri */
+.cam-panel{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.cam-head{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:#141715;border-bottom:1px solid var(--line)}
+.cam-head span{font:700 10.5px/1.2 var(--mono);letter-spacing:.1em;color:var(--gold)}
+.cam-head small{font:600 10px/1 var(--mono);padding:2px 7px;border-radius:999px;background:#232824;color:#c9c5bc}
+
+/* Kamera Kadranları (Kompakt) */
+.dials-body{padding:10px 12px;display:flex;flex-direction:column;gap:7px}
 .dials-body.is-walk-mode{opacity:.58;pointer-events:none}
-.dial-row{display:flex;flex-direction:column;gap:5px;padding:10px 12px;border-radius:10px;background:#141715;border:1px solid #292e2a}
-.dial-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.dial-head label{font:700 11px/1.2 var(--mono);letter-spacing:.08em;color:#a8ada6;text-transform:uppercase}
-.dial-val{font:700 15px/1 var(--mono);color:var(--gold)}
-.dial-ctrl{display:flex;align-items:center;gap:8px}
-.step-btn{width:30px;height:30px;border-radius:7px;border:1px solid #3a403b;background:#212522;color:#f5f0e7;font:700 15px/1 system-ui;flex:none}
+.dial-row{display:flex;flex-direction:column;gap:3px;padding:7px 10px;border-radius:9px;background:#141715;border:1px solid #292e2a}
+.dial-head{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.dial-head label{font:700 10px/1.2 var(--mono);letter-spacing:.07em;color:#a8ada6;text-transform:uppercase}
+.dial-val{font:700 13.5px/1 var(--mono);color:var(--gold)}
+.dial-ctrl{display:flex;align-items:center;gap:6px}
+.step-btn{width:26px;height:26px;border-radius:6px;border:1px solid #3a403b;background:#212522;color:#f5f0e7;font:700 14px/1 system-ui;flex:none}
 .step-btn:hover{border-color:var(--gold);color:var(--gold)}
-.dial-ctrl input[type=range]{flex:1;accent-color:var(--gold);cursor:pointer;margin:0}
+.dial-ctrl input[type=range]{flex:1;accent-color:var(--gold);cursor:pointer;margin:0;height:14px}
 
 /* Odak / Terazi Ek Kontrolleri */
-.sub-pills{display:flex;gap:6px;margin-top:2px}
-.sub-pills button{flex:1;padding:5px 6px;border-radius:6px;border:1px solid #343a35;background:#1d211e;color:#d6d3cb;font:600 11.5px/1.2 system-ui}
+.sub-pills{display:flex;gap:5px;margin-top:2px}
+.sub-pills button{flex:1;padding:4px 5px;border-radius:6px;border:1px solid #343a35;background:#1d211e;color:#d6d3cb;font:600 11px/1.2 system-ui}
 .sub-pills button:hover,.sub-pills button.is-on{border-color:var(--gold);background:rgba(232,194,136,.16);color:var(--gold)}
 
 /* AF / Tripod / ND Anahtarları */
-.toggles-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.cam-toggle{display:flex;align-items:center;justify-content:space-between;padding:9px 11px;border-radius:10px;border:1px solid #323833;background:#161a17;font:600 12.5px/1.2 system-ui;color:#dbd8d0}
-.cam-toggle span:last-child{font:700 10.5px/1 var(--mono);padding:3px 7px;border-radius:999px;background:#252a26;color:#9da39b}
+.toggles-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.cam-toggle{display:flex;align-items:center;justify-content:space-between;padding:7px 9px;border-radius:8px;border:1px solid #323833;background:#161a17;font:600 11.5px/1.2 system-ui;color:#dbd8d0}
+.cam-toggle span:last-child{font:700 9.5px/1 var(--mono);padding:2px 6px;border-radius:999px;background:#252a26;color:#9da39b}
 .cam-toggle[aria-pressed="true"]{border-color:#539c6f;background:#15241b;color:#fff}
 .cam-toggle[aria-pressed="true"] span:last-child{background:#6ec28f;color:#0e1b13}
 
-.af-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.af-btn{padding:7px 6px;border-radius:8px;border:1px solid #343a35;background:#1a1e1b;font:700 12px/1.2 var(--mono);color:#c8c4bc}
+.af-row{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.af-btn{padding:6px 5px;border-radius:7px;border:1px solid #343a35;background:#1a1e1b;font:700 11.5px/1.2 var(--mono);color:#c8c4bc}
 .af-btn.is-on{background:var(--gold);border-color:var(--gold);color:#121412}
 
-/* Deklanşör Düğmesi */
-.shutter-area{display:flex;align-items:center;gap:10px;padding:12px 16px 15px;border-top:1px solid var(--line);background:#141715}
-.btn-shutter{flex:1;display:flex;align-items:center;justify-content:center;gap:9px;padding:13px 16px;border-radius:12px;border:2px solid #f08a7e;background:linear-gradient(180deg,#d94c3f 0%,#b8382c 100%);color:#fff;font:700 15px/1.2 system-ui;box-shadow:0 6px 20px rgba(217,76,63,.35);transition:transform .1s,filter .15s}
+/* Deklanşör Düğmesi (Kompakt) */
+.shutter-area{display:flex;align-items:center;gap:8px;padding:9px 12px 11px;border-top:1px solid var(--line);background:#141715}
+.btn-shutter{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:10px 12px;border-radius:10px;border:2px solid #f08a7e;background:linear-gradient(180deg,#d94c3f 0%,#b8382c 100%);color:#fff;font:700 13.5px/1.2 system-ui;box-shadow:0 5px 16px rgba(217,76,63,.32);transition:transform .1s,filter .15s}
 .btn-shutter:hover{filter:brightness(1.08)}
 .btn-shutter:active{transform:scale(.98)}
 .btn-shutter:disabled{opacity:.42;cursor:not-allowed;filter:grayscale(.6)}
-.btn-shutter .dot{width:14px;height:14px;border-radius:999px;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.28)}
-.btn-back-walk{padding:13px 12px;border-radius:12px;border:1px solid #3c423d;background:#1f2320;color:#e5e1d8;font:600 13px/1.2 system-ui;white-space:nowrap}
+.btn-shutter .dot{width:11px;height:11px;border-radius:999px;background:#fff;box-shadow:0 0 0 2.5px rgba(255,255,255,.28)}
+.btn-back-walk{padding:10px 10px;border-radius:10px;border:1px solid #3c423d;background:#1f2320;color:#e5e1d8;font:600 12.5px/1.2 system-ui;white-space:nowrap}
 .btn-back-walk:hover{border-color:var(--gold);color:var(--gold)}
 
 /* Canlı Mesaj Toast */
-.toast-msg{margin:0 16px 12px;padding:9px 11px;border-radius:8px;background:#261b19;border-left:3px solid var(--err);font-size:12.5px;line-height:1.45;color:#ffd8d3}
+.toast-msg{margin:0 12px 9px;padding:7px 10px;border-radius:8px;background:#261b19;border-left:3px solid var(--err);font-size:12px;line-height:1.4;color:#ffd8d3}
 .toast-msg.is-ok{background:#16241b;border-left-color:var(--ok);color:#d7f7e3}
 .toast-msg[hidden]{display:none}
 
@@ -233,9 +240,12 @@ dialog::backdrop{background:rgba(6,8,7,.82);backdrop-filter:blur(5px)}
 
 @media(max-width:1040px){
   #ugTop{position:static}
-  .game-layout{grid-template-columns:1fr;gap:12px}
-  .stage-card{position:sticky;top:0;z-index:35;border-radius:0 0 14px 14px;box-shadow:0 12px 30px rgba(0,0,0,.68)}
-  .shutter-area{position:sticky;bottom:0;z-index:32;padding:10px 12px max(10px,env(safe-area-inset-bottom));box-shadow:0 -10px 24px rgba(0,0,0,.55)}
+  .game-layout{grid-template-columns:1fr;gap:10px}
+  .stage-col{display:contents}
+  .stage-card{order:1;position:sticky;top:0;z-index:35;border-radius:0 0 14px 14px;box-shadow:0 12px 30px rgba(0,0,0,.68)}
+  .cam-panel{order:2}
+  .mission-box{order:3}
+  .shutter-area{position:sticky;bottom:0;z-index:32;padding:9px 12px max(9px,env(safe-area-inset-bottom));box-shadow:0 -10px 24px rgba(0,0,0,.55)}
 }
 @media(max-width:740px){
   #ugTop .ugHead{grid-template-columns:1fr 1fr;gap:2px 6px;padding:6px 14px 10px}
@@ -258,7 +268,8 @@ dialog::backdrop{background:rgba(6,8,7,.82);backdrop-filter:blur(5px)}
   .af-reticle{width:44px;height:44px}
   .stage-footer{padding:7px 10px}
   #walkStatus{display:none}
-  .walk-controls{gap:6px}
+  .walk-controls{grid-template-columns:auto 1fr;gap:6px}
+  #btnRaiseCam{justify-self:end}
   .wbtn{padding:8px 10px;font-size:12px}
   .bracket-strip{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:6px 8px}
   .b-slot{flex-direction:column;align-items:center;text-align:center;gap:3px;padding:5px 4px}
@@ -276,6 +287,7 @@ dialog::backdrop{background:rgba(6,8,7,.82);backdrop-filter:blur(5px)}
   #hudSceneTag{display:none}
   .ev-scale{width:58px}
   .vf-nums{gap:5px;font-size:10.5px}
+  .wbtn{padding:7px 8px;font-size:11.5px}
 }
 </style>
 </head>
@@ -314,7 +326,8 @@ dialog::backdrop{background:rgba(6,8,7,.82);backdrop-filter:blur(5px)}
   <div class="level-strip" id="levelStrip" aria-label="12 oyun bölümü"></div>
 
   <div class="game-layout">
-    <!-- SOL: OYUN & VİZÖR SAHNESİ -->
+    <!-- SOL: OYUN & VİZÖR SAHNESİ + ALTINDA GÖREV & HOCANIN NOTU KUTUSU -->
+    <div class="stage-col">
     <section class="stage-card" aria-label="Oyun ve kamera vizörü ekranı">
       <div class="screen-wrap" id="screenWrap">
         <canvas id="gameCanvas" width="960" height="540"></canvas>
@@ -383,7 +396,7 @@ dialog::backdrop{background:rgba(6,8,7,.82);backdrop-filter:blur(5px)}
             <button type="button" class="wbtn" id="btnWalkL">◀ Geri Yürü</button>
             <button type="button" class="wbtn" id="btnWalkR">İleri Yürü ▶</button>
           </div>
-          <span style="font-size:12.5px;color:#9ea39b" id="walkStatus">← → tuşlarıyla sahneye yürü, sonra makineyi kaldır</span>
+          <span class="walk-status" id="walkStatus">← → ile sahneye yürü veya pedlere tıkla</span>
           <button type="button" class="wbtn gold" id="btnRaiseCam">📷 Makineyi Kaldır (Space)</button>
         </div>
 
@@ -395,19 +408,26 @@ dialog::backdrop{background:rgba(6,8,7,.82);backdrop-filter:blur(5px)}
       </div>
     </section>
 
-    <!-- SAĞ: GÖREV & MANUEL KAMERA KONTROLLERİ -->
-    <aside class="cam-panel" aria-label="Görev ve manuel kamera ayarları">
-      <div class="mission-box">
-        <div class="m-top">
-          <span class="m-badge" id="mBadge">BÖLÜM 01 · BAŞLANGIÇ</span>
-          <span class="m-diff" id="mDiff">Kolay</span>
-        </div>
-        <h2 id="mTitle">Güneşli Manzara</h2>
-        <p id="mBrief"></p>
-        <div class="hint-row">
-          <button type="button" class="hint-btn" id="btnHint">💡 Hocanın ipucunu göster</button>
-          <div class="hint-text" id="hintText" hidden></div>
-        </div>
+    <!-- GÖREV & HOCANIN NOTU (Fotoğrafın altında temiz kart) -->
+    <section class="mission-box" aria-label="Bölüm görevi ve hocanın notu">
+      <div class="m-top">
+        <span class="m-badge" id="mBadge">BÖLÜM 01 · BAŞLANGIÇ</span>
+        <span class="m-diff" id="mDiff">Kolay</span>
+      </div>
+      <h2 id="mTitle">Güneşli Manzara</h2>
+      <p id="mBrief"></p>
+      <div class="hint-row">
+        <button type="button" class="hint-btn" id="btnHint">💡 Hocanın ipucunu göster</button>
+        <div class="hint-text" id="hintText" hidden></div>
+      </div>
+    </section>
+    </div>
+
+    <!-- SAĞ: KOMPAKT MANUEL KAMERA KONTROLLERİ -->
+    <aside class="cam-panel" aria-label="Manuel kamera ayarları">
+      <div class="cam-head">
+        <span>KAMERA AYARLARI</span>
+        <small>MANUEL (M)</small>
       </div>
 
       <div class="dials-body is-walk-mode" id="dialsBody">
@@ -527,7 +547,7 @@ dialog::backdrop{background:rgba(6,8,7,.82);backdrop-filter:blur(5px)}
   </div>
 </dialog>
 
-<script src="deklansor-oyunu-motor.js?v=3"></script>
+<script src="deklansor-oyunu-motor.js?v=4"></script>
 <script>
 (() => {
   'use strict';
@@ -1072,7 +1092,7 @@ dialog::backdrop{background:rgba(6,8,7,.82);backdrop-filter:blur(5px)}
       const score = d2 < 78 ? d2 * 0.5 : dx;
       if (score < bestD) { bestD = score; bestIdx = i; }
     });
-    if (Math.abs(state.playerX - stationX(bestIdx)) < 62 && bestIdx === state.curIdx) {
+    if (Math.abs(state.playerX - stationX(bestIdx)) <= 36 && bestIdx === state.curIdx) {
       startRaiseCamera();
     } else {
       state.targetX = stationX(bestIdx);
@@ -1219,9 +1239,11 @@ dialog::backdrop{background:rgba(6,8,7,.82);backdrop-filter:blur(5px)}
       if (state.bannerTimer > 0) state.bannerTimer = Math.max(0, state.bannerTimer - dt);
       if (state.sparkleT > 0) state.sparkleT = Math.max(0, state.sparkleT - dt * 1.45);
 
-      // En yakın açık istasyonu otomatik aktif et + yeni seviye açılış şeridi & sevinç sıçrayışı!
+      // Tam pedin üstüne adım atıldığında aktif et (zıplama, ses, banner ve "Makineyi Kaldır" düğmesi birebir eşzamanlı!)
+      const PAD_HIT = 36;
       const nearIdx = E.clamp(Math.round((state.playerX - START_X) / SPACING), 0, maxIdx);
-      const changedLevel = state.targetX === null && nearIdx !== state.curIdx && Math.abs(state.playerX - stationX(nearIdx)) < 85;
+      const onNearPad = Math.abs(state.playerX - stationX(nearIdx)) <= PAD_HIT;
+      const changedLevel = state.targetX === null && nearIdx !== state.curIdx && onNearPad;
       if (changedLevel) {
         loadLevelConfig(nearIdx);
         triggerLevelBanner(true);
@@ -1231,11 +1253,11 @@ dialog::backdrop{background:rgba(6,8,7,.82);backdrop-filter:blur(5px)}
         triggerLevelBanner(true);
         triggerHop(true, 310);
       }
-      const atStation = Math.abs(state.playerX - stationX(state.curIdx)) < 62;
+      const atStation = Math.abs(state.playerX - stationX(state.curIdx)) <= PAD_HIT;
       btnRaiseCam.disabled = !atStation;
       walkStatus.textContent = atStation
-        ? `📍 ${E.LEVELS[state.curIdx].name} noktasındasın — makineyi kaldırıp çekime geç!`
-        : '← → tuşlarıyla sahne noktasına yürü veya istasyona tıkla';
+        ? `📍 ${E.LEVELS[state.curIdx].name} · Çekime hazır`
+        : '← → ile sahneye yürü veya pedlere tıkla';
 
       E.drawOverworld(ctx, canvas.width, canvas.height, state, t);
     } else if (state.mode === 'raising') {
