@@ -456,7 +456,7 @@ dialog::backdrop{background:rgba(6,8,7,.82);backdrop-filter:blur(5px)}
 
   <footer class="foot-note">
     <span>TRAFOK · Kadraj Yolculuğu · 12 Seviyeli İnteraktif Fotoğrafçılık Oyunu</span>
-    <span>Klavye: ← → Yürü / Pan · Space: Makineyi Kaldır / Çek · Esc: Yürüyüşe Dön</span>
+    <span>Klavye: ← → Yürü / Pan · ↑ Zıpla · Space: Makineyi Kaldır / Çek · Esc: Yürüyüşe Dön</span>
   </footer>
 </main>
 
@@ -496,12 +496,13 @@ dialog::backdrop{background:rgba(6,8,7,.82);backdrop-filter:blur(5px)}
   </div>
 </dialog>
 
-<script src="deklansor-oyunu-motor.js?v=2"></script>
+<script src="deklansor-oyunu-motor.js?v=3"></script>
 <script>
 (() => {
   'use strict';
   const E = window.DeklansorEngine;
-  const SPACING = 260;
+  const SPACING = E.WORLD_SPACING;
+  const START_X = E.WORLD_START_X;
   const STORE_KEY = 'ug_deklansor_oyunu_v1';
 
   // Üst menü kapatma
@@ -530,10 +531,15 @@ dialog::backdrop{background:rgba(6,8,7,.82);backdrop-filter:blur(5px)}
     freeMode: false,
     stars: saved.stars,
     album: saved.album,
-    playerX: 180,
+    playerX: START_X,
     targetX: null,
     facing: 1,
     walkPhase: 0,
+    isMoving: false,
+    jumpY: 0,
+    jumpVel: 0,
+    bannerTimer: 2.6,
+    sparkleT: 0,
     raisingCam: 0,
     keys: { left: false, right: false },
     cam: { apIdx: 5, shIdx: 10, isoIdx: 0, af: 'AF-S', focus: 80, tripod: false, ndOn: false, tilt: 0, panX: 0.5 },
@@ -604,8 +610,18 @@ dialog::backdrop{background:rgba(6,8,7,.82);backdrop-filter:blur(5px)}
   const resultDialog = document.getElementById('resultDialog');
   const albumDialog = document.getElementById('albumDialog');
 
-  function stationX(idx) { return 180 + idx * SPACING; }
+  function stationX(idx) { return E.stationX(idx); }
   function isUnlocked(idx) { return state.freeMode || idx <= state.maxUnlocked; }
+  function triggerHop(withSparkle, vel) {
+    if (state.jumpY > 2) return;
+    state.jumpVel = vel || 300;
+    E.Sound.jump();
+    if (withSparkle) state.sparkleT = 1.0;
+  }
+  function triggerLevelBanner(playChime) {
+    state.bannerTimer = 2.6;
+    if (playChime) E.Sound.stageIntro();
+  }
 
   function showToast(msg, ok) {
     toastMsg.hidden = false;
@@ -673,6 +689,10 @@ dialog::backdrop{background:rgba(6,8,7,.82);backdrop-filter:blur(5px)}
     } else {
       exitViewfinder();
       state.targetX = stationX(idx);
+      if (Math.abs(state.playerX - stationX(idx)) < 8) {
+        triggerHop(true, 280);
+        triggerLevelBanner(true);
+      }
     }
   }
 
@@ -1007,16 +1027,21 @@ dialog::backdrop{background:rgba(6,8,7,.82);backdrop-filter:blur(5px)}
     if (state.mode !== 'walk') return;
     const rect = canvas.getBoundingClientRect();
     const cx = ((e.clientX - rect.left) / rect.width) * canvas.width;
+    const cy = ((e.clientY - rect.top) / rect.height) * canvas.height;
     const camX = state.playerX - canvas.width * 0.36;
     const worldClick = cx + camX;
-    // En yakın açık istasyonu bul
+    // Önce tıklanan nokta bir açık istasyon pedi / tabelası üstünde mi kontrol et
     let bestIdx = state.curIdx, bestD = 1e9;
     E.LEVELS.forEach((lv, i) => {
       if (!isUnlocked(i)) return;
-      const d = Math.abs(worldClick - stationX(i));
-      if (d < bestD) { bestD = d; bestIdx = i; }
+      const sx = stationX(i) - camX;
+      const sy = E.getRoadY(stationX(i), canvas.height);
+      const d2 = Math.hypot(cx - sx, cy - (sy + 12));
+      const dx = Math.abs(worldClick - stationX(i));
+      const score = d2 < 78 ? d2 * 0.5 : dx;
+      if (score < bestD) { bestD = score; bestIdx = i; }
     });
-    if (Math.abs(state.playerX - stationX(bestIdx)) < 58 && bestIdx === state.curIdx) {
+    if (Math.abs(state.playerX - stationX(bestIdx)) < 62 && bestIdx === state.curIdx) {
       startRaiseCamera();
     } else {
       state.targetX = stationX(bestIdx);
@@ -1042,6 +1067,9 @@ dialog::backdrop{background:rgba(6,8,7,.82);backdrop-filter:blur(5px)}
       state.targetX = null; state.keys.left = true;
     } else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
       state.targetX = null; state.keys.right = true;
+    } else if ((e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') && state.mode === 'walk') {
+      e.preventDefault();
+      triggerHop(false, 315);
     } else if (e.key === ' ') {
       e.preventDefault();
       if (document.activeElement && document.activeElement !== document.body) {
@@ -1131,29 +1159,48 @@ dialog::backdrop{background:rgba(6,8,7,.82);backdrop-filter:blur(5px)}
 
     if (state.mode === 'walk') {
       let vx = 0;
-      if (state.keys.left) vx -= 230;
-      if (state.keys.right) vx += 230;
+      if (state.keys.left) vx -= 250;
+      if (state.keys.right) vx += 250;
+      let arrived = false;
       if (state.targetX !== null && vx === 0) {
         const diff = state.targetX - state.playerX;
-        if (Math.abs(diff) < 5) {
+        if (Math.abs(diff) < 6) {
           state.playerX = state.targetX;
           state.targetX = null;
+          arrived = true;
         } else {
-          vx = Math.sign(diff) * 280;
+          vx = Math.sign(diff) * 300;
         }
       }
+      state.isMoving = Math.abs(vx) > 1;
       if (vx !== 0) {
         state.playerX = E.clamp(state.playerX + vx * dt, stationX(0) - 24, maxX);
         state.facing = vx > 0 ? 1 : -1;
-        state.walkPhase += dt * 11;
+        state.walkPhase += dt * 11.5;
       }
 
-      // En yakın açık istasyonu otomatik aktif et
-      const nearIdx = E.clamp(Math.round((state.playerX - 180) / SPACING), 0, maxIdx);
-      if (nearIdx !== state.curIdx && Math.abs(state.playerX - stationX(nearIdx)) < 75) {
-        loadLevelConfig(nearIdx);
+      // Mario tarzı zıplama fiziği & efekt sayaçları
+      if (state.jumpY > 0 || state.jumpVel > 0) {
+        state.jumpY += state.jumpVel * dt;
+        state.jumpVel -= 1380 * dt;
+        if (state.jumpY <= 0) { state.jumpY = 0; state.jumpVel = 0; }
       }
-      const atStation = Math.abs(state.playerX - stationX(state.curIdx)) < 58;
+      if (state.bannerTimer > 0) state.bannerTimer = Math.max(0, state.bannerTimer - dt);
+      if (state.sparkleT > 0) state.sparkleT = Math.max(0, state.sparkleT - dt * 1.45);
+
+      // En yakın açık istasyonu otomatik aktif et + yeni seviye açılış şeridi & sevinç sıçrayışı!
+      const nearIdx = E.clamp(Math.round((state.playerX - START_X) / SPACING), 0, maxIdx);
+      const changedLevel = state.targetX === null && nearIdx !== state.curIdx && Math.abs(state.playerX - stationX(nearIdx)) < 85;
+      if (changedLevel) {
+        loadLevelConfig(nearIdx);
+        triggerLevelBanner(true);
+        triggerHop(true, 260);
+      } else if (arrived) {
+        if (nearIdx !== state.curIdx) loadLevelConfig(nearIdx);
+        triggerLevelBanner(true);
+        triggerHop(true, 310);
+      }
+      const atStation = Math.abs(state.playerX - stationX(state.curIdx)) < 62;
       btnRaiseCam.disabled = !atStation;
       walkStatus.textContent = atStation
         ? `📍 ${E.LEVELS[state.curIdx].name} noktasındasın — makineyi kaldırıp çekime geç!`

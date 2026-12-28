@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>3B Sanal Sergi Salonu · Uygar Güzel</title>
-<meta name="description" content="Uygar Güzel fotoğraf portföyü için 6 tematik salon ve 58 seçkin eserden oluşan etkileşimli 3B sanal sergi salonu.">
+<meta name="description" content="Uygar Güzel tüm fotoğraf portföyünden oluşan açık planlı, giriş afişli ve spot aydınlatmalı 3B sanal sergi salonu.">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/g-192.png">
 <link rel="icon" type="image/png" sizes="48x48" href="assets/icons/g-48.png">
@@ -14,7 +14,7 @@
 <style>
 *{box-sizing:border-box}
 :root{
- --bg:#0d0f0e;--ink:#f5f2eb;--muted:#b4b8b0;--gold:#e8c288;--line:#ffffff1f;--panel:rgba(16,18,17,.84);
+ --bg:#161716;--ink:#f5f2eb;--muted:#c4c1b8;--gold:#e8c288;--line:#ffffff22;--panel:rgba(20,21,20,.82);
 }
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,sans-serif;color-scheme:dark;user-select:none;-webkit-user-select:none}
 button,a{font:inherit;color:inherit;text-decoration:none;cursor:pointer}
@@ -26,58 +26,62 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 #glCanvas.is-hover-art{cursor:pointer}
 
 /* Üst Yüzen Galeri Barı */
-.top-bar{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px clamp(12px,2vw,24px);background:linear-gradient(180deg,rgba(12,14,13,.88) 0%,rgba(12,14,13,.52) 72%,rgba(12,14,13,0) 100%);pointer-events:none}
+.top-bar{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px clamp(12px,2vw,24px);background:linear-gradient(180deg,rgba(16,17,16,.78) 0%,rgba(16,17,16,.38) 72%,rgba(16,17,16,0) 100%);pointer-events:none}
 .top-bar>*{pointer-events:auto}
 .brand-row{display:flex;align-items:center;gap:12px}
-.back-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:#e7e3da;font:600 12px/1.2 system-ui;backdrop-filter:blur(8px)}
+.back-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:#f1ede4;font:600 12px/1.2 system-ui;backdrop-filter:blur(10px)}
 .back-btn:hover{border-color:var(--gold);color:var(--gold)}
 .brand-title{display:flex;flex-direction:column}
-.brand-title strong{font:italic 400 20px/1.1 'Iowan Old Style',Baskerville,Georgia,serif;color:var(--gold);letter-spacing:-.02em}
-.brand-title span{font:600 10px/1.2 system-ui;letter-spacing:.14em;text-transform:uppercase;color:#c9c6be}
+.brand-title strong{font:italic 400 20px/1.1 'Iowan Old Style',Baskerville,Georgia,serif;color:var(--gold);letter-spacing:-.02em;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.brand-title span{font:600 10px/1.2 system-ui;letter-spacing:.14em;text-transform:uppercase;color:#e6e2d8;text-shadow:0 1px 6px rgba(0,0,0,.6)}
 
-/* Salon Işınlanma Şeridi */
-.room-nav{display:flex;align-items:center;gap:5px;flex-wrap:nowrap;overflow-x:auto;max-width:56vw;padding:4px;border-radius:999px;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(10px);scrollbar-width:none}
+/* Açık Galeri Bölümlerine Hızlı Geçiş */
+.room-nav{display:flex;align-items:center;gap:4px;flex-wrap:nowrap;overflow-x:auto;max-width:54vw;padding:4px;border-radius:999px;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(10px);scrollbar-width:none}
 .room-nav::-webkit-scrollbar{display:none}
-.room-btn{flex:none;padding:5px 11px;border-radius:999px;border:1px solid transparent;background:transparent;color:#d6d2c9;font:600 11.5px/1.2 system-ui;transition:all .15s}
-.room-btn:hover{color:#fff;background:#ffffff12}
-.room-btn[aria-pressed=true]{background:var(--gold);color:#121412;border-color:var(--gold)}
+.room-btn{flex:none;padding:5px 11px;border-radius:999px;border:1px solid transparent;background:transparent;color:#e4e0d7;font:600 11.5px/1.2 system-ui;transition:all .15s}
+.room-btn:hover{color:#fff;background:#ffffff14}
+.room-btn[aria-pressed=true]{background:var(--gold);color:#141614;border-color:var(--gold)}
 
 .tools-row{display:flex;align-items:center;gap:6px}
-.tool-btn{padding:6px 11px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:#f0ece3;font:600 11.5px/1.2 system-ui;backdrop-filter:blur(8px)}
+.tool-btn{padding:6px 11px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:#f2eee6;font:600 11.5px/1.2 system-ui;backdrop-filter:blur(10px)}
 .tool-btn:hover{border-color:var(--gold);color:var(--gold)}
-.tool-btn[aria-pressed=true]{background:var(--gold);color:#121412;border-color:var(--gold)}
+.tool-btn[aria-pressed=true]{background:var(--gold);color:#141614;border-color:var(--gold)}
 
 /* Konum & İpucu Çipi (Sol Alt) */
 .room-hud{position:fixed;left:16px;bottom:16px;z-index:25;display:flex;flex-direction:column;gap:6px;pointer-events:none}
 .room-badge{padding:8px 13px;border-radius:11px;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(10px);max-width:300px}
 .room-badge small{display:block;font:700 10px/1.2 system-ui;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 .room-badge strong{display:block;font:400 18px/1.2 Georgia,serif;color:#faf6ee;margin-top:2px}
-.room-badge span{display:block;font-size:11.5px;color:#b8bcb4;margin-top:2px}
-.hint-chip{padding:5px 10px;border-radius:8px;background:rgba(12,14,13,.72);border:1px solid #ffffff16;font-size:11px;color:#c9c6be;width:fit-content}
+.room-badge span{display:block;font-size:11.5px;color:#c9c6be;margin-top:2px}
+.hint-chip{padding:5px 10px;border-radius:8px;background:rgba(16,17,16,.76);border:1px solid #ffffff1a;font-size:11px;color:#d6d2c8;width:fit-content}
 
-/* İnteraktif Mini Müze Krokisi (Sağ Alt) */
-.minimap-wrap{position:fixed;right:16px;bottom:16px;z-index:25;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:7px;backdrop-filter:blur(10px);box-shadow:0 12px 30px rgba(0,0,0,.4)}
+/* İnteraktif Açık Alan Krokisi (Sağ Alt) */
+.minimap-wrap{position:fixed;right:16px;bottom:16px;z-index:25;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:7px;backdrop-filter:blur(10px);box-shadow:0 12px 30px rgba(0,0,0,.38)}
 .minimap-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;font:600 10px/1 system-ui;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);padding:0 2px}
-#miniMap{display:block;width:190px;height:142px;border-radius:7px;background:#0c0e0d;cursor:pointer}
+#miniMap{display:block;width:186px;height:210px;border-radius:7px;background:#131514;cursor:pointer}
 
-/* Eser İnceleme Kartı (Tabloya Tıklanınca Sol Üstte Şık Müze Künyesi Olarak Açılır — Fotoğrafı Asla Kapatmaz!) */
-.art-card{position:fixed;left:16px;top:76px;z-index:35;width:min(328px,calc(100vw - 32px));padding:13px 15px;border-radius:14px;background:rgba(16,18,17,.90);border:1px solid rgba(232,194,136,.48);backdrop-filter:blur(14px);box-shadow:0 20px 50px rgba(0,0,0,.5)}
-.art-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-.art-card small{display:block;font:700 10px/1.2 system-ui;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
-.art-card h2{margin:3px 0 4px;font:400 20px/1.18 Georgia,serif;color:#faf6ee}
-.art-card p{margin:0;font-size:12.6px;color:#d6d2c9;line-height:1.45}
-.art-close{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:#ffffff0d;color:#e5e1d8;font-size:14px;flex:none}
-.art-close:hover{border-color:var(--gold);color:var(--gold)}
-.art-actions{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:10px;padding-top:9px;border-top:1px solid #ffffff16}
-.art-nav-group{display:flex;gap:5px}
-.art-btn{padding:6px 10px;border-radius:7px;border:1px solid #ffffff26;background:#ffffff0a;color:#f2eee7;font:600 11.5px/1.2 system-ui}
+/* Eser İnceleme Kartı (İki Satırlı · Ortalanmış · Fotoğrafın Tam Altına Yavaşça Gelir) */
+.art-card{position:fixed;left:50%;bottom:20px;z-index:35;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:10px 36px;border-radius:12px;background:rgba(18,20,19,.90);border:1px solid rgba(232,194,136,.48);backdrop-filter:blur(14px);box-shadow:0 16px 40px rgba(0,0,0,.48);text-align:center;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .75s cubic-bezier(.22,1,.36,1),transform .75s cubic-bezier(.22,1,.36,1)}
+.art-card.is-vis{opacity:1;transform:translateY(0);pointer-events:auto}
+.art-meta{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:5px 7px;max-width:100%}
+.art-meta small{display:inline-block;font:700 10px/1.2 system-ui;letter-spacing:.13em;text-transform:uppercase;color:var(--gold)}
+.art-sep{color:rgba(232,194,136,.5);font-size:12px;line-height:1}
+.art-meta h2{margin:0;font:400 16px/1.22 Georgia,serif;color:#faf6ee}
+.art-actions{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap}
+.art-btn{padding:6px 11px;border-radius:7px;border:1px solid #ffffff26;background:#ffffff0b;color:#f2eee7;font:600 11.5px/1.15 system-ui;white-space:nowrap}
 .art-btn:hover{border-color:var(--gold);color:var(--gold)}
-.art-btn.primary{background:var(--gold);color:#141614;border-color:var(--gold)}
+.art-btn.primary{background:var(--gold);color:#141614;border-color:var(--gold);padding:6px 13px}
 .art-btn.primary:hover{background:#f3d29b;color:#141614}
+.art-close{position:absolute;top:7px;right:7px;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);background:#ffffff0d;color:#e5e1d8;font-size:12px;display:inline-flex;align-items:center;justify-content:center}
+.art-close:hover{border-color:var(--gold);color:var(--gold)}
+
+/* Yumuşak Sinematik Geçiş Nefesi */
+.cam-veil{position:fixed;inset:0;z-index:20;pointer-events:none;background:radial-gradient(circle at 50% 50%,rgba(14,16,15,.06),rgba(10,11,10,.46));opacity:0;transition:opacity .58s ease}
+.cam-veil.is-pulse{opacity:1}
 
 /* Tam Ekran Yüksek Çözünürlük Lightbox */
-.lightbox{position:fixed;inset:0;z-index:60;background:rgba(8,10,9,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(10px)}
-.lightbox img{max-width:min(92vw,1360px);max-height:78vh;object-fit:contain;border-radius:4px;box-shadow:0 24px 70px rgba(0,0,0,.7);border:1px solid #ffffff1a}
+.lightbox{position:fixed;inset:0;z-index:60;background:rgba(10,11,10,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(10px)}
+.lightbox img{max-width:min(92vw,1360px);max-height:78vh;object-fit:contain;border-radius:4px;box-shadow:0 24px 70px rgba(0,0,0,.7);border:1px solid #ffffff1a;-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none}
 .lb-cap{margin-top:14px;text-align:center;max-width:680px}
 .lb-cap strong{display:block;font:400 22px/1.2 Georgia,serif;color:#faf6ee}
 .lb-cap span{display:block;margin-top:4px;font-size:13.5px;color:#c8c4bc}
@@ -85,16 +89,16 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 .lb-close:hover{border-color:var(--gold);color:var(--gold)}
 
 /* Giriş Karşılama Perdesi */
-.splash{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 50% 45%,rgba(16,18,17,.62),rgba(9,11,10,.9))}
-.splash-card{width:min(540px,94vw);padding:28px 28px 24px;border-radius:18px;background:rgba(18,20,19,.92);border:1px solid rgba(232,194,136,.42);box-shadow:0 30px 80px rgba(0,0,0,.65);backdrop-filter:blur(14px);text-align:center}
+.splash{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 50% 45%,rgba(22,24,22,.56),rgba(10,11,10,.88))}
+.splash-card{width:min(540px,94vw);padding:28px 28px 24px;border-radius:18px;background:rgba(20,22,21,.92);border:1px solid rgba(232,194,136,.44);box-shadow:0 30px 80px rgba(0,0,0,.62);backdrop-filter:blur(14px);text-align:center}
 .splash-kicker{font:700 10.5px/1.2 system-ui;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
 .splash-card h1{margin:8px 0 6px;font:400 clamp(28px,4vw,38px)/1.12 'Iowan Old Style',Baskerville,Georgia,serif;color:#faf6ee}
 .splash-card h1 em{font-style:italic;color:var(--gold)}
-.splash-card>p{margin:0 auto 18px;max-width:44ch;font-size:14px;color:#d0ccc3;line-height:1.55}
+.splash-card>p{margin:0 auto 18px;max-width:44ch;font-size:14px;color:#d6d2c9;line-height:1.55}
 .splash-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px;text-align:left}
 .sg-item{padding:10px;border-radius:10px;background:#ffffff08;border:1px solid #ffffff16}
 .sg-item strong{display:block;font:600 12px/1.25 system-ui;color:var(--gold);margin-bottom:3px}
-.sg-item small{display:block;font-size:11.5px;color:#c2beb5;line-height:1.35}
+.sg-item small{display:block;font-size:11.5px;color:#c8c4bc;line-height:1.35}
 .splash-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .splash-btn{padding:11px 22px;border-radius:999px;font:600 13.5px/1.2 system-ui;border:1px solid var(--gold)}
 .splash-btn.primary{background:var(--gold);color:#141614}
@@ -102,20 +106,19 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 .splash-btn.ghost{background:transparent;color:var(--gold)}
 .splash-btn.ghost:hover{background:rgba(232,194,136,.12)}
 
-/* Mobil Dokunmatik D-Pad (Opsiyonel küçük yürüme butonları) */
+/* Mobil Dokunmatik D-Pad */
 .touch-pad{position:fixed;left:16px;bottom:108px;z-index:25;display:none;gap:6px}
 .touch-pad button{width:42px;height:42px;border-radius:50%;background:var(--panel);border:1px solid var(--line);color:#f5f2eb;font-size:16px;backdrop-filter:blur(8px)}
 
-/* Yükleme Göstergesi */
-.load-pill{position:fixed;top:62px;left:50%;transform:translateX(-50%);z-index:26;padding:4px 12px;border-radius:999px;background:rgba(16,18,17,.82);border:1px solid rgba(232,194,136,.35);font:600 11px/1.3 system-ui;color:#dfd8c8;pointer-events:none;transition:opacity .3s}
+.load-pill{position:fixed;top:62px;left:50%;transform:translateX(-50%);z-index:26;padding:4px 12px;border-radius:999px;background:rgba(18,20,19,.82);border:1px solid rgba(232,194,136,.35);font:600 11px/1.3 system-ui;color:#dfd8c8;pointer-events:none;transition:opacity .3s}
 
 @media(max-width:960px){
  .top-bar{flex-wrap:wrap;gap:6px}
  .room-nav{order:3;max-width:100%;width:100%;justify-content:flex-start}
  .minimap-wrap{right:10px;bottom:10px;padding:5px}
- #miniMap{width:144px;height:108px}
+ #miniMap{width:136px;height:154px}
  .room-hud{left:10px;bottom:10px}
- .art-card{left:10px;top:auto;bottom:10px;width:min(340px,calc(100vw - 170px));padding:10px 12px}
+ .art-card{left:10px!important;top:auto!important;bottom:10px;width:calc(100vw - 166px)!important;padding:9px 30px 9px 12px;gap:6px}
  .hint-chip{display:none}
  .splash-grid{grid-template-columns:1fr}
 }
@@ -126,1278 +129,1545 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 </head>
 <body>
 
-<canvas id="glCanvas" aria-label="3 boyutlu sanal sergi salonu"></canvas>
+<canvas id="glCanvas" aria-label="3 boyutlu açık planlı sanal sergi salonu"></canvas>
+<div class="cam-veil" id="camVeil" aria-hidden="true"></div>
 
-<!-- Üst Galeri Barı -->
 <header class="top-bar">
  <div class="brand-row">
   <a class="back-btn" href="index.html#portfoy">← Portföye Dön</a>
   <div class="brand-title">
    <strong>Uygar Güzel</strong>
-   <span>3B Sanal Sergi · 58 Eser</span>
+   <span>3B Sanal Sergi Salonu</span>
   </div>
  </div>
-
- <nav class="room-nav" id="roomNav" aria-label="Sergi salonuna git"></nav>
-
+ <nav class="room-nav" id="roomNav" aria-label="Sergi alanına git"></nav>
  <div class="tools-row">
   <button type="button" class="tool-btn" id="btnTour" aria-pressed="false">▶ Rehberli Tur</button>
   <button type="button" class="tool-btn" id="btnFull">⛶ Tam Ekran</button>
  </div>
 </header>
 
-<div class="load-pill" id="loadPill">Sergi galerisi hazırlanıyor…</div>
+<div class="load-pill" id="loadPill">Sergi salonu hazırlanıyor…</div>
 
-<!-- Sol Alt Konum Rozeti -->
 <div class="room-hud">
  <div class="room-badge">
-  <small id="hudRoomNo">MERKEZ FUAYE</small>
-  <strong id="hudRoomTitle">Sergi Girişi</strong>
-  <span id="hudRoomSub">6 tematik koridor · 58 seçkin fotoğraf</span>
+  <small id="hudRoomNo">SERGİ GİRİŞİ</small>
+  <strong id="hudRoomTitle">Işığın İzinde</strong>
+  <span id="hudRoomSub">Açık planlı galeri · Tüm portföy seçkisi</span>
  </div>
  <div class="hint-chip">Zemine tıkla: Yürü · Sürükle: Bak · Eserlere tıkla: İncele · WASD / Ok tuşları</div>
 </div>
 
-<!-- Mobil İleri/Geri -->
-<div class="touch-pad" aria-label="Yürüme kontrolleri">
- <button type="button" id="btnStepFwd" aria-label="İleri yürü">↑</button>
- <button type="button" id="btnStepBack" aria-label="Geri yürü">↓</button>
+<div class="minimap-wrap" aria-label="Galeri krokisi">
+ <div class="minimap-head"><span>Galeri Krokisi</span><span>Tıkla &amp; Git</span></div>
+ <canvas id="miniMap" width="186" height="210"></canvas>
 </div>
 
-<!-- Sağ Alt Mini Kroki -->
-<div class="minimap-wrap">
- <div class="minimap-head"><span>Müze Krokisi</span><span>Tıkla · Işınlan</span></div>
- <canvas id="miniMap" width="240" height="180" title="Herhangi bir salona tıklayıp ışınlanabilirsin"></canvas>
+<div class="touch-pad" aria-label="Yürüyüş kontrolleri">
+ <button type="button" data-move="fwd" aria-label="İleri">↑</button>
+ <button type="button" data-move="back" aria-label="Geri">↓</button>
+ <button type="button" data-move="left" aria-label="Sola dön">↶</button>
+ <button type="button" data-move="right" aria-label="Sağa dön">↷</button>
 </div>
 
-<!-- Seçili Eser Künyesi Kartı -->
-<section class="art-card" id="artCard" hidden aria-live="polite">
- <div class="art-card-top">
-  <div>
-   <small id="artCat">01 · SOKAK</small>
-   <h2 id="artTitle">Eser Adı</h2>
-   <p id="artDesc">Açıklama</p>
-  </div>
-  <button type="button" class="art-close" id="artClose" aria-label="Künyeyi kapat">✕</button>
+<aside class="art-card" id="artCard" hidden>
+ <button type="button" class="art-close" id="artClose" aria-label="Kapat">✕</button>
+ <div class="art-meta">
+  <small id="artCat">—</small>
+  <span class="art-sep" aria-hidden="true">·</span>
+  <h2 id="artTitle">—</h2>
  </div>
  <div class="art-actions">
-  <div class="art-nav-group">
-   <button type="button" class="art-btn" id="artPrev">← Önceki</button>
-   <button type="button" class="art-btn" id="artNext">Sonraki →</button>
-  </div>
-  <button type="button" class="art-btn primary" id="artZoom">⛶ Tam Ekran İncele</button>
+  <button type="button" class="art-btn" id="artPrev">← Önceki</button>
+  <button type="button" class="art-btn primary" id="artZoom">Tam Boyut</button>
+  <button type="button" class="art-btn" id="artNext">Sonraki →</button>
  </div>
-</section>
+</aside>
 
-<!-- Tam Ekran Lightbox -->
-<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Tam ekran eser görünümü">
- <button type="button" class="lb-close" id="lbClose">✕ Kapat (ESC)</button>
- <img id="lbImg" alt="">
+<div class="lightbox" id="lightbox" hidden>
+ <button type="button" class="lb-close" id="lbClose">✕ Kapat</button>
+ <img id="lbImg" alt="" draggable="false">
  <div class="lb-cap">
   <strong id="lbTitle"></strong>
-  <span id="lbDesc"></span>
+  <span id="lbSub"></span>
  </div>
 </div>
 
-<!-- Giriş Karşılama Perdesi -->
 <div class="splash" id="splash">
  <div class="splash-card">
-  <div class="splash-kicker">UYGAR GÜZEL · ÇEVRİMİÇİ SERGİ</div>
-  <h1>3B Sanal <em>Sergi Salonu</em></h1>
-  <p>Sokak, Belgesel, Doğa &amp; Yolculuk, Portre, Işık &amp; Kavramsal ve Spor temalı 6 farklı atmosferde kürasyonlu 58 fotoğrafı müze içinde yürüyerek keşfet.</p>
+  <span class="splash-kicker">UYGAR GÜZEL · AÇIK PLANLI 3B GALERİ</span>
+  <h1>Işığın <em>İzinde</em></h1>
+  <p>Gün ışıklı tavan pencereleri, giriş afişi, serbest sergi panoları ve her eserin üzerindeki galeri spotlarıyla tüm fotoğraf portföyünü 3 boyutlu alanda gez.</p>
   <div class="splash-grid">
-   <div class="sg-item"><strong>1. Zemine Tıkla / WASD</strong><small>Artsteps gibi zemine tıklayarak koridorlarda yumuşakça yürü.</small></div>
-   <div class="sg-item"><strong>2. Sürükle &amp; Bak</strong><small>Fareyle veya parmakla sürükleyerek 360° etrafa bak.</small></div>
-   <div class="sg-item"><strong>3. Eserlere Tıkla</strong><small>Herhangi bir tabloya dokun; kamera karşısına gelsin ve künyesini aç.</small></div>
+   <div class="sg-item"><strong>Yürü &amp; Keşfet</strong><small>Zemine tıklayarak, krokiye dokunarak veya ok/WASD tuşlarıyla serbestçe dolaş.</small></div>
+   <div class="sg-item"><strong>Etrafa Bak</strong><small>Ekranda fareyi veya parmağını sürükleyip 360° galeriyi incele.</small></div>
+   <div class="sg-item"><strong>Eserleri İncele</strong><small>Herhangi bir fotoğrafa tıkla; spot ışığı altında yaklaş veya tam boy büyüt.</small></div>
   </div>
   <div class="splash-actions">
-   <button type="button" class="splash-btn primary" id="btnEnter">Sergiye Gir</button>
+   <button type="button" class="splash-btn primary" id="btnEnter">Sergiye Gir →</button>
    <button type="button" class="splash-btn ghost" id="btnEnterTour">▶ Rehberli Turla Başla</button>
   </div>
  </div>
 </div>
 
-<script src="sergi-data.js"></script>
+<script src="sergi-data.js?v=3"></script>
 <script>
 (() => {
- 'use strict';
- const $ = id => document.getElementById(id);
- const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
- const lerp = (a, b, t) => a + (b - a) * t;
+  'use strict';
+  const DATA = window.SERGI_DATA;
+  if (!DATA || !DATA.works) return;
 
- /* Sağ tık fotoğraf kopyalama koruması */
- document.addEventListener('contextmenu', e => {
-  if (e.target.matches('img, canvas')) e.preventDefault();
- });
-
- /* =========================================================
-    1. MÜZE MİMARİ PLANI (1 MERKEZ FUAYE + 6 KARMA ATMOSFERLİ SALON)
-    ========================================================= */
- // Merkez Hol: X [-6, +6], Z [-15, +15], H = 4.6
- // 6 Yan Salon: her biri 19m uzunluk x 6.4m genişlik x 4.2m yükseklik
- // Batı salonları: X [-25, -6] | Doğu salonları: X [+6, +25]
- // Z merkezleri: Kuzey (-10), Orta (0), Güney (+10) -> kapı genişliği 3.8m!
- const ROOMS = [
-  {
-   id: 'foyer', num: 'MERKEZ FUAYE', short: 'Fuaye', title: 'Sergi Girişi',
-   sub: '6 tematik koridor · 58 seçkin fotoğraf',
-   x0: -6, x1: 6, z0: -15, z1: 15, h: 4.6,
-   wallCol: [0.91, 0.89, 0.84], ceilCol: [0.94, 0.92, 0.88],
-   floorStyle: 'oak', frameCol: [0.14, 0.13, 0.12],
-   ambient: 0.72, spotColor: [1.0, 0.95, 0.86],
-   spawn: { x: 0, z: 12.2, yaw: 0 }
-  },
-  {
-   id: 'street', num: '01 · SOKAK', short: '01 Sokak', title: 'Sokak Koridoru',
-   sub: 'Şehirde bir an, bir gölge, bir karşılaşma',
-   side: 'west', zCenter: -10,
-   x0: -25, x1: -6, z0: -13.2, z1: -6.8, h: 4.2,
-   wallCol: [0.72, 0.72, 0.70], ceilCol: [0.80, 0.80, 0.79],
-   floorStyle: 'concrete', frameCol: [0.09, 0.09, 0.10],
-   ambient: 0.56, spotColor: [0.98, 0.97, 0.95],
-   spawn: { x: -7.6, z: -10, yaw: Math.PI * 0.5 }
-  },
-  {
-   id: 'documentary', num: '02 · BELGESEL', short: '02 Belgesel', title: 'Belgesel Koridoru',
-   sub: 'Emek, zaman ve insan hikâyeleri',
-   side: 'east', zCenter: -10,
-   x0: 6, x1: 25, z0: -13.2, z1: -6.8, h: 4.2,
-   wallCol: [0.87, 0.83, 0.76], ceilCol: [0.92, 0.89, 0.84],
-   floorStyle: 'walnut', frameCol: [0.22, 0.15, 0.10],
-   ambient: 0.62, spotColor: [1.0, 0.93, 0.82],
-   spawn: { x: 7.6, z: -10, yaw: -Math.PI * 0.5 }
-  },
-  {
-   id: 'nature', num: '03 · DOĞA & YOLCULUK', short: '03 Doğa', title: 'Doğa & Yolculuk Galerisi',
-   sub: 'Ufuk, su, sis ve açık gökyüzü',
-   side: 'west', zCenter: 0,
-   x0: -25, x1: -6, z0: -3.2, z1: 3.2, h: 4.3,
-   wallCol: [0.95, 0.94, 0.92], ceilCol: [0.97, 0.97, 0.96],
-   floorStyle: 'oak', frameCol: [0.38, 0.29, 0.20],
-   ambient: 0.76, spotColor: [1.0, 0.98, 0.95],
-   spawn: { x: -7.6, z: 0, yaw: Math.PI * 0.5 }
-  },
-  {
-   id: 'portrait', num: '04 · PORTRE', short: '04 Portre', title: 'Portre Odası',
-   sub: 'Bakış, karakter ve ışığın yüzdeki izi',
-   side: 'east', zCenter: 0,
-   x0: 6, x1: 25, z0: -3.2, z1: 3.2, h: 4.2,
-   wallCol: [0.19, 0.20, 0.21], ceilCol: [0.14, 0.15, 0.16],
-   floorStyle: 'walnut', frameCol: [0.76, 0.62, 0.42],
-   ambient: 0.34, spotColor: [1.0, 0.91, 0.76],
-   spawn: { x: 7.6, z: 0, yaw: -Math.PI * 0.5 }
-  },
-  {
-   id: 'conceptual', num: '05 · IŞIK VE KAVRAMSAL', short: '05 Kavramsal', title: 'Işık ve Kavramsal Odası',
-   sub: 'Gölge, biçim, fikir ve görsel metafor',
-   side: 'west', zCenter: 10,
-   x0: -25, x1: -6, z0: 6.8, z1: 13.2, h: 4.2,
-   wallCol: [0.11, 0.12, 0.13], ceilCol: [0.09, 0.10, 0.11],
-   floorStyle: 'concrete', frameCol: [0.80, 0.67, 0.46],
-   ambient: 0.28, spotColor: [1.0, 0.90, 0.74],
-   spawn: { x: -7.6, z: 10, yaw: Math.PI * 0.5 }
-  },
-  {
-   id: 'sports', num: '06 · SPOR', short: '06 Spor', title: 'Spor Koridoru',
-   sub: 'Hız, denge ve dondurulmuş saniyeler',
-   side: 'east', zCenter: 10,
-   x0: 6, x1: 22.5, z0: 6.8, z1: 13.2, h: 4.2,
-   wallCol: [0.18, 0.21, 0.24], ceilCol: [0.14, 0.16, 0.19],
-   floorStyle: 'concrete', frameCol: [0.10, 0.11, 0.12],
-   ambient: 0.40, spotColor: [0.95, 0.97, 1.0],
-   spawn: { x: 7.6, z: 10, yaw: -Math.PI * 0.5 }
+  const canvas = document.getElementById('glCanvas');
+  const gl = canvas.getContext('webgl', { antialias: true, alpha: false, powerPreference: 'high-performance' })
+          || canvas.getContext('experimental-webgl', { antialias: true });
+  if (!gl) {
+    document.getElementById('loadPill').textContent = 'Tarayıcınızda WebGL desteklenmiyor.';
+    return;
   }
- ];
- const roomById = id => ROOMS.find(r => r.id === id) || ROOMS[0];
+  const anisoExt = gl.getExtension('EXT_texture_filter_anisotropic')
+                || gl.getExtension('WEBKIT_EXT_texture_filter_anisotropic')
+                || gl.getExtension('MOZ_EXT_texture_filter_anisotropic');
+  const maxAniso = anisoExt ? Math.min(8, gl.getParameter(anisoExt.MAX_TEXTURE_MAX_ANISOTROPY_EXT) || 4) : 0;
 
- /* =========================================================
-    2. WEBGL1 3B MOTORU + ÖZEL MÜZE SPOTLIGHT SHADER'I
-    ========================================================= */
- const canvas = $('glCanvas');
- const gl = canvas.getContext('webgl', { antialias: true, powerPreference: 'high-performance' });
- if (!gl) {
-  $('loadPill').textContent = 'Tarayıcında WebGL kapalı görünüyor; 3B sergi için WebGL gerekir.';
-  return;
- }
-
- const VS = `
-  attribute vec3 aPos;
-  attribute vec3 aNorm;
-  attribute vec2 aUv;
-  uniform mat4 uProj;
-  uniform mat4 uView;
-  varying vec3 vWorld;
-  varying vec3 vNorm;
-  varying vec2 vUv;
-  void main() {
-   vWorld = aPos;
-   vNorm = aNorm;
-   vUv = aUv;
-   gl_Position = uProj * uView * vec4(aPos, 1.0);
-  }
- `;
- const FS = `
-  precision mediump float;
-  varying vec3 vWorld;
-  varying vec3 vNorm;
-  varying vec2 vUv;
-  uniform sampler2D uTex;
-  uniform float uUseTex;
-  uniform vec3 uColor;
-  uniform float uAmbient;
-  uniform float uEmissive;
-  uniform vec3 uCamPos;
-  uniform vec3 uSpotCol;
-  uniform float uWallSpots; // >0.5 ise duvarda eser hizasında yumuşak galeri spotları parlar!
-  uniform float uSpotSpacing;
-  uniform float uSpotStart;
-  uniform float uSpotCount;
-
-  void main() {
-   vec3 base = uUseTex > 0.5 ? texture2D(uTex, vUv).rgb * uColor : uColor;
-   vec3 n = normalize(vNorm);
-
-   // Üstten gelen yumuşak tavan/gün ışığı + hafif sıcak yan yansıma
-   float topL = max(0.0, n.y) * 0.35 + 0.65;
-   float wallGrad = 1.0 - abs(vWorld.y - 2.0) * 0.06;
-   float light = uAmbient * topL * wallGrad;
-
-   // Zemin ve tavan için yumuşak merkez ışığı
-   if (abs(n.y) > 0.8) {
-    float centerGlow = 0.26 * exp(-0.008 * (vWorld.x * vWorld.x * 0.15 + vWorld.z * vWorld.z * 0.1));
-    light += centerGlow;
-   } else {
-    // Duvarlara hafif yönlü müze derinliği
-    light += 0.22 * (0.55 + 0.45 * abs(n.z));
-   }
-
-   // Galeri duvarlarında her tablonun tam üstünden düşen gerçekçi yumuşak spot ışık haleleri!
-   vec3 spotAdd = vec3(0.0);
-   if (uWallSpots > 0.5) {
-    float coord = vWorld.x;
-    float idx = clamp(floor((coord - uSpotStart) / uSpotSpacing + 0.5), 0.0, uSpotCount - 1.0);
-    float sx = uSpotStart + idx * uSpotSpacing;
-    float dx = (coord - sx) / 1.45;
-    float dy = (vWorld.y - 2.15) / 1.55;
-    float halo = exp(-(dx * dx + dy * dy));
-    spotAdd = uSpotCol * halo * 0.58;
-   }
-
-   // Kameranın yanında çok hafif kişisel müze feneri (koyu odalarda yürüme rahatlığı)
-   float camDist = length(uCamPos - vWorld);
-   float camGlow = 0.14 / (1.0 + camDist * camDist * 0.045);
-
-   vec3 col = base * (vec3(light + camGlow) + spotAdd);
-   // Tablolar ve tavan ışıklıkları (uEmissive) spot altında temiz ve canlı görünür!
-   col = mix(col, base * (0.96 + 0.08 * uSpotCol), uEmissive);
-
-   // Çok hafif atmosferik müze derinliği (uzak koridor yumuşaklığı)
-   float fog = clamp((camDist - 24.0) / 34.0, 0.0, 0.35);
-   col = mix(col, vec3(0.08, 0.09, 0.09), fog);
-
-   gl_FragColor = vec4(col, 1.0);
-  }
- `;
-
- function compile(type, src) {
-  const s = gl.createShader(type);
-  gl.shaderSource(s, src);
-  gl.compileShader(s);
-  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
-  return s;
- }
- const prog = gl.createProgram();
- gl.attachShader(prog, compile(gl.VERTEX_SHADER, VS));
- gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FS));
- gl.linkProgram(prog);
- gl.useProgram(prog);
-
- const loc = {
-  aPos: gl.getAttribLocation(prog, 'aPos'),
-  aNorm: gl.getAttribLocation(prog, 'aNorm'),
-  aUv: gl.getAttribLocation(prog, 'aUv'),
-  uProj: gl.getUniformLocation(prog, 'uProj'),
-  uView: gl.getUniformLocation(prog, 'uView'),
-  uTex: gl.getUniformLocation(prog, 'uTex'),
-  uUseTex: gl.getUniformLocation(prog, 'uUseTex'),
-  uColor: gl.getUniformLocation(prog, 'uColor'),
-  uAmbient: gl.getUniformLocation(prog, 'uAmbient'),
-  uEmissive: gl.getUniformLocation(prog, 'uEmissive'),
-  uCamPos: gl.getUniformLocation(prog, 'uCamPos'),
-  uSpotCol: gl.getUniformLocation(prog, 'uSpotCol'),
-  uWallSpots: gl.getUniformLocation(prog, 'uWallSpots'),
-  uSpotSpacing: gl.getUniformLocation(prog, 'uSpotSpacing'),
-  uSpotStart: gl.getUniformLocation(prog, 'uSpotStart'),
-  uSpotCount: gl.getUniformLocation(prog, 'uSpotCount')
- };
-
- const anisoExt = gl.getExtension('EXT_texture_filter_anisotropic') || gl.getExtension('WEBKIT_EXT_texture_filter_anisotropic');
- const maxAniso = anisoExt ? Math.min(8, gl.getParameter(anisoExt.MAX_TEXTURE_MAX_ANISOTROPY_EXT)) : 1;
-
- function createTextureFromCanvas(cv, repeat = false) {
-  const t = gl.createTexture();
-  gl.bindTexture(gl.TEXTURE_2D, t);
-  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, cv);
-  const isPow2 = v => (v & (v - 1)) === 0;
-  if (isPow2(cv.width) && isPow2(cv.height)) {
-   gl.generateMipmap(gl.TEXTURE_2D);
-   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
-   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, repeat ? gl.REPEAT : gl.CLAMP_TO_EDGE);
-   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, repeat ? gl.REPEAT : gl.CLAMP_TO_EDGE);
-  } else {
-   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-  }
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-  if (anisoExt && maxAniso > 1) gl.texParameterf(gl.TEXTURE_2D, anisoExt.TEXTURE_MAX_ANISOTROPY_EXT, maxAniso);
-  return t;
- }
-
- /* Prosedürel Müze Zemin Dokuları (Meşe Parke, Ceviz Parke, Cilalı Beton) */
- function makeFloorTex(style) {
-  const cv = document.createElement('canvas');
-  cv.width = 512; cv.height = 512;
-  const c = cv.getContext('2d');
-  if (style === 'concrete') {
-   c.fillStyle = '#5c5e60'; c.fillRect(0, 0, 512, 512);
-   for (let i = 0; i < 3200; i++) {
-    const x = (i * 97) % 512, y = (i * 193) % 512, v = 82 + ((i * 31) % 24);
-    c.fillStyle = `rgb(${v},${v},${v+2})`; c.fillRect(x, y, 4, 4);
-   }
-   c.strokeStyle = 'rgba(0,0,0,0.16)'; c.lineWidth = 2;
-   c.strokeRect(1, 1, 254, 254); c.strokeRect(257, 257, 254, 254);
-   c.strokeRect(257, 1, 254, 254); c.strokeRect(1, 257, 254, 254);
-  } else {
-   const isWalnut = style === 'walnut';
-   c.fillStyle = isWalnut ? '#4e3727' : '#a88864';
-   c.fillRect(0, 0, 512, 512);
-   const plankH = 32;
-   for (let row = 0; row < 16; row++) {
-    const off = (row % 2) * 128;
-    for (let col = -1; col < 5; col++) {
-     const px = col * 256 + off, py = row * plankH;
-     const tone = ((row * 17 + col * 31) & 15) - 8;
-     const r = (isWalnut ? 76 : 168) + tone * 1.4;
-     const g = (isWalnut ? 54 : 136) + tone * 1.1;
-     const b = (isWalnut ? 38 : 100) + tone * 0.9;
-     c.fillStyle = `rgb(${r|0},${g|0},${b|0})`;
-     c.fillRect(px + 1, py + 1, 254, plankH - 2);
-     c.strokeStyle = 'rgba(0,0,0,0.12)';
-     c.beginPath(); c.moveTo(px + 4, py + plankH * 0.45); c.lineTo(px + 250, py + plankH * 0.55); c.stroke();
+  // =========================================================================
+  // 1. WEBGL SHADER & GEOMETRİ YARDIMCILARI
+  // =========================================================================
+  const VS = `
+    attribute vec3 aPos;
+    attribute vec3 aNorm;
+    attribute vec2 aUv;
+    uniform mat4 uProj;
+    uniform mat4 uView;
+    varying vec3 vPos;
+    varying vec3 vNorm;
+    varying vec2 vUv;
+    void main() {
+      vPos = aPos;
+      vNorm = aNorm;
+      vUv = aUv;
+      gl_Position = uProj * uView * vec4(aPos, 1.0);
     }
-   }
+  `;
+  const FS = `
+    precision mediump float;
+    uniform sampler2D uTex;
+    uniform float uUseTex;
+    uniform vec4 uColor;
+    uniform float uEmissive;
+    uniform vec3 uCamPos;
+    uniform vec3 uFogColor;
+    varying vec3 vPos;
+    varying vec3 vNorm;
+    varying vec2 vUv;
+    void main() {
+      vec4 base = uUseTex > 0.5 ? texture2D(uTex, vUv) * uColor : uColor;
+      if (base.a < 0.02) discard;
+      vec3 N = normalize(vNorm);
+      // Gün ışıklı galeri tepeden + yumuşak yanal dolgu + sıcak zemin yansıması
+      vec3 L1 = normalize(vec3(0.28, 0.92, 0.22));
+      vec3 L2 = normalize(vec3(-0.35, 0.72, -0.45));
+      float d1 = max(dot(N, L1), 0.0);
+      float d2 = max(dot(N, L2), 0.0);
+      float hemi = 0.5 + 0.5 * N.y;
+      float light = mix(0.62, 0.88, hemi) + d1 * 0.24 + d2 * 0.12;
+      // İnce sıcak galeri tonlaması
+      vec3 lit = base.rgb * mix(light, 1.0, uEmissive);
+      // Çok uzak mesafede yumuşak atmosfer derinliği (parlak galeri hissi)
+      float dist = length(uCamPos - vPos);
+      float fog = clamp((dist - 22.0) / 56.0, 0.0, 0.48);
+      vec3 col = mix(lit, uFogColor, fog);
+      gl_FragColor = vec4(col, base.a);
+    }
+  `;
+
+  function compile(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+    return s;
   }
-  return createTextureFromCanvas(cv, true);
- }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, compile(gl.VERTEX_SHADER, VS));
+  gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FS));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
 
- /* Tipografik Müze Tabelası & Küratör Panosu Dokusu (Otomatik Sığdırma — Asla Taşmaz!) */
- function fitFont(c, text, maxW, startPx, minPx, prefix, family) {
-  let px = startPx;
-  while (px > minPx) {
-   c.font = prefix + ' ' + px + 'px ' + family;
-   if (c.measureText(text).width <= maxW) break;
-   px -= 2;
-  }
-  return px;
- }
-
- function makeSignTex(kicker, title, sub, darkTheme = true, w = 768, h = 256) {
-  const cv = document.createElement('canvas');
-  cv.width = w; cv.height = h;
-  const c = cv.getContext('2d');
-  c.fillStyle = darkTheme ? '#171918' : '#f4f0e6';
-  c.fillRect(0, 0, w, h);
-  c.strokeStyle = darkTheme ? '#d8b982' : '#8b6a3b';
-  c.lineWidth = 4;
-  c.strokeRect(12, 12, w - 24, h - 24);
-  c.textAlign = 'center'; c.textBaseline = 'middle';
-
-  const maxW = w - 68;
-  c.fillStyle = darkTheme ? '#e8c288' : '#8b6a3b';
-  fitFont(c, kicker.toUpperCase(), maxW, Math.round(h * 0.115), 14, '700', 'system-ui');
-  c.fillText(kicker.toUpperCase(), w / 2, h * 0.25);
-
-  c.fillStyle = darkTheme ? '#faf6ee' : '#181a18';
-  fitFont(c, title, maxW, Math.round(h * 0.23), 18, '400', 'Georgia, serif');
-  c.fillText(title, w / 2, h * 0.54);
-
-  if (sub) {
-   c.fillStyle = darkTheme ? '#b8bcb4' : '#555752';
-   fitFont(c, sub, maxW, Math.round(h * 0.095), 12, '500', 'system-ui');
-   c.fillText(sub, w / 2, h * 0.80);
-  }
-  return createTextureFromCanvas(cv, false);
- }
-
- /* Eser Künye Plaketi Dokusu (Her Tablonun Yanında!) */
- function makePlaqueTex(title, numStr) {
-  const cv = document.createElement('canvas');
-  cv.width = 256; cv.height = 128;
-  const c = cv.getContext('2d');
-  c.fillStyle = '#f4f0e6'; c.fillRect(0, 0, 256, 128);
-  c.strokeStyle = '#c5b89e'; c.lineWidth = 4; c.strokeRect(4, 4, 248, 120);
-  c.fillStyle = '#8b6938'; c.font = '700 18px system-ui'; c.textAlign = 'left';
-  c.fillText(numStr, 18, 36);
-  c.fillStyle = '#181a18'; c.font = '600 22px Georgia, serif';
-  const shortT = title.length > 18 ? title.slice(0, 17) + '…' : title;
-  c.fillText(shortT, 18, 72);
-  c.fillStyle = '#666862'; c.font = '500 14px system-ui';
-  c.fillText('Uygar Güzel', 18, 102);
-  return createTextureFromCanvas(cv, false);
- }
-
- /* Yüklenmeyi Bekleyen Şık Galeri Yer Tutucu Dokusu */
- function makePlaceholderTex() {
-  const cv = document.createElement('canvas');
-  cv.width = 64; cv.height = 64;
-  const c = cv.getContext('2d');
-  const g = c.createLinearGradient(0, 0, 64, 64);
-  g.addColorStop(0, '#2a2d2b'); g.addColorStop(1, '#1c1f1d');
-  c.fillStyle = g; c.fillRect(0, 0, 64, 64);
-  return createTextureFromCanvas(cv, false);
- }
-
- const TEX = {
-  oak: makeFloorTex('oak'),
-  walnut: makeFloorTex('walnut'),
-  concrete: makeFloorTex('concrete'),
-  placeholder: makePlaceholderTex()
- };
-
- /* =========================================================
-    3. 3B GEOMETRİ OLUŞTURUCU (DUVARLAR, ZEMİNLER, ÇERÇEVELER, BANKLAR)
-    ========================================================= */
- const meshes = [];    // Çizilecek 3B nesneler
- const artworks = [];  // Raycast + Lazy loading + Tur listesi
-
- function makeMesh(verts, opts) {
-  // verts: Float32Array [x,y,z, nx,ny,nz, u,v, ...]
-  const buf = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(verts), gl.STATIC_DRAW);
-  const m = {
-   buf, count: verts.length / 8,
-   tex: opts.tex || null,
-   color: opts.color || [1, 1, 1],
-   ambient: opts.ambient !== undefined ? opts.ambient : 0.65,
-   emissive: opts.emissive || 0.0,
-   spotCol: opts.spotCol || [1, 0.95, 0.88],
-   wallSpots: opts.wallSpots ? 1.0 : 0.0,
-   spotSpacing: opts.spotSpacing || 3.4,
-   spotStart: opts.spotStart || 0,
-   spotCount: opts.spotCount || 1
+  const loc = {
+    aPos: gl.getAttribLocation(prog, 'aPos'),
+    aNorm: gl.getAttribLocation(prog, 'aNorm'),
+    aUv: gl.getAttribLocation(prog, 'aUv'),
+    uProj: gl.getUniformLocation(prog, 'uProj'),
+    uView: gl.getUniformLocation(prog, 'uView'),
+    uTex: gl.getUniformLocation(prog, 'uTex'),
+    uUseTex: gl.getUniformLocation(prog, 'uUseTex'),
+    uColor: gl.getUniformLocation(prog, 'uColor'),
+    uEmissive: gl.getUniformLocation(prog, 'uEmissive'),
+    uCamPos: gl.getUniformLocation(prog, 'uCamPos'),
+    uFogColor: gl.getUniformLocation(prog, 'uFogColor')
   };
-  meshes.push(m);
-  return m;
- }
 
- function quadVerts(p0, p1, p2, p3, n, uMax = 1, vMax = 1) {
-  return [
-   p0[0], p0[1], p0[2], n[0], n[1], n[2], 0,    0,
-   p1[0], p1[1], p1[2], n[0], n[1], n[2], uMax, 0,
-   p2[0], p2[1], p2[2], n[0], n[1], n[2], uMax, vMax,
-   p0[0], p0[1], p0[2], n[0], n[1], n[2], 0,    0,
-   p2[0], p2[1], p2[2], n[0], n[1], n[2], uMax, vMax,
-   p3[0], p3[1], p3[2], n[0], n[1], n[2], 0,    vMax
-  ];
- }
-
- function addQuad(p0, p1, p2, p3, n, opts, uMax = 1, vMax = 1) {
-  return makeMesh(quadVerts(p0, p1, p2, p3, n, uMax, vMax), opts);
- }
-
- function addBox(x0, y0, z0, x1, y1, z1, opts) {
-  const v = [
-   ...quadVerts([x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1], [0, 0, 1]),
-   ...quadVerts([x1, y0, z0], [x0, y0, z0], [x0, y1, z0], [x1, y1, z0], [0, 0, -1]),
-   ...quadVerts([x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0], [-1, 0, 0]),
-   ...quadVerts([x1, y0, z1], [x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [1, 0, 0]),
-   ...quadVerts([x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0], [0, 1, 0]),
-   ...quadVerts([x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1], [0, -1, 0])
-  ];
-  return makeMesh(v, opts);
- }
-
- /* Müze Bankı */
- function addBench(cx, cz, lenX, lenZ) {
-  // Ahşap/deri oturma minderi + koyu ayaklar
-  addBox(cx - lenX / 2, 0.36, cz - lenZ / 2, cx + lenX / 2, 0.48, cz + lenZ / 2, { color: [0.22, 0.17, 0.14], ambient: 0.65 });
-  addBox(cx - lenX / 2 + 0.14, 0, cz - lenZ / 2 + 0.1, cx - lenX / 2 + 0.24, 0.36, cz + lenZ / 2 - 0.1, { color: [0.10, 0.11, 0.12], ambient: 0.55 });
-  addBox(cx + lenX / 2 - 0.24, 0, cz - lenZ / 2 + 0.1, cx + lenX / 2 - 0.14, 0.36, cz + lenZ / 2 - 0.1, { color: [0.10, 0.11, 0.12], ambient: 0.55 });
- }
-
- /* 3B Müze İnşaatı */
- function buildMuseum() {
-  const foyer = ROOMS[0];
-  const fh = foyer.h;
-  // 1) MERKEZ FUAYE Zemin, Tavan & Gün Işığı Işıklığı
-  addQuad([-6, 0, 15], [6, 0, 15], [6, 0, -15], [-6, 0, -15], [0, 1, 0], { tex: TEX.oak, color: [0.95, 0.93, 0.90], ambient: 0.72 }, 5, 12);
-  addQuad([-6, fh, -15], [6, fh, -15], [6, fh, 15], [-6, fh, 15], [0, -1, 0], { color: foyer.ceilCol, ambient: 0.78 });
-  // Tavan gün ışığı cam ışıklığı (3 parlak panel)
-  for (const sz of [-10, 0, 10]) {
-   addQuad([-2.2, fh - 0.02, sz - 2.6], [2.2, fh - 0.02, sz - 2.6], [2.2, fh - 0.02, sz + 2.6], [-2.2, fh - 0.02, sz + 2.6], [0, -1, 0], { color: [1.0, 0.98, 0.93], emissive: 0.95 });
+  // =========================================================================
+  // 2. KAMERA MATRİSİ & BİRLEŞİK YÖN SİSTEMİ (camBasis)
+  // =========================================================================
+  function camBasis(yaw, pitch) {
+    const sy = Math.sin(yaw), cy = Math.cos(yaw);
+    const sp = Math.sin(pitch), cp = Math.cos(pitch);
+    // yaw=0 -> Kuzey (-Z), sağ = (+X), yukarı = (+Y)
+    const fx = sy * cp, fy = sp, fz = -cy * cp;
+    const rx = cy, ry = 0, rz = sy;
+    const ux = -sy * sp, uy = cp, uz = cy * sp;
+    return { f: [fx, fy, fz], r: [rx, ry, rz], u: [ux, uy, uz] };
   }
-  // Fuaye Kuzey ve Güney duvarları
-  addQuad([-6, 0, -15], [6, 0, -15], [6, fh, -15], [-6, fh, -15], [0, 0, 1], { color: foyer.wallCol, ambient: foyer.ambient });
-  addQuad([6, 0, 15], [-6, 0, 15], [-6, fh, 15], [6, fh, 15], [0, 0, -1], { color: foyer.wallCol, ambient: foyer.ambient });
-  // Fuaye Kuzey Anıt Panosu (Başlangıçta tam karşıda!)
-  const heroTex = makeSignTex('UYGAR GÜZEL · ÇEVRİMİÇİ SERGİ', 'Fotoğraf Sergisi', '6 Tematik Salon · 58 Seçkin Eser · Gezmek için koridorlara gir', true, 1024, 512);
-  addBox(-3.2, 1.25, -14.96, 3.2, 3.45, -14.88, { color: [0.13, 0.12, 0.11], ambient: 0.6 });
-  addQuad([-3.1, 1.35, -14.86], [3.1, 1.35, -14.86], [3.1, 3.35, -14.86], [-3.1, 3.35, -14.86], [0, 0, 1], { tex: heroTex, emissive: 0.88 });
-  // Fuaye ortasında şık müze bankları
-  addBench(0, -4.8, 2.4, 0.75);
-  addBench(0, 5.0, 2.4, 0.75);
 
-  // Fuaye Batı (x=-6) ve Doğu (x=+6) duvarları — 3 kapı boşluğu bırakarak (Z: -11.9..-8.1, -1.9..+1.9, +8.1..+11.9)
-  const doorH = 3.25;
-  const wallSegsZ = [[-15, -11.9], [-8.1, -1.9], [1.9, 8.1], [11.9, 15]];
-  const doorZ = [-10, 0, 10];
-  for (const [za, zb] of wallSegsZ) {
-   // Batı duvarı (normal +X)
-   addQuad([-6, 0, za], [-6, 0, zb], [-6, fh, zb], [-6, fh, za], [1, 0, 0], { color: foyer.wallCol, ambient: foyer.ambient });
-   // Doğu duvarı (normal -X)
-   addQuad([6, 0, zb], [6, 0, za], [6, fh, za], [6, fh, zb], [-1, 0, 0], { color: foyer.wallCol, ambient: foyer.ambient });
+  function perspective(fovRad, aspect, near, far) {
+    const f = 1 / Math.tan(fovRad / 2), nf = 1 / (near - far);
+    return new Float32Array([
+      f / aspect, 0, 0, 0,
+      0, f, 0, 0,
+      0, 0, (far + near) * nf, -1,
+      0, 0, 2 * far * near * nf, 0
+    ]);
   }
-  // Kapı üstü lentoları + 3B Kapı Söveleri (0.22m duvar kalınlığı -> SIFIR Z-fighting!) + Salon giriş tabelaları
-  const westIds = ['street', 'nature', 'conceptual'];
-  const eastIds = ['documentary', 'portrait', 'sports'];
-  const jambCol = [0.20, 0.19, 0.18];
-  doorZ.forEach((zc, i) => {
-   const rw = roomById(westIds[i]), re = roomById(eastIds[i]);
-   // Batı kapı üstü & 3B kapı kasası & tabela (Fuayeden -X'e bakarken SOL = +Z, SAĞ = -Z!)
-   addQuad([-6, doorH, zc + 1.9], [-6, doorH, zc - 1.9], [-6, fh, zc - 1.9], [-6, fh, zc + 1.9], [1, 0, 0], { color: foyer.wallCol, ambient: foyer.ambient });
-   // 0.22m derinlikli kapı kasası söveleri (x: -6.22 .. -6.00)
-   addQuad([-6.22, 0, zc - 1.9], [-6.00, 0, zc - 1.9], [-6.00, doorH, zc - 1.9], [-6.22, doorH, zc - 1.9], [0, 0, 1], { color: jambCol, ambient: 0.65 });
-   addQuad([-6.00, 0, zc + 1.9], [-6.22, 0, zc + 1.9], [-6.22, doorH, zc + 1.9], [-6.00, doorH, zc + 1.9], [0, 0, -1], { color: jambCol, ambient: 0.65 });
-   addQuad([-6.22, doorH, zc - 1.9], [-6.00, doorH, zc - 1.9], [-6.00, doorH, zc + 1.9], [-6.22, doorH, zc + 1.9], [0, -1, 0], { color: jambCol, ambient: 0.65 });
-   const tw = makeSignTex(rw.num, rw.title, '← Salona Gir', true, 768, 256);
-   addQuad([-5.92, doorH + 0.12, zc + 1.55], [-5.92, doorH + 0.12, zc - 1.55], [-5.92, doorH + 1.12, zc - 1.55], [-5.92, doorH + 1.12, zc + 1.55], [1, 0, 0], { tex: tw, emissive: 0.90 });
 
-   // Doğu kapı üstü & 3B kapı kasası & tabela (Fuayeden +X'e bakarken SOL = -Z, SAĞ = +Z!)
-   addQuad([6, doorH, zc - 1.9], [6, doorH, zc + 1.9], [6, fh, zc + 1.9], [6, fh, zc - 1.9], [-1, 0, 0], { color: foyer.wallCol, ambient: foyer.ambient });
-   // 0.22m derinlikli kapı kasası söveleri (x: +6.00 .. +6.22)
-   addQuad([6.00, 0, zc - 1.9], [6.22, 0, zc - 1.9], [6.22, doorH, zc - 1.9], [6.00, doorH, zc - 1.9], [0, 0, 1], { color: jambCol, ambient: 0.65 });
-   addQuad([6.22, 0, zc + 1.9], [6.00, 0, zc + 1.9], [6.00, doorH, zc + 1.9], [6.22, doorH, zc + 1.9], [0, 0, -1], { color: jambCol, ambient: 0.65 });
-   addQuad([6.00, doorH, zc - 1.9], [6.22, doorH, zc - 1.9], [6.22, doorH, zc + 1.9], [6.00, doorH, zc + 1.9], [0, -1, 0], { color: jambCol, ambient: 0.65 });
-   const te = makeSignTex(re.num, re.title, 'Salona Gir →', true, 768, 256);
-   addQuad([5.92, doorH + 0.12, zc - 1.55], [5.92, doorH + 0.12, zc + 1.55], [5.92, doorH + 1.12, zc + 1.55], [5.92, doorH + 1.12, zc - 1.55], [-1, 0, 0], { tex: te, emissive: 0.90 });
+  function viewMatrix(cam) {
+    const b = camBasis(cam.yaw, cam.pitch);
+    const r = b.r, u = b.u, f = b.f;
+    const ex = cam.x, ey = cam.y, ez = cam.z;
+    return new Float32Array([
+      r[0], u[0], -f[0], 0,
+      r[1], u[1], -f[1], 0,
+      r[2], u[2], -f[2], 0,
+      -(r[0]*ex + r[1]*ey + r[2]*ez),
+      -(u[0]*ex + u[1]*ey + u[2]*ez),
+      (f[0]*ex + f[1]*ey + f[2]*ez),
+      1
+    ]);
+  }
+
+  function screenRay(nx, ny, cam, fovRad, aspect) {
+    const b = camBasis(cam.yaw, cam.pitch);
+    const t = Math.tan(fovRad / 2);
+    const sx = nx * t * aspect, sy = ny * t;
+    let dx = b.f[0] + b.r[0]*sx + b.u[0]*sy;
+    let dy = b.f[1] + b.r[1]*sx + b.u[1]*sy;
+    let dz = b.f[2] + b.r[2]*sx + b.u[2]*sy;
+    const len = Math.hypot(dx, dy, dz) || 1;
+    return { ox: cam.x, oy: cam.y, oz: cam.z, dx: dx/len, dy: dy/len, dz: dz/len };
+  }
+
+  // 3B noktayı 2B ekran koordinatına izdüşür (bilgi kartını fotoğrafın altına hizalamak için)
+  function project3D(wx, wy, wz, proj, view, cssW, cssH) {
+    const vx = view[0]*wx + view[4]*wy + view[8]*wz + view[12];
+    const vy = view[1]*wx + view[5]*wy + view[9]*wz + view[13];
+    const vz = view[2]*wx + view[6]*wy + view[10]*wz + view[14];
+    const vw = view[3]*wx + view[7]*wy + view[11]*wz + view[15];
+    const cx = proj[0]*vx + proj[4]*vy + proj[8]*vz + proj[12]*vw;
+    const cy = proj[1]*vx + proj[5]*vy + proj[9]*vz + proj[13]*vw;
+    const cw = proj[3]*vx + proj[7]*vy + proj[11]*vz + proj[15]*vw;
+    if (cw <= 0.05) return null;
+    return { x: (cx / cw * 0.5 + 0.5) * cssW, y: (0.5 - cy / cw * 0.5) * cssH };
+  }
+
+  // =========================================================================
+  // 3. PROSEDÜREL MİMARİ DOKULAR (MEŞE PARKE, MÜZE SIVASI, SPOT IŞIK, AFİŞ)
+  // =========================================================================
+  function makeTexture(source, opts) {
+    opts = opts || {};
+    const tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, opts.flipY !== false);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
+    const pot = (source.width & (source.width - 1)) === 0 && (source.height & (source.height - 1)) === 0;
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, (pot && opts.repeat) ? gl.REPEAT : gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, (pot && opts.repeat) ? gl.REPEAT : gl.CLAMP_TO_EDGE);
+    if (pot) {
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      if (anisoExt && maxAniso > 1) {
+        gl.texParameterf(gl.TEXTURE_2D, anisoExt.TEXTURE_MAX_ANISOTROPY_EXT, maxAniso);
+      }
+    } else {
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    }
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    return tex;
+  }
+
+  function createOakFloorTex() {
+    const c = document.createElement('canvas'); c.width = 512; c.height = 512;
+    const g = c.getContext('2d');
+    g.fillStyle = '#c4ae90'; g.fillRect(0, 0, 512, 512);
+    const rows = 8, h = 512 / rows;
+    for (let r = 0; r < rows; r++) {
+      const y = r * h;
+      const off = (r % 2) * 128;
+      for (let col = -1; col < 3; col++) {
+        const x = col * 256 + off;
+        const shade = ((r * 37 + col * 53) & 15) - 7;
+        g.fillStyle = `rgb(${194 + shade},${172 + shade},${142 + shade})`;
+        g.fillRect(x, y, 255, h - 1.5);
+        // İnce ahşap damarı
+        g.strokeStyle = 'rgba(120,92,62,0.11)'; g.lineWidth = 1;
+        for (let k = 0; k < 6; k++) {
+          const gy = y + 6 + k * (h / 6.5);
+          g.beginPath(); g.moveTo(x, gy); g.bezierCurveTo(x + 80, gy + 2, x + 170, gy - 2, x + 254, gy); g.stroke();
+        }
+        g.strokeStyle = 'rgba(90,70,48,0.22)';
+        g.strokeRect(x + 0.5, y + 0.5, 254, h - 2);
+      }
+    }
+    return makeTexture(c, { repeat: true });
+  }
+
+  function createPlasterTex(baseHex, grainAmp) {
+    const c = document.createElement('canvas'); c.width = 256; c.height = 256;
+    const g = c.getContext('2d');
+    g.fillStyle = baseHex; g.fillRect(0, 0, 256, 256);
+    const id = g.getImageData(0, 0, 256, 256);
+    const d = id.data;
+    let s = 4219;
+    for (let i = 0; i < d.length; i += 4) {
+      s = (s * 1664525 + 1013904223) >>> 0;
+      const n = ((s / 4294967296) - 0.5) * grainAmp;
+      d[i] = Math.max(0, Math.min(255, d[i] + n));
+      d[i+1] = Math.max(0, Math.min(255, d[i+1] + n));
+      d[i+2] = Math.max(0, Math.min(255, d[i+2] + n));
+    }
+    g.putImageData(id, 0, 0);
+    // Üstten yumuşak galeri ortam gradyanı
+    const gr = g.createLinearGradient(0, 0, 0, 256);
+    gr.addColorStop(0, 'rgba(255,252,245,0.06)');
+    gr.addColorStop(0.85, 'rgba(0,0,0,0)');
+    gr.addColorStop(1, 'rgba(0,0,0,0.07)');
+    g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+    return makeTexture(c, { repeat: true });
+  }
+
+  // Her fotoğrafın arkasındaki duvara düşen sıcak galeri spot ışık hüzmesi
+  function createSpotWashTex() {
+    const c = document.createElement('canvas'); c.width = 256; c.height = 256;
+    const g = c.getContext('2d');
+    g.clearRect(0, 0, 256, 256);
+    // Üstten dar başlayıp eserin üzerine yumuşak yayılan sıcak spot konisi
+    const rg = g.createRadialGradient(128, 72, 10, 128, 132, 122);
+    rg.addColorStop(0, 'rgba(255,244,214,0.44)');
+    rg.addColorStop(0.45, 'rgba(255,238,200,0.22)');
+    rg.addColorStop(0.82, 'rgba(255,232,188,0.06)');
+    rg.addColorStop(1, 'rgba(255,232,188,0)');
+    g.fillStyle = rg;
+    g.fillRect(0, 0, 256, 256);
+    return makeTexture(c, { repeat: false });
+  }
+
+  // Giriş Afişi Dokusu (Önce şık tipografik afiş çizilir, hero fotoğraf yüklenince afişin içine gömülür!)
+  function buildEntrancePosterCanvas(heroImg) {
+    const c = document.createElement('canvas'); c.width = 1024; c.height = 1024;
+    const g = c.getContext('2d');
+    // Sıcak müze krem afiş zemini
+    g.fillStyle = '#f4f0e6'; g.fillRect(0, 0, 1024, 1024);
+    // İnce dış çerçeve çizgisi
+    g.strokeStyle = '#c9beaa'; g.lineWidth = 4; g.strokeRect(34, 34, 956, 956);
+    // Üst kategori şeridi
+    g.fillStyle = '#974433'; g.font = '700 22px system-ui,sans-serif'; g.textAlign = 'center';
+    g.fillText('UYGAR GÜZEL  ·  3B SANAL FOTOĞRAF SERGİSİ', 512, 92);
+
+    // Ana Sergi Başlığı
+    g.fillStyle = '#181a18'; g.font = 'italic 400 84px Georgia,serif';
+    g.fillText('Işığın İzinde', 512, 186);
+    g.strokeStyle = '#d4b483'; g.lineWidth = 3;
+    g.beginPath(); g.moveTo(410, 212); g.lineTo(614, 212); g.stroke();
+
+    // Orta büyük kapak fotoğrafı alanı
+    const px = 96, py = 248, pw = 832, ph = 520;
+    g.fillStyle = '#1d201e'; g.fillRect(px - 8, py - 8, pw + 16, ph + 16);
+    if (heroImg) {
+      const ir = heroImg.naturalWidth / heroImg.naturalHeight;
+      const cr = pw / ph;
+      let sx = 0, sy = 0, sw = heroImg.naturalWidth, sh = heroImg.naturalHeight;
+      if (ir > cr) { sw = sh * cr; sx = (heroImg.naturalWidth - sw) / 2; }
+      else { sh = sw / cr; sy = (heroImg.naturalHeight - sh) / 2; }
+      g.drawImage(heroImg, sx, sy, sw, sh, px, py, pw, ph);
+    } else {
+      const hg = g.createLinearGradient(px, py, px, py + ph);
+      hg.addColorStop(0, '#2a3d4f'); hg.addColorStop(1, '#c88c52');
+      g.fillStyle = hg; g.fillRect(px, py, pw, ph);
+    }
+
+    // Alt küratöryel metin
+    g.fillStyle = '#242624'; g.font = '500 26px Georgia,serif';
+    g.fillText('Sokak  ·  Belgesel  ·  Doğa  ·  Portre  ·  Kavramsal  ·  Spor', 512, 834);
+    g.fillStyle = '#62645e'; g.font = '400 22px system-ui,sans-serif';
+    g.fillText('Açık sergi alanında serbestçe yürüyün, her eserin üzerine tıklayarak yakından inceleyin.', 512, 886);
+    g.fillStyle = '#974433'; g.font = '700 20px system-ui,sans-serif';
+    g.fillText('ANKARA  ·  TÜM PORTFÖY SEÇKİSİ', 512, 944);
+    return c;
+  }
+
+  function buildPosterBackCanvas() {
+    const c = document.createElement('canvas'); c.width = 1024; c.height = 1024;
+    const g = c.getContext('2d');
+    g.scale(1024 / 768, 1024 / 768);
+    g.fillStyle = '#ede8dd'; g.fillRect(0, 0, 768, 768);
+    g.strokeStyle = '#d1c7b6'; g.lineWidth = 3; g.strokeRect(44, 44, 680, 680);
+    g.fillStyle = '#974433'; g.font = '700 20px system-ui,sans-serif'; g.textAlign = 'center';
+    g.fillText('SERGİ NOTU', 384, 210);
+    g.fillStyle = '#1c1e1c'; g.font = 'italic 400 38px Georgia,serif';
+    g.fillText('“Işık her saniye değişir;', 384, 315);
+    g.fillText('fotoğraf, o anın sesini', 384, 372);
+    g.fillText('sessizce saklamaktır.”', 384, 429);
+    g.fillStyle = '#5c5e58'; g.font = '600 22px system-ui,sans-serif';
+    g.fillText('— Uygar Güzel', 384, 515);
+    return c;
+  }
+
+  // Placeholder yükleme dokusu (zarif sıcak paspartu)
+  function createPlaceholderTex() {
+    const c = document.createElement('canvas'); c.width = 64; c.height = 64;
+    const g = c.getContext('2d');
+    g.fillStyle = '#252725'; g.fillRect(0, 0, 64, 64);
+    g.strokeStyle = '#3d403c'; g.lineWidth = 2; g.strokeRect(6, 6, 52, 52);
+    return makeTexture(c, { repeat: false });
+  }
+
+  const TEX = {
+    floor: createOakFloorTex(),
+    wallLight: createPlasterTex('#ece8df', 10),
+    wallWarm: createPlasterTex('#e3ddd1', 12),
+    wallDark: createPlasterTex('#2c3035', 10),
+    ceiling: createPlasterTex('#f1eee8', 6),
+    spotWash: createSpotWashTex(),
+    posterFront: makeTexture(buildEntrancePosterCanvas(null), { repeat: false }),
+    posterBack: makeTexture(buildPosterBackCanvas(), { repeat: false }),
+    placeholder: createPlaceholderTex()
+  };
+
+  // Giriş afişi için gerçek kapak fotoğrafını yükle ve afişi güncelle (mipmaps yenilenir)
+  const heroIm = new Image();
+  heroIm.onload = () => {
+    const c = buildEntrancePosterCanvas(heroIm);
+    gl.bindTexture(gl.TEXTURE_2D, TEX.posterFront);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
+    gl.generateMipmap(gl.TEXTURE_2D);
+  };
+  heroIm.src = 'assets/photos/gize-ve-yolcu.jpg';
+
+  // =========================================================================
+  // 4. GEOMETRİ MESH OLUŞTURUCU (TOPLU BATCH)
+  // =========================================================================
+  class MeshBuilder {
+    constructor() { this.p = []; this.n = []; this.uv = []; }
+    quad(p0, p1, p2, p3, n, uScale, vScale) {
+      const us = uScale || 1, vs = vScale || 1;
+      const verts = [p0, p1, p2, p0, p2, p3];
+      const uvs = [[0,0],[us,0],[us,vs],[0,0],[us,vs],[0,vs]];
+      for (let i = 0; i < 6; i++) {
+        this.p.push(verts[i][0], verts[i][1], verts[i][2]);
+        this.n.push(n[0], n[1], n[2]);
+        this.uv.push(uvs[i][0], uvs[i][1]);
+      }
+    }
+    quadUV(p0, p1, p2, p3, n, u0, v0, u1, v1) {
+      const verts = [p0, p1, p2, p0, p2, p3];
+      const uvs = [[u0,v0],[u1,v0],[u1,v1],[u0,v0],[u1,v1],[u0,v1]];
+      for (let i = 0; i < 6; i++) {
+        this.p.push(verts[i][0], verts[i][1], verts[i][2]);
+        this.n.push(n[0], n[1], n[2]);
+        this.uv.push(uvs[i][0], uvs[i][1]);
+      }
+    }
+    box(x0, y0, z0, x1, y1, z1, tileScale) {
+      const s = tileScale || 0;
+      const wx = x1 - x0, wy = y1 - y0, wz = z1 - z0;
+      const u = d => s ? d / s : 1;
+      // +Z (Güney)
+      this.quad([x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1],[0,0,1], u(wx), u(wy));
+      // -Z (Kuzey)
+      this.quad([x1,y0,z0],[x0,y0,z0],[x0,y1,z0],[x1,y1,z0],[0,0,-1], u(wx), u(wy));
+      // +X (Doğu)
+      this.quad([x1,y0,z1],[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[1,0,0], u(wz), u(wy));
+      // -X (Batı)
+      this.quad([x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0],[-1,0,0], u(wz), u(wy));
+      // +Y (Üst)
+      this.quad([x0,y1,z1],[x1,y1,z1],[x1,y1,z0],[x0,y1,z0],[0,1,0], u(wx), u(wz));
+      // -Y (Alt)
+      this.quad([x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1],[0,-1,0], u(wx), u(wz));
+    }
+    build() {
+      const pb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, pb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(this.p), gl.STATIC_DRAW);
+      const nb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, nb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(this.n), gl.STATIC_DRAW);
+      const ub = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, ub); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(this.uv), gl.STATIC_DRAW);
+      return { pb, nb, ub, count: this.p.length / 3 };
+    }
+  }
+
+  function drawMesh(mesh, tex, color, emissive) {
+    if (!mesh || !mesh.count) return;
+    gl.bindBuffer(gl.ARRAY_BUFFER, mesh.pb); gl.enableVertexAttribArray(loc.aPos); gl.vertexAttribPointer(loc.aPos, 3, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, mesh.nb); gl.enableVertexAttribArray(loc.aNorm); gl.vertexAttribPointer(loc.aNorm, 3, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, mesh.ub); gl.enableVertexAttribArray(loc.aUv); gl.vertexAttribPointer(loc.aUv, 2, gl.FLOAT, false, 0, 0);
+    if (tex) {
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.uniform1i(loc.uTex, 0); gl.uniform1f(loc.uUseTex, 1.0);
+    } else {
+      gl.uniform1f(loc.uUseTex, 0.0);
+    }
+    gl.uniform4f(loc.uColor, color[0], color[1], color[2], color[3] === undefined ? 1 : color[3]);
+    gl.uniform1f(loc.uEmissive, emissive || 0.0);
+    gl.drawArrays(gl.TRIANGLES, 0, mesh.count);
+  }
+
+  // =========================================================================
+  // 5. AÇIK PLANLI GALERİ MİMARİSİ & 136 ESER YERLEŞİMİ (ARTSTEPS TARZI)
+  // =========================================================================
+  const HALL = { minX: -27, maxX: 27, minZ: -34, maxZ: 32, H: 6.4, wallH: 3.78 };
+  const colliders = []; // [x0, z0, x1, z1] yürüyüş çarpışma engelleri
+  const wallBoxes = []; // [x0, y0, z0, x1, y1, z1] raycast engel kutuları (duvar arkasından tıklamayı engeller!)
+  const islandsForMap = [];
+
+  const mbFloor = new MeshBuilder();
+  const mbWallLight = new MeshBuilder();
+  const mbWallDark = new MeshBuilder();
+  const mbCeiling = new MeshBuilder();
+  const mbSkylight = new MeshBuilder();
+  const mbBeams = new MeshBuilder();
+  const mbBaseboard = new MeshBuilder();
+  const mbFrames = new MeshBuilder();
+  const mbMats = new MeshBuilder();
+  const mbLampMetal = new MeshBuilder();
+  const mbLampBulb = new MeshBuilder();
+  const mbWood = new MeshBuilder();
+  const mbPlantPot = new MeshBuilder();
+  const mbFoliage = new MeshBuilder();
+  const mbSpotWashes = new MeshBuilder();
+
+  // Zemin (Meşe parke)
+  mbFloor.quad([HALL.minX, 0, HALL.maxZ], [HALL.maxX, 0, HALL.maxZ], [HALL.maxX, 0, HALL.minZ], [HALL.minX, 0, HALL.minZ], [0, 1, 0], 18, 22);
+  // Tavan
+  mbCeiling.quad([HALL.minX, HALL.H, HALL.minZ], [HALL.maxX, HALL.H, HALL.minZ], [HALL.maxX, HALL.H, HALL.maxZ], [HALL.minX, HALL.H, HALL.maxZ], [0, -1, 0], 12, 15);
+
+  // Dış Çevre Duvarları (6.4 m tam yükseklik + koyu süpürgelik)
+  const addOuterWall = (p0, p1, p2, p3, n, uLen, dark) => {
+    (dark ? mbWallDark : mbWallLight).quad(p0, p1, p2, p3, n, uLen / 4.5, HALL.H / 4.5);
+  };
+  // Batı (x=-27, +X), Doğu (x=+27, -X), Kuzey (z=-34, +Z), Güney (z=+32, -Z) — tümü CCW ön yüz!
+  addOuterWall([-27,0,32],[-27,0,-34],[-27,HALL.H,-34],[-27,HALL.H,32],[1,0,0],66,false);
+  addOuterWall([27,0,-34],[27,0,32],[27,HALL.H,32],[27,HALL.H,-34],[-1,0,0],66,false);
+  addOuterWall([-27,0,-34],[27,0,-34],[27,HALL.H,-34],[-27,HALL.H,-34],[0,0,1],54,true);
+  addOuterWall([27,0,32],[-27,0,32],[-27,HALL.H,32],[27,HALL.H,32],[0,0,-1],54,false);
+
+  // Çevre duvarı süpürgelikleri
+  mbBaseboard.box(-27, 0, -34, -26.88, 0.14, 32);
+  mbBaseboard.box(26.88, 0, -34, 27, 0.14, 32);
+  mbBaseboard.box(-27, 0, -34, 27, 0.14, -33.88);
+  mbBaseboard.box(-27, 0, 31.88, 27, 0.14, 32);
+
+  // Tavan Gün Işığı Pencereleri (Skylight Atriums) & Mimari Çelik Kirişler
+  const skyRows = [-24, -10, 4, 18];
+  const skyCols = [-14, 0, 14];
+  for (const sz of skyRows) {
+    for (const sx of skyCols) {
+      const sw = 8.4, sd = 7.4, sy = HALL.H - 0.04;
+      mbSkylight.quad([sx - sw/2, sy, sz - sd/2], [sx + sw/2, sy, sz - sd/2], [sx + sw/2, sy, sz + sd/2], [sx - sw/2, sy, sz + sd/2], [0, -1, 0], 1, 1);
+      // Koyu mimari çerçeve & bölmeler
+      mbBeams.box(sx - sw/2 - 0.22, sy - 0.24, sz - sd/2 - 0.22, sx + sw/2 + 0.22, HALL.H, sz - sd/2);
+      mbBeams.box(sx - sw/2 - 0.22, sy - 0.24, sz + sd/2, sx + sw/2 + 0.22, HALL.H, sz + sd/2 + 0.22);
+      mbBeams.box(sx - sw/2 - 0.22, sy - 0.24, sz - sd/2, sx - sw/2, HALL.H, sz + sd/2);
+      mbBeams.box(sx + sw/2, sy - 0.24, sz - sd/2, sx + sw/2 + 0.22, HALL.H, sz + sd/2);
+      mbBeams.box(sx - 0.07, sy - 0.16, sz - sd/2, sx + 0.07, HALL.H, sz + sd/2);
+    }
+  }
+  // Uzunlamasına tavan kirişleri (mimari ritim)
+  for (const bx of [-21, -7, 7, 21]) {
+    mbBeams.box(bx - 0.14, HALL.H - 0.34, -34, bx + 0.14, HALL.H, 32);
+  }
+
+  // Serbest Sergi Adası (Freestanding Partition Wall — tavana değmez, ferah açık alan!)
+  function addIsland(x0, z0, x1, z1, h, dark, isPoster) {
+    const Hw = h || HALL.wallH;
+    (dark ? mbWallDark : mbWallLight).box(x0, 0.14, z0, x1, Hw, z1, 4.2);
+    // Gömme koyu süpürgelik (floating gallery wall hissi)
+    mbBaseboard.box(x0 + 0.04, 0, z0 + 0.04, x1 - 0.04, 0.14, z1 - 0.04);
+    // Üst ince mimari şapka
+    mbBeams.box(x0 - 0.02, Hw, z0 - 0.02, x1 + 0.02, Hw + 0.04, z1 + 0.02);
+    colliders.push([x0 - 0.45, z0 - 0.45, x1 + 0.45, z1 + 0.45]);
+    wallBoxes.push([x0, 0, z0, x1, Hw, z1]);
+    islandsForMap.push({ x0, z0, x1, z1, dark: !!dark, isPoster: !!isPoster });
+  }
+
+  // 1) GİRİŞ AFİŞ DUVARI (x ∈ [-2.4, +2.4], z ∈ [+21.3, +21.74])
+  addIsland(-2.4, 21.3, 2.4, 21.74, 3.85, false, true);
+  // Afiş ön ve arka quad mesh'leri (duvara 1.4 cm sıkı oturur + PolygonOffset ile sıfır Z-fighting!)
+  const mbPosterF = new MeshBuilder();
+  mbPosterF.quad([-2.05, 0.36, 21.754], [2.05, 0.36, 21.754], [2.05, 3.66, 21.754], [-2.05, 3.66, 21.754], [0, 0, 1], 1, 1);
+  const posterFrontMesh = mbPosterF.build();
+  const mbPosterB = new MeshBuilder();
+  mbPosterB.quad([1.65, 0.72, 21.286], [-1.65, 0.72, 21.286], [-1.65, 3.35, 21.286], [1.65, 3.35, 21.286], [0, 0, -1], 1, 1);
+  const posterBackMesh = mbPosterB.build();
+  // Giriş afişi üstü 3 spot lamba + sıcak ışık yıkaması
+  mbLampMetal.box(-2.2, 3.92, 22.45, 2.2, 3.98, 22.52);
+  for (const lx of [-1.4, 0, 1.4]) {
+    mbLampMetal.box(lx - 0.02, 3.85, 21.74, lx + 0.02, 3.94, 22.50);
+    mbLampMetal.box(lx - 0.07, 3.74, 22.36, lx + 0.07, 3.92, 22.54);
+    mbLampBulb.quad([lx - 0.055, 3.735, 22.38], [lx + 0.055, 3.735, 22.38], [lx + 0.055, 3.735, 22.50], [lx - 0.055, 3.735, 22.50], [0, -1, 0]);
+    mbSpotWashes.quad([lx - 1.0, 1.3, 21.77], [lx + 1.0, 1.3, 21.77], [lx + 1.0, 3.82, 21.77], [lx - 1.0, 3.82, 21.77], [0, 0, 1]);
+  }
+
+  // 2) SERBEST SERGİ ADALARI (Kutu koridor YOK — her yönden akıcı açık alanlar!)
+  // Batı Doğa Adaları (x = -19.2)
+  addIsland(-19.4, 2.0,  -19.0, 16.0, 3.78, false);  // W1 (14 m)
+  addIsland(-19.4, -18.0, -19.0, -4.0, 3.78, false); // W2 (14 m)
+  // Merkez Portre Pavyonu
+  addIsland(-8.4, -3.0,  -8.0, 11.0, 3.78, false);   // P1 (14 m)
+  addIsland(8.0,  -3.0,   8.4, 11.0, 3.78, false);   // P2 (14 m)
+  addIsland(-4.6, -4.7,   4.6, -4.3, 3.78, false);   // P3 (9.2 m)
+  // Kuzey Koyu Kavramsal Adaları (Antrasit vurgu duvarları)
+  addIsland(-11.6, -21.7, -2.4, -21.3, 3.78, true);  // C1 (9.2 m)
+  addIsland(2.4,  -21.7,  11.6, -21.3, 3.78, true);  // C2 (9.2 m)
+  // Doğu Sokak Adaları (x = +19.2)
+  addIsland(19.0,  9.5,  19.4, 20.5, 3.78, false);   // S1 (11 m)
+  addIsland(19.0, -5.0,  19.4,  6.0, 3.78, false);   // S2 (11 m)
+  // Doğu Belgesel Adaları (x = +19.2)
+  addIsland(19.0, -19.0, 19.4, -9.0, 3.78, false);   // D1 (10 m)
+  addIsland(19.0, -31.3, 19.4, -21.7, 3.78, false);  // D2 (9.6 m)
+
+  // Müze Bankları & Saksılı Bitkiler (Açık meydanlarda)
+  function addBench(cx, cz, alongX) {
+    const bw = alongX ? 2.6 : 0.72, bd = alongX ? 0.72 : 2.6;
+    mbWood.box(cx - bw/2, 0.42, cz - bd/2, cx + bw/2, 0.50, cz + bd/2);
+    mbBeams.box(cx - bw/2 + 0.16, 0, cz - bd/2 + 0.10, cx - bw/2 + 0.28, 0.42, cz + bd/2 - 0.10);
+    mbBeams.box(cx + bw/2 - 0.28, 0, cz - bd/2 + 0.10, cx + bw/2 - 0.16, 0.42, cz + bd/2 - 0.10);
+    colliders.push([cx - bw/2 - 0.35, cz - bd/2 - 0.35, cx + bw/2 + 0.35, cz + bd/2 + 0.35]);
+  }
+  function addPlanter(cx, cz) {
+    mbPlantPot.box(cx - 0.44, 0, cz - 0.44, cx + 0.44, 0.62, cz + 0.44);
+    mbWood.box(cx - 0.05, 0.62, cz - 0.05, cx + 0.05, 1.55, cz + 0.05);
+    // Mimari çok katmanlı yaprak tacı
+    mbFoliage.box(cx - 0.48, 1.32, cz - 0.48, cx + 0.48, 1.92, cz + 0.48);
+    mbFoliage.box(cx - 0.34, 1.85, cz - 0.34, cx + 0.34, 2.30, cz + 0.34);
+    colliders.push([cx - 0.65, cz - 0.65, cx + 0.65, cz + 0.65]);
+  }
+  addBench(0, 4.0, true);
+  addBench(0, -13.0, true);
+  addBench(-13.6, -1.0, false);
+  addBench(13.6, 2.0, false);
+  addPlanter(-5.2, 22.8);
+  addPlanter(5.2, 22.8);
+  addPlanter(-4.2, 4.0);
+  addPlanter(4.2, 4.0);
+  addPlanter(-14.0, -28.0);
+  addPlanter(14.0, -28.0);
+
+  // =========================================================================
+  // 6. 136 ESERİN DUVAR SLOTS + GERÇEK 3B SPOT AYDINLATMA LAMBALARI
+  // =========================================================================
+  // Her duvar segmenti: { cat, axis:'x'|'z', fixed, start, end, normal:[nx,ny,nz], count, wallH }
+  const WALL_SEGMENTS = [
+    // SPOR (8) — Güney Giriş Kanatları (Her duvar izleyicinin SOLUNDAN SAĞINA sıralı!)
+    { cat: 'sports', axis: 'x', fixed: 31.96, start:  22.2, end:  11.8, normal: [0,0,-1], count: 4, railY: 4.25 },
+    { cat: 'sports', axis: 'x', fixed: 31.96, start: -11.8, end: -22.2, normal: [0,0,-1], count: 4, railY: 4.25 },
+
+    // DOĞA VE YOLCULUK (36) — Batı Kanadı
+    { cat: 'nature', axis: 'z', fixed: -26.96, start:  21.5, end: -27.5, normal: [1,0,0],  count: 16, railY: 4.25 },
+    { cat: 'nature', axis: 'z', fixed: -19.44, start:   3.7, end:  14.3, normal: [-1,0,0], count: 5,  railY: 3.92 },
+    { cat: 'nature', axis: 'z', fixed: -18.96, start:  14.3, end:   3.7, normal: [1,0,0],  count: 5,  railY: 3.92 },
+    { cat: 'nature', axis: 'z', fixed: -19.44, start: -16.3, end:  -5.7, normal: [-1,0,0], count: 5,  railY: 3.92 },
+    { cat: 'nature', axis: 'z', fixed: -18.96, start:  -5.7, end: -16.3, normal: [1,0,0],  count: 5,  railY: 3.92 },
+
+    // PORTRE (22) — Merkez Galeri Pavyonu
+    { cat: 'portrait', axis: 'z', fixed: -8.44, start: -1.2, end:  9.2, normal: [-1,0,0], count: 4, railY: 3.92 },
+    { cat: 'portrait', axis: 'z', fixed: -7.96, start:  9.2, end: -1.2, normal: [1,0,0],  count: 4, railY: 3.92 },
+    { cat: 'portrait', axis: 'z', fixed:  7.96, start: -1.2, end:  9.2, normal: [-1,0,0], count: 4, railY: 3.92 },
+    { cat: 'portrait', axis: 'z', fixed:  8.44, start:  9.2, end: -1.2, normal: [1,0,0],  count: 4, railY: 3.92 },
+    { cat: 'portrait', axis: 'x', fixed: -4.26, start: -3.0, end:  3.0, normal: [0,0,1],  count: 3, railY: 3.92 },
+    { cat: 'portrait', axis: 'x', fixed: -4.74, start:  3.0, end: -3.0, normal: [0,0,-1], count: 3, railY: 3.92 },
+
+    // IŞIK VE KAVRAMSAL (26) — Kuzey Koyu Galeri Alanı
+    { cat: 'conceptual', axis: 'x', fixed: -33.96, start: -20.5, end:  20.5, normal: [0,0,1],  count: 14, railY: 4.25 },
+    { cat: 'conceptual', axis: 'x', fixed: -21.26, start: -10.0, end:  -4.0, normal: [0,0,1],  count: 3,  railY: 3.92 },
+    { cat: 'conceptual', axis: 'x', fixed: -21.74, start:  -4.0, end: -10.0, normal: [0,0,-1], count: 3,  railY: 3.92 },
+    { cat: 'conceptual', axis: 'x', fixed: -21.26, start:   4.0, end:  10.0, normal: [0,0,1],  count: 3,  railY: 3.92 },
+    { cat: 'conceptual', axis: 'x', fixed: -21.74, start:  10.0, end:   4.0, normal: [0,0,-1], count: 3,  railY: 3.92 },
+
+    // SOKAK (23) — Doğu Kanadı Ön Bölüm
+    { cat: 'street', axis: 'z', fixed: 26.96, start: -2.5, end: 22.5, normal: [-1,0,0], count: 9, railY: 4.25 },
+    { cat: 'street', axis: 'z', fixed: 18.96, start: 11.0, end: 19.0, normal: [-1,0,0], count: 4, railY: 3.92 },
+    { cat: 'street', axis: 'z', fixed: 19.44, start: 18.5, end: 11.5, normal: [1,0,0],  count: 3, railY: 3.92 },
+    { cat: 'street', axis: 'z', fixed: 18.96, start: -3.5, end:  4.5, normal: [-1,0,0], count: 4, railY: 3.92 },
+    { cat: 'street', axis: 'z', fixed: 19.44, start:  4.0, end: -3.0, normal: [1,0,0],  count: 3, railY: 3.92 },
+
+    // BELGESEL (21) — Doğu Kanadı Arka Bölüm
+    { cat: 'documentary', axis: 'z', fixed: 26.96, start: -28.5, end:  -7.5, normal: [-1,0,0], count: 7, railY: 4.25 },
+    { cat: 'documentary', axis: 'z', fixed: 18.96, start: -17.7, end: -10.3, normal: [-1,0,0], count: 4, railY: 3.92 },
+    { cat: 'documentary', axis: 'z', fixed: 19.44, start: -10.8, end: -17.2, normal: [1,0,0],  count: 3, railY: 3.92 },
+    { cat: 'documentary', axis: 'z', fixed: 18.96, start: -29.9, end: -23.1, normal: [-1,0,0], count: 4, railY: 3.92 },
+    { cat: 'documentary', axis: 'z', fixed: 19.44, start: -23.6, end: -29.4, normal: [1,0,0],  count: 3, railY: 3.92 }
+  ];
+
+  // Her kategori için eserleri grupla
+  const catQueue = {};
+  DATA.categories.forEach(c => { catQueue[c.id] = []; });
+  DATA.works.forEach(w => { if (catQueue[w.cat]) catQueue[w.cat].push(w); });
+
+  const artworks = []; // { id, work, cx, cy, cz, nx, ny, nz, rx, rz, w, h, mesh, tex, loaded, lastUsed }
+  const catNames = {};
+  DATA.categories.forEach(c => { catNames[c.id] = c.name; });
+
+  function addTrackAndSpot(cx, cz, nx, nz, rx, rz, railY) {
+    // 3B Siyah Ray + Dirsek Kolu + Silindirik Spot Gövdesi + Sıcak Parlak Ampul Yüzeyi
+    const armDist = 0.72;
+    const lx = cx + nx * armDist;
+    const lz = cz + nz * armDist;
+    // Duvar üstünden dışarı uzanan siyah galeri kolu
+    const xA = Math.min(cx, lx) - 0.02, xB = Math.max(cx, lx) + 0.02;
+    const zA = Math.min(cz, lz) - 0.02, zB = Math.max(cz, lz) + 0.02;
+    mbLampMetal.box(xA, railY - 0.03, zA, xB, railY + 0.02, zB);
+    // Spot başlığı (siyah kutu/silindir)
+    mbLampMetal.box(lx - 0.065, railY - 0.18, lz - 0.065, lx + 0.065, railY - 0.02, lz + 0.065);
+    // Sıcak LED ampul yüzü (aşağı bakan parlak sarı-beyaz)
+    mbLampBulb.quad(
+      [lx - 0.048, railY - 0.183, lz - 0.048],
+      [lx + 0.048, railY - 0.183, lz - 0.048],
+      [lx + 0.048, railY - 0.183, lz + 0.048],
+      [lx - 0.048, railY - 0.183, lz + 0.048],
+      [0, -1, 0]
+    );
+  }
+
+  for (const seg of WALL_SEGMENTS) {
+    const [nx, ny, nz] = seg.normal;
+    // Duvar yüzüne sağ yön vektörü (izleyicinin sağı: up × normal)
+    const rx = nz, rz = -nx;
+    // Yatay aydınlatma rayı (her duvar segmenti boyunca kesintisiz ince siyah ray)
+    const rOff = 0.72;
+    if (seg.axis === 'x') {
+      const a = Math.min(seg.start, seg.end) - 0.9, b = Math.max(seg.start, seg.end) + 0.9;
+      mbLampMetal.box(a, seg.railY - 0.02, seg.fixed + nz * rOff - 0.025, b, seg.railY + 0.03, seg.fixed + nz * rOff + 0.025);
+    } else {
+      const a = Math.min(seg.start, seg.end) - 0.9, b = Math.max(seg.start, seg.end) + 0.9;
+      mbLampMetal.box(seg.fixed + nx * rOff - 0.025, seg.railY - 0.02, a, seg.fixed + nx * rOff + 0.025, seg.railY + 0.03, b);
+    }
+
+    for (let i = 0; i < seg.count; i++) {
+      const wItem = catQueue[seg.cat].shift();
+      if (!wItem) continue;
+      const t = seg.count === 1 ? 0.5 : i / (seg.count - 1);
+      const along = seg.start + (seg.end - seg.start) * t;
+      const cx = seg.axis === 'x' ? along : seg.fixed;
+      const cz = seg.axis === 'z' ? along : seg.fixed;
+      const cy = 1.72; // Müze göz hizası (1.72 m)
+
+      // Orantılı eser boyutları (yatay / dikey / panoramik)
+      const ar = wItem.ar || 1.5;
+      let pw, ph;
+      if (ar >= 2.0) { pw = 2.05; ph = pw / ar; }
+      else if (ar >= 1.1) { pw = 1.66; ph = pw / ar; }
+      else { ph = 1.62; pw = ph * ar; }
+
+      const matPad = 0.085, frPad = 0.042;
+      const fw = pw + (matPad + frPad) * 2, fh = ph + (matPad + frPad) * 2;
+      const mw = pw + matPad * 2, mh = ph + matPad * 2;
+
+      const pt = (u, v, d) => [cx + rx * u + nx * d, cy + v, cz + rz * u + nz * d];
+      // Gerçek 3B Kutu Müze Çerçevesi (duvara tam oturur, 6.2 cm derinlik -> yandan bakınca asla kesik/havada görünmez!)
+      const pBackA = pt(-fw/2, -fh/2, -0.040), pFrontB = pt(fw/2, fh/2, 0.022);
+      mbFrames.box(
+        Math.min(pBackA[0], pFrontB[0]), Math.min(pBackA[1], pFrontB[1]), Math.min(pBackA[2], pFrontB[2]),
+        Math.max(pBackA[0], pFrontB[0]), Math.max(pBackA[1], pFrontB[1]), Math.max(pBackA[2], pFrontB[2])
+      );
+      // Beyaz/krem paspartu (çerçeve ön yüzüne sıfıra yakın 3 mm oturur -> yan açıda sıfır kenar kayması!)
+      mbMats.quad(pt(-mw/2, -mh/2, 0.025), pt(mw/2, -mh/2, 0.025), pt(mw/2, mh/2, 0.025), pt(-mw/2, mh/2, 0.025), [nx, 0, nz]);
+      // Duvara düşen sıcak spot ışık konisi (duvar yüzeyine yakın, çerçevenin gerisinde)
+      const sw = fw * 1.18, sh = fh * 1.38;
+      mbSpotWashes.quad(pt(-sw/2, -sh*0.44, -0.030), pt(sw/2, -sh*0.44, -0.030), pt(sw/2, sh*0.66, -0.030), pt(-sw/2, sh*0.66, -0.030), [nx, 0, nz]);
+
+      // Fotoğraf yüzeyi (paspartunun 3 mm önünde + PolygonOffset korumalı -> ne flicker ne yan kenar kesilmesi!)
+      const mbArt = new MeshBuilder();
+      mbArt.quad(pt(-pw/2, -ph/2, 0.028), pt(pw/2, -ph/2, 0.028), pt(pw/2, ph/2, 0.028), pt(-pw/2, ph/2, 0.028), [nx, 0, nz], 1, 1);
+
+      // Eserin tam üstündeki 3B galeri spot lambası
+      addTrackAndSpot(cx, cz, nx, nz, rx, rz, seg.railY);
+
+      artworks.push({
+        id: artworks.length,
+        work: wItem,
+        catName: catNames[wItem.cat] || wItem.sub,
+        cx, cy, cz, nx, ny: 0, nz, rx, rz, w: pw, h: ph, fw, fh,
+        mesh: mbArt.build(),
+        tex: null,
+        loading: false,
+        lastUsed: 0
+      });
+    }
+  }
+
+  // Tüm statik mimari mesh'leri derle
+  const MESH = {
+    floor: mbFloor.build(),
+    wallLight: mbWallLight.build(),
+    wallDark: mbWallDark.build(),
+    ceiling: mbCeiling.build(),
+    skylight: mbSkylight.build(),
+    beams: mbBeams.build(),
+    baseboard: mbBaseboard.build(),
+    frames: mbFrames.build(),
+    mats: mbMats.build(),
+    lampMetal: mbLampMetal.build(),
+    lampBulb: mbLampBulb.build(),
+    wood: mbWood.build(),
+    plantPot: mbPlantPot.build(),
+    foliage: mbFoliage.build(),
+    spotWashes: mbSpotWashes.build()
+  };
+
+  // =========================================================================
+  // 7. AKILLI YAKINLIK ÖNCELİKLİ DOKU YÜKLEYİCİ (136 ESER · SIFIR GÖZ KIRPMA)
+  // =========================================================================
+  const MAX_GPU_TEX = 140;
+  const ART_TEX_SIZE = window.innerWidth <= 768 ? 256 : 512;
+  let activeUploads = 0;
+  let totalLoadedOnce = 0;
+  const loadPill = document.getElementById('loadPill');
+  const resizeC = document.createElement('canvas');
+  const resizeCtx = resizeC.getContext('2d');
+
+  function uploadScaledTexture(im) {
+    // Power-of-Two tuvale çizip trilinear mipmap + anizotropik filtreleme aç -> hareket ederken sıfır titreme/flicker!
+    resizeC.width = ART_TEX_SIZE; resizeC.height = ART_TEX_SIZE;
+    resizeCtx.imageSmoothingEnabled = true;
+    resizeCtx.imageSmoothingQuality = 'high';
+    resizeCtx.drawImage(im, 0, 0, ART_TEX_SIZE, ART_TEX_SIZE);
+    return makeTexture(resizeC, { repeat: false });
+  }
+
+  function evictFarthestTextures(cam) {
+    const loaded = artworks.filter(a => a.tex);
+    if (loaded.length <= MAX_GPU_TEX) return;
+    loaded.sort((a, b) => {
+      const da = Math.hypot(a.cx - cam.x, a.cz - cam.z);
+      const db = Math.hypot(b.cx - cam.x, b.cz - cam.z);
+      return db - da;
+    });
+    while (loaded.length > MAX_GPU_TEX - 6) {
+      const victim = loaded.shift();
+      gl.deleteTexture(victim.tex);
+      victim.tex = null;
+    }
+  }
+
+  function streamNearbyTextures(cam) {
+    if (activeUploads >= 4) return;
+    // En yakın yüklenmemiş eseri bul (28 m menzil içinde)
+    let best = null, bestD = 30;
+    for (const a of artworks) {
+      if (a.tex || a.loading) continue;
+      const d = Math.hypot(a.cx - cam.x, a.cz - cam.z);
+      if (d < bestD) { bestD = d; best = a; }
+    }
+    if (!best) return;
+    best.loading = true;
+    activeUploads++;
+    const im = new Image();
+    im.decoding = 'async';
+    im.onload = () => {
+      best.loading = false;
+      activeUploads--;
+      evictFarthestTextures(cam);
+      best.tex = uploadScaledTexture(im);
+      totalLoadedOnce++;
+      if (totalLoadedOnce >= 14 && loadPill.style.opacity !== '0') {
+        loadPill.style.opacity = '0';
+        setTimeout(() => { loadPill.hidden = true; }, 350);
+      }
+    };
+    im.onerror = () => { best.loading = false; activeUploads--; };
+    im.src = best.work.src;
+  }
+
+  // =========================================================================
+  // 8. BÖLÜM IŞINLANMA NOKTALARI & KONUM ALGILAMA (TABELASIZ, TEMİZ HUD)
+  // =========================================================================
+  const ZONES = [
+    { id: 'foyer',       label: 'Giriş',     title: 'Sergi Girişi & Afiş',  sub: 'Açık planlı sergi alanına hoş geldiniz', x: 0,     z: 27.6, yaw: 0 },
+    { id: 'nature',      label: 'Doğa',      title: 'Doğa ve Yolculuk',     sub: 'Batı kanadı ve açık doğa panoları',      x: -14.2, z: 10.0, yaw: -1.1 },
+    { id: 'portrait',    label: 'Portre',    title: 'Portre Pavyonu',       sub: 'Merkez gün ışıklı sergi meydanı',        x: 0,     z: 5.5,  yaw: 0 },
+    { id: 'conceptual',  label: 'Kavramsal', title: 'Işık ve Kavramsal',    sub: 'Kuzey koyu tonlu ışık alanı',            x: 0,     z: -14.5, yaw: 0 },
+    { id: 'street',      label: 'Sokak',     title: 'Sokak Seçkisi',        sub: 'Doğu kanadı ön galeri alanı',            x: 14.2,  z: 14.0, yaw: 1.2 },
+    { id: 'documentary', label: 'Belgesel',  title: 'Belgesel Seçkisi',     sub: 'Doğu kanadı arka galeri alanı',          x: 14.2,  z: -15.0, yaw: 1.2 },
+    { id: 'sports',      label: 'Spor',      title: 'Spor Anları',          sub: 'Güney giriş kanat duvarları',            x: -16.8, z: 27.2, yaw: Math.PI }
+  ];
+
+  function detectZone(x, z) {
+    if (z > 21.8 && Math.abs(x) < 10) return ZONES[0];
+    if (z > 22.5 && Math.abs(x) >= 10) return ZONES[6];
+    if (x < -11.5) return ZONES[1];
+    if (x > 11.5 && z >= -6.5) return ZONES[4];
+    if (x > 11.5 && z < -6.5) return ZONES[5];
+    if (z < -8.0) return ZONES[3];
+    return ZONES[2];
+  }
+
+  // =========================================================================
+  // 9. KAMERA DURUMU, ÇARPIŞMA, KÜBİK EASE-IN-OUT GEÇİŞ VE KONTROLLER
+  // =========================================================================
+  const cam = { x: 0, y: 1.66, z: 27.6, yaw: 0, pitch: -0.02, anim: null };
+  const keys = {};
+  let hoveredArt = null;
+  let selectedArt = null;
+  let tourOn = false;
+  let tourIdx = 0;
+  let tourTimer = 0;
+
+  function normAngle(a) {
+    while (a > Math.PI) a -= Math.PI * 2;
+    while (a < -Math.PI) a += Math.PI * 2;
+    return a;
+  }
+
+  const camVeil = document.getElementById('camVeil');
+  const artCardEl = document.getElementById('artCard');
+  let veilTimer = null;
+  let cardRevealPending = false;
+
+  function pulseTransitionVeil(durMs) {
+    camVeil.classList.add('is-pulse');
+    clearTimeout(veilTimer);
+    veilTimer = setTimeout(() => camVeil.classList.remove('is-pulse'), durMs || 460);
+  }
+
+  function canStand(x, z) {
+    if (x < HALL.minX + 0.85 || x > HALL.maxX - 0.85 || z < HALL.minZ + 0.85 || z > HALL.maxZ - 0.85) return false;
+    for (const [x0, z0, x1, z1] of colliders) {
+      if (x > x0 && x < x1 && z > z0 && z < z1) return false;
+    }
+    return true;
+  }
+
+  // =========================================================================
+  // 9B. A* DUVAR ETRAFINDAN AKILLI YOL BULUCU (ASLA DUVARDAN GEÇMEZ!)
+  // =========================================================================
+  // Kesin 2B doğru parçası - AABB çarpışma testi (hiçbir duvar köşesini asla sıyırmaz!)
+  function segHitsBox2D(x0, z0, x1, z1, bx0, bz0, bx1, bz1) {
+    let t0 = 0, t1 = 1;
+    const dx = x1 - x0, dz = z1 - z0;
+    const checks = [[-dx, x0 - bx0], [dx, bx1 - x0], [-dz, z0 - bz0], [dz, bz1 - z0]];
+    for (let i = 0; i < 4; i++) {
+      const p = checks[i][0], q = checks[i][1];
+      if (Math.abs(p) < 1e-9) { if (q < 0) return false; }
+      else {
+        const r = q / p;
+        if (p < 0) { if (r > t1) return false; if (r > t0) t0 = r; }
+        else       { if (r < t0) return false; if (r < t1) t1 = r; }
+      }
+    }
+    return t0 <= t1;
+  }
+
+  function hasLineOfSight(x0, z0, x1, z1, pad) {
+    const p = pad || 0;
+    if (!canStand(x0, z0) || !canStand(x1, z1)) return false;
+    for (const [bx0, bz0, bx1, bz1] of colliders) {
+      if (segHitsBox2D(x0, z0, x1, z1, bx0 - p, bz0 - p, bx1 + p, bz1 + p)) return false;
+    }
+    return true;
+  }
+
+  const NAV_STEP = 0.5;
+  const NAV_W = Math.round((HALL.maxX - HALL.minX) / NAV_STEP);
+  const NAV_H = Math.round((HALL.maxZ - HALL.minZ) / NAV_STEP);
+  const navWalk = new Uint8Array(NAV_W * NAV_H);
+  for (let gz = 0; gz < NAV_H; gz++) {
+    for (let gx = 0; gx < NAV_W; gx++) {
+      const wx = HALL.minX + (gx + 0.5) * NAV_STEP;
+      const wz = HALL.minZ + (gz + 0.5) * NAV_STEP;
+      navWalk[gz * NAV_W + gx] = canStand(wx, wz) ? 1 : 0;
+    }
+  }
+
+  function nearestWalkCell(wx, wz) {
+    const gx0 = Math.max(0, Math.min(NAV_W - 1, Math.floor((wx - HALL.minX) / NAV_STEP)));
+    const gz0 = Math.max(0, Math.min(NAV_H - 1, Math.floor((wz - HALL.minZ) / NAV_STEP)));
+    if (navWalk[gz0 * NAV_W + gx0]) return [gx0, gz0];
+    for (let r = 1; r <= 6; r++) {
+      for (let dz = -r; dz <= r; dz++) {
+        for (let dx = -r; dx <= r; dx++) {
+          const gx = gx0 + dx, gz = gz0 + dz;
+          if (gx >= 0 && gx < NAV_W && gz >= 0 && gz < NAV_H && navWalk[gz * NAV_W + gx]) return [gx, gz];
+        }
+      }
+    }
+    return [gx0, gz0];
+  }
+
+  function findGalleryPath(sx, sz, tx, tz) {
+    if (hasLineOfSight(sx, sz, tx, tz, 0.04)) return [[sx, sz], [tx, tz]];
+    const [sgx, sgz] = nearestWalkCell(sx, sz);
+    const [tgx, tgz] = nearestWalkCell(tx, tz);
+    const N = NAV_W * NAV_H;
+    const gScore = new Float32Array(N); gScore.fill(1e9);
+    const fScore = new Float32Array(N); fScore.fill(1e9);
+    const came = new Int32Array(N); came.fill(-1);
+    const closed = new Uint8Array(N);
+    const sIdx = sgz * NAV_W + sgx, tIdx = tgz * NAV_W + tgx;
+    gScore[sIdx] = 0;
+    fScore[sIdx] = Math.hypot(tgx - sgx, tgz - sgz);
+    const open = [sIdx];
+    const dirs = [[1,0,1],[-1,0,1],[0,1,1],[0,-1,1],[1,1,1.414],[1,-1,1.414],[-1,1,1.414],[-1,-1,1.414]];
+
+    let found = false;
+    while (open.length) {
+      let bi = 0;
+      for (let i = 1; i < open.length; i++) if (fScore[open[i]] < fScore[open[bi]]) bi = i;
+      const cur = open[bi];
+      open.splice(bi, 1);
+      if (cur === tIdx) { found = true; break; }
+      if (closed[cur]) continue;
+      closed[cur] = 1;
+      const cx = cur % NAV_W, cz = (cur / NAV_W) | 0;
+      for (const [dx, dz, cost] of dirs) {
+        const nx = cx + dx, nz = cz + dz;
+        if (nx < 0 || nx >= NAV_W || nz < 0 || nz >= NAV_H) continue;
+        const ni = nz * NAV_W + nx;
+        if (!navWalk[ni] || closed[ni]) continue;
+        // Çapraz köşe kesmesini engelle
+        if (dx && dz && (!navWalk[cz * NAV_W + nx] || !navWalk[nz * NAV_W + cx])) continue;
+        const ng = gScore[cur] + cost;
+        if (ng < gScore[ni]) {
+          came[ni] = cur;
+          gScore[ni] = ng;
+          fScore[ni] = ng + Math.hypot(tgx - nx, tgz - nz);
+          open.push(ni);
+        }
+      }
+    }
+    if (!found) return [[sx, sz], [tx, tz]];
+
+    const raw = [];
+    let cur = tIdx;
+    while (cur !== -1) {
+      const cx = cur % NAV_W, cz = (cur / NAV_W) | 0;
+      raw.push([HALL.minX + (cx + 0.5) * NAV_STEP, HALL.minZ + (cz + 0.5) * NAV_STEP]);
+      cur = came[cur];
+    }
+    raw.reverse();
+    raw.unshift([sx, sz]);
+    raw.push([tx, tz]);
+
+    // String-pulling (köşe sadeleştirme — kesin AABB kontrolüyle duvara asla değmeden en akıcı yolu çıkarır)
+    const smooth = [raw[0]];
+    let anchor = 0;
+    while (anchor < raw.length - 1) {
+      let far = raw.length - 1;
+      while (far > anchor + 1 && !hasLineOfSight(raw[anchor][0], raw[anchor][1], raw[far][0], raw[far][1], 0.04)) {
+        far--;
+      }
+      smooth.push(raw[far]);
+      anchor = far;
+    }
+    return smooth;
+  }
+
+  function samplePolyline(pts, u) {
+    if (pts.length <= 1) return pts[0];
+    let total = 0;
+    const segs = [];
+    for (let i = 0; i < pts.length - 1; i++) {
+      const len = Math.hypot(pts[i+1][0] - pts[i][0], pts[i+1][1] - pts[i][1]);
+      segs.push(len); total += len;
+    }
+    if (total < 1e-4) return pts[pts.length - 1];
+    let target = u * total;
+    for (let i = 0; i < segs.length; i++) {
+      if (target <= segs[i] || i === segs.length - 1) {
+        const f = segs[i] > 1e-4 ? Math.max(0, Math.min(1, target / segs[i])) : 1;
+        return [pts[i][0] + (pts[i+1][0] - pts[i][0]) * f, pts[i][1] + (pts[i+1][1] - pts[i][1]) * f];
+      }
+      target -= segs[i];
+    }
+    return pts[pts.length - 1];
+  }
+
+  function glideTo(tx, tz, tyaw, tpitch, dur) {
+    const pts = findGalleryPath(cam.x, cam.z, tx, tz);
+    let pathLen = 0;
+    for (let i = 0; i < pts.length - 1; i++) pathLen += Math.hypot(pts[i+1][0] - pts[i][0], pts[i+1][1] - pts[i][1]);
+    const dYaw = normAngle((tyaw === undefined ? cam.yaw : tyaw) - cam.yaw);
+    // Sakin ve ipeksi yürüyüş hızı (uzun duvar dönüşlerinde doğal yürüyüş ritmi)
+    const d = dur || Math.min(4.2, Math.max(1.45, pathLen * 0.17 + Math.abs(dYaw) * 0.44));
+    cam.anim = {
+      pts, syaw: cam.yaw, spitch: cam.pitch,
+      tyaw: cam.yaw + dYaw,
+      tpitch: tpitch === undefined ? 0 : tpitch,
+      t: 0, dur: d
+    };
+  }
+
+  function prepareCard(art) {
+    // Sadece fotoğrafın türü ve adı (foto numarası ve EXIF yok)
+    document.getElementById('artCat').textContent = art.catName;
+    document.getElementById('artTitle').textContent = art.work.title;
+    artCardEl.classList.remove('is-vis');
+    artCardEl.hidden = false;
+    cardRevealPending = true;
+  }
+
+  function revealCardNow() {
+    if (!selectedArt || !cardRevealPending) return;
+    cardRevealPending = false;
+    requestAnimationFrame(() => {
+      if (selectedArt) artCardEl.classList.add('is-vis');
+    });
+  }
+
+  function hideCardSmooth() {
+    cardRevealPending = false;
+    artCardEl.classList.remove('is-vis');
+    artCardEl.hidden = true;
+    selectedArt = null;
+  }
+
+  function focusArtwork(art) {
+    const wasSwitching = Boolean(selectedArt && selectedArt !== art);
+    selectedArt = art;
+    // Hem yatay hem dikey fotoğrafların altında 2 satırlı kart için ferah boşluk bırakacak mesafe ve açı
+    let dist = Math.max(3.05, art.fh * 1.84, art.fw * 1.24);
+    let tx = art.cx + art.nx * dist;
+    let tz = art.cz + art.nz * dist;
+    while (!canStand(tx, tz) && dist > 1.35) {
+      dist -= 0.25;
+      tx = art.cx + art.nx * dist;
+      tz = art.cz + art.nz * dist;
+    }
+    const tyaw = Math.atan2(-art.nx, art.nz);
+
+    pulseTransitionVeil(wasSwitching ? 480 : 360);
+    glideTo(tx, tz, tyaw, -0.04);
+    prepareCard(art);
+  }
+
+  function positionCardUnderArtwork(proj, view) {
+    if (!selectedArt || artCardEl.hidden) return;
+    const cssW = window.innerWidth, cssH = window.innerHeight;
+    if (cssW <= 960) {
+      artCardEl.style.left = '';
+      artCardEl.style.top = '';
+      artCardEl.style.width = '';
+      return;
+    }
+    const a = selectedArt;
+    const corners = [
+      [a.cx - a.rx * a.fw * 0.5, a.cy - a.fh * 0.5, a.cz - a.rz * a.fw * 0.5],
+      [a.cx + a.rx * a.fw * 0.5, a.cy - a.fh * 0.5, a.cz + a.rz * a.fw * 0.5],
+      [a.cx + a.rx * a.fw * 0.5, a.cy + a.fh * 0.5, a.cz + a.rz * a.fw * 0.5],
+      [a.cx - a.rx * a.fw * 0.5, a.cy + a.fh * 0.5, a.cz - a.rz * a.fw * 0.5]
+    ];
+    let minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9, ok = 0;
+    for (const c of corners) {
+      const p = project3D(c[0], c[1], c[2], proj, view, cssW, cssH);
+      if (!p) continue;
+      ok++;
+      if (p.x < minX) minX = p.x; if (p.x > maxX) maxX = p.x;
+      if (p.y < minY) minY = p.y; if (p.y > maxY) maxY = p.y;
+    }
+    if (ok < 2) return;
+    // Kart genişliğini fotoğrafa göre ortala (dikeyde de uzun isimlerin iki satırlı karta rahat sığması için 340–540px)
+    const photoW = Math.max(120, maxX - minX);
+    const cardW = Math.round(Math.min(Math.max(photoW, 340), Math.min(540, cssW - 440)));
+    artCardEl.style.width = cardW + 'px';
+    const cardH = artCardEl.offsetHeight || 78;
+    const centerX = (minX + maxX) * 0.5;
+    let left = centerX - cardW * 0.5;
+    left = Math.max(16, Math.min(cssW - cardW - 216, left));
+    // Fotoğrafın TAM ALTINDA (12 px nefes boşluğu, asla fotoğrafı kapatmasın!)
+    let top = maxY + 12;
+    top = Math.min(cssH - cardH - 14, Math.max(maxY + 8, top));
+    artCardEl.style.left = Math.round(left) + 'px';
+    artCardEl.style.top = Math.round(top) + 'px';
+    artCardEl.style.bottom = 'auto';
+  }
+
+  // Üst bölüm navigasyonu
+  const roomNav = document.getElementById('roomNav');
+  ZONES.forEach(z => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'room-btn'; b.dataset.zid = z.id; b.textContent = z.label;
+    b.addEventListener('click', () => {
+      stopTour();
+      hideCardSmooth();
+      glideTo(z.x, z.z, z.yaw, -0.02);
+    });
+    roomNav.appendChild(b);
   });
 
-  // 2) 6 TEMATİK SERGİ SALONU & 58 KÜRASYONLU ESER
-  const DATA = window.SERGI_DATA || {};
-  let globalArtIdx = 0;
+  // Rehberli Tur (Her bölümden seçkin duraklar)
+  const tourStops = [];
+  const perCat = { sports: 2, nature: 4, portrait: 4, conceptual: 4, street: 3, documentary: 3 };
+  const seenTour = {};
+  artworks.forEach(a => {
+    const c = a.work.cat;
+    seenTour[c] = (seenTour[c] || 0) + 1;
+    if (seenTour[c] <= (perCat[c] || 3) && (seenTour[c] === 1 || a.id % 4 === 0)) tourStops.push(a);
+  });
 
-  for (const rm of ROOMS.slice(1)) {
-   const list = DATA[rm.id] || [];
-   const isWest = rm.side === 'west';
-   const { x0, x1, z0, z1, h } = rm;
-   const lenX = x1 - x0;
-   const perWall = Math.ceil(list.length / 2); // 5 (Spor'da 4)
-   const spacing = (lenX - 3.6) / Math.max(1, perWall - 1);
-   const startX = isWest ? (x1 - 2.3) : (x0 + 2.3);
-   const stepDir = isWest ? -1 : 1;
+  const btnTour = document.getElementById('btnTour');
+  function startTour() {
+    tourOn = true; tourIdx = 0; tourTimer = 0;
+    btnTour.setAttribute('aria-pressed', 'true');
+    btnTour.textContent = '⏸ Turu Durdur';
+    if (tourStops.length) focusArtwork(tourStops[0]);
+  }
+  function stopTour() {
+    tourOn = false;
+    btnTour.setAttribute('aria-pressed', 'false');
+    btnTour.textContent = '▶ Rehberli Tur';
+  }
+  btnTour.addEventListener('click', () => tourOn ? stopTour() : startTour());
 
-   // Zemin & Tavan (Fuaye sınırından 0.002m taşmadan temiz birleşim, kapı eşiği dahil!)
-   addQuad([x0, 0.002, z1], [x1, 0.002, z1], [x1, 0.002, z0], [x0, 0.002, z0], [0, 1, 0], { tex: TEX[rm.floorStyle], color: [0.95, 0.94, 0.92], ambient: rm.ambient + 0.16 }, Math.round(lenX / 2.6), 3);
-   addQuad([x0, h, z0], [x1, h, z0], [x1, h, z1], [x0, h, z1], [0, -1, 0], { color: rm.ceilCol, ambient: rm.ambient + 0.1 });
-   // Tavan ışık şeridi (modern galeri rayı)
-   addQuad([x0 + 1.5, h - 0.03, rm.zCenter - 0.35], [x1 - 1.5, h - 0.03, rm.zCenter - 0.35], [x1 - 1.5, h - 0.03, rm.zCenter + 0.35], [x0 + 1.5, h - 0.03, rm.zCenter + 0.35], [0, -1, 0], { color: rm.spotColor, emissive: 0.92 });
+  document.getElementById('btnFull').addEventListener('click', () => {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+    else document.exitFullscreen?.();
+  });
 
-   // Kuzey ve Güney Sergi Duvarları (0.22m kapı kasası içerisinden başlar -> fuaye duvarıyla SIFIR çakışma!)
-   const wallX0 = isWest ? x0 : x0 + 0.22;
-   const wallX1 = isWest ? x1 - 0.22 : x1;
-   const spotStartX = isWest ? (startX - (perWall - 1) * spacing) : startX;
-   const wallOpts = {
-    color: rm.wallCol, ambient: rm.ambient, spotCol: rm.spotColor,
-    wallSpots: true, spotSpacing: spacing, spotStart: spotStartX, spotCount: perWall
-   };
-   addQuad([wallX0, 0, z0], [wallX1, 0, z0], [wallX1, h, z0], [wallX0, h, z0], [0, 0, 1], wallOpts);
-   addQuad([wallX1, 0, z1], [wallX0, 0, z1], [wallX0, h, z1], [wallX1, h, z1], [0, 0, -1], wallOpts);
+  document.getElementById('btnEnter').addEventListener('click', () => { document.getElementById('splash').hidden = true; });
+  document.getElementById('btnEnterTour').addEventListener('click', () => { document.getElementById('splash').hidden = true; startTour(); });
 
-   // Süpürgelik (ince koyu çizgi)
-   const baseCol = [rm.wallCol[0] * 0.45, rm.wallCol[1] * 0.45, rm.wallCol[2] * 0.45];
-   addBox(wallX0, 0, z0 + 0.005, wallX1, 0.12, z0 + 0.035, { color: baseCol, ambient: rm.ambient });
-   addBox(wallX0, 0, z1 - 0.035, wallX1, 0.12, z1 - 0.005, { color: baseCol, ambient: rm.ambient });
+  // Eser kartı düğmeleri
+  document.getElementById('artClose').addEventListener('click', () => { hideCardSmooth(); stopTour(); });
+  document.getElementById('artPrev').addEventListener('click', () => {
+    if (!selectedArt) return;
+    stopTour();
+    focusArtwork(artworks[(selectedArt.id - 1 + artworks.length) % artworks.length]);
+  });
+  document.getElementById('artNext').addEventListener('click', () => {
+    if (!selectedArt) return;
+    stopTour();
+    focusArtwork(artworks[(selectedArt.id + 1) % artworks.length]);
+  });
+  document.getElementById('artZoom').addEventListener('click', () => {
+    if (!selectedArt) return;
+    document.getElementById('lbImg').src = selectedArt.work.src;
+    document.getElementById('lbTitle').textContent = selectedArt.work.title;
+    document.getElementById('lbSub').textContent = selectedArt.catName;
+    document.getElementById('lightbox').hidden = false;
+  });
+  document.getElementById('lbClose').addEventListener('click', () => { document.getElementById('lightbox').hidden = true; });
+  document.getElementById('lightbox').addEventListener('click', e => { if (e.target.id === 'lightbox') e.currentTarget.hidden = true; });
 
-   // Uç Duvar + Büyük Salon Küratör Panosu + Bank
-   const endX = isWest ? x0 : x1;
-   const endN = isWest ? [1, 0, 0] : [-1, 0, 0];
-   if (isWest) {
-    addQuad([endX, 0, z0], [endX, 0, z1], [endX, h, z1], [endX, h, z0], endN, { color: rm.wallCol, ambient: rm.ambient });
-   } else {
-    addQuad([endX, 0, z1], [endX, 0, z0], [endX, h, z0], [endX, h, z1], endN, { color: rm.wallCol, ambient: rm.ambient });
-   }
-   const isDarkRoom = rm.wallCol[0] < 0.35;
-   const endTex = makeSignTex(rm.num + ' · ' + list.length + ' ESER', rm.title, rm.sub, !isDarkRoom, 1024, 512);
-   const pxEnd = isWest ? endX + 0.08 : endX - 0.08;
-   if (isWest) {
-    // Batı uç duvar (-X'e bakarken SOL = +Z, SAĞ = -Z!)
-    addQuad([pxEnd, 1.3, rm.zCenter + 2.0], [pxEnd, 1.3, rm.zCenter - 2.0], [pxEnd, 3.1, rm.zCenter - 2.0], [pxEnd, 3.1, rm.zCenter + 2.0], [1, 0, 0], { tex: endTex, emissive: 0.88 });
-   } else {
-    // Doğu uç duvar (+X'e bakarken SOL = -Z, SAĞ = +Z!)
-    addQuad([pxEnd, 1.3, rm.zCenter - 2.0], [pxEnd, 1.3, rm.zCenter + 2.0], [pxEnd, 3.1, rm.zCenter + 2.0], [pxEnd, 3.1, rm.zCenter - 2.0], [-1, 0, 0], { tex: endTex, emissive: 0.88 });
-   }
-
-   // Koridor iç giriş yanakları & iç lento (fuaye duvarından 0.22m içeride -> SIFIR Z-fighting!)
-   const entX = isWest ? (x1 - 0.22) : (x0 + 0.22);
-   const entN = isWest ? [-1, 0, 0] : [1, 0, 0];
-   for (const [ya, yb] of [[z0, rm.zCenter - 1.9], [rm.zCenter + 1.9, z1]]) {
-    if (isWest) addQuad([entX, 0, yb], [entX, 0, ya], [entX, h, ya], [entX, h, yb], entN, { color: rm.wallCol, ambient: rm.ambient });
-    else addQuad([entX, 0, ya], [entX, 0, yb], [entX, h, yb], [entX, h, ya], entN, { color: rm.wallCol, ambient: rm.ambient });
-   }
-   if (isWest) addQuad([entX, doorH, rm.zCenter + 1.9], [entX, doorH, rm.zCenter - 1.9], [entX, h, rm.zCenter - 1.9], [entX, h, rm.zCenter + 1.9], entN, { color: rm.wallCol, ambient: rm.ambient });
-   else addQuad([entX, doorH, rm.zCenter - 1.9], [entX, doorH, rm.zCenter + 1.9], [entX, h, rm.zCenter + 1.9], [entX, h, rm.zCenter - 1.9], entN, { color: rm.wallCol, ambient: rm.ambient });
-
-   // Koridor ortasında şık müze bankı
-   addBench((x0 + x1) * 0.5, rm.zCenter, 2.5, 0.72);
-
-   // ESERLERİ AS (Gerçek Müze U-Rotası: Kuzey duvarı girişten uca, Güney duvarı uçtan girişe!)
-   list.forEach((item, idx) => {
-    const onNorth = idx < perWall;
-    const slot = onNorth ? idx : ((perWall - 1) - (idx - perWall));
-    const ax = startX + stepDir * slot * spacing;
-    const az = onNorth ? z0 : z1;
-    const facingZ = onNorth ? 1 : -1;
-
-    // Fotoğrafın gerçek en-boy oranına göre müze boyutu (yatay ~1.85m x 1.23m, dikey ~1.18m x 1.72m)
-    const aspect = (item.w || 1500) / Math.max(1, item.h || 1000);
-    let pw, ph;
-    if (aspect >= 1.0) {
-     pw = clamp(1.30 * Math.sqrt(aspect), 1.45, 1.92);
-     ph = pw / aspect;
-    } else {
-     ph = 1.66;
-     pw = clamp(ph * aspect, 1.02, 1.36);
+  // Ray-AABB duvar kesişimi (duvar arkasındaki fotoğrafa yanlışlıkla tıklamayı engeller!)
+  function rayHitBox(ray, b) {
+    let tmin = -1e9, tmax = 1e9;
+    const o = [ray.ox, ray.oy, ray.oz], d = [ray.dx, ray.dy, ray.dz];
+    for (let i = 0; i < 3; i++) {
+      const bMin = b[i], bMax = b[i + 3];
+      if (Math.abs(d[i]) < 1e-6) {
+        if (o[i] < bMin || o[i] > bMax) return 1e9;
+      } else {
+        let t1 = (bMin - o[i]) / d[i], t2 = (bMax - o[i]) / d[i];
+        if (t1 > t2) { const tmp = t1; t1 = t2; t2 = tmp; }
+        if (t1 > tmin) tmin = t1;
+        if (t2 < tmax) tmax = t2;
+        if (tmin > tmax) return 1e9;
+      }
     }
-    const cy = 1.74; // Müze standart göz hizası (174 cm)
-    const pad = 0.09; // Paspartu payı
-    const fw = pw + pad * 2, fh2 = ph + pad * 2;
-    const zWall = az + facingZ * 0.03;
+    return tmin > 0.05 ? tmin : 1e9;
+  }
 
-    // 3B Çerçeve kasası (duvardan 0.015m önden başlar -> duvarla sıfır Z-fighting!)
-    const zBack = az + facingZ * 0.015;
-    const zOut = az + facingZ * 0.085;
-    addBox(ax - fw / 2 - 0.045, cy - fh2 / 2 - 0.045, Math.min(zBack, zOut), ax + fw / 2 + 0.045, cy + fh2 / 2 + 0.045, Math.max(zBack, zOut), { color: rm.frameCol, ambient: 0.52 });
+  // Raycast: Eser ve Zemin Tıklaması (Duvarların arkasındaki eserleri kapatır)
+  function pickAt(clientX, clientY) {
+    const rect = canvas.getBoundingClientRect();
+    const nx = ((clientX - rect.left) / rect.width) * 2 - 1;
+    const ny = 1 - ((clientY - rect.top) / rect.height) * 2;
+    const fov = 58 * Math.PI / 180;
+    const ray = screenRay(nx, ny, cam, fov, rect.width / rect.height);
 
-    // Paspartu (krem/beyaz karton — çerçeve ön yüzünden 0.008m önde)
-    const zMat = az + facingZ * 0.093;
-    if (onNorth) {
-     addQuad([ax - fw / 2, cy - fh2 / 2, zMat], [ax + fw / 2, cy - fh2 / 2, zMat], [ax + fw / 2, cy + fh2 / 2, zMat], [ax - fw / 2, cy + fh2 / 2, zMat], [0, 0, 1], { color: [0.95, 0.93, 0.89], ambient: 0.82, emissive: 0.25 });
-    } else {
-     addQuad([ax + fw / 2, cy - fh2 / 2, zMat], [ax - fw / 2, cy - fh2 / 2, zMat], [ax - fw / 2, cy + fh2 / 2, zMat], [ax + fw / 2, cy + fh2 / 2, zMat], [0, 0, -1], { color: [0.95, 0.93, 0.89], ambient: 0.82, emissive: 0.25 });
+    // Önce en yakın katı sergi duvarı mesafesini bul
+    let wallLimit = 26;
+    for (const wb of wallBoxes) {
+      const wt = rayHitBox(ray, wb);
+      if (wt < wallLimit) wallLimit = wt;
     }
 
-    // Eser yüzeyi (paspartudan 0.012m önde -> uzaktan bile sıfır Z-fighting!)
-    const zPic = az + facingZ * 0.105;
-    let picMesh;
-    if (onNorth) {
-     picMesh = addQuad([ax - pw / 2, cy - ph / 2, zPic], [ax + pw / 2, cy - ph / 2, zPic], [ax + pw / 2, cy + ph / 2, zPic], [ax - pw / 2, cy + ph / 2, zPic], [0, 0, 1], { tex: TEX.placeholder, emissive: 0.88, spotCol: rm.spotColor });
+    let hitArt = null, bestT = wallLimit + 0.05;
+    for (const a of artworks) {
+      const denom = ray.dx * a.nx + ray.dy * a.ny + ray.dz * a.nz;
+      if (denom >= -0.001) continue; // Ön yüzden vurmalı
+      const t = ((a.cx - ray.ox) * a.nx + (a.cy - ray.oy) * a.ny + (a.cz - ray.oz) * a.nz) / denom;
+      if (t <= 0.1 || t >= bestT) continue;
+      const hx = ray.ox + ray.dx * t - a.cx;
+      const hy = ray.oy + ray.dy * t - a.cy;
+      const hz = ray.oz + ray.dz * t - a.cz;
+      const u = hx * a.rx + hz * a.rz;
+      if (Math.abs(u) <= a.fw * 0.54 && Math.abs(hy) <= a.fh * 0.54) {
+        bestT = t; hitArt = a;
+      }
+    }
+    if (hitArt) return { type: 'art', art: hitArt };
+
+    // Zemin tıklaması (y = 0, duvarın önündeki zemin)
+    if (ray.dy < -0.02) {
+      const t = -ray.oy / ray.dy;
+      if (t > 0.6 && t < Math.min(30, wallLimit)) {
+        const fx = ray.ox + ray.dx * t, fz = ray.oz + ray.dz * t;
+        if (canStand(fx, fz)) return { type: 'floor', x: fx, z: fz };
+      }
+    }
+    return null;
+  }
+
+  // Sergide ve tam boyut görünümde sağ tık / sürükleyerek kopyalamayı kapat
+  document.addEventListener('contextmenu', e => e.preventDefault());
+  document.addEventListener('dragstart', e => e.preventDefault());
+
+  // Fare / Dokunma Sürükle-Bak & Tıkla-Yürü/Seç
+  let dragging = false, moved = false, lastX = 0, lastY = 0;
+  canvas.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    dragging = true; moved = false; lastX = e.clientX; lastY = e.clientY;
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener('pointermove', e => {
+    if (dragging) {
+      const dx = e.clientX - lastX, dy = e.clientY - lastY;
+      if (Math.hypot(dx, dy) > 3) moved = true;
+      if (moved) {
+        cam.anim = null; stopTour();
+        cam.yaw -= dx * 0.0042;
+        cam.pitch = Math.max(-0.55, Math.min(0.62, cam.pitch - dy * 0.0036));
+      }
+      lastX = e.clientX; lastY = e.clientY;
     } else {
-     picMesh = addQuad([ax + pw / 2, cy - ph / 2, zPic], [ax - pw / 2, cy - ph / 2, zPic], [ax - pw / 2, cy + ph / 2, zPic], [ax + pw / 2, cy + ph / 2, zPic], [0, 0, -1], { tex: TEX.placeholder, emissive: 0.88, spotCol: rm.spotColor });
+      const p = pickAt(e.clientX, e.clientY);
+      hoveredArt = p && p.type === 'art' ? p.art : null;
+      canvas.classList.toggle('is-hover-art', Boolean(hoveredArt));
+    }
+  });
+  canvas.addEventListener('pointerup', e => {
+    if (!dragging) return;
+    dragging = false;
+    if (!moved) {
+      const p = pickAt(e.clientX, e.clientY);
+      if (p && p.type === 'art') { stopTour(); focusArtwork(p.art); }
+      else if (p && p.type === 'floor') {
+        stopTour();
+        hideCardSmooth();
+        glideTo(p.x, p.z, cam.yaw, cam.pitch);
+      }
+    }
+  });
+
+  // Klavye ve mobil D-Pad
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      document.getElementById('lightbox').hidden = true;
+      hideCardSmooth(); stopTour();
+      return;
+    }
+    keys[e.key.toLowerCase()] = true;
+  });
+  document.addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
+
+  document.querySelectorAll('.touch-pad button').forEach(b => {
+    const k = b.dataset.move;
+    b.addEventListener('pointerdown', () => { keys['touch_' + k] = true; });
+    b.addEventListener('pointerup', () => { keys['touch_' + k] = false; });
+    b.addEventListener('pointerleave', () => { keys['touch_' + k] = false; });
+  });
+
+  // =========================================================================
+  // 10. İNTERAKTİF AÇIK ALAN KROKİSİ (MİNİMAP)
+  // =========================================================================
+  const mini = document.getElementById('miniMap');
+  const mctx = mini.getContext('2d');
+  const worldToMap = (wx, wz) => [
+    12 + ((wx - HALL.minX) / (HALL.maxX - HALL.minX)) * (mini.width - 24),
+    12 + ((wz - HALL.minZ) / (HALL.maxZ - HALL.minZ)) * (mini.height - 24)
+  ];
+  const mapToWorld = (mx, my) => [
+    HALL.minX + ((mx - 12) / (mini.width - 24)) * (HALL.maxX - HALL.minX),
+    HALL.minZ + ((my - 12) / (mini.height - 24)) * (HALL.maxZ - HALL.minZ)
+  ];
+
+  mini.addEventListener('click', e => {
+    const r = mini.getBoundingClientRect();
+    const [wx, wz] = mapToWorld(((e.clientX - r.left) / r.width) * mini.width, ((e.clientY - r.top) / r.height) * mini.height);
+    if (canStand(wx, wz)) {
+      stopTour();
+      hideCardSmooth();
+      glideTo(wx, wz, cam.yaw, 0);
+    }
+  });
+
+  function drawMinimap() {
+    mctx.clearRect(0, 0, mini.width, mini.height);
+    mctx.fillStyle = '#181b19'; mctx.fillRect(0, 0, mini.width, mini.height);
+    // Dış galeri sınırı
+    const [x0, y0] = worldToMap(HALL.minX, HALL.minZ);
+    const [x1, y1] = worldToMap(HALL.maxX, HALL.maxZ);
+    mctx.fillStyle = '#262926'; mctx.fillRect(x0, y0, x1 - x0, y1 - y0);
+    mctx.strokeStyle = '#5c5a52'; mctx.lineWidth = 1.5; mctx.strokeRect(x0, y0, x1 - x0, y1 - y0);
+
+    // Serbest sergi adaları & giriş afişi
+    for (const isl of islandsForMap) {
+      const [ix0, iy0] = worldToMap(isl.x0, isl.z0);
+      const [ix1, iy1] = worldToMap(isl.x1, isl.z1);
+      mctx.fillStyle = isl.isPoster ? '#e8c288' : (isl.dark ? '#7c828c' : '#cfc9bc');
+      mctx.fillRect(ix0, iy0, Math.max(2.5, ix1 - ix0), Math.max(2.5, iy1 - iy0));
     }
 
-    // Müze künye plaketi (çerçevenin sağ alt yanında!)
-    const plqX = ax + (onNorth ? 1 : -1) * (fw / 2 + 0.24);
-    const plqY = cy - fh2 / 2 + 0.16;
-    const plqZ = az + facingZ * 0.025;
-    const plqTex = makePlaqueTex(item.title, String(idx + 1).padStart(2, '0'));
-    if (onNorth) {
-     addQuad([plqX - 0.14, plqY - 0.07, plqZ], [plqX + 0.14, plqY - 0.07, plqZ], [plqX + 0.14, plqY + 0.07, plqZ], [plqX - 0.14, plqY + 0.07, plqZ], [0, 0, 1], { tex: plqTex, emissive: 0.55 });
-    } else {
-     addQuad([plqX + 0.14, plqY - 0.07, plqZ], [plqX - 0.14, plqY - 0.07, plqZ], [plqX - 0.14, plqY + 0.07, plqZ], [plqX + 0.14, plqY + 0.07, plqZ], [0, 0, -1], { tex: plqTex, emissive: 0.55 });
-    }
+    // Ziyaretçi konumu & bakış konisi
+    const [px, pz] = worldToMap(cam.x, cam.z);
+    const b = camBasis(cam.yaw, 0);
+    mctx.fillStyle = 'rgba(232,194,136,0.28)';
+    mctx.beginPath();
+    mctx.moveTo(px, pz);
+    const ang = Math.atan2(b.f[2], b.f[0]);
+    mctx.arc(px, pz, 16, ang - 0.48, ang + 0.48);
+    mctx.closePath(); mctx.fill();
 
-    // Tavan spot lambası küçük siyah armatürü
-    addBox(ax - 0.06, h - 0.22, az + facingZ * 0.72 - 0.06, ax + 0.06, h - 0.02, az + facingZ * 0.72 + 0.06, { color: [0.08, 0.08, 0.09], ambient: 0.4 });
-
-    artworks.push({
-     id: globalArtIdx++,
-     roomId: rm.id,
-     roomNum: rm.num,
-     title: item.title,
-     desc: item.desc || rm.title,
-     src: item.src,
-     x: ax, y: cy, z: zPic,
-     w: pw, h: ph,
-     nx: 0, nz: facingZ,
-     viewX: ax,
-     viewZ: az + facingZ * Math.max(2.18, ph * 1.44, pw * 1.18),
-     viewYaw: onNorth ? 0 : Math.PI, // Kuzey duvarı -Z'de (yaw=0 -> -Z'ye bakar), Güney +Z'de (yaw=PI -> +Z'ye bakar)
-     mesh: picMesh,
-     loaded: false,
-     loading: false
-    });
-   });
+    mctx.fillStyle = '#e8c288';
+    mctx.beginPath(); mctx.arc(px, pz, 4, 0, Math.PI * 2); mctx.fill();
   }
- }
 
- /* =========================================================
-    4. AKILLI LAZY TEXTURE YÜKLEYİCİ (PERFORMANS + MOBİL DOSTU)
-    ========================================================= */
- let loadedCount = 0;
- const texCanvas = document.createElement('canvas');
- const texCtx = texCanvas.getContext('2d');
-
- function loadArtTexture(art) {
-  if (art.loaded || art.loading) return;
-  art.loading = true;
-  const img = new Image();
-  img.decoding = 'async';
-  img.onload = () => {
-   const maxDim = 1024;
-   const sc = Math.min(1, maxDim / Math.max(img.naturalWidth, img.naturalHeight));
-   const tw = Math.max(64, Math.round(img.naturalWidth * sc));
-   const th = Math.max(64, Math.round(img.naturalHeight * sc));
-   texCanvas.width = tw; texCanvas.height = th;
-   texCtx.drawImage(img, 0, 0, tw, th);
-   art.mesh.tex = createTextureFromCanvas(texCanvas, false);
-   art.loaded = true;
-   loadedCount++;
-   if (loadedCount >= artworks.length) {
-    $('loadPill').style.opacity = '0';
-    setTimeout(() => { $('loadPill').hidden = true; }, 400);
-   } else {
-    $('loadPill').textContent = 'Sergi eserleri yükleniyor (' + loadedCount + ' / ' + artworks.length + ')';
-   }
-  };
-  img.onerror = () => { art.loading = false; };
-  img.src = art.src;
- }
-
- let lastTexUpload = 0;
- function prioritizeTextures(camX, camZ, now) {
-  // Kamera yumuşak geçiş animasyonundayken arka plan GPU upload'ı yapma -> 60 FPS sıfır takılma!
-  if (cam.anim) return;
-  if (now - lastTexUpload < 110) return;
-  const activeLoading = artworks.filter(a => a.loading && !a.loaded).length;
-  if (activeLoading >= 2) return;
-  const pending = artworks.filter(a => !a.loaded && !a.loading)
-   .sort((a, b) => Math.hypot(a.x - camX, a.z - camZ) - Math.hypot(b.x - camX, b.z - camZ));
-  if (pending.length > 0) {
-   lastTexUpload = now;
-   loadArtTexture(pending[0]);
+  // =========================================================================
+  // 11. ANA 60 FPS RENDER DÖNGÜSÜ
+  // =========================================================================
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.floor(window.innerWidth * dpr), h = Math.floor(window.innerHeight * dpr);
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    gl.viewport(0, 0, canvas.width, canvas.height);
   }
- }
-
- /* =========================================================
-    5. KAMERA, ÇARPIŞMA, ARTSTEPS YÜRÜME & REHBERLİ TUR
-    ========================================================= */
- const cam = {
-  x: 0, y: 1.66, z: 12.2,
-  yaw: 0,       // 0 = -Z (Kuzey), +PI/2 = -X (Batı), -PI/2 = +X (Doğu)
-  pitch: 0,
-  targetX: null, targetZ: null,
-  anim: null,   // İpeksi cubic ease-in-out kamera geçişi!
-  bobPhase: 0,
-  walkMarker: null // { x, z, ttl }
- };
-
- function startCamAnim(tx, tz, tyaw, tpitch, dur) {
-  cam.targetX = null; cam.targetZ = null;
-  const dYaw = tyaw !== null ? angleDiff(cam.yaw, tyaw) : 0;
-  cam.anim = {
-   t: 0,
-   dur: dur || 0.72,
-   sx: cam.x, sz: cam.z, syaw: cam.yaw, spitch: cam.pitch,
-   tx, tz,
-   tyaw: tyaw !== null ? (cam.yaw + dYaw) : cam.yaw,
-   tpitch: tpitch !== null ? tpitch : cam.pitch
-  };
- }
-
- function isWalkable(x, z) {
-  const m = 0.72;
-  // Merkez Hol
-  if (x >= -6 + m && x <= 6 - m && z >= -15 + m && z <= 15 - m) return true;
-  // 6 Sergi Salonu + Kapı Eşikleri
-  for (const rm of ROOMS.slice(1)) {
-   // Salon içi
-   if (x >= rm.x0 + m && x <= rm.x1 - m && z >= rm.z0 + m && z <= rm.z1 - m) return true;
-   // Kapı eşiği köprüsü (X: ±6 etrafında 1.5m genişlik, Z: zCenter ± 1.45)
-   const doorX = rm.side === 'west' ? -6 : 6;
-   if (Math.abs(x - doorX) <= 1.2 && Math.abs(z - rm.zCenter) <= 1.45) return true;
-  }
-  return false;
- }
-
- function detectRoom(x, z) {
-  for (const rm of ROOMS.slice(1)) {
-   if (x >= rm.x0 && x <= rm.x1 && z >= rm.z0 && z <= rm.z1) return rm;
-  }
-  return ROOMS[0];
- }
-
- function angleDiff(from, to) {
-  let d = (to - from) % (Math.PI * 2);
-  if (d > Math.PI) d -= Math.PI * 2;
-  if (d < -Math.PI) d += Math.PI * 2;
-  return d;
- }
-
- function teleportRoom(roomId) {
-  stopTour();
-  closeArtCard();
-  const rm = roomById(roomId);
-  const dist = Math.hypot(cam.x - rm.spawn.x, cam.z - rm.spawn.z);
-  if (dist > 12) {
-   cam.anim = null; cam.targetX = null; cam.targetZ = null;
-   cam.x = rm.spawn.x; cam.z = rm.spawn.z; cam.yaw = rm.spawn.yaw; cam.pitch = 0;
-  } else {
-   startCamAnim(rm.spawn.x, rm.spawn.z, rm.spawn.yaw, 0, clamp(0.45 + dist * 0.05, 0.5, 0.95));
-  }
-  updateRoomUI(rm);
- }
-
- let selectedArt = null;
- function focusArtwork(art) {
-  selectedArt = art;
-  const curRm = detectRoom(cam.x, cam.z);
-  // Farklı salondaki bir esere geçiliyorsa o salonda esere yakın bir noktadan yumuşakça süzül
-  if (curRm.id !== art.roomId) {
-   cam.x = art.viewX + (art.x > 0 ? -1.2 : 1.2);
-   cam.z = roomById(art.roomId).zCenter;
-   cam.yaw = art.viewYaw;
-   cam.pitch = 0;
-  }
-  const dist = Math.hypot(art.viewX - cam.x, art.viewZ - cam.z);
-  const dYaw = Math.abs(angleDiff(cam.yaw, art.viewYaw));
-  const dur = clamp(0.42 + dist * 0.085 + dYaw * 0.16, 0.48, 0.92);
-  startCamAnim(art.viewX, art.viewZ, art.viewYaw, 0.02, dur);
-  loadArtTexture(art);
-  // Bir sonraki ve önceki eserin dokusunu sessizce önceden hazırla (geçişte anında net olsun!)
-  const nextA = artworks[(art.id + 1) % artworks.length];
-  const prevA = artworks[(art.id - 1 + artworks.length) % artworks.length];
-  if (nextA && !nextA.loaded) setTimeout(() => loadArtTexture(nextA), 280);
-  if (prevA && !prevA.loaded) setTimeout(() => loadArtTexture(prevA), 520);
-
-  $('artCat').textContent = art.roomNum + ' · ESER ' + (art.id + 1) + ' / ' + artworks.length;
-  $('artTitle').textContent = art.title;
-  $('artDesc').textContent = art.desc;
-  $('artCard').hidden = false;
- }
- function closeArtCard() {
-  selectedArt = null;
-  $('artCard').hidden = true;
- }
-
- /* Rehberli Otomatik Tur */
- let tourOn = false, tourIdx = 0, tourTimer = 0;
- const tourOrder = [];
- function buildTourOrder() {
-  // Her salondan öne çıkan 3'er eser (toplam 18 eserlik akıcı galeri turu!)
-  for (const rm of ROOMS.slice(1)) {
-   const inRoom = artworks.filter(a => a.roomId === rm.id);
-   for (let i = 0; i < Math.min(3, inRoom.length); i++) tourOrder.push(inRoom[i]);
-  }
- }
- function startTour() {
-  tourOn = true;
-  tourTimer = 0;
-  $('btnTour').setAttribute('aria-pressed', 'true');
-  $('btnTour').textContent = '⏸ Turu Durdur';
-  const art = tourOrder[tourIdx % tourOrder.length];
-  // Eğer başka salondaysak o salonun girişine yakın konumlanıp tabloya süzül
-  const curRm = detectRoom(cam.x, cam.z);
-  if (curRm.id !== art.roomId) {
-   const rm = roomById(art.roomId);
-   cam.x = rm.spawn.x; cam.z = rm.spawn.z; cam.yaw = rm.spawn.yaw;
-  }
-  focusArtwork(art);
- }
- function stopTour() {
-  if (!tourOn) return;
-  tourOn = false;
-  $('btnTour').setAttribute('aria-pressed', 'false');
-  $('btnTour').textContent = '▶ Rehberli Tur';
- }
-
- /* =========================================================
-    6. MATRİSLER & 3B RAYCASTING (ORTAK TEK KAMERA BAZI: SIFIR SAPMA!)
-    ========================================================= */
- // yaw = 0 -> -Z (Kuzey), yaw = +PI/2 -> -X (Batı / Sola dönüş), yaw = -PI/2 -> +X (Doğu / Sağa dönüş)
- function camBasis(yaw, pitch) {
-  const cy = Math.cos(yaw), sy = Math.sin(yaw);
-  const cp = Math.cos(pitch), sp = Math.sin(pitch);
-  const F = { x: -sy * cp, y: sp,  z: -cy * cp }; // İleri
-  const R = { x: cy,       y: 0,   z: -sy      }; // Sağ
-  const U = { x: sy * sp,  y: cp,  z: cy * sp  }; // Yukarı (R x F)
-  return { R, U, F };
- }
-
- function perspective(fovRad, aspect, near, far) {
-  const f = 1 / Math.tan(fovRad / 2), nf = 1 / (near - far);
-  return new Float32Array([
-   f / aspect, 0, 0, 0,
-   0, f, 0, 0,
-   0, 0, (far + near) * nf, -1,
-   0, 0, 2 * far * near * nf, 0
-  ]);
- }
-
- function viewMatrix(x, y, z, yaw, pitch) {
-  const { R, U, F } = camBasis(yaw, pitch);
-  const B = { x: -F.x, y: -F.y, z: -F.z }; // Kamera geri ekseni (+Z view)
-  const tx = -(R.x * x + R.y * y + R.z * z);
-  const ty = -(U.x * x + U.y * y + U.z * z);
-  const tz = -(B.x * x + B.y * y + B.z * z);
-  return new Float32Array([
-   R.x, U.x, B.x, 0,
-   R.y, U.y, B.y, 0,
-   R.z, U.z, B.z, 0,
-   tx,  ty,  tz,  1
-  ]);
- }
-
- function screenRay(clientX, clientY) {
-  const r = canvas.getBoundingClientRect();
-  const ndcX = ((clientX - r.left) / r.width) * 2 - 1;
-  const ndcY = 1 - ((clientY - r.top) / r.height) * 2;
-  const fov = 62 * Math.PI / 180;
-  const t = Math.tan(fov / 2);
-  const aspect = r.width / Math.max(1, r.height);
-  const { R, U, F } = camBasis(cam.yaw, cam.pitch);
-  const vx = ndcX * aspect * t, vy = ndcY * t;
-  let dx = F.x + R.x * vx + U.x * vy;
-  let dy = F.y + R.y * vx + U.y * vy;
-  let dz = F.z + R.z * vx + U.z * vy;
-  const inv = 1 / Math.hypot(dx, dy, dz);
-  return { ox: cam.x, oy: cam.y, oz: cam.z, dx: dx * inv, dy: dy * inv, dz: dz * inv };
- }
-
- function hitTestArtwork(ray) {
-  let best = null, bestT = 24.0;
-  for (const a of artworks) {
-   if (Math.abs(ray.dz) < 1e-4) continue;
-   const t = (a.z - ray.oz) / ray.dz;
-   if (t < 0.25 || t > bestT) continue;
-   // Yalnızca tablonun ön yüzünden tıkla
-   if (ray.dz * a.nz > 0) continue;
-   const hx = ray.ox + ray.dx * t;
-   const hy = ray.oy + ray.dy * t;
-   // Çerçeve + paspartu dahil rahat tıklama alanı
-   if (Math.abs(hx - a.x) <= a.w * 0.68 && Math.abs(hy - a.y) <= a.h * 0.68) {
-    bestT = t; best = a;
-   }
-  }
-  return best;
- }
-
- function hitTestFloor(ray) {
-  if (ray.dy >= -0.02) return null;
-  const t = (0 - ray.oy) / ray.dy;
-  if (t < 0.4 || t > 18) return null;
-  const fx = ray.ox + ray.dx * t, fz = ray.oz + ray.dz * t;
-  return isWalkable(fx, fz) ? { x: fx, z: fz } : null;
- }
-
- /* =========================================================
-    7. KULLANICI GİRDİLERİ (SÜRÜKLE, TIKLA YÜRÜ, WASD, MİNİ KROKİ)
-    ========================================================= */
- const keys = new Set();
- window.addEventListener('keydown', e => {
-  if (e.key === 'Escape') {
-   if (!$('lightbox').hidden) { $('lightbox').hidden = true; return; }
-   closeArtCard(); stopTour(); return;
-  }
-  if (!$('lightbox').hidden) return;
-  const k = e.key.toLowerCase();
-  if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) {
-   keys.add(k);
-   stopTour();
-   cam.anim = null; cam.targetX = null; cam.targetZ = null;
-  }
- });
- window.addEventListener('keyup', e => keys.delete(e.key.toLowerCase()));
-
- let ptr = null;
- canvas.addEventListener('pointerdown', e => {
-  if (!$('splash').hidden) return;
-  ptr = { id: e.pointerId, x: e.clientX, y: e.clientY, startX: e.clientX, startY: e.clientY, moved: false };
-  canvas.setPointerCapture?.(e.pointerId);
- });
- canvas.addEventListener('pointermove', e => {
-  if (!ptr) {
-   // Hover imleci (eser üstünde el işareti!)
-   const art = hitTestArtwork(screenRay(e.clientX, e.clientY));
-   canvas.classList.toggle('is-hover-art', !!art);
-   return;
-  }
-  const dx = e.clientX - ptr.x, dy = e.clientY - ptr.y;
-  if (Math.hypot(e.clientX - ptr.startX, e.clientY - ptr.startY) > 10) ptr.moved = true;
-  if (ptr.moved) {
-   stopTour();
-   cam.anim = null;
-   cam.yaw += dx * 0.0042;
-   cam.pitch = clamp(cam.pitch + dy * 0.0032, -0.55, 0.55);
-  }
-  ptr.x = e.clientX; ptr.y = e.clientY;
- });
- canvas.addEventListener('pointerup', e => {
-  if (!ptr) return;
-  const wasClick = !ptr.moved;
-  ptr = null;
-  if (!wasClick) return;
-  stopTour();
-  const ray = screenRay(e.clientX, e.clientY);
-  const art = hitTestArtwork(ray);
-  if (art) { focusArtwork(art); return; }
-  const fl = hitTestFloor(ray);
-  if (fl) {
-   closeArtCard();
-   cam.anim = null;
-   cam.targetX = fl.x; cam.targetZ = fl.z;
-   cam.walkMarker = { x: fl.x, z: fl.z, ttl: 1.0 };
-  }
- });
- canvas.addEventListener('pointercancel', () => { ptr = null; });
-
- /* Mobil ileri/geri düğmeleri */
- let touchMove = 0;
- $('btnStepFwd').onpointerdown = () => { touchMove = 1; stopTour(); };
- $('btnStepFwd').onpointerup = $('btnStepFwd').onpointerleave = () => { touchMove = 0; };
- $('btnStepBack').onpointerdown = () => { touchMove = -1; stopTour(); };
- $('btnStepBack').onpointerup = $('btnStepBack').onpointerleave = () => { touchMove = 0; };
-
- /* Üst Salon Şeridi */
- $('roomNav').innerHTML = ROOMS.map((r, i) =>
-  '<button type="button" class="room-btn" data-room="' + r.id + '" aria-pressed="' + (i === 0) + '">' + r.short + '</button>'
- ).join('');
- $('roomNav').querySelectorAll('.room-btn').forEach(b => b.onclick = () => teleportRoom(b.dataset.room));
-
- let currentRoomId = 'foyer';
- function updateRoomUI(rm) {
-  if (currentRoomId === rm.id) return;
-  currentRoomId = rm.id;
-  $('hudRoomNo').textContent = rm.num;
-  $('hudRoomTitle').textContent = rm.title;
-  $('hudRoomSub').textContent = rm.sub;
-  $('roomNav').querySelectorAll('.room-btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.room === rm.id)));
- }
-
- /* Eser Kartı & Lightbox Olayları */
- $('artClose').onclick = closeArtCard;
- $('artPrev').onclick = () => {
-  if (!selectedArt) return;
-  stopTour();
-  const prev = artworks[(selectedArt.id - 1 + artworks.length) % artworks.length];
-  focusArtwork(prev);
- };
- $('artNext').onclick = () => {
-  if (!selectedArt) return;
-  stopTour();
-  const next = artworks[(selectedArt.id + 1) % artworks.length];
-  focusArtwork(next);
- };
- $('artZoom').onclick = () => {
-  if (!selectedArt) return;
-  $('lbImg').src = selectedArt.src;
-  $('lbImg').alt = selectedArt.desc;
-  $('lbTitle').textContent = selectedArt.title;
-  $('lbDesc').textContent = selectedArt.roomNum + ' — ' + selectedArt.desc;
-  $('lightbox').hidden = false;
- };
- $('lbClose').onclick = () => { $('lightbox').hidden = true; };
- $('lightbox').onclick = e => { if (e.target === $('lightbox')) $('lightbox').hidden = true; };
-
- $('btnTour').onclick = () => { if (tourOn) stopTour(); else startTour(); };
- $('btnFull').onclick = async () => {
-  try {
-   if (document.fullscreenElement) await document.exitFullscreen();
-   else await document.documentElement.requestFullscreen();
-  } catch {}
- };
- $('btnEnter').onclick = () => { $('splash').hidden = true; };
- $('btnEnterTour').onclick = () => { $('splash').hidden = true; startTour(); };
-
- /* =========================================================
-    8. İNTERAKTİF MİNİ MÜZE KROKİSİ (2D RADAR + TIKLA IŞINLAN)
-    ========================================================= */
- const miniMap = $('miniMap'), mctx = miniMap.getContext('2d');
- function worldToMap(wx, wz) {
-  return {
-   x: ((wx + 27) / 54) * miniMap.width,
-   y: ((wz + 17) / 34) * miniMap.height
-  };
- }
- function drawMiniMap() {
-  const W = miniMap.width, H = miniMap.height;
-  mctx.clearRect(0, 0, W, H);
-  // Salonlar
-  for (const rm of ROOMS) {
-   const p0 = worldToMap(rm.x0, rm.z0), p1 = worldToMap(rm.x1, rm.z1);
-   const isCur = rm.id === currentRoomId;
-   mctx.fillStyle = isCur ? 'rgba(232,194,136,0.24)' : 'rgba(255,255,255,0.08)';
-   mctx.strokeStyle = isCur ? '#e8c288' : 'rgba(255,255,255,0.26)';
-   mctx.lineWidth = isCur ? 1.6 : 1;
-   mctx.fillRect(p0.x, p0.y, p1.x - p0.x, p1.y - p0.y);
-   mctx.strokeRect(p0.x, p0.y, p1.x - p0.x, p1.y - p0.y);
-   mctx.fillStyle = isCur ? '#f7dfa8' : '#9ca098';
-   mctx.font = '700 8px system-ui'; mctx.textAlign = 'center'; mctx.textBaseline = 'middle';
-   mctx.fillText(rm.short.replace(/^\d+\s+/, ''), (p0.x + p1.x) / 2, (p0.y + p1.y) / 2);
-  }
-  // Eser noktaları
-  mctx.fillStyle = 'rgba(232,194,136,0.72)';
-  for (const a of artworks) {
-   const p = worldToMap(a.x, a.z);
-   mctx.fillRect(p.x - 1.2, p.y - 1.2, 2.4, 2.4);
-  }
-  // Yürüme hedefi
-  if (cam.walkMarker && cam.walkMarker.ttl > 0) {
-   const wp = worldToMap(cam.walkMarker.x, cam.walkMarker.z);
-   mctx.strokeStyle = '#e8c288'; mctx.lineWidth = 1.5;
-   mctx.beginPath(); mctx.arc(wp.x, wp.y, 4.5, 0, Math.PI * 2); mctx.stroke();
-  }
-  // Ziyaretçi konumu + bakış konisi
-  const cp = worldToMap(cam.x, cam.z);
-  const dirX = -Math.sin(cam.yaw), dirZ = -Math.cos(cam.yaw);
-  const ang = Math.atan2(dirZ, dirX);
-  mctx.fillStyle = 'rgba(111,209,149,0.28)';
-  mctx.beginPath(); mctx.moveTo(cp.x, cp.y); mctx.arc(cp.x, cp.y, 18, ang - 0.5, ang + 0.5); mctx.closePath(); mctx.fill();
-  mctx.fillStyle = '#6fd195';
-  mctx.beginPath(); mctx.arc(cp.x, cp.y, 3.6, 0, Math.PI * 2); mctx.fill();
- }
- miniMap.onclick = e => {
-  const r = miniMap.getBoundingClientRect();
-  const mx = (e.clientX - r.left) / r.width;
-  const my = (e.clientY - r.top) / r.height;
-  const wx = mx * 54 - 27, wz = my * 34 - 17;
-  const rm = detectRoom(wx, wz);
-  teleportRoom(rm.id);
- };
-
- /* =========================================================
-    9. ANA RENDER DÖNGÜSÜ (60 FPS)
-    ========================================================= */
- let lastT = performance.now();
- function resize() {
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const w = Math.floor(window.innerWidth * dpr), h = Math.floor(window.innerHeight * dpr);
-  if (canvas.width !== w || canvas.height !== h) {
-   canvas.width = w; canvas.height = h;
-   gl.viewport(0, 0, w, h);
-  }
- }
-
- function frame(now) {
-  const dt = Math.min(0.05, (now - lastT) / 1000);
-  lastT = now;
+  window.addEventListener('resize', resize);
   resize();
 
-  // Klavye / mobil yürüyüş
-  let fwd = touchMove, strafe = 0;
-  if (keys.has('w') || keys.has('arrowup')) fwd += 1;
-  if (keys.has('s') || keys.has('arrowdown')) fwd -= 1;
-  if (keys.has('a')) strafe -= 1;
-  if (keys.has('d')) strafe += 1;
-  if (keys.has('arrowleft')) cam.yaw += 1.65 * dt;
-  if (keys.has('arrowright')) cam.yaw -= 1.65 * dt;
+  let prevMs = performance.now();
+  let lastZoneId = '';
 
-  let moving = false;
-  if (fwd !== 0 || strafe !== 0) {
-   cam.anim = null;
-   const speed = 4.6 * dt;
-   const fx = -Math.sin(cam.yaw), fz = -Math.cos(cam.yaw);
-   const rx = Math.cos(cam.yaw), rz = -Math.sin(cam.yaw);
-   const nx = cam.x + (fx * fwd + rx * strafe) * speed;
-   const nz = cam.z + (fz * fwd + rz * strafe) * speed;
-   if (isWalkable(nx, cam.z)) { cam.x = nx; moving = true; }
-   if (isWalkable(cam.x, nz)) { cam.z = nz; moving = true; }
-  } else if (cam.anim) {
-   // İpeksi cubic ease-in-out kamera süzülmesi (eser geçişlerinde sıfır takılma!)
-   const a = cam.anim;
-   a.t = Math.min(1, a.t + dt / a.dur);
-   const e = a.t < 0.5 ? 4 * a.t * a.t * a.t : 1 - Math.pow(-2 * a.t + 2, 3) / 2;
-   cam.x = lerp(a.sx, a.tx, e);
-   cam.z = lerp(a.sz, a.tz, e);
-   cam.yaw = lerp(a.syaw, a.tyaw, e);
-   cam.pitch = lerp(a.spitch, a.tpitch, e);
-   if (a.t >= 1) cam.anim = null;
-  } else if (cam.targetX !== null && cam.targetZ !== null) {
-   const dx = cam.targetX - cam.x, dz = cam.targetZ - cam.z;
-   const dist = Math.hypot(dx, dz);
-   if (dist > 0.04) {
-    const step = Math.min(dist, Math.max(1.8, dist * 3.4) * dt);
-    const nx = cam.x + (dx / dist) * step;
-    const nz = cam.z + (dz / dist) * step;
-    if (isWalkable(nx, nz)) { cam.x = nx; cam.z = nz; moving = true; }
-    else { cam.targetX = null; cam.targetZ = null; }
-   } else {
-    cam.x = cam.targetX; cam.z = cam.targetZ;
-    cam.targetX = null; cam.targetZ = null;
-   }
+  function tick(nowMs) {
+    const dt = Math.min(0.05, (nowMs - prevMs) / 1000);
+    prevMs = nowMs;
+
+    // 1. Kamera hareketi (A* duvar etrafından süzülme + 5. derece smootherstep)
+    if (cam.anim) {
+      cam.anim.t += dt / cam.anim.dur;
+      const u = Math.min(1, cam.anim.t);
+      const e = u * u * u * (u * (6 * u - 15) + 10);
+      const [px, pz] = samplePolyline(cam.anim.pts, e);
+      cam.x = px; cam.z = pz;
+      cam.yaw = cam.anim.syaw + (cam.anim.tyaw - cam.anim.syaw) * e;
+      cam.pitch = cam.anim.spitch + (cam.anim.tpitch - cam.anim.spitch) * e;
+      // Kamera fotoğrafa yaklaşırken kart da geçişle uyumlu biçimde yavaşça belirsin
+      if (cardRevealPending && u >= 0.62) revealCardNow();
+      if (u >= 1) { cam.anim = null; revealCardNow(); }
+    } else {
+      if (cardRevealPending) revealCardNow();
+      const b = camBasis(cam.yaw, 0);
+      let mx = 0, mz = 0;
+      const spd = 6.6 * dt;
+      if (keys['w'] || keys['arrowup'] || keys['touch_fwd'])   { mx += b.f[0] * spd; mz += b.f[2] * spd; }
+      if (keys['s'] || keys['arrowdown'] || keys['touch_back']){ mx -= b.f[0] * spd; mz -= b.f[2] * spd; }
+      if (keys['a']) { mx -= b.r[0] * spd; mz -= b.r[2] * spd; }
+      if (keys['d']) { mx += b.r[0] * spd; mz += b.r[2] * spd; }
+      if (keys['arrowleft'] || keys['touch_left'])  cam.yaw -= 1.65 * dt;
+      if (keys['arrowright'] || keys['touch_right']) cam.yaw += 1.65 * dt;
+      if (mx || mz) {
+        if (canStand(cam.x + mx, cam.z)) cam.x += mx;
+        if (canStand(cam.x, cam.z + mz)) cam.z += mz;
+      }
+    }
+
+    // Rehberli tur zamanlayıcı
+    if (tourOn && !cam.anim) {
+      tourTimer += dt;
+      if (tourTimer > 4.2) {
+        tourTimer = 0;
+        tourIdx = (tourIdx + 1) % tourStops.length;
+        focusArtwork(tourStops[tourIdx]);
+      }
+    }
+
+    // Yakın eser dokularını arka planda yükle
+    streamNearbyTextures(cam);
+
+    // Konum HUD güncelle
+    const zInfo = detectZone(cam.x, cam.z);
+    if (zInfo.id !== lastZoneId) {
+      lastZoneId = zInfo.id;
+      document.getElementById('hudRoomNo').textContent = zInfo.label.toUpperCase();
+      document.getElementById('hudRoomTitle').textContent = zInfo.title;
+      document.getElementById('hudRoomSub').textContent = zInfo.sub;
+      roomNav.querySelectorAll('.room-btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.zid === zInfo.id)));
+    }
+
+    // 2. WebGL Sahne Çizimi (Near=0.35 + Backface Culling + PolygonOffset -> Sıfır Z-fighting / Sıfır Flicker!)
+    gl.enable(gl.DEPTH_TEST);
+    gl.enable(gl.CULL_FACE);
+    gl.cullFace(gl.BACK);
+    gl.depthMask(true);
+    gl.disable(gl.BLEND);
+    gl.disable(gl.POLYGON_OFFSET_FILL);
+    gl.clearColor(0.86, 0.85, 0.82, 1.0); // Ferah gün ışıklı galeri atmosferi
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+    const proj = perspective(58 * Math.PI / 180, canvas.width / canvas.height, 0.35, 110);
+    const view = viewMatrix(cam);
+    gl.uniformMatrix4fv(loc.uProj, false, proj);
+    gl.uniformMatrix4fv(loc.uView, false, view);
+    gl.uniform3f(loc.uCamPos, cam.x, cam.y, cam.z);
+    gl.uniform3f(loc.uFogColor, 0.85, 0.84, 0.80);
+
+    // Mimari yüzeyler
+    drawMesh(MESH.floor, TEX.floor, [1, 1, 1, 1], 0.08);
+    drawMesh(MESH.wallLight, TEX.wallLight, [1, 1, 1, 1], 0.16);
+    drawMesh(MESH.wallDark, TEX.wallDark, [1, 1, 1, 1], 0.12);
+    drawMesh(MESH.ceiling, TEX.ceiling, [0.97, 0.96, 0.94, 1], 0.35);
+    drawMesh(MESH.skylight, null, [0.91, 0.95, 0.99, 1], 0.92);
+    drawMesh(MESH.beams, null, [0.16, 0.17, 0.18, 1], 0.05);
+    drawMesh(MESH.baseboard, null, [0.15, 0.15, 0.16, 1], 0.05);
+    drawMesh(MESH.wood, null, [0.58, 0.44, 0.30, 1], 0.08);
+    drawMesh(MESH.plantPot, null, [0.68, 0.67, 0.64, 1], 0.12);
+    drawMesh(MESH.foliage, null, [0.27, 0.40, 0.28, 1], 0.06);
+
+    // Katmanlı derinlik eğimiyle (PolygonOffset) giriş afişi, çerçeveler, paspartular ve 136 eser -> Sıfır Z-fighting!
+    gl.enable(gl.POLYGON_OFFSET_FILL);
+    gl.polygonOffset(-1.5, -1.5);
+    drawMesh(posterFrontMesh, TEX.posterFront, [1, 1, 1, 1], 0.42);
+    drawMesh(posterBackMesh, TEX.posterBack, [1, 1, 1, 1], 0.35);
+    drawMesh(MESH.frames, null, [0.10, 0.10, 0.11, 1], 0.05);
+
+    gl.polygonOffset(-3.0, -3.0);
+    drawMesh(MESH.mats, null, [0.96, 0.95, 0.92, 1], 0.25);
+
+    gl.polygonOffset(-4.5, -4.5);
+    for (let i = 0; i < artworks.length; i++) {
+      const a = artworks[i];
+      const highlight = (hoveredArt === a || selectedArt === a) ? 0.68 : 0.46;
+      drawMesh(a.mesh, a.tex || TEX.placeholder, [1, 1, 1, 1], highlight);
+    }
+    gl.disable(gl.POLYGON_OFFSET_FILL);
+
+    // 3B galeri spot lambaları
+    drawMesh(MESH.lampMetal, null, [0.09, 0.09, 0.10, 1], 0.04);
+    drawMesh(MESH.lampBulb, null, [1.0, 0.95, 0.80, 1], 1.0);
+
+    // Duvarlara düşen yumuşak sıcak spot ışık hüzmeleri (şeffaf katman)
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    gl.depthMask(false);
+    gl.enable(gl.POLYGON_OFFSET_FILL);
+    gl.polygonOffset(-0.6, -0.6);
+    drawMesh(MESH.spotWashes, TEX.spotWash, [1, 0.97, 0.88, 0.85], 0.92);
+    gl.disable(gl.POLYGON_OFFSET_FILL);
+    gl.depthMask(true);
+    gl.disable(gl.BLEND);
+
+    positionCardUnderArtwork(proj, view);
+    drawMinimap();
+    requestAnimationFrame(tick);
   }
 
-  // Yumuşak yürüyüş adım salınımı (yalnızca yürürken, eser odaklanırken sabit!)
-  if (moving) cam.bobPhase += dt * 7.5;
-  cam.y = 1.66 + (moving ? Math.sin(cam.bobPhase) * 0.022 : 0);
-
-  if (cam.walkMarker) cam.walkMarker.ttl = Math.max(0, cam.walkMarker.ttl - dt * 1.4);
-
-  // Rehberli Tur zamanlayıcısı (her eserde 5.2 saniye kalır)
-  if (tourOn && !cam.anim) {
-   tourTimer += dt;
-   if (tourTimer > 5.2) {
-    tourTimer = 0;
-    tourIdx = (tourIdx + 1) % tourOrder.length;
-    focusArtwork(tourOrder[tourIdx]);
-   }
-  }
-
-  const curRm = detectRoom(cam.x, cam.z);
-  updateRoomUI(curRm);
-  prioritizeTextures(cam.x, cam.z, now);
-
-  // WebGL Çizimi
-  gl.enable(gl.DEPTH_TEST);
-  gl.clearColor(0.06, 0.07, 0.07, 1.0);
-  gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-
-  const proj = perspective(62 * Math.PI / 180, canvas.width / Math.max(1, canvas.height), 0.12, 80);
-  const view = viewMatrix(cam.x, cam.y, cam.z, cam.yaw, cam.pitch);
-  gl.uniformMatrix4fv(loc.uProj, false, proj);
-  gl.uniformMatrix4fv(loc.uView, false, view);
-  gl.uniform3f(loc.uCamPos, cam.x, cam.y, cam.z);
-  gl.uniform1i(loc.uTex, 0);
-  gl.activeTexture(gl.TEXTURE0);
-
-  const stride = 8 * 4;
-  for (let i = 0; i < meshes.length; i++) {
-   const m = meshes[i];
-   gl.bindBuffer(gl.ARRAY_BUFFER, m.buf);
-   gl.enableVertexAttribArray(loc.aPos);
-   gl.vertexAttribPointer(loc.aPos, 3, gl.FLOAT, false, stride, 0);
-   gl.enableVertexAttribArray(loc.aNorm);
-   gl.vertexAttribPointer(loc.aNorm, 3, gl.FLOAT, false, stride, 3 * 4);
-   gl.enableVertexAttribArray(loc.aUv);
-   gl.vertexAttribPointer(loc.aUv, 2, gl.FLOAT, false, stride, 6 * 4);
-
-   if (m.tex) {
-    gl.bindTexture(gl.TEXTURE_2D, m.tex);
-    gl.uniform1f(loc.uUseTex, 1.0);
-   } else {
-    gl.uniform1f(loc.uUseTex, 0.0);
-   }
-   gl.uniform3fv(loc.uColor, m.color);
-   gl.uniform1f(loc.uAmbient, m.ambient);
-   gl.uniform1f(loc.uEmissive, m.emissive);
-   gl.uniform3fv(loc.uSpotCol, m.spotCol);
-   gl.uniform1f(loc.uWallSpots, m.wallSpots);
-   gl.uniform1f(loc.uSpotSpacing, m.spotSpacing);
-   gl.uniform1f(loc.uSpotStart, m.spotStart);
-   gl.uniform1f(loc.uSpotCount, m.spotCount);
-
-   gl.drawArrays(gl.TRIANGLES, 0, m.count);
-  }
-
-  drawMiniMap();
-  requestAnimationFrame(frame);
- }
-
- buildMuseum();
- buildTourOrder();
- requestAnimationFrame(frame);
+  requestAnimationFrame(tick);
 })();
 </script>
 </body>

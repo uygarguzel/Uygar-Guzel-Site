@@ -232,283 +232,922 @@
           o.connect(g); g.connect(c.destination);
           o.start(t); o.stop(t + 0.2);
         });
+      },
+      jump() {
+        const c = ensure(); if (!c) return;
+        const now = c.currentTime;
+        const o = c.createOscillator(); const g = c.createGain();
+        o.type = 'triangle';
+        o.frequency.setValueAtTime(290, now);
+        o.frequency.exponentialRampToValueAtTime(620, now + 0.13);
+        g.gain.setValueAtTime(0.08, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+        o.connect(g); g.connect(c.destination);
+        o.start(now); o.stop(now + 0.17);
+      },
+      stageIntro() {
+        const c = ensure(); if (!c) return;
+        const now = c.currentTime;
+        [440, 554.37, 659.25].forEach((f, idx) => {
+          const o = c.createOscillator(); const g = c.createGain();
+          o.type = 'triangle'; o.frequency.value = f;
+          const t = now + idx * 0.055;
+          g.gain.setValueAtTime(0.065, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+          o.connect(g); g.connect(c.destination);
+          o.start(t); o.stop(t + 0.24);
+        });
       }
     };
   })();
 
   // =========================================================================
-  // ANİMASYONLU KEŞİF DÜNYASI (OVERWORLD RENDERER)
+  // ANİMASYONLU 2.5D MACERA HARİTASI (SUPER MARIO TARZI OVERWORLD RENDERER)
   // =========================================================================
+  const WORLD_START_X = 200;
+  const WORLD_SPACING = 300;
+  function stationX(idx) { return WORLD_START_X + idx * WORLD_SPACING; }
+  function getRoadY(wx, H) {
+    const u = (wx - WORLD_START_X) / WORLD_SPACING;
+    return H * 0.70 + Math.sin(u * 1.25) * (H * 0.066) + Math.cos(u * 0.62) * (H * 0.024);
+  }
+
+  // Her 12 bölümün zengin renk atmosferi (yürürken yumuşak geçişli)
+  const BIOME_PALETTE = [
+    { skyT: '#2a72b8', skyB: '#c8e5f5', far: '#3f6e8c', mid: '#3a7d56', turf: '#59a653', turfHi: '#85cc6c', earth: '#4e3927', road: '#ebd3a3' }, // 1 Manzara
+    { skyT: '#3e848c', skyB: '#f5d9b8', far: '#4e777d', mid: '#4b8265', turf: '#67ab61', turfHi: '#9ad47e', earth: '#573e2c', road: '#f0d8af' }, // 2 Portre (Park)
+    { skyT: '#457cb3', skyB: '#dcecf7', far: '#7ca0c4', mid: '#aec8de', turf: '#eef6fc', turfHi: '#ffffff', earth: '#5d738a', road: '#cfddeb' }, // 3 Kar
+    { skyT: '#363b52', skyB: '#d99364', far: '#463f54', mid: '#4f3e3b', turf: '#80695b', turfHi: '#a68c7b', earth: '#3d302a', road: '#d4bfa6' }, // 4 Sokak
+    { skyT: '#2d689e', skyB: '#d4e2ed', far: '#4d6f8a', mid: '#63756a', turf: '#7c9665', turfHi: '#a2bd84', earth: '#574636', road: '#e3d2b6' }, // 5 Mimari
+    { skyT: '#2f6e52', skyB: '#b9e096', far: '#356649', mid: '#3b804a', turf: '#4fa84c', turfHi: '#82d669', earth: '#453521', road: '#e6d39c' }, // 6 Makro
+    { skyT: '#1f5a61', skyB: '#9ed6c6', far: '#28575c', mid: '#2d6b59', turf: '#448f60', turfHi: '#74bd84', earth: '#37423c', road: '#d4c9aa' }, // 7 Şelale
+    { skyT: '#345882', skyB: '#ebaa75', far: '#455973', mid: '#47525e', turf: '#606b73', turfHi: '#8a959e', earth: '#31373d', road: '#c9c4bc' }, // 8 Panning
+    { skyT: '#1d5691', skyB: '#a8d5f2', far: '#3a6a91', mid: '#3c6e5c', turf: '#5a9958', turfHi: '#87c47a', earth: '#4d3b2b', road: '#e3cf9f' }, // 9 Uçan Kuş
+    { skyT: '#0b132b', skyB: '#262b4d', far: '#161e38', mid: '#1a233b', turf: '#263147', turfHi: '#3d4f70', earth: '#121624', road: '#4d556b' }, // 10 Gece
+    { skyT: '#33224a', skyB: '#f0894d', far: '#5c334a', mid: '#7a4035', turf: '#a35737', turfHi: '#d47c48', earth: '#4f281c', road: '#ebb57a' }, // 11 HDR
+    { skyT: '#1e5082', skyB: '#f0cfa1', far: '#3d6185', mid: '#3c735a', turf: '#529c5c', turfHi: '#86cc7e', earth: '#4b3b2c', road: '#edd8a8' }  // 12 Odak Stack
+  ];
+
+  function hexToRgb(hex) {
+    const n = parseInt(hex.slice(1), 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function lerpHex(h1, h2, f) {
+    const a = hexToRgb(h1), b = hexToRgb(h2);
+    const r = Math.round(a[0] + (b[0] - a[0]) * f);
+    const g = Math.round(a[1] + (b[1] - a[1]) * f);
+    const bl = Math.round(a[2] + (b[2] - a[2]) * f);
+    return `rgb(${r},${g},${bl})`;
+  }
+  function samplePalette(playerX) {
+    const u = clamp((playerX - WORLD_START_X) / WORLD_SPACING, 0, BIOME_PALETTE.length - 1);
+    const i0 = Math.floor(u), i1 = Math.min(BIOME_PALETTE.length - 1, i0 + 1);
+    const f = u - i0;
+    const p0 = BIOME_PALETTE[i0], p1 = BIOME_PALETTE[i1];
+    const out = {};
+    for (const k in p0) out[k] = lerpHex(p0[k], p1[k], f);
+    out.nightAmt = i0 === 9 ? (1 - f) : (i1 === 9 ? f : 0);
+    out.snowAmt = i0 === 2 ? (1 - f) : (i1 === 2 ? f : 0);
+    out.parkAmt = i0 === 1 ? (1 - f) : (i1 === 1 ? f : 0);
+    out.sunsetAmt = i0 === 10 ? (1 - f) : (i1 === 10 ? f : 0);
+    return out;
+  }
+
+  function drawPuffyCloud(ctx, x, y, s, nightAmt) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(s, s);
+    // Alt gölge
+    ctx.fillStyle = nightAmt > 0.45 ? 'rgba(60,76,115,0.34)' : 'rgba(180,205,228,0.45)';
+    roundRect(ctx, -42, 0, 84, 15, 8);
+    ctx.fill();
+    // Parlak Mario bulutu üst katman
+    const cg = ctx.createLinearGradient(0, -28, 0, 14);
+    if (nightAmt > 0.45) {
+      cg.addColorStop(0, 'rgba(128,148,195,0.45)');
+      cg.addColorStop(1, 'rgba(72,88,130,0.32)');
+    } else {
+      cg.addColorStop(0, 'rgba(255,255,255,0.94)');
+      cg.addColorStop(1, 'rgba(235,244,252,0.82)');
+    }
+    ctx.fillStyle = cg;
+    ctx.beginPath();
+    ctx.arc(-22, -2, 16, 0, Math.PI * 2);
+    ctx.arc(0, -10, 22, 0, Math.PI * 2);
+    ctx.arc(23, -1, 15, 0, Math.PI * 2);
+    ctx.fill();
+    roundRect(ctx, -37, -3, 74, 15, 7);
+    ctx.fill();
+    ctx.restore();
+  }
+
   function drawOverworld(ctx, W, H, state, t) {
+    const pal = samplePalette(state.playerX);
     const curLv = LEVELS[state.curIdx];
-    // Gökyüzü
-    const skyG = ctx.createLinearGradient(0, 0, 0, H * 0.72);
-    skyG.addColorStop(0, curLv.skyTop);
-    skyG.addColorStop(1, curLv.skyBot);
+    const camX = state.playerX - W * 0.36;
+
+    // 1. GÖKYÜZÜ (Yumuşak biyom geçişli)
+    const skyG = ctx.createLinearGradient(0, 0, 0, H * 0.78);
+    skyG.addColorStop(0, pal.skyT);
+    skyG.addColorStop(1, pal.skyB);
     ctx.fillStyle = skyG;
     ctx.fillRect(0, 0, W, H);
 
-    // Güneş / Ay
-    const isNight = curLv.key === 'night' || curLv.key === 'hdr';
-    const sunX = W * 0.76 - (state.playerX * 0.08);
-    const sunY = curLv.key === 'hdr' ? H * 0.44 : H * 0.22;
+    // 2. GÜNEŞ / AY / IŞIK HÜZMELERİ
+    const sunX = W * 0.78 - (state.playerX * 0.045) % (W * 0.32);
+    const sunY = H * (0.20 + pal.sunsetAmt * 0.20);
     ctx.save();
-    const rg = ctx.createRadialGradient(sunX, sunY, 8, sunX, sunY, isNight ? 58 : 74);
-    rg.addColorStop(0, curLv.key === 'night' ? '#eef5ff' : '#fff2c7');
-    rg.addColorStop(0.38, curLv.key === 'night' ? 'rgba(180,210,255,.26)' : 'rgba(246,195,120,.32)');
-    rg.addColorStop(1, 'rgba(246,195,120,0)');
-    ctx.fillStyle = rg;
-    ctx.beginPath(); ctx.arc(sunX, sunY, 74, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = curLv.key === 'night' ? '#f5f9ff' : '#fff4cf';
-    ctx.beginPath(); ctx.arc(sunX, sunY, isNight ? 18 : 24, 0, Math.PI * 2); ctx.fill();
-    ctx.restore();
-
-    // Gece yıldızları
-    if (curLv.key === 'night') {
-      ctx.fillStyle = 'rgba(255,250,235,.75)';
-      for (let i = 0; i < 36; i++) {
-        const sx = ((i * 197 + 41) % W);
-        const sy = ((i * 89 + 19) % (H * 0.45));
-        const tw = 0.5 + 0.5 * Math.sin(t * 2.5 + i);
-        ctx.globalAlpha = 0.25 + tw * 0.65;
-        ctx.fillRect(sx, sy, 2, 2);
+    if (pal.nightAmt > 0.35) {
+      // Gece yıldızları
+      ctx.fillStyle = '#fff9e6';
+      for (let i = 0; i < 48; i++) {
+        const sx = (i * 197 + 41) % W;
+        const sy = (i * 89 + 19) % (H * 0.48);
+        const tw = 0.4 + 0.6 * Math.sin(t * 2.8 + i * 1.3);
+        ctx.globalAlpha = pal.nightAmt * (0.25 + tw * 0.72);
+        const r = (i % 5 === 0) ? 2.2 : 1.3;
+        ctx.beginPath(); ctx.arc(sx, sy, r, 0, Math.PI * 2); ctx.fill();
       }
       ctx.globalAlpha = 1;
     }
+    // Dönen yumuşak güneş ışınları (gündüz / gün batımı)
+    if (pal.nightAmt < 0.7) {
+      ctx.save();
+      ctx.translate(sunX, sunY);
+      ctx.rotate(t * 0.09);
+      ctx.fillStyle = `rgba(255,244,200,${0.09 * (1 - pal.nightAmt)})`;
+      for (let r = 0; r < 10; r++) {
+        ctx.rotate((Math.PI * 2) / 10);
+        ctx.beginPath();
+        ctx.moveTo(0, 0); ctx.lineTo(-14, -145); ctx.lineTo(14, -145); ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+    const rg = ctx.createRadialGradient(sunX, sunY, 8, sunX, sunY, 86);
+    rg.addColorStop(0, pal.nightAmt > 0.5 ? '#f5f9ff' : '#fff8d9');
+    rg.addColorStop(0.35, pal.nightAmt > 0.5 ? 'rgba(175,210,255,0.34)' : 'rgba(255,218,138,0.40)');
+    rg.addColorStop(1, 'rgba(255,218,138,0)');
+    ctx.fillStyle = rg;
+    ctx.beginPath(); ctx.arc(sunX, sunY, 86, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = pal.nightAmt > 0.5 ? '#f5f9ff' : '#fff5cf';
+    ctx.beginPath(); ctx.arc(sunX, sunY, pal.nightAmt > 0.5 ? 20 : 26, 0, Math.PI * 2); ctx.fill();
+    if (pal.nightAmt > 0.5) {
+      // Hilal gölgesi
+      ctx.fillStyle = pal.skyT;
+      ctx.beginPath(); ctx.arc(sunX + 8, sunY - 4, 17, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
 
-    // Süzülen bulutlar
-    ctx.fillStyle = curLv.key === 'night' ? 'rgba(80,95,125,.25)' : 'rgba(255,248,236,.35)';
-    for (let i = 0; i < 5; i++) {
-      const cx = ((i * 230 + t * (10 + i * 2) - state.playerX * 0.12) % (W + 180) + (W + 180)) % (W + 180) - 90;
-      const cy = 62 + (i % 3) * 34;
-      ctx.beginPath();
-      ctx.ellipse(cx, cy, 48 + i * 5, 14, 0, 0, Math.PI * 2);
-      ctx.ellipse(cx + 28, cy - 6, 30, 12, 0, 0, Math.PI * 2);
-      ctx.fill();
+    // 3. MARIO TARZI KABARIK 3B BULUTLAR (Paralaks)
+    for (let i = 0; i < 6; i++) {
+      const cx = ((i * 215 + t * (12 + (i % 3) * 4) - state.playerX * 0.14) % (W + 220) + (W + 220)) % (W + 220) - 110;
+      const cy = 58 + (i % 3) * 34 + Math.sin(t * 0.9 + i) * 3;
+      drawPuffyCloud(ctx, cx, cy, 0.72 + (i % 3) * 0.18, pal.nightAmt);
     }
 
-    // Paralaks uzak dağlar
-    const shiftFar = -(state.playerX * 0.18) % W;
-    ctx.fillStyle = curLv.key === 'snow' ? '#7b99b5' : (curLv.key === 'night' ? '#171d2e' : '#2c3d46');
+    // 4. PARALAKS UZAK DAĞLAR (Karlı zirve vurgulu)
+    const shiftFar = -((state.playerX * 0.17) % W + W) % W;
     for (let rep = -1; rep <= 1; rep++) {
       const ox = shiftFar + rep * W;
+      ctx.fillStyle = pal.far;
       ctx.beginPath();
       ctx.moveTo(ox, H);
-      ctx.lineTo(ox, H * 0.60);
-      ctx.lineTo(ox + 150, H * 0.34);
-      ctx.lineTo(ox + 300, H * 0.52);
-      ctx.lineTo(ox + 490, H * 0.28);
-      ctx.lineTo(ox + 680, H * 0.49);
-      ctx.lineTo(ox + 840, H * 0.35);
-      ctx.lineTo(ox + W, H * 0.54);
+      ctx.lineTo(ox, H * 0.58);
+      ctx.lineTo(ox + 135, H * 0.30);
+      ctx.lineTo(ox + 285, H * 0.50);
+      ctx.lineTo(ox + 465, H * 0.24);
+      ctx.lineTo(ox + 645, H * 0.47);
+      ctx.lineTo(ox + 820, H * 0.31);
+      ctx.lineTo(ox + W, H * 0.52);
       ctx.lineTo(ox + W, H);
       ctx.closePath();
       ctx.fill();
+      // Parlak kar zirve üçgenleri
+      ctx.fillStyle = pal.nightAmt > 0.5 ? 'rgba(180,205,245,0.25)' : 'rgba(255,252,246,0.58)';
+      [[135, H * 0.30, 34], [465, H * 0.24, 42], [820, H * 0.31, 32]].forEach(([px, py, sw]) => {
+        ctx.beginPath();
+        ctx.moveTo(ox + px, py);
+        ctx.lineTo(ox + px - sw, py + sw * 1.15);
+        ctx.lineTo(ox + px - sw * 0.25, py + sw * 0.88);
+        ctx.lineTo(ox + px + sw * 0.15, py + sw * 1.12);
+        ctx.lineTo(ox + px + sw, py + sw * 1.10);
+        ctx.closePath(); ctx.fill();
+      });
     }
 
-    // Orta tepeler + ağaçlar
-    const shiftMid = -(state.playerX * 0.42) % W;
-    ctx.fillStyle = curLv.key === 'snow' ? '#c8d9e6' : (curLv.key === 'night' ? '#121821' : '#1f2e28');
+    // 5. ORTA MARIO TEPELERİ (Yumuşak yuvarlak 2.5D tepeler + üst ışık çizgisi)
+    const shiftMid = -((state.playerX * 0.38) % W + W) % W;
     for (let rep = -1; rep <= 1; rep++) {
       const ox = shiftMid + rep * W;
+      ctx.fillStyle = pal.mid;
       ctx.beginPath();
       ctx.moveTo(ox, H);
-      ctx.quadraticCurveTo(ox + W * 0.25, H * 0.56, ox + W * 0.5, H * 0.65);
-      ctx.quadraticCurveTo(ox + W * 0.78, H * 0.74, ox + W, H * 0.60);
-      ctx.lineTo(ox + W, H);
-      ctx.closePath();
+      ctx.moveTo(ox, H * 0.64);
+      ctx.bezierCurveTo(ox + 150, H * 0.47, ox + 300, H * 0.48, ox + 460, H * 0.63);
+      ctx.bezierCurveTo(ox + 620, H * 0.49, ox + 810, H * 0.46, ox + W, H * 0.64);
+      ctx.lineTo(ox + W, H); ctx.lineTo(ox, H); ctx.closePath();
       ctx.fill();
+      // Tepelerde Mario tarzı yumuşak benekler (derinlik hissi)
+      ctx.fillStyle = 'rgba(255,255,255,0.08)';
+      for (let d = 0; d < 4; d++) {
+        ctx.beginPath();
+        ctx.ellipse(ox + 170 + d * 215, H * 0.58 + (d % 2) * 14, 24, 11, -0.15, 0, Math.PI * 2);
+        ctx.fill();
+      }
     }
 
-    // Zemin ve patika
-    const groundY = H * 0.76;
-    ctx.fillStyle = curLv.key === 'snow' ? '#e7f0f7' : (curLv.key === 'night' ? '#14171c' : '#1c241e');
-    ctx.fillRect(0, groundY, W, H - groundY);
-    ctx.fillStyle = curLv.key === 'snow' ? '#c5d6e4' : '#2a2824';
-    ctx.fillRect(0, groundY + 18, W, 38);
-    // Patika kesik çizgi
-    ctx.strokeStyle = 'rgba(232,194,136,.32)';
-    ctx.setLineDash([12, 12]);
-    ctx.lineWidth = 2;
+    // 6. KIVRIMLI 2.5D ÖN ARAZİ & ÜÇ BOYUTLU ÇİM/KAR KENARI (getRoadY eğrisini takip eder!)
+    const STEP = 18;
+    // Alt toprak gövde
+    ctx.fillStyle = pal.earth;
     ctx.beginPath();
-    ctx.moveTo(0, groundY + 37);
-    ctx.lineTo(W, groundY + 37);
+    ctx.moveTo(0, H);
+    for (let sx = 0; sx <= W + STEP; sx += STEP) {
+      const ry = getRoadY(sx + camX, H) - 18;
+      ctx.lineTo(sx, ry);
+    }
+    ctx.lineTo(W + STEP, H); ctx.closePath(); ctx.fill();
+
+    // Üst yeşil/kar/taş çim şeridi (kalın 3B kıvrımlı çimen yatağı)
+    const turfG = ctx.createLinearGradient(0, H * 0.56, 0, H * 0.94);
+    turfG.addColorStop(0, pal.turfHi);
+    turfG.addColorStop(0.55, pal.turf);
+    turfG.addColorStop(1, pal.earth);
+    ctx.fillStyle = turfG;
+    ctx.beginPath();
+    ctx.moveTo(0, getRoadY(camX, H) - 22);
+    for (let sx = 0; sx <= W + STEP; sx += STEP) {
+      ctx.lineTo(sx, getRoadY(sx + camX, H) - 22);
+    }
+    for (let sx = W + STEP; sx >= 0; sx -= STEP) {
+      ctx.lineTo(sx, getRoadY(sx + camX, H) + 38);
+    }
+    ctx.closePath(); ctx.fill();
+
+    // Üst güneş vuran ince kenar ışığı
+    ctx.strokeStyle = pal.turfHi;
+    ctx.lineWidth = 3.5;
+    ctx.beginPath();
+    for (let sx = 0; sx <= W + STEP; sx += STEP) {
+      const y = getRoadY(sx + camX, H) - 22;
+      if (sx === 0) ctx.moveTo(sx, y); else ctx.lineTo(sx, y);
+    }
     ctx.stroke();
-    ctx.setLineDash([]);
 
-    // Dünya kamerası: 12 istasyon her 260 px aralıklı
-    const SPACING = 260;
-    const camX = state.playerX - W * 0.36;
-
-    // İstasyon işaretleri ve sahne ikonları
+    // 7. 12 BÖLÜMÜN CANLI ARKA PLAN BİYOM DİORAMALARI (Yolun gerisinde yükselir)
     LEVELS.forEach((lv, idx) => {
-      const wx = 180 + idx * SPACING;
+      const wx = stationX(idx);
       const sx = wx - camX;
-      if (sx < -120 || sx > W + 120) return;
-
+      if (sx < -220 || sx > W + 220) return;
+      const ry = getRoadY(wx, H);
       const unlocked = state.freeMode || idx <= state.maxUnlocked;
-      const stars = (state.stars[lv.id] || 0);
-      const isNear = Math.abs(state.playerX - wx) < 58;
-
-      // Sahneye özel arka siluet süsü
       ctx.save();
-      ctx.translate(sx, groundY);
+      ctx.translate(sx, ry - 18);
       drawStationProp(ctx, lv.key, t, unlocked);
-      ctx.restore();
-
-      // İstasyon direği + tabela
-      ctx.save();
-      ctx.translate(sx, groundY + 14);
-      ctx.strokeStyle = unlocked ? '#e8c288' : '#525753';
-      ctx.lineWidth = 2.5;
-      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -48); ctx.stroke();
-
-      // Tabela kutusu
-      const bw = 96, bh = 34;
-      ctx.fillStyle = isNear ? '#2b251a' : (unlocked ? '#181c19' : '#141615');
-      ctx.strokeStyle = isNear ? '#f2d096' : (stars > 0 ? '#6ec28f' : (unlocked ? '#6c634f' : '#333834'));
-      ctx.lineWidth = isNear ? 2 : 1.3;
-      roundRect(ctx, -bw / 2, -82, bw, bh, 7);
-      ctx.fill(); ctx.stroke();
-
-      ctx.textAlign = 'center';
-      ctx.font = '700 10px ui-monospace,monospace';
-      ctx.fillStyle = unlocked ? '#e8c288' : '#6c706b';
-      ctx.fillText(`BÖLÜM ${String(lv.id).padStart(2, '0')}`, 0, -68);
-      ctx.font = '600 11.5px system-ui,sans-serif';
-      ctx.fillStyle = unlocked ? '#faf6ee' : '#6f746f';
-      ctx.fillText(unlocked ? lv.short : '🔒 Kilitli', 0, -54);
-
-      // Yıldızlar
-      if (stars > 0) {
-        ctx.font = '12px system-ui';
-        ctx.fillStyle = '#f2c86b';
-        ctx.fillText('★'.repeat(stars) + '☆'.repeat(3 - stars), 0, -89);
-      }
-
-      // Yakınsa zıplayan kamera uyarısı
-      if (isNear && unlocked) {
-        const bob = Math.sin(t * 5) * 4;
-        ctx.fillStyle = '#e8c288';
-        roundRect(ctx, -64, -124 + bob, 128, 25, 12);
-        ctx.fill();
-        ctx.fillStyle = '#131514';
-        ctx.font = '700 11px system-ui,sans-serif';
-        ctx.fillText('📷 Makineyi Kaldır', 0, -108 + bob);
-      }
       ctx.restore();
     });
 
-    // Kar taneleri (Kar bölümünde)
-    if (curLv.key === 'snow') {
-      ctx.fillStyle = 'rgba(255,255,255,.8)';
-      for (let i = 0; i < 45; i++) {
-        const fx = ((i * 97 + t * (28 + (i % 4) * 9)) % W);
-        const fy = ((i * 61 + t * (40 + (i % 3) * 14)) % H);
-        ctx.beginPath(); ctx.arc(fx, fy, 1.5 + (i % 3) * 0.7, 0, Math.PI * 2); ctx.fill();
+    // 8. KIVRIMLI SUPER MARIO TARZI MACERA YOLU (3B gölgeli patika + ışıklı taş adımları)
+    ctx.save();
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    // Yol alt gölgesi
+    ctx.strokeStyle = 'rgba(18,14,10,0.42)';
+    ctx.lineWidth = 34;
+    ctx.beginPath();
+    for (let sx = -20; sx <= W + 40; sx += 14) {
+      const y = getRoadY(sx + camX, H) + 4;
+      if (sx === -20) ctx.moveTo(sx, y); else ctx.lineTo(sx, y);
+    }
+    ctx.stroke();
+
+    // Yol kenar çerçevesi
+    ctx.strokeStyle = 'rgba(92,66,38,0.68)';
+    ctx.lineWidth = 30;
+    ctx.beginPath();
+    for (let sx = -20; sx <= W + 40; sx += 14) {
+      const y = getRoadY(sx + camX, H);
+      if (sx === -20) ctx.moveTo(sx, y); else ctx.lineTo(sx, y);
+    }
+    ctx.stroke();
+
+    // Ana sıcak patika yüzeyi
+    ctx.strokeStyle = pal.road;
+    ctx.lineWidth = 23;
+    ctx.beginPath();
+    for (let sx = -20; sx <= W + 40; sx += 14) {
+      const y = getRoadY(sx + camX, H);
+      if (sx === -20) ctx.moveTo(sx, y); else ctx.lineTo(sx, y);
+    }
+    ctx.stroke();
+    ctx.restore();
+
+    // Mario World stilinde bölümler arası ışıklı adım noktaları!
+    for (let idx = 0; idx < LEVELS.length - 1; idx++) {
+      const xA = stationX(idx), xB = stationX(idx + 1);
+      const segUnlocked = state.freeMode || (idx + 1) <= state.maxUnlocked;
+      const dots = 7;
+      for (let d = 1; d < dots; d++) {
+        const wx = xA + ((xB - xA) * d) / dots;
+        const sx = wx - camX;
+        if (sx < -20 || sx > W + 20) continue;
+        const ry = getRoadY(wx, H);
+        const pulse = segUnlocked ? (0.72 + 0.28 * Math.sin(t * 4.2 - d * 0.7)) : 0.4;
+        ctx.fillStyle = segUnlocked ? `rgba(255,214,112,${pulse})` : 'rgba(90,86,80,0.45)';
+        ctx.beginPath();
+        ctx.ellipse(sx, ry, segUnlocked ? 5.2 : 3.8, segUnlocked ? 3.2 : 2.3, 0, 0, Math.PI * 2);
+        ctx.fill();
+        if (segUnlocked) {
+          ctx.fillStyle = 'rgba(255,250,224,0.85)';
+          ctx.beginPath(); ctx.ellipse(sx - 1, ry - 1, 2.2, 1.2, 0, 0, Math.PI * 2); ctx.fill();
+        }
       }
     }
 
-    // Fotoğrafçı karakteri
+    // 9. 3B MARIO SEVİYE PEDLERİ (Yol üstünde) & TABELALAR (PEDİN ALTINDA — ASLA KARAKTERLE ÇAKIŞMAZ!)
+    LEVELS.forEach((lv, idx) => {
+      const wx = stationX(idx);
+      const sx = wx - camX;
+      if (sx < -140 || sx > W + 140) return;
+      const ry = getRoadY(wx, H);
+      const unlocked = state.freeMode || idx <= state.maxUnlocked;
+      const stars = state.stars[lv.id] || 0;
+      const isNear = Math.abs(state.playerX - wx) < 62;
+      const isCur = idx === state.curIdx;
+
+      ctx.save();
+      ctx.translate(sx, ry);
+
+      // Aktif istasyon etrafında yayılan altın halka (Mario sahne çağrısı)
+      if (isNear && unlocked) {
+        const rp = (t * 1.15) % 1;
+        ctx.strokeStyle = `rgba(255,222,126,${(1 - rp) * 0.85})`;
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.ellipse(0, 1, 28 + rp * 22, 11 + rp * 9, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      // 3B Disk Ped Gölgesi
+      ctx.fillStyle = 'rgba(0,0,0,0.38)';
+      ctx.beginPath(); ctx.ellipse(0, 8, 28, 11, 0, 0, Math.PI * 2); ctx.fill();
+
+      // 3B Ped Yan Silindiri (Derinlik kalınlığı)
+      const sideCol = !unlocked ? '#363b3e' : (stars > 0 ? '#2b7a4f' : (isCur ? '#b57b24' : '#8f6934'));
+      const topColA = !unlocked ? '#596066' : (stars > 0 ? '#85e6a7' : (isCur ? '#ffe9a3' : '#f2d491'));
+      const topColB = !unlocked ? '#3e444a' : (stars > 0 ? '#3ea86c' : (isCur ? '#d69736' : '#bd8a3c'));
+      ctx.fillStyle = sideCol;
+      ctx.beginPath();
+      ctx.ellipse(0, 5, 25, 10, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillRect(-25, -1, 50, 6);
+
+      // 3B Ped Üst Yüzeyi (Parlak gradyan + beyaz kenar rim)
+      const pg = ctx.createRadialGradient(-7, -5, 2, 0, 0, 26);
+      pg.addColorStop(0, topColA);
+      pg.addColorStop(1, topColB);
+      ctx.fillStyle = pg;
+      ctx.beginPath(); ctx.ellipse(0, -1, 25, 10, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = unlocked ? 'rgba(255,252,235,0.78)' : 'rgba(180,185,190,0.28)';
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+
+      // Ped ortası numara / kilit
+      ctx.textAlign = 'center';
+      ctx.font = '800 11px ui-monospace,monospace';
+      ctx.fillStyle = unlocked ? '#1b160d' : '#b7bec4';
+      ctx.fillText(unlocked ? String(lv.id).padStart(2, '0') : '🔒', 0, 2.5);
+
+      // TABELA: Pedin TAM ALTINDA (y = +18 .. +58) — Karakter yukarı doğru çıktığı için YAZI ASLA KAPANMAZ!
+      const pw = 114, ph = 39;
+      ctx.fillStyle = 'rgba(0,0,0,0.34)';
+      roundRect(ctx, -pw / 2 + 2, 20, pw, ph, 10); ctx.fill();
+
+      const cardG = ctx.createLinearGradient(0, 17, 0, 17 + ph);
+      if (isNear && unlocked) {
+        cardG.addColorStop(0, '#362c1c'); cardG.addColorStop(1, '#1e1911');
+      } else if (unlocked) {
+        cardG.addColorStop(0, '#232824'); cardG.addColorStop(1, '#151816');
+      } else {
+        cardG.addColorStop(0, '#1e2123'); cardG.addColorStop(1, '#141618');
+      }
+      ctx.fillStyle = cardG;
+      ctx.strokeStyle = (isNear && unlocked) ? '#ffd980' : (stars > 0 ? '#6ec28f' : (unlocked ? '#8a7450' : '#3a4044'));
+      ctx.lineWidth = (isNear && unlocked) ? 2.1 : 1.3;
+      roundRect(ctx, -pw / 2, 17, pw, ph, 10);
+      ctx.fill(); ctx.stroke();
+
+      // Üst ince parlak cam kenarı
+      ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(-pw / 2 + 10, 18.5); ctx.lineTo(pw / 2 - 10, 18.5); ctx.stroke();
+
+      // Seviye Adı
+      ctx.font = '700 12px system-ui,-apple-system,sans-serif';
+      ctx.fillStyle = unlocked ? '#fcf8f0' : '#858b90';
+      ctx.fillText(unlocked ? `${String(lv.id).padStart(2, '0')} · ${lv.short}` : `🔒 ${lv.short}`, 0, 34);
+
+      // Yıldızlar veya Durum
+      if (stars > 0) {
+        ctx.font = '12px system-ui';
+        ctx.fillStyle = '#ffd15c';
+        ctx.fillText('★'.repeat(stars) + '☆'.repeat(3 - stars), 0, 50);
+      } else {
+        ctx.font = '600 10px ui-monospace,monospace';
+        ctx.fillStyle = isNear && unlocked ? '#ffd980' : (unlocked ? '#a8b0a8' : '#63686c');
+        ctx.fillText(unlocked ? (isNear ? '▶ ÇEKİME HAZIR' : lv.diff.toUpperCase()) : 'KİLİTLİ', 0, 49);
+      }
+
+      ctx.restore();
+    });
+
+    // 10. BİYOMA ÖZEL CANLI ATMOSFER PARÇACIKLARI (Kar, Sakura Yaprağı, Altın Bokeh)
+    if (pal.snowAmt > 0.15) {
+      ctx.fillStyle = `rgba(255,255,255,${0.85 * pal.snowAmt})`;
+      for (let i = 0; i < 52; i++) {
+        const fx = ((i * 97 + t * (26 + (i % 4) * 9) + Math.sin(t * 1.6 + i) * 16) % W + W) % W;
+        const fy = ((i * 61 + t * (42 + (i % 3) * 14)) % H);
+        ctx.beginPath(); ctx.arc(fx, fy, 1.5 + (i % 3) * 0.85, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    if (pal.parkAmt > 0.15) {
+      for (let i = 0; i < 18; i++) {
+        const px = ((i * 131 + t * (24 + (i % 3) * 8)) % (W + 40)) - 20;
+        const py = ((i * 73 + t * 20 + Math.sin(t * 2.2 + i) * 18) % (H * 0.82));
+        ctx.save();
+        ctx.translate(px, py);
+        ctx.rotate(t * 1.8 + i);
+        ctx.fillStyle = i % 2 === 0
+          ? `rgba(255,190,206,${0.72 * pal.parkAmt})`
+          : `rgba(255,224,148,${0.52 * pal.parkAmt})`;
+        ctx.beginPath(); ctx.ellipse(0, 0, 4.5, 2.3, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    // 11. 3B GÖLGELİ FOTOĞRAFÇI KARAKTERİ (Eğri yol üstünde yürür, sırtında fotoğraf çantası + tripod!)
     const px = state.playerX - camX;
-    const py = groundY + 34;
-    drawPhotographer(ctx, px, py, state.walkPhase, state.facing, state.raisingCam, t);
-  }
+    const roadPy = getRoadY(state.playerX, H);
+    const jumpY = state.jumpY || 0;
+    const isMoving = Boolean(state.isMoving);
+    drawPhotographer(ctx, px, roadPy - 2, state.walkPhase, state.facing, state.raisingCam, t, jumpY, isMoving);
 
-  function drawStationProp(ctx, key, t, unlocked) {
-    ctx.globalAlpha = unlocked ? 0.85 : 0.35;
-    if (key === 'waterfall') {
-      ctx.fillStyle = '#33494a';
-      ctx.fillRect(28, -90, 44, 90);
-      ctx.fillStyle = '#8be0e0';
-      for (let i = 0; i < 5; i++) {
-        const y = -86 + ((t * 90 + i * 20) % 82);
-        ctx.fillRect(42 + (i % 3) * 6, y, 4, 14);
-      }
-    } else if (key === 'architecture' || key === 'hdr') {
-      ctx.fillStyle = '#4c453c';
-      ctx.fillRect(32, -88, 56, 88);
-      ctx.fillStyle = '#1b1d1e';
-      ctx.beginPath(); ctx.arc(60, -34, 16, Math.PI, 0); ctx.lineTo(76, 0); ctx.lineTo(44, 0); ctx.closePath(); ctx.fill();
-    } else if (key === 'macro' || key === 'focus_stack') {
-      ctx.strokeStyle = '#538a4f'; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.moveTo(46, 0); ctx.lineTo(46, -28); ctx.stroke();
-      ctx.fillStyle = '#e85d52';
-      ctx.beginPath(); ctx.arc(46, -32, 9, 0, Math.PI * 2); ctx.fill();
-    } else if (key === 'bird') {
-      const bx = 54 + Math.sin(t * 2) * 18;
-      const by = -95 + Math.cos(t * 3) * 8;
-      const flap = Math.sin(t * 10) * 6;
-      ctx.strokeStyle = '#1b222a'; ctx.lineWidth = 2.5;
-      ctx.beginPath(); ctx.moveTo(bx - 12, by + flap); ctx.quadraticCurveTo(bx - 4, by - 8, bx, by); ctx.quadraticCurveTo(bx + 4, by - 8, bx + 12, by + flap); ctx.stroke();
-    } else if (key === 'night') {
-      ctx.fillStyle = '#202636';
-      ctx.fillRect(34, -85, 20, 85); ctx.fillRect(58, -62, 18, 62);
-      ctx.fillStyle = '#f2c872';
-      ctx.fillRect(39, -74, 4, 5); ctx.fillRect(46, -58, 4, 5); ctx.fillRect(63, -48, 4, 5);
-    } else {
-      // Çam ağacı
-      ctx.fillStyle = '#1f3626';
-      ctx.beginPath(); ctx.moveTo(52, -74); ctx.lineTo(34, -14); ctx.lineTo(70, -14); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = '#473324'; ctx.fillRect(49, -14, 6, 14);
+    // 12. YAKIN İSTASYON ÜSTÜNDE YÜZEN "MAKİNEYİ KALDIR" ÇAĞRI BALONU (Karakterin başının üstünde, temiz boşlukla!)
+    const nearWx = stationX(state.curIdx);
+    const nearUnlocked = state.freeMode || state.curIdx <= state.maxUnlocked;
+    if (Math.abs(state.playerX - nearWx) < 62 && nearUnlocked && state.raisingCam < 0.15) {
+      const bx = nearWx - camX;
+      const bob = Math.sin(t * 5.2) * 4.5;
+      const by = Math.max(84, roadPy - 114 - jumpY * 0.4 + bob);
+      ctx.save();
+      ctx.translate(bx, by);
+      // Altın parlak kapsül
+      ctx.fillStyle = 'rgba(0,0,0,0.35)';
+      roundRect(ctx, -74, -12, 148, 28, 14); ctx.fill();
+      const bg = ctx.createLinearGradient(0, -14, 0, 14);
+      bg.addColorStop(0, '#ffe69e'); bg.addColorStop(1, '#d9a44c');
+      ctx.fillStyle = bg;
+      roundRect(ctx, -74, -14, 148, 28, 14); ctx.fill();
+      ctx.strokeStyle = '#fff7db'; ctx.lineWidth = 1.4; ctx.stroke();
+      // Küçük aşağı ok ucu
+      ctx.fillStyle = '#d9a44c';
+      ctx.beginPath(); ctx.moveTo(-6, 13); ctx.lineTo(6, 13); ctx.lineTo(0, 20); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#18140c';
+      ctx.textAlign = 'center';
+      ctx.font = '800 11.5px system-ui,-apple-system,sans-serif';
+      ctx.fillText('📷 Makineyi Kaldır', 0, 4);
+      ctx.restore();
     }
-    ctx.globalAlpha = 1;
+
+    // 13. KUTLAMA PARILTI PARÇACIKLARI (Yeni seviye açılışı / varış zıplaması)
+    if (state.sparkleT && state.sparkleT > 0) {
+      const p = 1 - clamp(state.sparkleT, 0, 1);
+      ctx.save();
+      ctx.translate(px, roadPy - 42 - jumpY);
+      for (let i = 0; i < 12; i++) {
+        const ang = (i / 12) * Math.PI * 2 + p * 0.6;
+        const rad = 18 + p * 68;
+        const sx = Math.cos(ang) * rad;
+        const sy = Math.sin(ang) * rad - p * 18;
+        ctx.globalAlpha = (1 - p) * 0.95;
+        ctx.fillStyle = i % 2 === 0 ? '#ffe078' : '#8df2b5';
+        ctx.beginPath();
+        ctx.arc(sx, sy, (1 - p) * 4.2 + 1, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // 14. MARIO TARZI SEVİYE AÇILIŞ ŞERİDİ (Üstte zarif giriş banner'ı — yolu ve yazıları asla kapatmaz)
+    if (state.bannerTimer && state.bannerTimer > 0) {
+      const lv = LEVELS[state.curIdx];
+      const dur = 2.6;
+      const elapsed = dur - state.bannerTimer;
+      const inF = clamp(elapsed / 0.35, 0, 1);
+      const outF = clamp(state.bannerTimer / 0.45, 0, 1);
+      const alpha = Math.min(inF, outF);
+      const slideY = (1 - inF) * -28;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.translate(W / 2, 16 + slideY);
+      const bw = 370, bh = 52;
+      ctx.fillStyle = 'rgba(15,18,16,0.88)';
+      ctx.strokeStyle = lv.accent || '#e8c288';
+      ctx.lineWidth = 1.8;
+      roundRect(ctx, -bw / 2, 0, bw, bh, 14);
+      ctx.fill(); ctx.stroke();
+      ctx.textAlign = 'center';
+      ctx.font = '700 10.5px ui-monospace,monospace';
+      ctx.fillStyle = lv.accent || '#e8c288';
+      ctx.fillText(`✦  ${lv.badge}  ✦`, 0, 18);
+      ctx.font = '700 18px Georgia,serif';
+      ctx.fillStyle = '#faf6ee';
+      ctx.fillText(lv.name, 0, 41);
+      ctx.restore();
+    }
   }
 
-  function drawPhotographer(ctx, x, y, walkPhase, facing, raising, t) {
+  // 12 BÖLÜMÜN HER BİRİNE ÖZEL CANLI 2.5D MİNYATÜR DİORAMA
+  function drawStationProp(ctx, key, t, unlocked) {
+    ctx.save();
+    ctx.globalAlpha = unlocked ? 0.96 : 0.42;
+    if (key === 'landscape') {
+      // İkiz çam ağacı + dönen ahşap yel değirmeni + kır çiçekleri
+      drawPine(ctx, -54, 0, 0.95, '#1f5e39', '#38854d');
+      drawPine(ctx, 56, 2, 0.85, '#194d2f', '#2e7343');
+      // Minik ahşap değirmen
+      ctx.fillStyle = '#85583a';
+      ctx.beginPath(); ctx.moveTo(18, 0); ctx.lineTo(24, -46); ctx.lineTo(42, -46); ctx.lineTo(48, 0); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#b5493a';
+      ctx.beginPath(); ctx.moveTo(20, -45); ctx.lineTo(33, -62); ctx.lineTo(46, -45); ctx.closePath(); ctx.fill();
+      ctx.save(); ctx.translate(33, -44); ctx.rotate(t * 1.1);
+      ctx.strokeStyle = '#f5e7ca'; ctx.lineWidth = 2.6;
+      for (let i = 0; i < 4; i++) { ctx.rotate(Math.PI / 2); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -24); ctx.stroke(); }
+      ctx.restore();
+    } else if (key === 'portrait') {
+      // Çiçek açmış sakura / park ağacı + ahşap park bankı + poz veren portre silüeti + altın bokeh
+      ctx.fillStyle = '#5c3b28';
+      ctx.fillRect(-52, -52, 10, 52);
+      const blossoms = [[-48, -68, 26, '#f29eb4'], [-66, -54, 20, '#f7b7c8'], [-30, -56, 21, '#e87e9b'], [-46, -80, 18, '#ffd1dc']];
+      blossoms.forEach(([bx, by, r, col]) => {
+        ctx.fillStyle = col;
+        ctx.beginPath(); ctx.arc(bx + Math.sin(t * 1.4 + bx) * 1.8, by, r, 0, Math.PI * 2); ctx.fill();
+      });
+      // Park bankı
+      ctx.fillStyle = '#7d4e2d';
+      ctx.fillRect(22, -16, 44, 5); ctx.fillRect(22, -25, 44, 4);
+      ctx.fillStyle = '#2a2e2c';
+      ctx.fillRect(26, -16, 3, 16); ctx.fillRect(59, -16, 3, 16);
+      // Yüzen yumuşak altın bokeh küreleri
+      for (let b = 0; b < 4; b++) {
+        ctx.fillStyle = 'rgba(255,230,150,0.28)';
+        ctx.beginPath(); ctx.arc(28 + b * 14, -52 - (b % 2) * 16 + Math.sin(t * 2 + b) * 4, 7 + (b % 2) * 3, 0, Math.PI * 2); ctx.fill();
+      }
+    } else if (key === 'snow') {
+      // Karlı çamlar + sıcak ışıklı ahşap dağ evi + tüten baca
+      drawPine(ctx, -56, 0, 0.95, '#3b5b73', '#eef7ff');
+      // Dağ evi (Chalet)
+      ctx.fillStyle = '#6e4930'; ctx.fillRect(18, -40, 48, 40);
+      ctx.fillStyle = '#ffcf70'; ctx.fillRect(27, -28, 12, 12); ctx.fillRect(46, -28, 12, 12);
+      ctx.fillStyle = '#eaf5ff';
+      ctx.beginPath(); ctx.moveTo(10, -38); ctx.lineTo(42, -66); ctx.lineTo(74, -38); ctx.closePath(); ctx.fill();
+      // Baca dumanı
+      for (let s = 0; s < 3; s++) {
+        const sy = -68 - ((t * 18 + s * 16) % 36);
+        ctx.fillStyle = `rgba(255,255,255,${0.55 - ((sy + 68) / -42) * 0.4})`;
+        ctx.beginPath(); ctx.arc(54 + Math.sin(t * 2 + s) * 4, sy, 5 + s * 1.5, 0, Math.PI * 2); ctx.fill();
+      }
+    } else if (key === 'street') {
+      // Sıcak eski şehir binaları + parlayan sokak feneri + çapraz altın güneş hüzmesi
+      ctx.fillStyle = '#8c4f3b'; ctx.fillRect(-62, -74, 38, 74);
+      ctx.fillStyle = '#c4864b'; ctx.fillRect(22, -64, 42, 64);
+      ctx.fillStyle = '#ffd580';
+      ctx.fillRect(-52, -56, 9, 13); ctx.fillRect(-38, -56, 9, 13);
+      ctx.fillRect(31, -48, 9, 13); ctx.fillRect(46, -48, 9, 13);
+      // Çapraz güneş hüzmesi
+      ctx.fillStyle = 'rgba(255,214,125,0.22)';
+      ctx.beginPath(); ctx.moveTo(-18, -96); ctx.lineTo(14, -96); ctx.lineTo(36, 0); ctx.lineTo(-10, 0); ctx.closePath(); ctx.fill();
+      // Sokak feneri
+      ctx.strokeStyle = '#202426'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(16, 0); ctx.lineTo(16, -54); ctx.lineTo(8, -54); ctx.stroke();
+      ctx.fillStyle = '#ffe599'; ctx.beginPath(); ctx.arc(8, -50, 5, 0, Math.PI * 2); ctx.fill();
+    } else if (key === 'architecture') {
+      // Tarihi taş kemerli cephe + kubbe + sütunlar
+      ctx.fillStyle = '#b59d7e'; ctx.fillRect(-52, -62, 104, 62);
+      ctx.fillStyle = '#8f795e';
+      ctx.beginPath(); ctx.arc(0, -62, 28, Math.PI, 0); ctx.fill();
+      ctx.fillStyle = '#383029';
+      [-28, 0, 28].forEach(ax => {
+        ctx.beginPath(); ctx.arc(ax, -22, 10, Math.PI, 0); ctx.lineTo(ax + 10, 0); ctx.lineTo(ax - 10, 0); ctx.closePath(); ctx.fill();
+      });
+    } else if (key === 'macro') {
+      // Dev kır çiçekleri + 8 çizen canlı altın arı!
+      ctx.strokeStyle = '#2f7a38'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(-42, 0); ctx.quadraticCurveTo(-48, -28, -38, -52); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(42, 0); ctx.quadraticCurveTo(48, -24, 38, -46); ctx.stroke();
+      // Dev gelincik & papatya
+      ctx.fillStyle = '#eb4d42';
+      for (let p = 0; p < 5; p++) {
+        const a = (p / 5) * Math.PI * 2;
+        ctx.beginPath(); ctx.arc(-38 + Math.cos(a) * 10, -56 + Math.sin(a) * 10, 8, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = '#291e1a'; ctx.beginPath(); ctx.arc(-38, -56, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff5d6';
+      for (let p = 0; p < 6; p++) {
+        const a = (p / 6) * Math.PI * 2;
+        ctx.beginPath(); ctx.arc(38 + Math.cos(a) * 9, -48 + Math.sin(a) * 9, 6, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = '#f2b830'; ctx.beginPath(); ctx.arc(38, -48, 6, 0, Math.PI * 2); ctx.fill();
+      // Vızıldayan arı
+      const bx = Math.sin(t * 2.6) * 34, by = -68 + Math.sin(t * 5.2) * 10;
+      ctx.fillStyle = 'rgba(255,255,255,0.75)';
+      ctx.beginPath(); ctx.ellipse(bx - 2, by - 5, 5, 3, -0.4, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#f5c236'; ctx.beginPath(); ctx.ellipse(bx, by, 6, 4, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#1b1a18'; ctx.fillRect(bx - 1, by - 3.5, 2, 7);
+    } else if (key === 'waterfall') {
+      // Kayalık uçurum + çok şeritli akan canlı şelale + köpük buharı
+      ctx.fillStyle = '#405452';
+      ctx.beginPath(); ctx.moveTo(-64, 0); ctx.lineTo(-56, -86); ctx.lineTo(62, -82); ctx.lineTo(68, 0); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#538a60'; ctx.fillRect(-56, -88, 118, 10);
+      // Şelale su şeridi
+      const wg = ctx.createLinearGradient(0, -82, 0, 0);
+      wg.addColorStop(0, '#c2f7f5'); wg.addColorStop(1, '#5ec4cc');
+      ctx.fillStyle = wg; ctx.fillRect(-16, -80, 34, 80);
+      ctx.fillStyle = 'rgba(255,255,255,0.75)';
+      for (let i = 0; i < 6; i++) {
+        const wy = -78 + ((t * 110 + i * 16) % 74);
+        ctx.fillRect(-12 + (i % 4) * 8, wy, 3.5, 13);
+      }
+      // Köpük bulutları
+      for (let m = 0; m < 4; m++) {
+        ctx.fillStyle = 'rgba(230,252,255,0.55)';
+        ctx.beginPath(); ctx.arc(-18 + m * 12, -2 + Math.sin(t * 5 + m) * 3, 9, 0, Math.PI * 2); ctx.fill();
+      }
+    } else if (key === 'panning') {
+      // Şehir bulvarı + trafik levhası + hızla geçen minyatür kırmızı bisikletli!
+      ctx.fillStyle = '#4c5763'; ctx.fillRect(-58, -56, 32, 56); ctx.fillRect(28, -66, 36, 66);
+      const bx = -58 + ((t * 95) % 124);
+      ctx.strokeStyle = 'rgba(255,220,160,0.45)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(bx - 24, -14); ctx.lineTo(bx - 8, -14); ctx.stroke();
+      ctx.strokeStyle = '#ff5e52'; ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.arc(bx - 6, -7, 6, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(bx + 8, -7, 6, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(bx - 6, -7); ctx.lineTo(bx + 1, -17); ctx.lineTo(bx + 8, -7); ctx.stroke();
+      ctx.fillStyle = '#ffe0b8'; ctx.beginPath(); ctx.arc(bx + 2, -22, 4, 0, Math.PI * 2); ctx.fill();
+    } else if (key === 'bird') {
+      // Yüksek uçurum kayası + süzülen iki atmaca
+      ctx.fillStyle = '#524941';
+      ctx.beginPath(); ctx.moveTo(-64, 0); ctx.lineTo(-42, -52); ctx.lineTo(-10, -44); ctx.lineTo(4, 0); ctx.closePath(); ctx.fill();
+      for (let b = 0; b < 2; b++) {
+        const bx = -12 + b * 44 + Math.sin(t * (1.8 + b * 0.4) + b) * 26;
+        const by = -86 - b * 14 + Math.cos(t * 2.5 + b) * 8;
+        const flap = Math.sin(t * 9 + b * 2) * 7;
+        ctx.strokeStyle = '#182433'; ctx.lineWidth = 2.8;
+        ctx.beginPath();
+        ctx.moveTo(bx - 14, by + flap); ctx.quadraticCurveTo(bx - 5, by - 7, bx, by);
+        ctx.quadraticCurveTo(bx + 5, by - 7, bx + 14, by + flap);
+        ctx.stroke();
+      }
+    } else if (key === 'night') {
+      // Gece gökdelenleri + ışıklı pencereler + köprü ışık izleri
+      const blds = [[-60, 78, 22], [-34, 56, 20], [18, 86, 24], [46, 62, 20]];
+      blds.forEach(([bx, bh, bw], idx) => {
+        ctx.fillStyle = '#1a233d'; ctx.fillRect(bx, -bh, bw, bh);
+        ctx.fillStyle = '#ffd573';
+        for (let wy = -bh + 8; wy < -10; wy += 12) {
+          for (let wx = bx + 4; wx < bx + bw - 5; wx += 7) {
+            if (((wx + wy + idx) & 3) !== 0) ctx.fillRect(wx, wy, 4, 5);
+          }
+        }
+      });
+      // Kırmızı-altın ışık izleri
+      ctx.strokeStyle = '#ff6b57'; ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.moveTo(-58, -6); ctx.lineTo(62, -6); ctx.stroke();
+      ctx.strokeStyle = '#ffde8a'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(-58, -11); ctx.lineTo(62, -11); ctx.stroke();
+    } else if (key === 'hdr') {
+      // Kanyon doğal taş kemeri + içinden parlayan kızıl gün batımı
+      ctx.fillStyle = '#6e3425';
+      ctx.beginPath();
+      ctx.moveTo(-64, 0); ctx.lineTo(-54, -76); ctx.quadraticCurveTo(0, -104, 54, -76); ctx.lineTo(64, 0);
+      ctx.lineTo(30, 0); ctx.arc(0, -18, 30, 0, Math.PI, true); ctx.lineTo(-30, 0);
+      ctx.closePath(); ctx.fill();
+      const sg = ctx.createRadialGradient(0, -34, 4, 0, -34, 28);
+      sg.addColorStop(0, '#fff3bf'); sg.addColorStop(0.5, 'rgba(255,152,74,0.75)'); sg.addColorStop(1, 'rgba(255,112,56,0)');
+      ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(0, -34, 28, 0, Math.PI * 2); ctx.fill();
+    } else if (key === 'focus_stack') {
+      // Final zirvesi + ahşap dağ kulübesi + dalgalanan altın zafer bayrağı!
+      ctx.fillStyle = '#486a87';
+      ctx.beginPath(); ctx.moveTo(-62, 0); ctx.lineTo(-18, -88); ctx.lineTo(28, 0); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#f2f7fc';
+      ctx.beginPath(); ctx.moveTo(-18, -88); ctx.lineTo(-32, -62); ctx.lineTo(-18, -68); ctx.lineTo(-4, -62); ctx.closePath(); ctx.fill();
+      // Final altın bayrağı
+      ctx.strokeStyle = '#e8c288'; ctx.lineWidth = 2.6;
+      ctx.beginPath(); ctx.moveTo(-18, -88); ctx.lineTo(-18, -114); ctx.stroke();
+      ctx.fillStyle = '#ffcf59';
+      ctx.beginPath();
+      ctx.moveTo(-17, -114);
+      ctx.lineTo(6, -108 + Math.sin(t * 6) * 2.5);
+      ctx.lineTo(-17, -100);
+      ctx.closePath(); ctx.fill();
+      // Küçük kulübe + kırmızı gelincik
+      ctx.fillStyle = '#7a4d30'; ctx.fillRect(26, -26, 26, 26);
+      ctx.fillStyle = '#a83c32'; ctx.beginPath(); ctx.moveTo(22, -26); ctx.lineTo(39, -40); ctx.lineTo(56, -26); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#ff5247'; ctx.beginPath(); ctx.arc(-48, -12, 6, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawPine(ctx, x, y, s, darkCol, lightCol) {
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+    ctx.fillStyle = '#523824'; ctx.fillRect(-4, -14, 8, 14);
+    for (let tier = 0; tier < 3; tier++) {
+      const ty = -14 - tier * 18, w = 22 - tier * 4, h = 26 - tier * 2;
+      ctx.fillStyle = darkCol;
+      ctx.beginPath(); ctx.moveTo(0, ty - h); ctx.lineTo(-w, ty); ctx.lineTo(w, ty); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = lightCol;
+      ctx.beginPath(); ctx.moveTo(0, ty - h); ctx.lineTo(0, ty); ctx.lineTo(w, ty); ctx.closePath(); ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  // =========================================================================
+  // 3B GÖLGELİ FOTOĞRAFÇI KARAKTERİ (SIRT ÇANTASI + TRİPOD + MARIO CANLILIĞI)
+  // =========================================================================
+  function drawPhotographer(ctx, x, y, walkPhase, facing, raising, t, jumpY, isMoving) {
     ctx.save();
     ctx.translate(x, y);
+
+    const jY = jumpY || 0;
+    const stride = isMoving ? Math.sin(walkPhase) * 10.5 : 0;
+    const bounce = isMoving ? Math.abs(Math.cos(walkPhase)) * 3.8 : Math.sin(t * 2.6) * 1.1;
+    const bobY = -bounce - jY;
+
+    // 1. Dinamik Zemin Gölgesi (Zıpladıkça küçülür ve yumuşar — gerçek 3B derinlik hissi!)
+    const shScale = clamp(1 - jY / 90, 0.48, 1);
+    ctx.fillStyle = `rgba(0,0,0,${0.44 * shScale})`;
+    ctx.beginPath(); ctx.ellipse(0, 2, 22 * shScale, 6.2 * shScale, 0, 0, Math.PI * 2); ctx.fill();
+
+    // 2. Yürürken ayak arkasından çıkan neşeli toz bulutları
+    if (isMoving && jY < 2) {
+      for (let d = 0; d < 2; d++) {
+        const dp = ((walkPhase * 0.45 + d * 0.5) % 1);
+        ctx.fillStyle = `rgba(245,236,214,${(1 - dp) * 0.52})`;
+        ctx.beginPath();
+        ctx.arc(-facing * (12 + dp * 22), -2 - dp * 9, 2.5 + dp * 4.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
     ctx.scale(facing, 1);
+    // Hafif öne eğilme (yürürken enerjik Mario duruşu)
+    const lean = isMoving ? 0.06 : 0;
+    ctx.translate(0, bobY);
+    ctx.rotate(lean);
 
-    const stride = Math.sin(walkPhase) * 9;
-    const bounce = Math.abs(Math.cos(walkPhase)) * 2.5;
+    // 3. ARKA BACAK & BOT (3B hacimli)
+    const backFootX = -4 - stride;
+    const backFootY = jY > 2 ? -6 : -2;
+    ctx.strokeStyle = '#202830'; ctx.lineWidth = 8.5; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-3, -25); ctx.lineTo(backFootX, backFootY - 3); ctx.stroke();
+    // Arka yürüyüş botu
+    ctx.fillStyle = '#3d281c';
+    roundRect(ctx, backFootX - 6, backFootY - 6, 15, 8, 3.5); ctx.fill();
+    ctx.fillStyle = '#d9c5a0'; ctx.fillRect(backFootX - 5, backFootY, 13, 2);
 
-    // Gölge
-    ctx.fillStyle = 'rgba(0,0,0,.42)';
-    ctx.beginPath(); ctx.ellipse(0, 2, 18, 5, 0, 0, Math.PI * 2); ctx.fill();
+    // 4. SIRTTA 3B FOTOĞRAF ÇANTASI + YANINA BAĞLI KOMPAKT TRİPOD!
+    // Tripod (çantanın arkasından dikey uzanan 3 karbon bacak + bilyalı kafa)
+    ctx.strokeStyle = '#282d30'; ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.moveTo(-22, -29); ctx.lineTo(-24, -67); ctx.stroke();
+    ctx.strokeStyle = '#576066'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(-19, -30); ctx.lineTo(-21, -66); ctx.stroke();
+    // Tripod kafa topuzu
+    ctx.fillStyle = '#e8c288';
+    ctx.beginPath(); ctx.arc(-22.5, -69, 3.2, 0, Math.PI * 2); ctx.fill();
+    // 3B Hacimli Fotoğraf Çantası gövdesi (koyu zeytin/deri gradyan)
+    const packG = ctx.createLinearGradient(-26, -59, -8, -28);
+    packG.addColorStop(0, '#9e683e');
+    packG.addColorStop(0.55, '#6e4425');
+    packG.addColorStop(1, '#472a16');
+    ctx.fillStyle = packG;
+    roundRect(ctx, -25, -59, 17, 32, 6); ctx.fill();
+    ctx.strokeStyle = '#361f0f'; ctx.lineWidth = 1.4; ctx.stroke();
+    // Çanta üst kapağı + alt fermuarlı objektif cebi + pirinç toka
+    ctx.fillStyle = '#b57b4a';
+    roundRect(ctx, -25, -59, 17, 11, 5); ctx.fill();
+    ctx.fillStyle = '#5c381f';
+    roundRect(ctx, -24, -41, 14, 12, 3.5); ctx.fill();
+    ctx.fillStyle = '#f2cc7e';
+    ctx.fillRect(-19, -49, 4, 3.5); // pirinç toka parıltısı
 
-    // Bacaklar
-    ctx.strokeStyle = '#2a3238'; ctx.lineWidth = 7; ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.moveTo(-4, -26 - bounce); ctx.lineTo(-4 - stride, -2); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(5, -26 - bounce); ctx.lineTo(5 + stride, -2); ctx.stroke();
+    // 5. ÖN BACAK & BOT
+    const frontFootX = 5 + stride;
+    const frontFootY = jY > 2 ? -9 : -2;
+    ctx.strokeStyle = '#2c3842'; ctx.lineWidth = 8.5;
+    ctx.beginPath(); ctx.moveTo(4, -25); ctx.lineTo(frontFootX, frontFootY - 3); ctx.stroke();
+    ctx.fillStyle = '#523424';
+    roundRect(ctx, frontFootX - 6, frontFootY - 6, 16, 8, 3.5); ctx.fill();
+    ctx.fillStyle = '#e8d7b7'; ctx.fillRect(frontFootX - 5, frontFootY, 14, 2);
 
-    // Sırt çantası
-    ctx.fillStyle = '#6c4228';
-    roundRect(ctx, -18, -56 - bounce, 14, 28, 5); ctx.fill();
+    // 6. 3B GÖVDE / FOTOĞRAFÇI YELEĞİ (Silindirik ışık-gölge gradyanı)
+    const vestG = ctx.createLinearGradient(-11, -60, 15, -26);
+    vestG.addColorStop(0, '#eb9f52');
+    vestG.addColorStop(0.52, '#c97834');
+    vestG.addColorStop(1, '#8c4c1b');
+    ctx.fillStyle = vestG;
+    roundRect(ctx, -11, -61, 25, 37, 9); ctx.fill();
+    ctx.strokeStyle = '#593012'; ctx.lineWidth = 1.4; ctx.stroke();
+    // Yelek ön cebi + omuz çanta askısı
+    ctx.fillStyle = 'rgba(255,235,200,0.22)';
+    roundRect(ctx, 1, -43, 10, 9, 2.5); ctx.fill();
+    ctx.strokeStyle = '#472a16'; ctx.lineWidth = 3.2;
+    ctx.beginPath(); ctx.moveTo(-6, -60); ctx.quadraticCurveTo(0, -47, -8, -32); ctx.stroke();
 
-    // Mont / Gövde
-    ctx.fillStyle = '#c87c3e';
-    roundRect(ctx, -10, -60 - bounce, 22, 36, 8); ctx.fill();
+    // 7. DALGALANAN KIRMIZI ATKISI (Canlı hareket hissi!)
+    const flutter = Math.sin(t * (isMoving ? 14 : 4)) * (isMoving ? 5 : 2);
+    ctx.fillStyle = '#d9453b';
+    ctx.beginPath();
+    ctx.moveTo(-8, -58);
+    ctx.quadraticCurveTo(-22, -55 + flutter, -29, -46 + flutter);
+    ctx.lineTo(-24, -42 + flutter);
+    ctx.quadraticCurveTo(-17, -49 + flutter * 0.6, -6, -53);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#e8554a';
+    roundRect(ctx, -8, -61, 20, 6.5, 3); ctx.fill();
 
-    // Baş + Bere
-    ctx.fillStyle = '#f2caa6';
-    ctx.beginPath(); ctx.arc(2, -70 - bounce, 10, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#232c28';
-    ctx.beginPath(); ctx.arc(2, -72 - bounce, 10.5, Math.PI, 0); ctx.fill();
+    // 8. 3B KÜRESEL BAŞ + FOTOĞRAFÇI ŞAPKASI (Mario oranları & canlı ifade)
+    const headG = ctx.createRadialGradient(5, -76, 2, 2, -72, 13);
+    headG.addColorStop(0, '#ffe4c7');
+    headG.addColorStop(0.7, '#f2c39b');
+    headG.addColorStop(1, '#cf9468');
+    ctx.fillStyle = headG;
+    ctx.beginPath(); ctx.arc(2, -72, 12.2, 0, Math.PI * 2); ctx.fill();
+    // Kulak
+    ctx.fillStyle = '#e6b187';
+    ctx.beginPath(); ctx.arc(-9, -71, 3.2, 0, Math.PI * 2); ctx.fill();
+    // Göz & pembe yanak
+    ctx.fillStyle = '#1b1d1c';
+    ctx.beginPath(); ctx.ellipse(8.2, -73, 1.7, 2.4, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath(); ctx.arc(8.7, -74, 0.7, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(232,118,108,0.42)';
+    ctx.beginPath(); ctx.ellipse(9.5, -68.5, 2.8, 1.7, 0, 0, Math.PI * 2); ctx.fill();
+    // Şapka (3B hacimli lacivert-zümrüt vizörlü kasket + altın rozet!)
+    const capG = ctx.createRadialGradient(0, -83, 2, 2, -78, 16);
+    capG.addColorStop(0, '#3a6657');
+    capG.addColorStop(1, '#1b332b');
+    ctx.fillStyle = capG;
+    ctx.beginPath(); ctx.arc(1.5, -75, 13.2, Math.PI * 1.05, Math.PI * 1.98); ctx.closePath(); ctx.fill();
+    // Şapka siperliği (ileri uzanan vizör)
+    ctx.fillStyle = '#142620';
+    ctx.beginPath(); ctx.ellipse(11, -76.5, 10, 3.3, 0.14, 0, Math.PI * 2); ctx.fill();
+    // Altın minik deklanşör amblemi
+    ctx.fillStyle = '#ffd978';
+    ctx.beginPath(); ctx.arc(8, -80.5, 2.3, 0, Math.PI * 2); ctx.fill();
 
-    // Kollar & Fotoğraf Makinesi
+    // 9. KOL + 3B FOTOĞRAF MAKİNESİ + CAM OBJEKTİF PARILTISI
     const raise = clamp(raising, 0, 1);
-    const camX = 11 + raise * 7;
-    const camY = -44 - bounce - raise * 25;
-    ctx.strokeStyle = '#b46930'; ctx.lineWidth = 6;
-    ctx.beginPath(); ctx.moveTo(4, -52 - bounce); ctx.lineTo(camX, camY + 3); ctx.stroke();
+    const camX = 12 + raise * 7;
+    const camY = -44 - raise * 27 - (jY > 4 ? 5 : 0);
+    // Boyun askısı
+    ctx.strokeStyle = '#252927'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(4, -58); ctx.lineTo(camX - 2, camY - 4); ctx.stroke();
+    // Ön kol
+    ctx.strokeStyle = '#d9843b'; ctx.lineWidth = 6.5; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(2, -52); ctx.lineTo(camX - 1, camY + 3); ctx.stroke();
+    // El
+    ctx.fillStyle = '#f2c39b';
+    ctx.beginPath(); ctx.arc(camX, camY + 3, 3.6, 0, Math.PI * 2); ctx.fill();
 
-    // Makine gövdesi + objektif
-    ctx.fillStyle = '#181b1a';
-    ctx.strokeStyle = '#e8c288'; ctx.lineWidth = 1.4;
-    roundRect(ctx, camX - 6, camY - 5, 16, 11, 2.5); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#323835';
-    ctx.fillRect(camX + 9, camY - 3, 6, 7);
+    // 3B Kamera gövdesi + üst tepe prizması + gümüş objektif halkası
+    const bodyG = ctx.createLinearGradient(camX - 7, camY - 7, camX + 10, camY + 7);
+    bodyG.addColorStop(0, '#3a403d');
+    bodyG.addColorStop(1, '#141716');
+    ctx.fillStyle = bodyG;
+    roundRect(ctx, camX - 7, camY - 6, 17, 12, 3); ctx.fill();
+    ctx.strokeStyle = '#e8c288'; ctx.lineWidth = 1.2; ctx.stroke();
+    // Vizör çıkıntısı
+    ctx.fillStyle = '#262b28';
+    roundRect(ctx, camX - 2, camY - 9, 8, 3.5, 1.5); ctx.fill();
+    // Objektif namlusu + parlak mavi cam yansıması
+    ctx.fillStyle = '#232826';
+    roundRect(ctx, camX + 9, camY - 4, 8, 8, 1.8); ctx.fill();
+    ctx.fillStyle = '#79c7f0';
+    ctx.fillRect(camX + 15.5, camY - 3, 2, 6);
 
-    // Makineyi kaldırınca minik ışık konisi
-    if (raise > 0.3) {
-      ctx.fillStyle = `rgba(232,194,136,${0.12 * raise})`;
+    // Makineyi kaldırırken altın görüş konisi
+    if (raise > 0.25) {
+      const cg = ctx.createLinearGradient(camX + 17, camY, camX + 110, camY);
+      cg.addColorStop(0, `rgba(255,224,142,${0.26 * raise})`);
+      cg.addColorStop(1, 'rgba(255,224,142,0)');
+      ctx.fillStyle = cg;
       ctx.beginPath();
-      ctx.moveTo(camX + 15, camY);
-      ctx.lineTo(camX + 85, camY - 26);
-      ctx.lineTo(camX + 85, camY + 26);
+      ctx.moveTo(camX + 17, camY);
+      ctx.lineTo(camX + 115, camY - 34);
+      ctx.lineTo(camX + 115, camY + 34);
       ctx.closePath(); ctx.fill();
     }
+
     ctx.restore();
   }
 
@@ -1349,6 +1988,7 @@
 
   global.DeklansorEngine = {
     APERTURES, SHUTTERS, ISOS, LEVELS,
+    WORLD_START_X, WORLD_SPACING, stationX, getRoadY,
     calcCameraEV, calcMeterEV, clamp, Sound,
     drawOverworld, renderViewfinderScene, getSceneMotion,
     evaluateShot, evaluateBracketShot
