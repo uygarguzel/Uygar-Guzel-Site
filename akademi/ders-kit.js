@@ -1,10 +1,140 @@
-/* Uygar Güzel Fotoğraf Akademisi · Ortak Etkileşim Kiti (ders-kit.js) */
+/* Uygar Güzel Fotoğraf Akademisi · Ortak Etkileşim & İlerleme Kiti (ders-kit.js v3)
+ * Tüm 30 ders için tek ortak ilerleme deposu: localStorage['ug_akademi_progress_v1']
+ */
 (() => {
   'use strict';
+
+  const PROGRESS_KEY = 'ug_akademi_progress_v1';
+  const LEGACY_KEYS = {
+    '04': ['ug_ders04_state_v1'],
+    '08': ['ug_akademi_08-isik'],
+    '09': ['ug_akademi_09-diyafram'],
+    '10': ['ug_akademi_10-enstantane']
+  };
+  const FILE_TO_ID = {
+    'fotograf-nedir-ders-notu.html': '01',
+    'yolculuk-ders-notu.html': '02',
+    'kompozisyon-ders-notu.html': '03',
+    'makine-ders-notu.html': '04',
+    'hazirlik-ders-notu.html': '05',
+    'kamera-ayarlari-ders-notu.html': '06',
+    'dosya-yonetimi-ders-notu.html': '07',
+    'isik-ders-notu.html': '08',
+    'diyafram-ders-notu.html': '09',
+    'enstantane-ders-notu.html': '10',
+    'iso-ders-notu.html': '11',
+    'pozlama-ders-notu.html': '12',
+    'objektif-ders-notu.html': '13',
+    'perspektif-ders-notu.html': '14',
+    'sensor-ders-notu.html': '15',
+    'optik-ders-notu.html': '16',
+    'olcum-ders-notu.html': '17',
+    'cekim-modlari-ders-notu.html': '18',
+    'netleme-ders-notu.html': '19',
+    'beyaz-ayari-ders-notu.html': '20',
+    'renk-kontrast-ders-notu.html': '21',
+    'flas-ders-notu.html': '22',
+    'sahada-ders-notu.html': '23',
+    'portre-ders-notu.html': '24',
+    'manzara-ders-notu.html': '25',
+    'sokak-ders-notu.html': '26',
+    'kavramsal-ders-notu.html': '27',
+    'duzenleme-ders-notu.html': '28',
+    'sorun-cozme-ders-notu.html': '29',
+    'okuma-ders-notu.html': '30'
+  };
+
+  function normalizeLessonId(raw) {
+    const str = String(raw || '').trim();
+    const m = str.match(/^(\d{1,2})/);
+    if (m) return m[1].padStart(2, '0');
+    const file = (location.pathname.split('/').pop() || '').toLowerCase();
+    return FILE_TO_ID[file] || str || file;
+  }
+
+  function safeParse(str) {
+    try {
+      const v = JSON.parse(str);
+      return v && typeof v === 'object' ? v : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function readProgressStore() {
+    let store = {};
+    try { store = safeParse(localStorage.getItem(PROGRESS_KEY) || '{}') || {}; } catch (_) {}
+    let changed = false;
+
+    // Eski bireysel anahtarları tek ortak depoya otomatik aktar (veri kaybı sıfır!)
+    for (let i = 1; i <= 30; i++) {
+      const id = String(i).padStart(2, '0');
+      const candidates = ['ug_akademi_' + id].concat(LEGACY_KEYS[id] || []);
+      for (const oldKey of candidates) {
+        let raw = null;
+        try { raw = localStorage.getItem(oldKey); } catch (_) {}
+        if (!raw) continue;
+        const old = safeParse(raw);
+        if (!old) continue;
+        const cur = store[id];
+        const oldDone = Number(old.quizDone) || 0;
+        const curDone = cur ? (Number(cur.quizDone) || 0) : -1;
+        const oldTasks = Array.isArray(old.tasks) ? old.tasks : [];
+        const curTasks = cur && Array.isArray(cur.tasks) ? cur.tasks : [];
+        if (!cur || oldDone > curDone || (oldDone === curDone && oldTasks.length > curTasks.length)) {
+          const defaultTot = id === '03' ? 12 : 4;
+          const qTot = Number(old.quizTotal) || (cur && Number(cur.quizTotal)) || defaultTot;
+          store[id] = {
+            quizDone: oldDone,
+            quizTotal: qTot,
+            quizPicks: (old.quizPicks && typeof old.quizPicks === 'object') ? old.quizPicks : (cur && cur.quizPicks) || {},
+            tasks: oldTasks.length >= curTasks.length ? oldTasks : curTasks,
+            tasksTotal: Number(old.tasksTotal) || (cur && Number(cur.tasksTotal)) || 0,
+            completed: qTot > 0 && oldDone >= qTot,
+            updatedAt: Number(old.updatedAt) || Date.now()
+          };
+          changed = true;
+        }
+      }
+    }
+    if (changed) {
+      try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(store)); } catch (_) {}
+    }
+    return store;
+  }
+
+  function writeLessonProgress(id, patch) {
+    // Çok sekmeli çalışmada diğer derslerin kaydını ezmemek için yazmadan önce taze oku
+    const store = readProgressStore();
+    const prev = store[id] || {};
+    const next = Object.assign({}, prev, patch, { updatedAt: Date.now() });
+    const qDone = Number(next.quizDone) || 0;
+    const qTot = Number(next.quizTotal) || 0;
+    next.completed = qTot > 0 && qDone >= qTot;
+    store[id] = next;
+    try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(store)); } catch (_) {}
+    // Eski bireysel anahtarı da temiz tut (tekrar eski değerle ezilmesini önle)
+    try {
+      localStorage.removeItem('ug_akademi_' + id);
+      (LEGACY_KEYS[id] || []).forEach(k => localStorage.removeItem(k));
+    } catch (_) {}
+    return next;
+  }
+
+  // Dışarıya da ortak API olarak sun
+  window.UgProgress = {
+    KEY: PROGRESS_KEY,
+    normalizeLessonId,
+    readAll: readProgressStore,
+    writeLesson: writeLessonProgress
+  };
+
+  // =========================================================================
+  // 1. İÇİNDEKİLER & ÜST MENÜ (#ugTop)
+  // =========================================================================
   const toc = document.querySelector('.contents');
   if (toc && matchMedia('(max-width:880px)').matches) toc.open = false;
 
-  // 1. Üst menü (#ugTop) açma/kapama ve aktif dersi ortalama
   const topMenu = document.querySelector('#ugTop details');
   if (topMenu) {
     const menuList = topMenu.querySelector('.ugMenu');
@@ -25,7 +155,9 @@
     });
   }
 
-  // 2. Tıklanabilir terim ipuçları (data-term, data-def)
+  // =========================================================================
+  // 2. TIKLANABİLİR TERİM İPUÇLARI (data-term, data-def)
+  // =========================================================================
   let termBox = document.getElementById('termBox');
   const termBtns = [...document.querySelectorAll('.term-btn')];
   if (termBtns.length && !termBox) {
@@ -51,7 +183,9 @@
     termBox.querySelector('#termClose')?.addEventListener('click', () => { termBox.hidden = true; });
   }
 
-  // 3. 00 / Isınma tahmin kutuları
+  // =========================================================================
+  // 3. 00 / ISINMA TAHMİN KUTULARI
+  // =========================================================================
   document.querySelectorAll('.warmup-item').forEach(item => {
     const btns = [...item.querySelectorAll('.warmup-opts button')];
     const fb = item.querySelector('.warmup-fb');
@@ -65,7 +199,9 @@
     }));
   });
 
-  // 4. Sekmeli paneller (.read-light + .panes) — birden fazla blok destekler
+  // =========================================================================
+  // 4. SEKMELİ PANELLER (.read-light + .panes)
+  // =========================================================================
   document.querySelectorAll('.read-light[data-auto-tabs], .read-light:not([data-manual])').forEach(tabBar => {
     const panesWrap = tabBar.nextElementSibling;
     if (!panesWrap || !panesWrap.classList.contains('panes')) return;
@@ -89,7 +225,9 @@
     selectPane(panes[0].id);
   });
 
-  // 5. İki/çok seçenekli eşleştirme oyunları (.sort-game)
+  // =========================================================================
+  // 5. EŞLEŞTİRME OYUNLARI (.sort-game)
+  // =========================================================================
   document.querySelectorAll('.sort-game').forEach(game => {
     const rows = [...game.querySelectorAll('.sort-row')];
     const score = game.querySelector('.sort-score');
@@ -102,7 +240,7 @@
     rows.forEach(row => {
       const btns = [...row.querySelectorAll('.sort-btns button')];
       const why = row.querySelector('.sort-why');
-      const baseText = why ? why.textContent : '';
+      const baseText = why ? why.textContent.replace(/^(✓ Doğru: |✗ Tekrar düşün — )/, '') : '';
       btns.forEach(b => b.addEventListener('click', () => {
         const good = b.dataset.pick === row.dataset.ans;
         btns.forEach(x => x.classList.remove('ok', 'no'));
@@ -118,24 +256,30 @@
     update();
   });
 
-  // 6. Yerel ilerleme kaydı (localStorage) + Pratik Görev Listesi + Kavram Quizleri
-  const lessonId = document.body.dataset.lesson || location.pathname.split('/').pop();
-  const storeKey = 'ug_akademi_' + lessonId;
-  let saved = {};
-  try { saved = JSON.parse(localStorage.getItem(storeKey) || '{}'); } catch (e) {}
-  const persist = () => { try { localStorage.setItem(storeKey, JSON.stringify(saved)); } catch (e) {} };
-
+  // =========================================================================
+  // 6. ORTAK İLERLEME SİSTEMİ (PRATİK GÖREVLER + KONU SONU SORULARI + ROZET)
+  // =========================================================================
+  const lessonId = normalizeLessonId(document.body.dataset.lesson);
   const taskBoxes = [...document.querySelectorAll('.tasks input[type="checkbox"]')];
   const quizzes = [...document.querySelectorAll('.quiz[data-key]')];
   const progressPill = document.getElementById('progressPill');
 
-  const refreshProgress = () => {
+  let saved = readProgressStore()[lessonId] || {};
+
+  const getQuizDoneCount = () => {
+    const domDone = quizzes.filter(q => q.dataset.done === 'yes').length;
+    const hasPicks = saved.quizPicks && Object.keys(saved.quizPicks).length > 0;
+    return (!hasPicks && domDone === 0) ? Math.min(quizzes.length, Number(saved.quizDone) || 0) : domDone;
+  };
+
+  const refreshProgressPill = () => {
     if (!progressPill) return;
-    const qOk = quizzes.filter(q => q.dataset.done === 'yes').length;
-    const tOk = taskBoxes.filter(i => i.checked).length;
     const qTot = quizzes.length;
     const tTot = taskBoxes.length;
-    if (qTot > 0 && qOk === qTot) {
+    const qOk = getQuizDoneCount();
+    const tOk = taskBoxes.filter(i => i.checked).length;
+
+    if (qTot > 0 && qOk >= qTot) {
       progressPill.textContent = '✓ Tamamlandı · ' + qOk + '/' + qTot + ' soru';
       progressPill.classList.add('is-done');
     } else if (qOk > 0 || tOk > 0) {
@@ -150,54 +294,68 @@
     }
   };
 
+  // Pratik görev kutuları (.tasks)
   document.querySelectorAll('.tasks').forEach(box => {
     const items = [...box.querySelectorAll('input[type="checkbox"]')];
     const status = box.querySelector('.tasks-foot p');
     const clearBtn = box.querySelector('.tasks-foot button');
-    const refresh = () => {
+    const syncTasks = (shouldPersist) => {
       const done = items.filter(i => i.checked).length;
       if (status) {
         status.textContent = done === items.length
           ? 'Tüm ' + items.length + ' pratik adımı tamamladın ✓'
           : done + ' / ' + items.length + ' adım tamamlandı';
       }
-      saved.tasks = items.filter(i => i.checked).map((i, idx) => i.dataset.task || ('t' + idx));
-      persist();
-      refreshProgress();
+      if (shouldPersist) {
+        const checkedKeys = taskBoxes.filter(i => i.checked).map((i, idx) => i.dataset.task || ('t' + idx));
+        saved = writeLessonProgress(lessonId, {
+          tasks: checkedKeys,
+          tasksTotal: taskBoxes.length,
+          quizTotal: quizzes.length
+        });
+      }
+      refreshProgressPill();
     };
     items.forEach((i, idx) => {
       const key = i.dataset.task || ('t' + idx);
       if (Array.isArray(saved.tasks) && saved.tasks.includes(key)) i.checked = true;
-      i.addEventListener('change', refresh);
+      i.addEventListener('change', () => syncTasks(true));
     });
     clearBtn?.addEventListener('click', () => {
       items.forEach(i => { i.checked = false; });
-      refresh();
+      syncTasks(true);
     });
-    refresh();
+    syncTasks(false);
   });
 
-  // 7. Kavram odaklı konu sonu soruları (şıkka özel geri bildirim + ilgili bölüme link)
+  // Konu sonu kavram soruları (.quiz[data-key])
   if (quizzes.length) {
     const scoreEl = document.getElementById('quizScore') || document.querySelector('.quiz-score');
     const resetBtn = document.getElementById('resetQuiz') || document.getElementById('reset');
-    const picks = (saved.quizPicks && typeof saved.quizPicks === 'object') ? saved.quizPicks : {};
-    const updateQuiz = (isInit = false) => {
+    let picks = (saved.quizPicks && typeof saved.quizPicks === 'object') ? Object.assign({}, saved.quizPicks) : {};
+
+    const updateQuiz = (shouldPersist) => {
       const domDone = quizzes.filter(q => q.dataset.done === 'yes').length;
-      const done = isInit && !Object.keys(picks).length ? Math.max(domDone, Number(saved.quizDone) || 0) : domDone;
+      const done = (!shouldPersist && !Object.keys(picks).length)
+        ? Math.min(quizzes.length, Math.max(domDone, Number(saved.quizDone) || 0))
+        : domDone;
       if (scoreEl) {
         scoreEl.textContent = done >= quizzes.length
           ? 'Tebrikler! ' + quizzes.length + ' kavram sorusunun tamamını doğru yanıtladın.'
           : 'Doğru yanıt · ' + done + ' / ' + quizzes.length;
       }
-      if (!isInit) {
-        saved.quizDone = domDone;
-        saved.quizPicks = picks;
-        persist();
+      if (shouldPersist) {
+        saved = writeLessonProgress(lessonId, {
+          quizDone: domDone,
+          quizTotal: quizzes.length,
+          quizPicks: Object.assign({}, picks),
+          tasksTotal: taskBoxes.length
+        });
       }
-      refreshProgress();
+      refreshProgressPill();
     };
-    const applyChoice = (q, qi, opts, res, back, idx, silent = false) => {
+
+    const applyChoice = (q, qi, opts, res, back, idx, shouldPersist) => {
       const b = opts[idx];
       if (!b) return;
       const ok = idx === Number(q.dataset.key);
@@ -209,30 +367,62 @@
           + (b.dataset.why || '')
           + (ok || !back ? '' : '<br><a href="' + back + '">İlgili bölümü tekrar gör ↑</a>');
       }
-      picks[qi] = idx;
-      if (!silent) updateQuiz(false);
+      picks[String(qi)] = idx;
+      if (shouldPersist) updateQuiz(true);
     };
+
+    const hydrateQuizFromSaved = () => {
+      picks = (saved.quizPicks && typeof saved.quizPicks === 'object') ? Object.assign({}, saved.quizPicks) : {};
+      quizzes.forEach((q, qi) => {
+        const opts = [...q.querySelectorAll('.answers button')];
+        const res = q.querySelector('.result');
+        const back = q.dataset.back;
+        const savedPick = picks[String(qi)];
+        if (typeof savedPick === 'number') {
+          applyChoice(q, qi, opts, res, back, savedPick, false);
+        } else {
+          q.dataset.done = '';
+          if (res) { res.textContent = ''; res.classList.remove('good'); }
+          opts.forEach(b => b.setAttribute('aria-pressed', 'false'));
+        }
+      });
+      updateQuiz(false);
+    };
+
     quizzes.forEach((q, qi) => {
       const opts = [...q.querySelectorAll('.answers button')];
       const res = q.querySelector('.result');
       const back = q.dataset.back;
-      opts.forEach((b, idx) => b.addEventListener('click', () => applyChoice(q, qi, opts, res, back, idx, false)));
-      if (typeof picks[qi] === 'number') applyChoice(q, qi, opts, res, back, picks[qi], true);
+      opts.forEach((b, idx) => b.addEventListener('click', () => applyChoice(q, qi, opts, res, back, idx, true)));
     });
+
     resetBtn?.addEventListener('click', () => {
-      Object.keys(picks).forEach(k => delete picks[k]);
+      picks = {};
       quizzes.forEach(q => {
         q.dataset.done = '';
         const res = q.querySelector('.result');
         if (res) { res.textContent = ''; res.classList.remove('good'); }
         q.querySelectorAll('.answers button').forEach(b => b.setAttribute('aria-pressed', 'false'));
       });
-      updateQuiz(false);
+      updateQuiz(true);
       const firstQ = quizzes[0];
       firstQ?.previousElementSibling?.scrollIntoView({ behavior: 'smooth' });
     });
-    updateQuiz(true);
+
+    hydrateQuizFromSaved();
+
+    // Başka sekmeden ilerleme değişirse bu dersi de canlı güncelle
+    window.addEventListener('storage', e => {
+      if (e.key !== PROGRESS_KEY) return;
+      saved = readProgressStore()[lessonId] || {};
+      hydrateQuizFromSaved();
+      taskBoxes.forEach((i, idx) => {
+        const key = i.dataset.task || ('t' + idx);
+        i.checked = Array.isArray(saved.tasks) && saved.tasks.includes(key);
+      });
+      refreshProgressPill();
+    });
   } else {
-    refreshProgress();
+    refreshProgressPill();
   }
 })();

@@ -14,6 +14,7 @@
 <link href="../styles.css" rel="stylesheet">
 <link rel="stylesheet" href="kareler.css?v=2">
 <script defer src="kareler.js?v=2"></script>
+<script defer src="ders-kit.js?v=3"></script>
 <style>
 /* Temel ders notu düzeni */
 html{scroll-padding-top:88px}
@@ -205,7 +206,7 @@ body.note{background:var(--paper);color:var(--ink);font:15.5px/1.66 var(--sans)}
 }
 </style>
 </head>
-<body class="note" id="bas">
+<body class="note" id="bas" data-lesson="04">
 <style>#ugTop{position:sticky;top:0;isolation:isolate;z-index:65;box-sizing:border-box;display:block;flex:none;width:100%;height:auto;min-height:0;max-width:none;margin:0;padding:0;background:#141614;color:#faf8f3;border:0;border-bottom:1px solid #ffffff1c;box-shadow:0 6px 20px rgba(0,0,0,.18);overflow:visible;letter-spacing:normal;text-transform:none;font:14px/1.3 system-ui,sans-serif}
 #ugTop *{box-sizing:border-box}
 #ugTop .ugHead{display:grid;grid-template-columns:1fr minmax(0,auto) 1fr;align-items:center;gap:15px;width:100%;max-width:1600px;min-height:72px;padding:11px clamp(16px,3vw,50px);margin:auto}
@@ -368,7 +369,7 @@ body.note{background:var(--paper);color:var(--ink);font:15.5px/1.66 var(--sans)}
    </div>
 
    <!-- İnteraktif: Gövde mi Objektif mi? -->
-   <div class="ed-card" id="bodyLensGame">
+   <div class="ed-card sort-game" id="bodyLensGame" data-win="Harika! Gövde ve objektif ayrımını 6/6 oturttun.">
     <span class="ed-label">Etkileşimli Ayırt Etme · Hangisi belirler?</span>
     <h3>Bunu öncelikle Gövde mi etkiler, Objektif mi?</h3>
     <p>Sahada karşılaştığın aşağıdaki 6 özelliğin asıl kaynağını seç. Bu ayrım ekipman seçerken de çekim planlarken de işini çok kolaylaştırır.</p>
@@ -612,35 +613,7 @@ body.note{background:var(--paper);color:var(--ink);font:15.5px/1.66 var(--sans)}
 </div>
 
 <script>
-if(matchMedia('(max-width:880px)').matches)document.querySelector('.contents').open=false;
 (()=>{
- /* Üst menü kapatma ve aktif dersi ortalama */
- const topMenu=document.querySelector('#ugTop details'),menuList=topMenu.querySelector('.ugMenu'),curLink=menuList.querySelector('[aria-current]');
- document.addEventListener('click',e=>{if(!topMenu.contains(e.target)||e.target.closest('.ugMenu a'))topMenu.open=false});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&topMenu.open){topMenu.open=false;topMenu.querySelector('summary').focus()}});
- topMenu.addEventListener('toggle',()=>{if(topMenu.open&&curLink)menuList.scrollTop=curLink.offsetTop-(menuList.clientHeight-curLink.offsetHeight)/2});
-
- /* Terim ipuçları */
- const termBox=document.getElementById('termBox'),termTitle=document.getElementById('termTitle'),termDesc=document.getElementById('termDesc');
- document.querySelectorAll('.term-btn').forEach(btn=>btn.addEventListener('click',()=>{
-  termTitle.textContent=btn.dataset.term;
-  termDesc.textContent=btn.dataset.def;
-  termBox.hidden=false;
-  btn.closest('p,td,div')?.after(termBox);
- }));
- document.getElementById('termClose').onclick=()=>termBox.hidden=true;
-
- /* 00 / Isınma tahmin kutuları */
- document.querySelectorAll('.warmup-item').forEach(item=>{
-  const btns=[...item.querySelectorAll('.warmup-opts button')],fb=item.querySelector('.warmup-fb');
-  btns.forEach(b=>b.addEventListener('click',()=>{
-   btns.forEach(x=>x.setAttribute('aria-pressed',x===b));
-   fb.hidden=false;
-   fb.textContent=b.dataset.msg;
-   fb.classList.toggle('hint',b.dataset.ok!=='yes');
-  }));
- });
-
  /* 01 / 6 Adımlı Işık Yolculuğu */
  const pathData=[
   {role:'Sahneden yansıyan ışık makineye doğru gelir. Işık olmadan görüntü oluşmaz.',eye:'Çevremizdeki nesnelerden gözümüze ulaşan ışık.',effect:'Işığın yönü, sertliği ve rengi fotoğrafın atmosferini baştan belirler.'},
@@ -665,37 +638,6 @@ if(matchMedia('(max-width:880px)').matches)document.querySelector('.contents').o
  document.getElementById('lpPrev').onclick=()=>showStep(lpIdx-1);
  document.getElementById('lpNext').onclick=()=>showStep(lpIdx+1);
  showStep(0);
-
- /* 02 / Sekmeli Gövde-Objektif keşfi */
- const tabBar=document.querySelector('.read-light'),panes=[...document.querySelectorAll('.panes article')];
- function selectPane(id){
-  panes.forEach(p=>p.hidden=p.id!==id);
-  [...tabBar.children].forEach(b=>b.setAttribute('aria-pressed',b.getAttribute('aria-controls')===id));
- }
- panes.forEach(p=>{
-  const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-controls',p.id);
-  b.textContent=p.dataset.name;b.onclick=()=>selectPane(p.id);tabBar.append(b);
- });
- if(panes.length)selectPane(panes[0].id);
-
- /* 02 / Gövde mi Objektif mi oyunu */
- const sortRows=[...document.querySelectorAll('.sort-row')],sortScore=document.getElementById('sortScore');
- function updateSort(){
-  const ok=sortRows.filter(r=>r.dataset.state==='ok').length;
-  sortScore.textContent=ok===sortRows.length?'Harika! Gövde ve objektif ayrımını 6/6 oturttun.':sortRows.length+' maddeden '+ok+' tanesini doğru eşleştirdin.';
- }
- sortRows.forEach(row=>{
-  const btns=[...row.querySelectorAll('.sort-btns button')],why=row.querySelector('.sort-why');
-  btns.forEach(b=>b.addEventListener('click',()=>{
-   const good=b.dataset.pick===row.dataset.ans;
-   btns.forEach(x=>x.classList.remove('ok','no'));
-   b.classList.add(good?'ok':'no');
-   row.dataset.state=good?'ok':'no';
-   why.hidden=false;
-   why.textContent=(good?'✓ Doğru: ':'✗ Tekrar düşün — ')+why.textContent.replace(/^(✓ Doğru: |✗ Tekrar düşün — )/,'');
-   updateSort();
-  }));
- });
 
  /* 02 / Marka rehberi */
  const brands={
@@ -759,79 +701,6 @@ if(matchMedia('(max-width:880px)').matches)document.querySelector('.contents').o
   vfHud.classList.toggle('blur',off);
   diopterVal.textContent=v===0?'0 (Gözüne net)':(v>0?'+':'')+v+' (Vizör bulanık · Dosya etkilenmez)';
  });
-
- /* 05 / Pratik görev listesi + localStorage */
- const STORE_KEY='ug_ders04_state_v1';
- let saved={};
- try{saved=JSON.parse(localStorage.getItem(STORE_KEY)||'{}')}catch(e){}
- function persist(){try{localStorage.setItem(STORE_KEY,JSON.stringify(saved))}catch(e){}}
-
- const taskBoxes=[...document.querySelectorAll('#practiceTasks input[type=checkbox]')],taskStatus=document.getElementById('taskStatus');
- function refreshTasks(){
-  const done=taskBoxes.filter(i=>i.checked).length;
-  taskStatus.textContent=done===taskBoxes.length?'Tüm 5 pratik adımı tamamladın ✓':done+' / '+taskBoxes.length+' adım tamamlandı';
-  saved.tasks=taskBoxes.filter(i=>i.checked).map(i=>i.dataset.task);
-  persist();
-  refreshProgress();
- }
- taskBoxes.forEach(i=>{
-  if(Array.isArray(saved.tasks)&&saved.tasks.includes(i.dataset.task))i.checked=true;
-  i.addEventListener('change',refreshTasks);
- });
- document.getElementById('clearTasks').onclick=()=>{taskBoxes.forEach(i=>i.checked=false);refreshTasks()};
-
- /* 06 / Kavram odaklı quiz + şıkka özel geri bildirim + bölüm linki */
- const quizzes=[...document.querySelectorAll('.quiz[data-key]')],quizScore=document.getElementById('quizScore'),progressPill=document.getElementById('progressPill');
- function refreshProgress(){
-  const qOk=quizzes.filter(q=>q.dataset.done==='yes').length;
-  const tOk=taskBoxes.filter(i=>i.checked).length;
-  if(qOk===quizzes.length){
-   progressPill.textContent='✓ Ders 04 · Kavram soruları tamamlandı';
-   progressPill.classList.add('is-done');
-  }else if(qOk>0||tOk>0){
-   progressPill.textContent='İlerleme · '+qOk+'/'+quizzes.length+' soru · '+tOk+'/5 pratik';
-   progressPill.classList.remove('is-done');
-  }else{
-   progressPill.textContent='Durum · İnceleniyor';
-   progressPill.classList.remove('is-done');
-  }
- }
- const picks=(saved.quizPicks&&typeof saved.quizPicks==='object')?saved.quizPicks:{};
- function updateQuiz(isInit=false){
-  const domDone=quizzes.filter(q=>q.dataset.done==='yes').length;
-  const done=isInit&&!Object.keys(picks).length?Math.max(domDone,Number(saved.quizDone)||0):domDone;
-  quizScore.textContent=done>=quizzes.length?'Tebrikler! 4 kavram sorusunun tamamını doğru yanıtladın.':'Doğru yanıt · '+done+' / '+quizzes.length;
-  if(!isInit){saved.quizDone=domDone;saved.quizPicks=picks;persist();}
-  refreshProgress();
- }
- function applyChoice(q,qi,opts,res,back,idx,silent=false){
-  const b=opts[idx];if(!b)return;
-  const ok=idx===Number(q.dataset.key);
-  opts.forEach(x=>x.setAttribute('aria-pressed',x===b));
-  q.dataset.done=ok?'yes':'no';
-  res.classList.toggle('good',ok);
-  res.innerHTML='<strong>'+(ok?'Doğru. ':'Tekrar düşün. ')+'</strong>'+b.dataset.why+(ok||!back?'':'<br><a href="'+back+'">İlgili bölümü tekrar gör ↑</a>');
-  picks[qi]=idx;
-  if(!silent)updateQuiz(false);
- }
- quizzes.forEach((q,qi)=>{
-  const opts=[...q.querySelectorAll('.answers button')],res=q.querySelector('.result'),back=q.dataset.back;
-  opts.forEach((b,idx)=>b.addEventListener('click',()=>applyChoice(q,qi,opts,res,back,idx,false)));
-  if(typeof picks[qi]==='number')applyChoice(q,qi,opts,res,back,picks[qi],true);
- });
- document.getElementById('resetQuiz').onclick=()=>{
-  Object.keys(picks).forEach(k=>delete picks[k]);
-  quizzes.forEach(q=>{
-   q.dataset.done='';
-   q.querySelector('.result').textContent='';
-   q.querySelector('.result').classList.remove('good');
-   q.querySelectorAll('.answers button').forEach(b=>b.setAttribute('aria-pressed','false'));
-  });
-  updateQuiz(false);
-  document.getElementById('konu-6').scrollIntoView({behavior:'smooth'});
- };
- refreshTasks();
- updateQuiz(true);
 })();
 </script>
 </body>

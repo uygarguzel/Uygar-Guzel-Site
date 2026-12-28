@@ -204,21 +204,86 @@ if(modBar&&rows.length){
   });
   rows.forEach(r=>{r.hidden=mod!=='all'&&r.dataset.mod!==mod;});
  }));
- const extraKeys={'04':'ug_ders04_state_v1','08':'ug_akademi_08-isik','09':'ug_akademi_09-diyafram','10':'ug_akademi_10-enstantane'};
+ const PROGRESS_KEY='ug_akademi_progress_v1';
+ const LEGACY_KEYS={'04':['ug_ders04_state_v1'],'08':['ug_akademi_08-isik'],'09':['ug_akademi_09-diyafram'],'10':['ug_akademi_10-enstantane']};
+ const safeJson=s=>{try{const v=JSON.parse(s);return v&&typeof v==='object'?v:null;}catch(e){return null;}};
+ const readUnifiedProgress=()=>{
+  let store={};
+  try{store=safeJson(localStorage.getItem(PROGRESS_KEY)||'{}')||{};}catch(e){}
+  let changed=false;
+  for(let i=1;i<=30;i++){
+   const id=String(i).padStart(2,'0');
+   const keys=['ug_akademi_'+id].concat(LEGACY_KEYS[id]||[]);
+   for(const k of keys){
+    let raw=null;
+    try{raw=localStorage.getItem(k);}catch(e){}
+    if(!raw)continue;
+    const old=safeJson(raw);
+    if(!old)continue;
+    const cur=store[id];
+    const oldDone=Number(old.quizDone)||0;
+    const curDone=cur?(Number(cur.quizDone)||0):-1;
+    const oldTasks=Array.isArray(old.tasks)?old.tasks:[];
+    const curTasks=cur&&Array.isArray(cur.tasks)?cur.tasks:[];
+    if(!cur||oldDone>curDone||(oldDone===curDone&&oldTasks.length>curTasks.length)){
+     const qTot=Number(old.quizTotal)||(cur&&Number(cur.quizTotal))||(id==='03'?12:4);
+     store[id]={
+      quizDone:oldDone,
+      quizTotal:qTot,
+      quizPicks:(old.quizPicks&&typeof old.quizPicks==='object')?old.quizPicks:(cur&&cur.quizPicks)||{},
+      tasks:oldTasks.length>=curTasks.length?oldTasks:curTasks,
+      tasksTotal:Number(old.tasksTotal)||(cur&&Number(cur.tasksTotal))||0,
+      completed:qTot>0&&oldDone>=qTot,
+      updatedAt:Number(old.updatedAt)||Date.now()
+     };
+     changed=true;
+    }
+   }
+  }
+  if(changed){try{localStorage.setItem(PROGRESS_KEY,JSON.stringify(store));}catch(e){}}
+  return store;
+ };
+ const summaryEl=document.getElementById('eduProgressSummary');
  const syncDone=()=>{
+  const store=readUnifiedProgress();
+  let doneCount=0;
   rows.forEach(r=>{
-   const num=r.dataset.lessonNum;
+   const num=String(r.dataset.lessonNum||'').padStart(2,'0');
    if(!num)return;
-   try{
-    const raw=localStorage.getItem('ug_akademi_'+num)||(extraKeys[num]?localStorage.getItem(extraKeys[num]):null);
-    const st=raw?JSON.parse(raw):null;
-    const badge=r.querySelector('.lesson-done');
-    if(badge)badge.hidden=!(st&&Number(st.quizDone)>=4);
-   }catch(e){}
+   const st=store[num];
+   const badge=r.querySelector('.lesson-done');
+   if(!badge)return;
+   const qDone=st?Number(st.quizDone)||0:0;
+   const qTot=st&&Number(st.quizTotal)?Number(st.quizTotal):(num==='03'?12:4);
+   const tDone=st&&Array.isArray(st.tasks)?st.tasks.length:0;
+   const isDone=Boolean(st&&(st.completed===true||(qTot>0&&qDone>=qTot)));
+   if(isDone){
+    doneCount++;
+    badge.textContent='✓ Tamamlandı';
+    badge.classList.remove('is-partial');
+    badge.hidden=false;
+   }else if(qDone>0){
+    badge.textContent=qDone+'/'+qTot+' soru';
+    badge.classList.add('is-partial');
+    badge.hidden=false;
+   }else if(tDone>0){
+    badge.textContent=tDone+' pratik';
+    badge.classList.add('is-partial');
+    badge.hidden=false;
+   }else{
+    badge.hidden=true;
+    badge.classList.remove('is-partial');
+   }
   });
+  if(summaryEl){
+   summaryEl.textContent=doneCount+' / '+rows.length+' ders tamamlandı';
+   summaryEl.classList.toggle('has-progress',doneCount>0);
+  }
  };
  syncDone();
  window.addEventListener('focus',syncDone);
+ window.addEventListener('pageshow',syncDone);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncDone();});
  window.addEventListener('storage',syncDone);
 }
 
