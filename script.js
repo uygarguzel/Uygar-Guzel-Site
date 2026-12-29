@@ -357,7 +357,8 @@ if(eduInput&&eduOut){
   const title=el.querySelector('h4')?.textContent.trim()||'';
   const desc=el.querySelector('p')?.textContent.trim()||'';
   const href=el.getAttribute('href')||'';
-  const extra=href.includes('netleme-planlama')?'bolgesel zone focusing gobek hizasi sokak hiperfokal sonsuza netleme mf mesafe koridoru adim':
+  const extra=href.includes('filtre-atolyesi')?'filtre nd cpl polarize gnd dereceli uv koruyucu black mist difuzyon yildiz cross ir kizilotesi wood close up diyoptri uzun pozlama bulb sayac vnd':
+              href.includes('netleme-planlama')?'bolgesel zone focusing gobek hizasi sokak hiperfokal sonsuza netleme mf mesafe koridoru adim':
               href.includes('makine-rehberi')?'sony canon nikon fujifilm a6000 r6 z6 xh2 dugme menu':
               href.includes('cekim-doktoru')?'hata teshis exif buyutec histogram doktor':
               href.includes('testler')?'test soru sinav kavram':'atolye karar exif';
