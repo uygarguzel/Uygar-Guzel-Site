@@ -26,130 +26,150 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-o
 
 /* Sticky Üst Bar */
 #ugTop{position:sticky;top:0;isolation:isolate;z-index:65;width:100%;background:#141614;color:#faf8f3;border-bottom:1px solid #ffffff1c;box-shadow:0 6px 20px rgba(0,0,0,.24);font:14px/1.3 system-ui,sans-serif}
-#ugTop .ugHead{display:grid;grid-template-columns:1fr minmax(0,auto) 1fr;align-items:center;gap:15px;width:100%;max-width:1520px;min-height:66px;padding:9px clamp(16px,3vw,44px);margin:auto}
-#ugTop .ugHome,#ugTop .ugBack{display:flex;align-items:center;padding:4px 0;white-space:nowrap}
+#ugTop .ugHead{display:grid;grid-template-columns:1fr minmax(0,auto) 1fr;align-items:center;gap:12px;width:100%;max-width:1520px;min-height:48px;padding:6px clamp(16px,3vw,44px);margin:auto}
+#ugTop .ugHome,#ugTop .ugBack{display:flex;align-items:center;padding:2px 0;white-space:nowrap}
 #ugTop .ugHome{justify-self:end}
-#ugTop .ug-name{color:#ddbf91;font:italic 400 clamp(20px,1.8vw,26px)/1.2 var(--serif);letter-spacing:-.02em}
-#ugTop .ugBack{justify-self:start;gap:9px;font:500 14px/1.3 system-ui;color:#cccac5}
-#ugTop .ugBack svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6}
+#ugTop .ug-name{color:#ddbf91;font:italic 400 clamp(19px,1.6vw,24px)/1.15 var(--serif);letter-spacing:-.02em}
+#ugTop .ugBack{justify-self:start;gap:8px;font:500 13.5px/1.25 system-ui;color:#cccac5}
+#ugTop .ugBack svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6}
 #ugTop .ugBack:hover,#ugTop .ugHome:hover .ug-name{color:#ffe1ac}
 #ugTop .modules{position:relative;justify-self:center;text-align:center}
-#ugTop summary{display:flex;align-items:center;justify-content:center;gap:10px;list-style:none;cursor:pointer}
+#ugTop summary{display:flex;align-items:center;justify-content:center;gap:9px;list-style:none;cursor:pointer}
 #ugTop summary::-webkit-details-marker{display:none}
-#ugTop summary:after{content:'';width:8px;height:8px;border:solid #dbbb88;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);flex:none}
+#ugTop summary:after{content:'';width:7px;height:7px;border:solid #dbbb88;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);flex:none}
 #ugTop details[open] summary:after{transform:translateY(3px) rotate(225deg)}
-#ugTop .ugTitle{margin:0;font:500 clamp(21px,2.2vw,33px)/1.14 var(--serif);letter-spacing:-.024em}
+#ugTop .ugTitle{margin:0;font:500 clamp(19px,2vw,28px)/1.12 var(--serif);letter-spacing:-.024em}
 #ugTop .ugTitle em{font-style:italic;color:#debf90}
 #ugTop .ugMenu{position:absolute;z-index:10;top:calc(100% + 7px);left:50%;transform:translateX(-50%);width:min(330px,92vw);max-height:66dvh;overflow:auto;padding:6px;background:#202320;border:1px solid #ffffff2b;box-shadow:0 16px 40px #0008;border-radius:10px}
 #ugTop .ugMenu a{display:block;text-align:left;font:14px/1.35 system-ui;color:#f2efe8;padding:10px 12px;border-radius:5px}
 #ugTop .ugMenu a:is(:hover,:focus,[aria-current]){color:#efcd98;background:#ffffff10}
-#ugTop .ugTools{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;padding:6px 10px;background:#1a1c1a;border-top:1px solid #ffffff12}
-#ugTop .ugTools button{min-height:30px;padding:5px 12px;font:500 12px/1.3 system-ui;border-radius:6px;background:#ffffff08;color:#f2eee7;border:1px solid #ffffff2e}
+#ugTop .ugTools{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;padding:4px 10px!important;background:#1a1c1a;border-top:1px solid #ffffff12}
+#ugTop .ugTools button,#ugTop .ugTools a{min-height:26px;padding:3px 10px;font:500 12px/1.25 system-ui;border-radius:6px;background:#ffffff08;color:#f2eee7;border:1px solid #ffffff2e}
 #ugTop .ugTools button[aria-pressed=true]{background:var(--gold);color:#141614;border-color:var(--gold);font-weight:700}
 
-main{max-width:1380px;margin:0 auto;padding:18px clamp(14px,2.8vw,32px) 56px}
+main{max-width:1380px;margin:0 auto!important;padding:8px clamp(12px,2vw,24px) 14px!important}
 
-/* Görev Barı */
-.mission-bar{background:var(--card);border:1px solid #524733;border-radius:14px;padding:14px 18px;margin-bottom:15px}
-.mission-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
-.mission-pills{display:flex;gap:6px;flex-wrap:wrap}
-.mission-pills button{padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:#1f2320;color:#d6d2c9;font:600 12px/1.2 system-ui}
+/* Görev Barı (Kompakt) */
+.mission-bar{background:var(--card);border:1px solid #524733;border-radius:10px;padding:8px 14px;margin-bottom:9px}
+.mission-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:5px}
+.mission-pills{display:flex;gap:5px;flex-wrap:wrap}
+.mission-pills button{padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:#1f2320;color:#d6d2c9;font:600 11.5px/1.2 system-ui}
 .mission-pills button.is-on{background:var(--gold);color:#141614;border-color:var(--gold)}
 .mission-pills button.is-done{border-color:rgba(111,209,149,.65);color:var(--ok)}
 .mission-pills button.is-on.is-done{background:var(--ok);color:#0f1a13;border-color:var(--ok)}
-.mission-body{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
-.mission-body h2{margin:0 0 3px;font:500 18px/1.25 var(--serif);color:#faf6ee}
-.mission-body p{margin:0;font-size:13.5px;color:#d4d0c7}
-.mission-status{padding:7px 12px;border-radius:8px;font:600 12.5px/1.35 system-ui;background:#232724;border:1px solid var(--line);color:#ddd9cf;max-width:340px}
+.mission-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mission-scene-pill{font:600 11px/1.2 var(--mono);padding:3px 8px;border-radius:999px;background:rgba(232,194,136,.12);border:1px solid rgba(232,194,136,.38);color:var(--gold)}
+.mission-body{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.mission-body h2{margin:0 0 1px;font:500 15.5px/1.2 var(--serif);color:#faf6ee}
+.mission-body p{margin:0;font-size:12.5px;line-height:1.35;color:#d4d0c7}
+.mission-status{padding:5px 10px;border-radius:7px;font:600 11.8px/1.3 system-ui;background:#232724;border:1px solid var(--line);color:#ddd9cf;max-width:300px}
 .mission-status.ok{background:rgba(111,209,149,.13);border-color:rgba(111,209,149,.55);color:#bdf3d0}
 
-/* Sahne Seçici */
-.scene-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}
-.sbtn{display:flex;flex-direction:column;gap:2px;text-align:left;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);transition:all .15s}
-.sbtn strong{font:600 13px/1.25 system-ui;color:#f5f1e8}
-.sbtn small{font:500 11.5px/1.25 system-ui;color:#9ea39b}
+/* Sahne Seçici (Yalnızca Serbest Modda) */
+.scene-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-bottom:9px}
+.sbtn{display:flex;flex-direction:column;gap:1px;text-align:left;padding:7px 11px;border-radius:9px;border:1px solid var(--line);background:var(--card);transition:all .15s}
+.sbtn strong{font:600 12.5px/1.2 system-ui;color:#f5f1e8}
+.sbtn small{font:500 11px/1.2 system-ui;color:#9ea39b}
 .sbtn:hover{border-color:#7d6b4e}
 .sbtn[aria-pressed=true]{border-color:var(--gold);background:rgba(232,194,136,.12)}
 .sbtn[aria-pressed=true] strong{color:var(--gold)}
 
-/* Ana 2 Sütun */
-.stage{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(360px,1fr);gap:16px;align-items:start}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+/* Ana 2 Sütun (Tek Ekrana Sığan Düzen) */
+.stage{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(350px,1fr);gap:12px;align-items:stretch}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
 
 /* Sol Sahne */
-.view-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px;background:#141715;border-bottom:1px solid var(--line)}
-.view-badges{display:flex;gap:6px;flex-wrap:wrap}
-.vbadge{padding:3px 9px;border-radius:999px;font:700 11px/1.2 var(--mono);background:#202421;border:1px solid #353b36;color:#e7e3da}
+.view-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 12px;background:#141715;border-bottom:1px solid var(--line)}
+.view-badges{display:flex;gap:5px;flex-wrap:wrap}
+.vbadge{padding:2px 8px;border-radius:999px;font:700 10.5px/1.2 var(--mono);background:#202421;border:1px solid #353b36;color:#e7e3da}
 .vbadge.ok{border-color:rgba(111,209,149,.55);color:#9bf2be}
 .vbadge.warn{border-color:rgba(240,168,91,.65);color:#ffd299}
 .vbadge.err{border-color:rgba(239,124,109,.7);color:#ffb3aa}
 
-.canvas-wrap{position:relative;aspect-ratio:16/10;width:100%;background:#0a0b0a;overflow:hidden}
-#sceneCanvas{display:block;width:100%;height:100%}
+.canvas-wrap{position:relative;aspect-ratio:16/9;max-height:clamp(220px,38vh,340px);width:100%;background:#0a0b0a;overflow:hidden;flex:1 1 auto}
+#sceneCanvas{display:block;width:100%;height:100%;object-fit:cover}
 
 /* Kamera Üst LCD Şeridi */
-.cam-lcd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px 14px;background:#121513;border-top:1px solid var(--line)}
-.lcd-cell{padding:9px 10px;border-radius:9px;background:#181c19;border:1px solid #2b302c;transition:border-color .15s}
+.cam-lcd{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:7px 10px;background:#121513;border-top:1px solid var(--line)}
+.lcd-cell{padding:6px 8px;border-radius:8px;background:#181c19;border:1px solid #2b302c;transition:border-color .15s}
 .lcd-cell.is-user{border-color:rgba(232,194,136,.55);background:#211e16}
 .lcd-cell.is-auto{border-color:rgba(111,209,149,.5);background:#142019}
 .lcd-cell.is-limit{border-color:rgba(239,124,109,.75);background:#261817}
-.lcd-top{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-bottom:4px}
-.lcd-top small{font:700 10px/1.2 var(--mono);color:#a0a59d;letter-spacing:.06em}
-.who-tag{font:800 9.5px/1 system-ui;padding:2px 6px;border-radius:999px;letter-spacing:.05em}
+.lcd-top{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-bottom:2px}
+.lcd-top small{font:700 9.5px/1.1 var(--mono);color:#a0a59d;letter-spacing:.05em}
+.who-tag{font:800 9px/1 system-ui;padding:2px 5px;border-radius:999px;letter-spacing:.04em}
 .who-tag.user{background:var(--gold);color:#141614}
 .who-tag.auto{background:var(--ok);color:#0d1a12}
-.lcd-val{font:700 18px/1.1 var(--mono);color:#faf6ee}
+.lcd-val{font:700 15.5px/1.1 var(--mono);color:#faf6ee}
 
 /* Pozometre & Neden-Sonuç Kutusu */
-.ev-bar-wrap{padding:11px 14px 13px;background:#151816;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
-.ev-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.ev-track-box{display:flex;align-items:center;gap:8px;flex:1;min-width:200px}
-.ev-track{position:relative;flex:1;height:18px;display:flex;align-items:center}
-.ev-ticks{width:100%;height:7px;background:repeating-linear-gradient(to right,#777c76 0 1px,transparent 1px 16px);border-bottom:1px solid #4c524d}
+.ev-bar-wrap{padding:7px 12px 9px;background:#151816;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.ev-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ev-track-box{display:flex;align-items:center;gap:7px;flex:1;min-width:180px}
+.ev-track{position:relative;flex:1;height:15px;display:flex;align-items:center}
+.ev-ticks{width:100%;height:6px;background:repeating-linear-gradient(to right,#777c76 0 1px,transparent 1px 16px);border-bottom:1px solid #4c524d}
 .ev-zero{position:absolute;left:50%;top:0;bottom:0;width:2px;background:#fff;transform:translateX(-50%)}
-.ev-pin{position:absolute;top:1px;width:6px;height:16px;border-radius:2px;background:var(--gold);transform:translateX(-50%);transition:left .1s}
+.ev-pin{position:absolute;top:0;width:6px;height:15px;border-radius:2px;background:var(--gold);transform:translateX(-50%);transition:left .1s}
 .ev-pin.ok{background:var(--ok)}
 .ev-pin.err{background:var(--err)}
-.cause-box{padding:10px 12px;border-radius:9px;background:#1c201d;border-left:3px solid var(--gold);font-size:13.2px;line-height:1.48;color:#e7e3da}
+.cause-box{padding:6px 10px;border-radius:7px;background:#1c201d;border-left:3px solid var(--gold);font-size:12.3px;line-height:1.36;color:#e7e3da}
 .cause-box b{color:var(--gold)}
 
-/* Sağ Panel: Mod Kadranı + Ayarlar */
-.ctrl-body{padding:15px 16px 16px;display:flex;flex-direction:column;gap:13px}
-.mode-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
-.mbtn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border-radius:10px;border:1.5px solid #343a35;background:#1d211e;transition:all .15s}
-.mbtn strong{font:800 20px/1.1 var(--mono);color:#f5f1e8}
-.mbtn span{font:600 10.5px/1.2 system-ui;color:#a4a9a1}
+/* Sağ Panel: Mod Kadranı + Ayarlar (Kompakt) */
+.ctrl-body{padding:10px 12px;display:flex;flex-direction:column;gap:7px;height:100%;justify-content:space-between}
+.mode-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.mbtn{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 4px;border-radius:8px;border:1.5px solid #343a35;background:#1d211e;transition:all .15s}
+.mbtn strong{font:800 16px/1.1 var(--mono);color:#f5f1e8}
+.mbtn span{font:600 10px/1.15 system-ui;color:#a4a9a1}
 .mbtn:hover{border-color:var(--gold)}
 .mbtn[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#131514}
 .mbtn[aria-pressed=true] strong,.mbtn[aria-pressed=true] span{color:#131514}
 
-.mode-explain{padding:10px 12px;border-radius:10px;background:#141715;border:1px solid #2b302c;font-size:13px;line-height:1.48;color:#d6d2c9}
+.mode-explain{padding:7px 10px;border-radius:8px;background:#141715;border:1px solid #2b302c;font-size:12px;line-height:1.36;color:#d6d2c9}
 .mode-explain strong{color:var(--gold)}
 
-.ctrl-card{padding:11px 12px;border-radius:10px;background:#141715;border:1px solid #2b302c;display:flex;flex-direction:column;gap:6px;transition:all .15s}
+.ctrl-card{padding:7px 10px;border-radius:8px;background:#141715;border:1px solid #2b302c;display:flex;flex-direction:column;gap:4px;transition:all .15s}
 .ctrl-card.is-user{border-color:rgba(232,194,136,.45)}
 .ctrl-card.is-auto{border-color:rgba(111,209,149,.35);background:#121b15}
 .ctrl-card.is-disabled input{opacity:.38;pointer-events:none}
-.ctrl-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.ctrl-head label{font:700 11px/1.2 var(--mono);letter-spacing:.07em;color:#aeb3ab;text-transform:uppercase}
-.ctrl-val-wrap{display:flex;align-items:center;gap:7px}
-.ctrl-val{font:700 15px/1 var(--mono);color:var(--gold)}
+.ctrl-head{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.ctrl-head label{font:700 10.5px/1.15 var(--mono);letter-spacing:.06em;color:#aeb3ab;text-transform:uppercase}
+.ctrl-val-wrap{display:flex;align-items:center;gap:6px}
+.ctrl-val{font:700 13.5px/1 var(--mono);color:var(--gold)}
 .ctrl-card.is-auto .ctrl-val{color:var(--ok)}
-.ctrl-card input[type=range]{width:100%;accent-color:var(--gold);cursor:pointer;margin:0}
+.ctrl-card input[type=range]{width:100%;accent-color:var(--gold);cursor:pointer;margin:0;height:16px}
 
-.auto-iso-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:2px}
-.toggle-pill{padding:5px 10px;border-radius:999px;border:1px solid #3c423d;background:#1f2320;font:700 11px/1.2 var(--mono);color:#d0cdc5}
+.auto-iso-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:1px}
+.toggle-pill{padding:3px 8px;border-radius:999px;border:1px solid #3c423d;background:#1f2320;font:700 10.5px/1.2 var(--mono);color:#d0cdc5}
 .toggle-pill[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#0f1a13}
 
-.light-box{padding:11px 12px;border-radius:10px;background:#191c1a;border:1px dashed #4a4437;display:flex;flex-direction:column;gap:6px}
-.light-box label{font:700 11px/1.2 var(--mono);color:var(--gold);letter-spacing:.07em}
-.light-box input{width:100%;accent-color:var(--gold);cursor:pointer;margin:0}
+.light-box{padding:7px 10px;border-radius:8px;background:#191c1a;border:1px dashed #4a4437;display:flex;flex-direction:column;gap:4px}
+.light-box label{font:700 10.5px/1.15 var(--mono);color:var(--gold);letter-spacing:.06em}
+.light-box input{width:100%;accent-color:var(--gold);cursor:pointer;margin:0;height:16px}
 
-.foot-note{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:#8e948c}
+.help-box{margin-top:9px!important;padding:7px 12px!important}
+
+/* Açık tema okunabilirlik düzeltmeleri */
+body.light .view-head,body.light .cam-lcd,body.light .ev-bar-wrap{background:#ece9e0;border-color:var(--line)}
+body.light .lcd-cell,body.light .ctrl-card,body.light .mode-explain,body.light .light-box,body.light .cause-box{background:#f7f5ee;border-color:var(--line);color:#20231e}
+body.light .lcd-cell.is-user,body.light .ctrl-card.is-user{background:#f8f2e4;border-color:#c69f64}
+body.light .lcd-cell.is-auto,body.light .ctrl-card.is-auto{background:#e8f4ec;border-color:#5ea87b}
+body.light .lcd-cell.is-limit{background:#fbeae8;border-color:#d46b60}
+body.light .lcd-val,body.light .mbtn strong{color:#181a17}
+body.light .mbtn[aria-pressed=true] strong,body.light .mbtn[aria-pressed=true] span{color:#faf8f3!important}
+body.light .vbadge{background:#fff;border-color:#ccc7ba;color:#222520}
+body.light .vbadge.ok{color:#156e3e;border-color:#4fa372}
+body.light .vbadge.warn{color:#94560e;border-color:#cf8c3a}
+body.light .vbadge.err{color:#a83328;border-color:#cf5d52}
+body.light .lcd-top small,body.light .ctrl-head label,body.light .sbtn small{color:#5d6159}
+body.light .ctrl-card.is-auto .ctrl-val{color:#156e3e}
+body.light .ev-zero{background:#222}
+
+.foot-note{margin-top:14px;padding-top:10px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:#8e948c}
 #toTop{position:fixed;right:20px;bottom:22px;z-index:55;width:42px;height:42px;border-radius:999px;border:1px solid #e8c28866;background:rgba(20,22,20,.92);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:18px;opacity:0;pointer-events:none;transition:opacity .2s}
 #toTop.is-show{opacity:1;pointer-events:auto}
 
-@media(max-width:1020px){.stage{grid-template-columns:1fr}.scene-strip{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:1020px){.stage{grid-template-columns:1fr}.scene-strip{grid-template-columns:repeat(2,1fr)}.canvas-wrap{max-height:none}}
 @media(max-width:680px){
   #ugTop .ugHead{grid-template-columns:1fr 1fr;gap:2px 6px;padding:6px 14px 10px}
   #ugTop .ugHome{grid-area:1/2}
@@ -200,20 +220,24 @@ main{max-width:1380px;margin:0 auto;padding:18px clamp(14px,2.8vw,32px) 56px}
   <a class="ugHome" href="../index.html" aria-label="Uygar Güzel · Ana sayfa"><span class="ug-name">Uygar Güzel</span></a>
 </div>
 <div class="ugTools">
-  <button type="button" id="btnMissionToggle" aria-pressed="true">🎯 6 Görev Modu</button>
-  <button type="button" id="btnReset">Sıfırla</button>
+  <button type="button" id="btnMissionMode" aria-pressed="true">🎯 6 Görev Modu</button>
+  <button type="button" id="btnFreeMode" aria-pressed="false">🎬 Serbest Sahneler</button>
+  <button type="button" id="btnReset">↺ Sıfırla</button>
   <button type="button" onclick="document.body.classList.toggle('light')">◐ Tema</button>
   <button type="button" onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()">⛶ Sunum</button>
-  <a href="cekim-modlari-ders-notu.html" target="_blank" rel="noopener noreferrer" style="padding:5px 11px;border-radius:6px;border:1px solid #ffffff2e;background:#ffffff08;font:500 12px/1.3 system-ui;color:#ebca94">Ders 18’i Oku ↗</a>
+  <a href="cekim-modlari-ders-notu.html" target="_blank" rel="noopener noreferrer" style="color:#ebca94">Ders 18’i Oku ↗</a>
 </div>
 </header>
 
 <main>
-  <!-- 6 Görev Barı -->
+  <!-- 6 Görev Barı (Görev modunda aktif; sahne göreve kilitlidir) -->
   <section class="mission-bar" id="missionBar">
     <div class="mission-top">
       <div class="mission-pills" id="missionPills"></div>
-      <span style="font:700 12px var(--mono);color:var(--gold)" id="missionScore">0 / 6 Görev</span>
+      <div class="mission-meta">
+        <span class="mission-scene-pill" id="mSceneBadge">🔒 Sahne: Parkta Portre</span>
+        <span style="font:700 11.5px var(--mono);color:var(--gold)" id="missionScore">0 / 6 Görev</span>
+      </div>
     </div>
     <div class="mission-body">
       <div><h2 id="mTitle">—</h2><p id="mDesc">—</p></div>
@@ -221,8 +245,8 @@ main{max-width:1380px;margin:0 auto;padding:18px clamp(14px,2.8vw,32px) 56px}
     </div>
   </section>
 
-  <!-- 4 Canlı Sahne -->
-  <div class="scene-strip" id="sceneStrip"></div>
+  <!-- 4 Canlı Sahne (Yalnızca Serbest Sahneler modunda görünür) -->
+  <div class="scene-strip" id="sceneStrip" hidden></div>
 
   <div class="stage">
     <!-- SOL: CANLI VİZÖR & KAMERA LCD -->
@@ -237,7 +261,7 @@ main{max-width:1380px;margin:0 auto;padding:18px clamp(14px,2.8vw,32px) 56px}
       </div>
 
       <div class="canvas-wrap">
-        <canvas id="sceneCanvas" width="840" height="525"></canvas>
+        <canvas id="sceneCanvas" width="840" height="472"></canvas>
       </div>
 
       <div class="cam-lcd">
@@ -577,6 +601,21 @@ main{max-width:1380px;margin:0 auto;padding:18px clamp(14px,2.8vw,32px) 56px}
     const m = MISSIONS[state.mIdx];
     document.getElementById('mTitle').textContent = m.title;
     document.getElementById('mDesc').textContent = m.desc;
+    document.getElementById('mSceneBadge').textContent = `🔒 Sahne: ${SCENES[m.setup.scene].name}`;
+  }
+
+  function setWorkMode(isMission) {
+    state.missionOn = isMission;
+    document.getElementById('btnMissionMode').setAttribute('aria-pressed', String(isMission));
+    document.getElementById('btnFreeMode').setAttribute('aria-pressed', String(!isMission));
+    document.getElementById('missionBar').hidden = !isMission;
+    document.getElementById('sceneStrip').hidden = isMission;
+    if (isMission) {
+      startMission(state.mIdx);
+    } else {
+      state.lastAction = `<b>Serbest Sahneler</b> açık: Üstten dilediğin sahneyi seçip tüm modları özgürce deneyebilirsin.`;
+      syncUI();
+    }
   }
 
   function startMission(idx) {
@@ -747,12 +786,19 @@ main{max-width:1380px;margin:0 auto;padding:18px clamp(14px,2.8vw,32px) 56px}
     syncUI();
   });
 
-  document.getElementById('btnMissionToggle').addEventListener('click', e => {
-    state.missionOn = !state.missionOn;
-    e.currentTarget.setAttribute('aria-pressed', String(state.missionOn));
-    document.getElementById('missionBar').hidden = !state.missionOn;
+  document.getElementById('btnMissionMode').addEventListener('click', () => setWorkMode(true));
+  document.getElementById('btnFreeMode').addEventListener('click', () => setWorkMode(false));
+  document.getElementById('btnReset').addEventListener('click', () => {
+    if (state.missionOn) {
+      startMission(state.mIdx);
+    } else {
+      state.mode = 'A'; state.apIdx = 2; state.shIdx = 11; state.isoIdx = 0; state.autoIso = false; state.comp = 0;
+      state.lightEV = SCENES[state.scene].baseEV;
+      slLight.value = state.lightEV;
+      state.lastAction = `<b>${SCENES[state.scene].name}</b> varsayılan ayarlarına sıfırlandı.`;
+      syncUI();
+    }
   });
-  document.getElementById('btnReset').addEventListener('click', () => startMission(state.mIdx));
 
   // =========================================================================
   // CANLI ANİMASYONLU SAHNE ÇİZİMİ
