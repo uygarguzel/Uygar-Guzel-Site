@@ -1,9 +1,13 @@
 <!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kadraj Lab · Uygar Güzel</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#101112;color:#f6f2ea;font:14px system-ui;color-scheme:dark;--line:#353638;--gold:#edc58b}
-header,footer,.row,nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,footer{padding:16px 2.4vw;background:#191a1c}header{border-bottom:1px solid var(--line)}.brand{margin-right:auto;display:flex;gap:14px;align-items:center}.logo{border:1px solid #85837c;font:italic 24px Georgia;padding:8px;color:var(--gold)}h1,h2{font:normal 25px Georgia;margin:0}small{font-size:12px;letter-spacing:.15em;color:#bfbcb6}button,select{font:inherit;color:inherit;background:#242527;border:1px solid #424346;border-radius:6px;padding:10px 13px;cursor:pointer}button:hover,select:hover{border-color:var(--gold)}button:disabled{opacity:.4;cursor:default}.primary,button[aria-pressed=true]{background:var(--gold);color:#191917;border-color:var(--gold);font-weight:600}
+:root{--sans:'DM Sans',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--serif:'Iowan Old Style','Baskerville','Palatino Linotype',Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:#151715;color:#f7f6f1;font:14px var(--sans);color-scheme:dark;--line:#ffffff28;--gold:#d6b88b}
+header,footer,.row,nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,footer{padding:16px 2.4vw;background:#191a1c}header{border-bottom:1px solid var(--line)}.brand{margin-right:auto;display:flex;gap:14px;align-items:center}.logo{border:1px solid #85837c;font:italic 24px Georgia;padding:8px;color:var(--gold)}h1,h2{font:normal 25px var(--serif);margin:0}small{font-size:12px;letter-spacing:.15em;color:#bfbcb6}button,select{font:inherit;color:inherit;background:#242527;border:1px solid #424346;border-radius:6px;padding:10px 13px;cursor:pointer}button:hover,select:hover{border-color:var(--gold)}button:disabled{opacity:.4;cursor:default}.primary,button[aria-pressed=true]{background:var(--gold);color:#191917;border-color:var(--gold);font-weight:600}
 main{display:grid;grid-template-columns:minmax(0,1fr) 365px;height:calc(100dvh - 138px);min-height:0}section{display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:16px 2.4vw;gap:16px;min-width:0}.stage{display:flex;justify-content:center;align-items:center;min-height:0;position:relative}#photo{max-width:100%;max-height:100%;box-shadow:0 8px 40px #0006;touch-action:pan-y}#photo.draw{touch-action:none;cursor:crosshair}
 aside{background:#1c1d1f;border-left:1px solid var(--line);padding:20px;overflow:auto}.spread{justify-content:space-between}#hist{width:100%;height:72px;background:#131416;border-bottom:1px solid #535455;margin:10px 0 15px}nav{gap:0;border-bottom:1px solid var(--line);margin-bottom:19px}nav button{flex:1;padding:12px 0;border:none;border-radius:0;background:none;color:#bbb}nav .on{color:var(--gold);box-shadow:inset 0 -2px var(--gold)}
 label{display:block;margin:16px 0}output{float:right;color:var(--gold);font:14px ui-monospace,monospace}input{display:block;width:100%;margin:6px 0 0;accent-color:var(--gold);cursor:pointer;height:16px}p,footer,#meta{color:#babbbd;line-height:1.6}p{font-size:14px}#meta{font-size:13px;overflow-wrap:anywhere}#meta span{max-width:100%}#status{color:var(--gold)}footer{border-top:1px solid var(--line);font-size:13px}footer a{color:inherit}#tools button{flex:auto}.tag{position:absolute;top:12px;background:#121212df;padding:7px 12px;border-radius:5px;pointer-events:none}button:focus-visible,input:focus-visible{outline:2px solid white}
@@ -256,14 +260,119 @@ body.light .mask-group-lbl{color:#6d695f}
 .mask-swatch{width:24px;height:24px;border-radius:6px;border:1px solid rgba(255,255,255,.35);flex:none}
 .geo-head{font:700 11px/1.2 system-ui;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}
 body.light .geo-head{color:#834826}
-.shortcut-bar{font-size:11px;color:#999790;margin-top:8px;line-height:1.5}
 
-/* === Kadraj Lab v3: Lightroom Tutamaçlı Kırpma & Sağ Alt Geçmiş Paneli === */
+/* === Kadraj Lab v3/v4: Kırpma, Geçmiş & Yardım Rayı, Izgara (G), Siyah Zemin (L) ve Kılavuz Modalı === */
 #editor nav#tabs{display:flex;flex-flow:column nowrap}
-#editor #tabs button.rail-history{margin-top:auto;border-top:1px solid var(--line);flex:0 0 54px;position:relative}
+#editor #tabs button.rail-history{margin-top:auto;border-top:1px solid var(--line);flex:0 0 52px;position:relative}
+#editor #tabs button.rail-help{border-top:1px solid var(--line);flex:0 0 50px;color:var(--gold)}
+#editor #tabs button.rail-help:hover{background:var(--gold);color:#141614}
 #editor #tabs button.rail-history .hist-badge{position:absolute;top:5px;right:7px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:rgba(237,197,139,.22);color:var(--gold);font:700 9.5px/16px ui-monospace,monospace;text-align:center}
 #editor #tabs button.rail-history.on .hist-badge{background:var(--gold);color:#141614}
 body.light #editor #tabs button.rail-history .hist-badge{background:rgba(132,69,34,.14);color:#844522}
+
+/* Görünüm araçları (Izgara G / Tek Kare E / Siyah Zemin L) */
+.view-modes{display:inline-flex;align-items:center;gap:4px}
+.view-modes button{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;font-size:12px}
+.view-modes button svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.7}
+.view-modes button[aria-pressed="true"]{background:var(--gold);color:#141614;border-color:var(--gold);font-weight:600}
+
+/* Izgara Görünümü (G) */
+#gridStage{overflow:auto;padding:12px;border:1px solid var(--line);border-radius:6px;background:var(--panel);min-height:0}
+.lab-grid-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--line);font-size:12.5px;color:#b8b6af}
+.lab-grid-head strong{color:var(--gold);font-weight:600}
+body.light .lab-grid-head{color:#5c5c55}
+.lab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:12px}
+.grid-card{position:relative;display:flex;flex-direction:column;background:#141614;border:1.5px solid var(--line);border-radius:7px;overflow:hidden;cursor:pointer;transition:border-color .15s,transform .15s}
+.grid-card:hover{border-color:#9e8966;transform:translateY(-1px)}
+.grid-card.is-active{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.grid-card .gc-thumb{position:relative;aspect-ratio:3/2;background:#0b0c0b;display:grid;place-items:center;overflow:hidden}
+.grid-card .gc-thumb canvas{max-width:100%;max-height:100%;width:auto;height:auto;display:block}
+.grid-card .gc-num{position:absolute;top:6px;left:6px;padding:2px 6px;border-radius:4px;background:rgba(14,16,14,.84);color:#f3efe6;font:700 10.5px/1.2 ui-monospace,monospace}
+.grid-card.is-active .gc-num{color:var(--gold)}
+.grid-card .gc-chk{position:absolute;top:6px;right:6px;width:16px;height:16px;margin:0;accent-color:var(--gold);cursor:pointer;z-index:2}
+.grid-card .gc-meta{padding:7px 9px;display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11.5px;color:#dcd8ce}
+.grid-card .gc-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.grid-card .gc-edit{padding:2px 7px;border-radius:4px;font-size:10.5px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--gold)}
+.grid-card.is-add{border-style:dashed;justify-content:center;align-items:center;min-height:152px;gap:6px;color:var(--gold);background:transparent}
+.grid-card.is-add:hover{background:rgba(214,184,139,.08)}
+body.light .grid-card{background:#f7f5ee}
+body.light .grid-card .gc-meta{color:#1f211d}
+body.light .grid-card .gc-thumb{background:#e5e2d8}
+
+/* Işıkları Kapat / Siyah Zemin Modu (L) */
+body.lights-dim{background:#050505!important}
+body.lights-dim #ugTop,body.lights-dim #editor,body.lights-dim footer,body.lights-dim #rollWrap,body.lights-dim main section>.row.spread{opacity:.14;transition:opacity .22s ease}
+body.lights-dim #ugTop:hover,body.lights-dim #editor:hover,body.lights-dim #rollWrap:hover,body.lights-dim main section>.row.spread:hover{opacity:.95}
+body.lights-dim .stage,body.lights-dim .pane{background:#050505!important;border-color:transparent!important}
+
+body.lights-out{background:#000!important}
+body.lights-out #ugTop,body.lights-out #editor,body.lights-out footer,body.lights-out #rollWrap,body.lights-out main section>.row.spread,body.lights-out .pane .tag{display:none!important}
+body.lights-out main{grid-template-columns:1fr!important;grid-template-rows:minmax(0,1fr)!important;height:100dvh!important;max-height:100dvh!important;padding:0!important;margin:0!important;background:#000!important}
+body.lights-out main section{display:grid!important;grid-template-rows:minmax(0,1fr)!important;padding:0!important;gap:0!important;height:100dvh!important;min-height:100dvh!important;background:#000!important}
+body.lights-out .stage{background:#000!important;border:0!important;border-radius:0!important;height:100dvh!important;padding:18px!important}
+body.lights-out .pane:not([hidden]){background:#000!important;border:0!important;border-radius:0!important;height:100%!important;display:grid;place-items:center}
+#lightsPill{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:120;padding:7px 14px;border-radius:999px;background:rgba(16,18,17,.88);border:1px solid rgba(214,184,139,.45);color:#f3efe6;font:500 12px/1.3 system-ui;box-shadow:0 8px 26px rgba(0,0,0,.6);pointer-events:none;transition:opacity .35s ease}
+#lightsPill.is-faded{opacity:0}
+#lightsPill kbd{padding:1px 5px;border-radius:3px;border:1px solid #666;background:#222523;color:var(--gold);font:700 11px/1.2 ui-monospace,monospace}
+
+/* Yardım & Kısayollar Modal Penceresi (#helpModal) */
+dialog#helpModal{width:min(940px,94vw);height:min(680px,88dvh);max-width:none;max-height:88dvh;padding:0;border:1px solid var(--line);border-radius:10px;background:#191c1a;color:#f5f2eb;box-shadow:0 24px 64px rgba(0,0,0,.72);overflow:hidden}
+dialog#helpModal[open]{display:flex;flex-direction:column}
+dialog#helpModal::backdrop{background:rgba(8,10,9,.78);backdrop-filter:blur(4px)}
+body.light dialog#helpModal{background:#f7f5ef;color:#171917}
+.hm-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:13px 18px;background:#141614;border-bottom:1px solid #ffffff1c;color:#faf8f3}
+.hm-title{display:flex;align-items:center;gap:9px;margin:0;font:500 20px/1.15 'Iowan Old Style',Baskerville,Georgia,serif;letter-spacing:-.02em}
+.hm-title em{font-style:italic;color:#debf90}
+.hm-tabs{display:inline-flex;gap:4px;padding:3px;border-radius:8px;background:#202320;border:1px solid #ffffff20}
+.hm-tabs button{padding:6px 13px;border:0;border-radius:6px;background:transparent;color:#d6d3cb;font:600 12.5px/1.2 system-ui;cursor:pointer;transition:all .15s}
+.hm-tabs button:hover{color:#fff}
+.hm-tabs button[aria-selected="true"]{background:#d6b88b;color:#141614}
+.hm-close{width:32px;height:32px;padding:0!important;line-height:1;border-radius:7px;border:1px solid #ffffff2c;background:transparent;color:#e7e3d9;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.hm-close svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;display:block}
+.hm-close:hover{background:#d6b88b;color:#141614;border-color:#d6b88b}
+.hm-body{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+.hm-guide-wrap{flex:1;min-height:0;display:grid;grid-template-columns:205px minmax(0,1fr)}
+.hm-guide-wrap[hidden],.hm-keys-wrap[hidden]{display:none!important}
+.hm-nav{overflow:auto;padding:12px 10px;border-right:1px solid var(--line);background:rgba(0,0,0,.18);display:flex;flex-direction:column;gap:4px}
+body.light .hm-nav{background:#edeae0}
+.hm-nav button{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;text-align:left;padding:8px 11px;border-radius:6px;border:1px solid transparent;background:transparent;color:inherit;font:500 13px/1.25 system-ui;cursor:pointer}
+.hm-nav button:hover{background:rgba(214,184,139,.1);color:var(--gold)}
+.hm-nav button[aria-current="true"]{background:rgba(214,184,139,.18);border-color:rgba(214,184,139,.45);color:var(--gold);font-weight:650}
+.hm-nav button small{font:600 10.5px/1 ui-monospace,monospace;opacity:.65}
+.hm-content{overflow:auto;padding:18px 22px 24px}
+.hm-sec-head{margin:0 0 4px;font:500 22px/1.18 'Iowan Old Style',Baskerville,Georgia,serif;color:var(--gold)}
+.hm-sec-lead{margin:0 0 14px;font-size:13.5px;color:#b8b6af;line-height:1.5}
+body.light .hm-sec-lead{color:#55574f}
+.hm-tool-list{display:grid;gap:10px}
+.hm-tool-card{padding:11px 14px;border-radius:7px;background:rgba(255,255,255,.035);border:1px solid var(--line)}
+body.light .hm-tool-card{background:#fff}
+.hm-tool-card h4{margin:0 0 4px;font:700 13.5px/1.25 system-ui;color:var(--gold);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hm-tool-card h4 span{font:600 11px/1.2 ui-monospace,monospace;opacity:.75;color:inherit}
+.hm-tool-card p{margin:0;font-size:13px;line-height:1.5;opacity:.92}
+.hm-tool-card .hm-tip{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);font-size:12px;color:#cbb894}
+body.light .hm-tool-card .hm-tip{color:#7c5223}
+
+/* Kısayollar Sekmesi (macOS & Windows İki Ayrı Sütun) */
+.hm-keys-wrap{flex:1;min-height:0;overflow:auto;padding:16px 22px 24px}
+.hm-keys-intro{margin:0 0 14px;font-size:13px;color:#b8b6af;line-height:1.45}
+body.light .hm-keys-intro{color:#55574f}
+.hm-kgroup{margin-bottom:18px}
+.hm-kgroup h3{margin:0 0 8px;font:700 11px/1.2 system-ui;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.hm-ktable{width:100%;border-collapse:collapse;font-size:13px;background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:7px;overflow:hidden}
+body.light .hm-ktable{background:#fff}
+.hm-ktable th{text-align:left;padding:8px 12px;font:700 11.5px/1.2 system-ui;letter-spacing:.06em;text-transform:uppercase;background:rgba(214,184,139,.12);color:var(--gold);border-bottom:1px solid var(--line)}
+.hm-ktable td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.hm-ktable tr:last-child td{border-bottom:0}
+.hm-ktable td:nth-child(2),.hm-ktable td:nth-child(3),.hm-ktable th:nth-child(2),.hm-ktable th:nth-child(3){width:27%;white-space:nowrap}
+.hm-ktable kbd{display:inline-block;padding:2px 7px;border-radius:4px;border:1px solid #5c605c;background:#242724;color:#f5efe4;font:600 11.5px/1.35 ui-monospace,monospace;box-shadow:0 1px 0 rgba(0,0,0,.45)}
+body.light .hm-ktable kbd{background:#ece9e0;border-color:#c2beb2;color:#171917;box-shadow:0 1px 0 rgba(0,0,0,.1)}
+.hm-ktable .k-alt{opacity:.65;font-size:11.5px;margin:0 4px}
+@media(max-width:740px){
+ .hm-guide-wrap{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+ .hm-nav{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px}
+ .hm-nav button{width:auto;white-space:nowrap;flex:none}
+ .hm-ktable td:nth-child(2),.hm-ktable td:nth-child(3),.hm-ktable th:nth-child(2),.hm-ktable th:nth-child(3){width:auto;white-space:normal}
+}
 
 .crop-top-row{display:grid;grid-template-columns:minmax(0,1fr) 34px 34px;gap:5px;width:100%;margin-bottom:8px;align-items:center}
 .crop-top-row select{width:100%;min-width:0;padding:7px 6px!important;font-size:12px!important}
@@ -295,8 +404,20 @@ body.light .crop-meta strong{color:#834826}
 body.light .hist-item{background:rgba(20,22,20,.04)}
 body.light .hist-item.is-current{background:rgba(131,72,38,.12);border-color:rgba(131,72,38,.45)}
 body.light .hist-cancel{background:#e7e5de!important;color:#4a4b46!important;border-color:#ccc8bc!important}
-.shortcut-bar kbd{display:inline-block;padding:1px 5px;border-radius:3px;border:1px solid #555;background:#252629;color:#e6e2d8;font:600 10px/1.3 ui-monospace,monospace}
-body.light .shortcut-bar kbd{background:#e7e5de;border-color:#bbb8ae;color:#171917}
+body.light .sample-title{color:#55574f}
+body.light .sample-card{background:#f7f5ee;border-color:#ccc8bc}
+body.light .sample-card strong{color:#151715}
+body.light .sample-card em{color:#835d2e}
+body.light #notice{background:#f0eadc;color:#6c481f;border-bottom:1px solid #d7cfbe}
+body.light #rollMenu{background:#f7f5ee;border-color:#c8c4b6;color:#151715}
+body.light #rollMenu span,body.light #rollMenu button{color:#151715}
+body.light #rollMenu small{color:#55574f}
+body.light #roll button{background:#e7e4da;color:#151715}
+body.light dialog:not(#helpModal){background:#f7f5ee;color:#151715;border-color:#c6c2b4}
+body.light dialog:not(#helpModal) select,body.light dialog:not(#helpModal) input{background:#fff;color:#151715;border-color:#c6c2b4}
+body.light dialog:not(#helpModal) small,body.light #settingsPick small,body.light #depthNote{color:#55574f}
+body.light .view-modes button:not([aria-pressed="true"]),body.light main select{background:#e9e6dc!important;color:#151715!important;border-color:#c6c2b4!important}
+body.light .view-modes button[aria-pressed="true"]{background:#835d2e!important;color:#faf8f3!important;border-color:#835d2e!important}
 </style><header id="ugTop" class="ugbar"><div class="ugHead">
  <a class="ugBack" href="./#uygulamalar"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg>Uygulamalar</a>
  <details class="modules"><summary><h1 class="ugTitle">Kadraj <em>Lab</em></h1></summary><div class="ugMenu"><a href="./kadraj-lab.html" aria-current="page">Kadraj Lab</a><a href="./kadraj-analyze.html">Kadraj Analiz</a><a href="./kadraj-exif.html">Kadraj EXIF</a><a href="./kadraj-social.html">Kadraj Paylaş</a><a href="./kadraj-plan.html">Kadraj Plan</a></div></details>
@@ -310,8 +431,8 @@ body.light .shortcut-bar kbd{background:#e7e5de;border-color:#bbb8ae;color:#1719
 <button type="button" class="sample-card" data-sample="assets/photos/son-isikta-gol.jpg" data-name="son-isikta-gol.jpg"><img src="assets/photos/son-isikta-gol.jpg" alt="Son Işıkta Göl" loading="lazy"><span><strong>Son Işıkta Göl</strong><em>Manzara · Gökyüzü &amp; Işık</em></span></button>
 <button type="button" class="sample-card" data-sample="assets/photos/kare-125935.jpg" data-name="mavi-yazma.jpg"><img src="assets/photos/kare-125935.jpg" alt="Mavi Yazma" loading="lazy"><span><strong>Mavi Yazma</strong><em>Portre · Ten &amp; Gölge</em></span></button>
 <button type="button" class="sample-card" data-sample="assets/photos/dagin-eteginde.jpg" data-name="dagin-eteginde.jpg"><img src="assets/photos/dagin-eteginde.jpg" alt="Dağın Eteğinde" loading="lazy"><span><strong>Dağın Eteğinde</strong><em>Belgesel · Ton &amp; Renk</em></span></button>
-</div></div></div><section><div class="row spread"><div class="row"><button id="undo">Geri al</button><button id="redo">Yinele</button></div><div class="zooms"><button id="fit">Sığdır</button><button id="actual">%100</button><select id="level" aria-label="Yakınlaştırma"><option value="0">Sığdır</option><option value="12.5">%12,5</option><option value="25">%25</option><option value="50">%50</option><option value="75">%75</option><option value="100">%100</option><option value="150">%150</option><option value="200">%200</option><option value="300">%300</option></select></div><button id="before" aria-pressed="false">Öncesi / Sonrası</button></div>
-<div class="stage"><div class="pane" id="left" hidden><canvas id="source"></canvas><canvas id="detailL" class="detailTile" hidden></canvas><span class="tag">Öncesi</span></div><div class="pane" id="right"><canvas id="photo" aria-label="Fotoğraf önizlemesi"></canvas><canvas id="detailR" class="detailTile" hidden></canvas><span class="tag">Sonrası</span></div></div><div id="rollWrap"><div id="meta" class="row spread"><span id="position"></span><span id="filename"></span><span id="dims"></span><span role="status" id="status"></span></div><div id="multiBar" hidden>
+</div></div></div><section><div class="row spread"><div class="row"><button id="undo">Geri al</button><button id="redo">Yinele</button></div><div class="view-modes" role="group" aria-label="Görünüm modu"><button type="button" id="viewGridBtn" aria-pressed="false" title="Izgara görünümü (G)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Izgara</button><button type="button" id="viewLoupeBtn" aria-pressed="true" title="Tek kare görünümü (E)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="12" r="3"/></svg>Tek Kare</button><button type="button" id="lightsBtn" aria-pressed="false" title="Işıkları kapat / Siyah zemin (L)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor" stroke="none"/></svg>Siyah Zemin</button></div><div class="zooms"><button id="fit">Sığdır</button><button id="actual">%100</button><select id="level" aria-label="Yakınlaştırma"><option value="0">Sığdır</option><option value="12.5">%12,5</option><option value="25">%25</option><option value="50">%50</option><option value="75">%75</option><option value="100">%100</option><option value="150">%150</option><option value="200">%200</option><option value="300">%300</option></select></div><button id="before" aria-pressed="false" title="Öncesi / Sonrası (⌘+B / Ctrl+B)">Öncesi / Sonrası</button></div>
+<div class="stage"><div class="pane" id="left" hidden><canvas id="source"></canvas><canvas id="detailL" class="detailTile" hidden></canvas><span class="tag">Öncesi</span></div><div class="pane" id="right"><canvas id="photo" aria-label="Fotoğraf önizlemesi"></canvas><canvas id="detailR" class="detailTile" hidden></canvas><span class="tag">Sonrası</span></div></div><div id="gridStage" hidden></div><div id="rollWrap"><div id="meta" class="row spread"><span id="position"></span><span id="filename"></span><span id="dims"></span><span role="status" id="status"></span></div><div id="multiBar" hidden>
 <label title="Tüm fotoğrafları seç veya seçimi kaldır"><input type="checkbox" id="allFrames"> Tümü</label>
 <span id="markedCount" role="status"></span>
 <button id="copyLook" aria-label="Ayarları kopyala"><span class="desktopLong">Ayarları </span>Kopyala</button><button id="pasteCurrent" hidden>Bu kareye uygula</button><button id="pasteLook" aria-label="Seçime uygula" disabled>Uygula</button>
@@ -319,7 +440,7 @@ body.light .shortcut-bar kbd{background:#e7e5de;border-color:#bbb8ae;color:#1719
 </div>
 <div id="rollBar" hidden><button id="prevFrame" aria-label="Önceki fotoğraf">‹</button><div id="roll" role="group" aria-label="Fotoğraf şeridi"></div><button id="nextFrame" aria-label="Sonraki fotoğraf">›</button><button id="moreFrame" title="Seçili fotoğrafın seçenekleri" aria-label="Seçili fotoğrafın seçenekleri">⋯</button></div></div></section>
 <aside id="editor"><div id="panel"><div class="hist-head"><small>HİSTOGRAM</small><button type="button" id="clipLowBtn" class="clip-btn" aria-pressed="false" title="Ezilen siyahları göster (J)">▲</button><button type="button" id="clipHighBtn" class="clip-btn" aria-pressed="false" title="Patlayan parlakları göster (J)">▲</button><button id="reset">Tümünü sıfırla</button></div><canvas id="hist" width="512" height="120"></canvas>
-<div id="exif" aria-label="Çekim bilgileri"></div><h2 id="panelTitle"></h2><div id="tools" class="row"></div><div id="controls"></div><details id="lesson"><summary>Nasıl kullanılır?</summary><p id="lessonText"></p></details><p id="help"></p></div><nav id="tabs" aria-label="Araçlar"></nav></aside></main>
+<div id="exif" aria-label="Çekim bilgileri"></div><h2 id="panelTitle"></h2><div id="tools" class="row"></div><div id="controls"></div><p id="help"></p></div><nav id="tabs" aria-label="Araçlar"></nav></aside></main>
 <footer class="spread"><span>Fotoğrafın cihazında kalır · Hiçbir görsel sunucuya gönderilmez · Web çıktısı en fazla 12 MP (6000 px).</span><a id="offlineRaw" href="#">Çevrimdışı RAW sürümünü indir (5,2 MB)</a><a href="lab20/licenses.txt" target="_blank">Lisanslar</a></footer>
 <div id="rollMenu" hidden><span id="rollTitle"></span><button id="removeFrame">Kadraj Lab’dan kaldır</button><small>Yalnızca bu oturumdaki kare ve düzenlemeleri kaldırılır. Orijinal dosya cihazında kalır.</small></div><div hidden id="ring"></div><dialog id="settingsPick">
 <h2>Ayarları kopyala</h2><p id="copyFrom"></p>
@@ -330,7 +451,25 @@ body.light .shortcut-bar kbd{background:#e7e5de;border-color:#bbb8ae;color:#1719
 <dialog id="export"><h2>Dışa aktar</h2><p hidden id="batchNote"></p><label>Dosya türü<select id="format"><option>JPEG</option><option>PNG</option><option>WebP</option><option value="TIFF">TIFF · 16 bit</option></select></label>
 <label>Bit derinliği<select id="depth"><option value="8">8 bit</option><option value="16">16 bit</option></select></label><small id="depthNote"></small><label>Uzun kenar (piksel)<input id="sizeOut" type="number" min="1" step="1"></label><div class="row"><button id="max">En büyük</button><button id="social">1080 px</button><button id="largeOut">2048 px</button></div>
 <label id="qualityLabel">Kalite <output id="qualityText">95%</output><input id="quality" type="range" min="1" max="100" value="95"></label><p id="resultSize"></p>
-<div class="row spread"><button id="cancel">Vazgeç</button><button class="primary" id="download">Dosyayı indir</button></div></dialog><script>
+<div class="row spread"><button id="cancel">Vazgeç</button><button class="primary" id="download">Dosyayı indir</button></div></dialog>
+<div id="lightsPill" hidden aria-live="polite"></div>
+<dialog id="helpModal" aria-labelledby="helpModalTitle">
+ <div class="hm-head">
+  <h2 class="hm-title" id="helpModalTitle">Kadraj <em>Lab</em> · Yardım</h2>
+  <div class="hm-tabs" role="tablist" aria-label="Yardım bölümleri">
+   <button type="button" id="helpTabGuide" role="tab" aria-selected="true">📖 Kullanım Kılavuzu</button>
+   <button type="button" id="helpTabKeys" role="tab" aria-selected="false">⌨️ Klavye Kısayolları</button>
+  </div>
+  <button type="button" class="hm-close" id="closeHelp" aria-label="Yardım penceresini kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+ </div>
+ <div class="hm-body">
+  <div class="hm-guide-wrap" id="helpGuidePane">
+   <nav class="hm-nav" id="helpCatNav" aria-label="Araç kategorileri"></nav>
+   <div class="hm-content" id="helpGuideContent"></div>
+  </div>
+  <div class="hm-keys-wrap" id="helpKeysPane" hidden></div>
+ </div>
+</dialog><script>
 let heicLoading;
 function ensureHeic(){
  if(window.HeicTo)return Promise.resolve(window.HeicTo);
@@ -1167,12 +1306,16 @@ function renderRail(){
  });
  let hb=add('tabs','Geçmiş',()=>{if(tab==='Geçmiş')return;document.querySelector('#panel').scrollTop=0;selection=[];geoGuide=false;tab='Geçmiş';show()});
  hb.classList.add('rail-history');
- hb.classList.toggle('on',tab==='Geçmiş');hb.setAttribute('aria-pressed',tab==='Geçmiş');hb.title='Yapılan işlemlerin geçmişi';
+ hb.classList.toggle('on',tab==='Geçmiş');hb.setAttribute('aria-pressed',tab==='Geçmiş');hb.title='Yapılan işlemlerin geçmişi (H)';
  hb.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg><span class="hist-badge"'+(histIndex?'':' hidden')+'>'+histIndex+'</span>');
+ let helpBtn=add('tabs','Yardım',()=>openHelpModal('guide'));
+ helpBtn.classList.add('rail-help');
+ helpBtn.title='Kullanım kılavuzu ve klavye kısayolları (?)';
+ helpBtn.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 1c0 1.8-2.5 2.2-2.5 3.6"/><circle cx="12" cy="17.2" r=".7" fill="currentColor" stroke="none"/></svg>');
 }
 
 function show(){
-normal();$('lessonText').textContent=lessons[tab]||'';draft=null;$('ring').hidden=true;
+normal();draft=null;$('ring').hidden=true;
 if((tab!=='Renk'&&tab!=='Maske')||picker==='white')picker=false;
 if(tab==='Renk'&&picker==='maskColor')picker=false;
 if(tab==='Maske'&&picker&&picker!=='maskColor')picker=false;
@@ -1196,11 +1339,6 @@ for(let [k,n,min=-100,max=100,step=1,v=0] of list){
  if(tab==='Temel'&&k==='high')parent=makeBlock('Tonlar');
  slider(parent,n,k,s,k,min,max,v,step);
  if(tab==='Temel'||parent.classList.contains('basicBlock'))formatBasic($(k),k);
-}
-if(tab==='Temel'){
- const kb=document.createElement('div');kb.className='shortcut-bar';
- kb.innerHTML='Kısayollar: <kbd>⌘/Ctrl+Z</kbd> Geri al · <kbd>B</kbd> Öncesi/Sonrası · <kbd>J</kbd> Kırpma uyarısı';
- $('controls').append(kb);
 }}
 const cropRatios=[
  ['orig','Orijinal (Çekildiği oran)',null],
@@ -1667,6 +1805,7 @@ function updateRoll(){refreshSelection();
  rollItems.forEach((t,i)=>{t.btn.setAttribute('aria-pressed',t===activePhoto);if(!t.thumb.hidden)t.num.textContent=i+1});
  const b=activePhoto?.btn;
  if(b){let a=b.getBoundingClientRect(),r=roll.getBoundingClientRect();if(a.left<r.left||a.right>r.right)roll.scrollLeft+=a.left-r.left-(r.width-a.width)/2}
+ if(typeof viewMode!=='undefined'&&viewMode==='grid')renderGridStage();
 }
 function closeRollMenu(){popup.hidden=true;menuPhoto=null}
 function openRollMenu(item,x,y){
@@ -1739,6 +1878,8 @@ async function activate(item,small=item?.small||false){
 }
 function emptyRoll(){
  clearTimeout(tileTimer);cancelAnimationFrame(frame);
+ if(typeof lightsLevel!=='undefined'&&lightsLevel>0)setLights(0);
+ if(typeof viewMode!=='undefined'&&viewMode==='grid'){viewMode='loupe';stage.hidden=false;$('gridStage').hidden=true}
  lastBase=activePhoto=original=preview=fullPixels=maskCache=null;skyCache.clear();s=initial();history=[{state:JSON.stringify(s),label:'Orijinal',keys:[],prev:{}}];histIndex=0;selection=[];patches=[];draft=null;key='';percent=0;
  if(before)$('before').click();
  for(const c of [cv,$('source'),$('detailL'),$('detailR')])c.width=0;
@@ -2022,22 +2163,340 @@ const syncClipBtns=()=>{
 $('clipLowBtn')?.addEventListener('click',()=>{clipLow=!clipLow;syncClipBtns();paint()});
 $('clipHighBtn')?.addEventListener('click',()=>{clipHigh=!clipHigh;syncClipBtns();paint()});
 
-/* Klavye kısayolları: Cmd/Ctrl+Z (Geri al), Cmd/Ctrl+Shift+Z (Yinele), B/\ (Öncesi/Sonrası), J (Kırpma uyarısı) */
+/* === GÖRÜNÜM MODLARI: Izgara (G), Tek Kare (E), Siyah Zemin / Işıkları Kapat (L) === */
+let viewMode='loupe',lightsLevel=0,lightsTimer=0;
+function renderGridStage(){
+ const box=$('gridStage');if(!box)return;
+ box.replaceChildren();
+ const head=document.createElement('div');head.className='lab-grid-head';
+ head.innerHTML='<span><strong>Izgara Görünümü</strong> · '+rollItems.length+' fotoğraf yüklü · Düzenlemek için çift tıkla veya <kbd style="padding:1px 5px;border:1px solid #666;border-radius:3px;font:600 11px ui-monospace,monospace">E</kbd>’ye bas</span><button type="button" id="gridToLoupe">Tek kareye dön (E)</button>';
+ head.querySelector('#gridToLoupe').onclick=()=>setViewMode('loupe');
+ box.append(head);
+ const gridEl=document.createElement('div');gridEl.className='lab-grid';
+ rollItems.forEach((item,idx)=>{
+  const card=document.createElement('div');
+  card.className='grid-card'+(item===activePhoto?' is-active':'');
+  card.tabIndex=0;
+  const th=document.createElement('div');th.className='gc-thumb';
+  const c=document.createElement('canvas');
+  if(item.thumb&&item.thumb.width&&item.thumb.height){
+   c.width=item.thumb.width;c.height=item.thumb.height;
+   c.getContext('2d').drawImage(item.thumb,0,0);
+  }
+  const num=document.createElement('span');num.className='gc-num';num.textContent=idx+1;
+  const chk=document.createElement('input');chk.type='checkbox';chk.className='gc-chk';chk.checked=!!item.check?.checked;
+  chk.setAttribute('aria-label','Seç · '+item.file.name);
+  chk.onclick=e=>{e.stopPropagation();markRange(item,chk.checked,e.shiftKey);renderGridStage()};
+  th.append(c,num,chk);
+  const meta=document.createElement('div');meta.className='gc-meta';
+  const nm=document.createElement('span');nm.className='gc-name';nm.textContent=item.file.name;nm.title=item.file.name;
+  const ed=document.createElement('button');ed.type='button';ed.className='gc-edit';ed.textContent='Düzenle';
+  ed.onclick=async e=>{e.stopPropagation();await activate(item);setViewMode('loupe')};
+  meta.append(nm,ed);
+  card.append(th,meta);
+  card.onclick=async()=>{await activate(item);if(viewMode==='grid')renderGridStage()};
+  card.ondblclick=async()=>{await activate(item);setViewMode('loupe')};
+  card.onkeydown=async e=>{if(e.key==='Enter'){e.preventDefault();await activate(item);setViewMode('loupe')}};
+  gridEl.append(card);
+ });
+ const addCard=document.createElement('button');addCard.type='button';addCard.className='grid-card is-add';
+ addCard.innerHTML='<span style="font-size:24px;line-height:1">＋</span><strong>Fotoğraf ekle</strong>';
+ addCard.onclick=()=>$('file').click();
+ gridEl.append(addCard);
+ box.append(gridEl);
+}
+function setViewMode(mode){
+ if(!original)return;
+ if(mode==='grid'&&lightsLevel>0)setLights(0);
+ viewMode=mode==='grid'?'grid':'loupe';
+ const isGrid=viewMode==='grid';
+ stage.hidden=isGrid;
+ $('gridStage').hidden=!isGrid;
+ $('viewGridBtn')?.setAttribute('aria-pressed',isGrid);
+ $('viewLoupeBtn')?.setAttribute('aria-pressed',!isGrid);
+ if(isGrid)renderGridStage();
+ else requestAnimationFrame(()=>requestAnimationFrame(()=>fit()));
+}
+function setLights(level){
+ if(!original)level=0;
+ if(level>0&&viewMode==='grid')setViewMode('loupe');
+ lightsLevel=((level%3)+3)%3;
+ document.body.classList.toggle('lights-dim',lightsLevel===1);
+ document.body.classList.toggle('lights-out',lightsLevel===2);
+ $('lightsBtn')?.setAttribute('aria-pressed',lightsLevel>0);
+ const pill=$('lightsPill');
+ clearTimeout(lightsTimer);
+ if(lightsLevel===0){
+  pill.hidden=true;pill.classList.remove('is-faded');
+ }else{
+  pill.innerHTML=lightsLevel===1
+   ?'Arayüz kısıldı · <kbd>L</kbd> tekrar bas: Tam siyah zemin · <kbd>Esc</kbd> çık'
+   :'Siyah zemin · <kbd>L</kbd> veya <kbd>Esc</kbd> ile normal görünüme dön · <kbd>←</kbd><kbd>→</kbd> kare değiştir';
+  pill.hidden=false;pill.classList.remove('is-faded');
+  lightsTimer=setTimeout(()=>pill.classList.add('is-faded'),2600);
+ }
+ requestAnimationFrame(()=>requestAnimationFrame(()=>fit()));
+}
+$('viewGridBtn')?.addEventListener('click',()=>setViewMode('grid'));
+$('viewLoupeBtn')?.addEventListener('click',()=>setViewMode('loupe'));
+$('lightsBtn')?.addEventListener('click',()=>setLights(lightsLevel+1));
+
+/* === YARDIM & KLAVYE KISAYOLLARI POP-UP MODALI === */
+const HELP_GUIDE=[
+ {
+  id:'genel',title:'Genel & Başlangıç',count:5,
+  lead:'Kadraj Lab tarayıcı içinde tamamen cihazında çalışır; fotoğrafların hiçbir sunucuya yüklenmez.',
+  tools:[
+   {name:'İçe Aktarma & Örnek Kareler',desc:'JPEG, PNG, WebP veya HEIC fotoğraflarını tek tek ya da topluca sürükleyip bırakabilirsin. Hemen denemek için başlangıç ekranındaki 3 hazır fotoğrafı kullanabilirsin.'},
+   {name:'Görünüm Modları (G / E / L)',desc:'Izgara (G) ile tüm kareleri yan yana gör, Tek Kare (E) ile düzenlemeye dön, Siyah Zemin (L) ile dikkati dağıtan arayüzü karartıp fotoğrafı saf siyah fonda değerlendir.',tip:'İpucu: Siyah zemin modunda ← ve → ok tuşlarıyla kareler arasında sergi gibi gezebilirsin.'},
+   {name:'Öncesi / Sonrası & Yakınlaştırma',desc:'⌘+B / Ctrl+B (veya \\) ile düzenleme öncesi ve sonrasını yan yana karşılaştır. Z tuşuyla Sığdır ↔ %100 yakınlaştırma arasında anında geç.'},
+   {name:'Histogram & Kırpma Uyarısı (J)',desc:'Sağ üstteki histogram ışık dağılımını canlı gösterir. İki köşedeki üçgenlere veya J tuşuna basarak ezilen siyahları (mavi) ve patlayan beyazları (kırmızı) fotoğraf üzerinde görebilirsin.'},
+   {name:'Dışa Aktarma & Çevrimdışı RAW',desc:'JPEG, PNG, WebP veya 16-bit TIFF olarak istediğin uzun kenar ölçüsünde (1080 px, 2048 px veya tam boyut) indir. Alt çubuktan tek dosyalık çevrimdışı RAW sürümünü de indirebilirsin.'}
+  ]
+ },
+ {
+  id:'temel',title:'Temel',count:9,
+  lead:'Fotoğraf düzenlemenin ana omurgasıdır. Önce beyaz dengesini, ardından genel pozlama ve ton dengesini kur.',
+  tools:[
+   {name:'Beyaz Dengesi (WB) & Damlalık',badge:'W',desc:'Sıcaklık (mavi ↔ sarı) ve Ton (yeşil ↔ macenta) sürgüleriyle renk sapmasını düzelt. Damlalık (W) ile fotoğraftaki nötr gri/beyaz bir yüzeye dokunarak otomatik beyaz dengesi alabilirsin.',tip:'İpucu: Hazır profillerden Gün ışığı, Gölge, Bulutlu veya Tungsten seçip ince ayarı sürgülerle yap.'},
+   {name:'Otomatik Ayar',badge:'⇧+⌘+U / Ctrl+Shift+U',desc:'Fotoğrafın histogramını analiz ederek pozlama, kontrast, gölge ve parlak alanlar için dengeli bir başlangıç noktası önerir.'},
+   {name:'Siyah Beyaz',badge:'V',desc:'Fotoğrafı siyah-beyaza çevirir. Renk Karıştırıcı ve Ton Eğrisiyle birlikte güçlü monokrom tonlar elde edebilirsin.'},
+   {name:'Pozlama (EV)',desc:'Tüm fotoğrafın genel parlaklığını −3 ile +3 durak (EV) arasında açar veya koyulaştırır. Orta tonları belirlemek için ilk adımdır.'},
+   {name:'Kontrast',desc:'Aydınlık ve karanlık bölgeler arasındaki ton farkını artırır (+) veya yumuşatır (−).'},
+   {name:'Parlak Alanlar (Highlights)',desc:'Gökyüzü, bulut veya parlak ten gibi açık bölgelerdeki detayları geri kazanmak için sola (−), parlaklığı öne çıkarmak için sağa (+) çekilir.'},
+   {name:'Gölgeler (Shadows)',desc:'Karanlık kalan yüz, bina veya ağaç altlarındaki detayları açmak için sağa (+), gölgeleri derinleştirmek için sola (−) çekilir.'},
+   {name:'Beyazlar (Whites)',desc:'Fotoğraftaki en parlak beyaz noktanın sınırını belirler. Histogramın sağ ucunu duvara çarpmadan yaklaştırmak fotoğrafa canlılık katar.'},
+   {name:'Siyahlar (Blacks)',desc:'Fotoğraftaki en koyu siyah noktasını belirler. Hafifçe sola (−) çekmek fotoğrafa derinlik ve net kontrast kazandırır.'}
+  ]
+ },
+ {
+  id:'renk',title:'Renk',count:5,
+  lead:'Genel renk canlılığından tek bir rengin tonuna, gölge ve parlak alanların sinematik renk tonlamasına kadar tüm renk kontrolleri.',
+  tools:[
+   {name:'Canlılık (Vibrance)',desc:'Özellikle soluk renkleri akıllıca canlandırır; zaten doygun olan renkleri ve insan ten tonlarını aşırıya kaçmadan korur.',tip:'Portrelerde Doygunluk yerine Canlılık kullanmak çok daha doğal sonuç verir.'},
+   {name:'Doygunluk (Saturation)',desc:'Karedeki tüm renklerin şiddetini eşit oranda artırır veya azaltır (−100 tamamen gri yapar).'},
+   {name:'Renk Tonu (Hue)',desc:'Görüntüdeki tüm renk spektrumunu topluca kaydırır; yaratıcı veya kavramsal renk denemeleri için kullanılır.'},
+   {name:'Renk Karıştırıcı (HSL)',desc:'Kırmızı, Turuncu, Sarı, Yeşil, Camgöbeği, Mavi, Mor ve Macenta olmak üzere 8 ayrı renk bandında Ton (rengi kaydır), Doygunluk (şiddeti) ve Parlaklık (aç/koyulaştır) ayarı yaparsın.',tip:'Örnek: Gökyüzünü dramatikleştirmek için Mavi bandında Parlaklığı düşür; yaprakları sonbahar tonuna çekmek için Yeşil/Sarı Tonunu sola kaydır.'},
+   {name:'Renk Tonlama (Color Grading)',desc:'Gölgeler, Orta Tonlar ve Parlak Alanlar için ayrı ayrı renk tonu ve yoğunluk seçerek sinematik atmosfer (ör. gölgelerde serin mavi, parlaklarda sıcak altın) oluşturursun.'}
+  ]
+ },
+ {
+  id:'kirp',title:'Kırp & Geometri',count:5,
+  lead:'Kompozisyonu güçlendirmek, ufuk çizgisini düzeltmek ve geniş açı binalardaki eğilmeleri gidermek için kullanılır.',
+  tools:[
+   {name:'Oran Seçimi & Kilit',badge:'R',desc:'Orijinal, Serbest, 1×1, 3×2, 4×3, 5×4, 16×9 veya Özel piksel kırpma seç. Kilit açıkken tutamaçları sürüklediğinde seçili en-boy oranı korunur.'},
+   {name:'Yatay ↔ Dikey Çevirme',desc:'⇄ düğmesiyle aktif kırpma oranını yataydan dikeye (ör. 3×2 → 2×3) tek tıkla çevir; yan kenarı daralttığında da akıllıca döner.'},
+   {name:'Ufuk Açısı (Döndürme)',desc:'Eğik deniz ufkunu veya eğri çekilmiş kareleri hassas derece adımlarıyla düzeltir; kaydırırken hizalama ızgarası otomatik görünür.'},
+   {name:'Dikey Perspektif',desc:'Aşağıdan yukarıya çekilen binaların içeri doğru yatmasını (trapez bozulmasını) dikey olarak düzeltir.'},
+   {name:'Yatay Perspektif',desc:'Bir duvara veya cepheye hafif yandan bakıldığında oluşan yatay eğikliği dengeleyip cepheyi karşıdan çekilmiş gibi hizalar.'}
+  ]
+ },
+ {
+  id:'onayar',title:'Önayarlar (Fujifilm)',count:2,
+  lead:'Klasik film karakterlerinden ilham alan hızlı başlangıç görünümleri ve kendi reçetelerini saklama alanı.',
+  tools:[
+   {name:'Fujifilm Film Benzetimleri',desc:'Provia (Standart), Velvia (Canlı manzara), Astia (Yumuşak portre), Classic Chrome (Belgesel), Classic Neg., Nostalgic Neg., Eterna (Sinematik), Acros (S/B) gibi karakterli profilleri tek tıkla uygular.',tip:'Önayarı uyguladıktan sonra Temel sekmesine geçip kendi fotoğrafının ışığına göre ince ayar yapabilirsin.'},
+   {name:'Kişisel Önayarlar',desc:'Kendi oluşturduğun renk ve ton reçetesine bir ad verip tarayıcına kaydedebilir, sonraki fotoğraflarında tek tıkla tekrar kullanabilirsin.'}
+  ]
+ },
+ {
+  id:'egri',title:'Ton Eğrisi',count:3,
+  lead:'Fotoğrafın en karanlık siyahlarından (sol alt) en parlak beyazlarına (sağ üst) kadar parlaklık haritasını hassas biçimde şekillendirir.',
+  tools:[
+   {name:'Kübik Ton Eğrisi',desc:'Eğri üzerindeki kontrol noktalarını yukarı çekerek o ton bölgesini aydınlatır, aşağı çekerek koyulaştırırsın. Sürükleyerek pürüzsüz geçişler kurarsın.'},
+   {name:'Yumuşak S / Güçlü Kontrast',desc:'Gölge noktasını hafifçe aşağı, parlak noktasını hafifçe yukarı çekerek klasik film kontrastı (S-eğrisi) elde edersin.'},
+   {name:'Mat Siyah (Film Efekti)',desc:'Sol alt siyah noktasını biraz yukarı kaldırarak en koyu siyahları yumuşak koyu griye dönüştürür; nostaljik analog film tadı verir.'}
+  ]
+ },
+ {
+  id:'detay',title:'Detay',count:6,
+  lead:'Yüzey dokusu, keskinlik, gürültü temizliği, atmosferik pus ve kenar karartma kontrolleri. İnce ayar için %100 görünüm (Z) önerilir.',
+  tools:[
+   {name:'Doku (Texture)',desc:'Taş, kumaş, saç ve yaprak gibi orta ölçekli detayları belirginleştirir (+) veya portre cildini nazikçe yumuşatır (−).'},
+   {name:'Netlik (Keskinleştirme)',desc:'Kenar kontrastını artırarak fotoğrafın daha keskin algılanmasını sağlar. Aşırı değerler kenarlarda hale (halo) ve kumlanma oluşturabilir.'},
+   {name:'Vinyet (Kenar Karartma)',desc:'Kadrajın dört köşesini hafifçe karartarak (−) izleyicinin gözünü merkezdeki konuya yönlendirir; pozitif (+) değer köşeleri aydınlatır.'},
+   {name:'Film Greni',desc:'Fotoğrafa analog film dokusu hissi veren ince, organik tanecik yapısı ekler.'},
+   {name:'Gürültü Azaltma',desc:'Yüksek ISO’da ortaya çıkan dijital kumlanmayı yumuşatır. İnce detayların silinmemesi için %100 büyütmede ölçülü kullanılması önerilir.'},
+   {name:'Sis Giderme (Dehaze)',desc:'Manzaradaki atmosferik pus, sis veya soluk kontrastı temizleyip renkleri ve derinliği güçlendirir (+); sola (−) çekerek rüya gibi puslu hava verebilirsin.'}
+  ]
+ },
+ {
+  id:'maske',title:'Maskeleme',count:6,
+  lead:'Tüm fotoğrafı değiştirmek yerine yalnızca gökyüzünü, belirli bir rengi, aydınlık/karanlık alanları veya fırçayla boyadığın bölgeyi düzenle.',
+  tools:[
+   {name:'Akıllı Gökyüzü Seçimi',badge:'M',desc:'Gökyüzü bölgesini tek tıkla otomatik algılar. Ardından pozlamayı kısarak bulut dokusunu kurtarabilir veya sıcaklığı değiştirebilirsin.'},
+   {name:'Renk & Parlaklık Aralığı',desc:'Belirli bir rengi (damlalıkla) ya da yalnızca gölgeleri/parlak alanları seçip o bölgeye özel düzenleme uygular.'},
+   {name:'Dairesel & Geçişli Maske',desc:'Dairesel (radyal) maskeyle bir yüzü veya konuyu spot ışık gibi vurgula; Geçişli (lineer) maskeyle gökyüzünden zemine yumuşak pozlama geçişi ver.'},
+   {name:'Fırça & Silgi',desc:'Sonrası görselinin üzerinde istediğin alanı doğrudan boya; Silgi ile taşan yerleri temizle. Kırmızı maske gösterimi yalnızca önizlemededir, çıktıya eklenmez.'},
+   {name:'Ters Çevir (Invert)',desc:'Seçili maskeyi tam tersine çevirir — örneğin Gökyüzü maskesini ters çevirerek saniyeler içinde yalnızca Ön Planı seçmiş olursun.'},
+   {name:'Yerel Ayarlar',desc:'Her maske katmanı kendi Yerel Pozlama, Yerel Kontrast, Yerel Sıcaklık ve Yerel Doygunluk değerlerine sahiptir; birden fazla katman ekleyebilirsin.'}
+  ]
+ },
+ {
+  id:'gecmis',title:'Geçmiş & Çoklu Kare',count:4,
+  lead:'Yaptığın hiçbir işlem kaybolmaz; istediğin adıma dönebilir veya bir karenin ayarını tek tıkla onlarca kareye aktarabilirsin.',
+  tools:[
+   {name:'İşlem Geçmişi',badge:'H',desc:'Sağ raydaki Geçmiş sekmesi yaptığın her adımı sırayla listeler. Herhangi bir satıra tıklayarak o âna anında dönebilirsin.'},
+   {name:'Tek Adımı Cımbızla İptal Et (✕)',desc:'Beğenmediğin eski bir adımı diğer sonraki ayarlarını bozmadan yalnızca yanındaki ✕ düğmesiyle geri alabilirsin.'},
+   {name:'Çoklu Fotoğraf & Ayar Kopyalama',desc:'Birden fazla fotoğraf yüklediğinde alt film şeridi açılır. Bir karenin ayarlarını kopyalayıp (⌘+C / Ctrl+C) seçili diğer karelere tek tıkla uygulayabilirsin (⌘+V / Ctrl+V).'},
+   {name:'Toplu Dışa Aktarma',desc:'Birden fazla fotoğraf seçiliyken üstteki Toplu Dışa Aktar düğmesiyle tüm düzenlenmiş kareleri tek ZIP paketi hâlinde indirebilirsin.'}
+  ]
+ }
+];
+
+const SHORTCUT_GROUPS=[
+ {
+  title:'Görünüm & Gezinme',
+  rows:[
+   ['Izgara görünümü (tüm kareler)','G','G'],
+   ['Tek kare görünümü (Loupe)','E','E'],
+   ['Siyah zemin / Işıkları kapat (Karart → Siyah → Normal)','L','L'],
+   ['Öncesi / Sonrası karşılaştırma','⌘ + B','Ctrl + B','\\'],
+   ['Sığdır ↔ %100 yakınlaştırma','Z','Z'],
+   ['Kırpma (Patlama / Ezilme) uyarısını aç / kapat','J','J'],
+   ['Tam ekran (Sunum modu)','F','F'],
+   ['Önceki / Sonraki fotoğrafa geç','← / →','← / →']
+  ]
+ },
+ {
+  title:'Araç Panelleri & Hızlı Seçim',
+  rows:[
+   ['Temel paneli aç','1','1'],
+   ['Renk panelini aç','2','2'],
+   ['Kırp & Geometri panelini aç','R','R','3'],
+   ['Fujifilm Önayarları panelini aç','4','4'],
+   ['Ton Eğrisi panelini aç','5','5'],
+   ['Detay panelini aç','6','6'],
+   ['Maskeleme panelini aç','M','M','7'],
+   ['İşlem Geçmişi panelini aç','H','H'],
+   ['Beyaz dengesi damlalığını aç / kapat','W','W'],
+   ['Siyah-Beyaz aç / kapat','V','V']
+  ]
+ },
+ {
+  title:'Düzenleme, Kopyalama & Dosya',
+  rows:[
+   ['Geri al','⌘ + Z','Ctrl + Z'],
+   ['Yinele','⇧ + ⌘ + Z','Ctrl + Shift + Z'],
+   ['Otomatik ayar uygula','⇧ + ⌘ + U','Ctrl + Shift + U'],
+   ['Ayarları kopyala (çoklu karede)','⌘ + C','Ctrl + C'],
+   ['Ayarları yapıştır (çoklu karede)','⌘ + V','Ctrl + V'],
+   ['Tüm ayarları sıfırla','⇧ + ⌘ + ⌫','Ctrl + Shift + Backspace'],
+   ['Dışa aktar penceresini aç','⇧ + ⌘ + E','Ctrl + Shift + E'],
+   ['Yardım & Kısayollar penceresini aç / kapat','?','?'],
+   ['Siyah zemin / Damlalık / Pencereden çık','Esc','Esc']
+  ]
+ }
+];
+
+let activeHelpCat='genel';
+function renderHelpGuide(catId){
+ activeHelpCat=catId||activeHelpCat;
+ const nav=$('helpCatNav'),content=$('helpGuideContent');
+ nav.replaceChildren();
+ HELP_GUIDE.forEach(cat=>{
+  const b=document.createElement('button');b.type='button';
+  b.innerHTML='<span>'+cat.title+'</span><small>'+cat.count+'</small>';
+  b.setAttribute('aria-current',cat.id===activeHelpCat?'true':'false');
+  b.onclick=()=>renderHelpGuide(cat.id);
+  nav.append(b);
+ });
+ const cur=HELP_GUIDE.find(c=>c.id===activeHelpCat)||HELP_GUIDE[0];
+ content.scrollTop=0;
+ content.innerHTML='<h3 class="hm-sec-head">'+cur.title+'</h3><p class="hm-sec-lead">'+cur.lead+'</p><div class="hm-tool-list">'+
+  cur.tools.map(t=>'<div class="hm-tool-card"><h4>'+t.name+(t.badge?'<span>'+t.badge+'</span>':'')+'</h4><p>'+t.desc+'</p>'+(t.tip?'<div class="hm-tip">'+t.tip+'</div>':'')+'</div>').join('')+
+  '</div>';
+}
+function fmtKeyCell(mainKey,altKey){
+ return '<kbd>'+mainKey+'</kbd>'+(altKey?'<span class="k-alt">veya</span><kbd>'+altKey+'</kbd>':'');
+}
+function renderHelpKeys(){
+ const box=$('helpKeysPane');
+ box.innerHTML='<p class="hm-keys-intro">Lightroom Classic alışkanlıklarına uygun klavye kısayolları. Mac ve Windows tuş karşılıklarını aşağıdaki iki sütunda görebilirsin. Bir ayarı sıfırlamak için adına <b>çift tıklayabilirsin</b>.</p>'+
+  SHORTCUT_GROUPS.map(gr=>'<div class="hm-kgroup"><h3>'+gr.title+'</h3><table class="hm-ktable"><thead><tr><th>İşlem</th><th>macOS</th><th>Windows</th></tr></thead><tbody>'+
+   gr.rows.map(([lbl,mac,win,alt])=>'<tr><td>'+lbl+'</td><td>'+fmtKeyCell(mac,alt)+'</td><td>'+fmtKeyCell(win,alt)+'</td></tr>').join('')+
+   '</tbody></table></div>').join('');
+}
+function switchHelpTab(which){
+ const isKeys=which==='keys';
+ $('helpTabGuide').setAttribute('aria-selected',String(!isKeys));
+ $('helpTabKeys').setAttribute('aria-selected',String(isKeys));
+ $('helpGuidePane').hidden=isKeys;
+ $('helpKeysPane').hidden=!isKeys;
+ if(isKeys)renderHelpKeys();else renderHelpGuide(activeHelpCat);
+}
+function openHelpModal(which='guide'){
+ const dlg=$('helpModal');if(!dlg)return;
+ switchHelpTab(which);
+ if(!dlg.open)dlg.showModal();
+}
+$('helpTabGuide')?.addEventListener('click',()=>switchHelpTab('guide'));
+$('helpTabKeys')?.addEventListener('click',()=>switchHelpTab('keys'));
+$('closeHelp')?.addEventListener('click',()=>$('helpModal').close());
+$('helpModal')?.addEventListener('click',e=>{if(e.target===$('helpModal'))$('helpModal').close()});
+
+/* Klavye kısayolları (Lightroom tarzı + macOS/Windows tam destek) */
+function switchTab(name){
+ if(tab===name)return;
+ if(viewMode==='grid')setViewMode('loupe');
+ document.querySelector('#panel').scrollTop=0;selection=[];geoGuide=false;tab=name;
+ if(tab==='Kırp')setZoom(0);
+ show();
+}
 document.addEventListener('keydown',e=>{
  const tag=document.activeElement?.tagName;
  const typing=tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT';
- if((e.metaKey||e.ctrlKey)&&!typing&&original){
-  const k=e.key.toLowerCase();
-  if(k==='z'){e.preventDefault();if(e.shiftKey)redoStep();else undoStep();return}
-  if(k==='y'){e.preventDefault();redoStep();return}
- }
- if(typing||!original||$('export').open||$('settingsPick').open)return;
- if(e.key==='b'||e.key==='B'||e.key==='\\'){e.preventDefault();$('before').click()}
- else if(e.key==='j'||e.key==='J'){
+ const dlgOpen=$('export').open||$('settingsPick').open||$('helpModal').open;
+ const mod=e.metaKey||e.ctrlKey;
+ const k=e.key.toLowerCase();
+
+ // ? tuşu her zaman (yazı yazılmıyorken) Yardım penceresini açar/kapatır
+ if(!typing&&!mod&&(e.key==='?'||(e.key==='/'&&e.shiftKey))){
   e.preventDefault();
-  const next=!(clipLow||clipHigh);
-  clipLow=clipHigh=next;syncClipBtns();paint();
+  if($('helpModal').open)$('helpModal').close();
+  else openHelpModal('guide');
+  return;
  }
+ // Esc: siyah zeminden çık
+ if(e.key==='Escape'&&!dlgOpen&&lightsLevel>0){
+  e.preventDefault();setLights(0);return;
+ }
+ if(typing||!original||dlgOpen)return;
+
+ // Modifier kısayolları (Cmd / Ctrl)
+ if(mod){
+  if(k==='z'){e.preventDefault();if(e.shiftKey)redoStep();else undoStep();return}
+  if(k==='y'&&!e.shiftKey){e.preventDefault();redoStep();return}
+  if(k==='b'&&!e.shiftKey){e.preventDefault();if(viewMode==='grid')setViewMode('loupe');$('before').click();return}
+  if(k==='u'&&e.shiftKey){e.preventDefault();auto();return}
+  if(k==='e'&&e.shiftKey){e.preventDefault();if(!$('save').disabled)$('save').click();return}
+  if((e.key==='Backspace'||e.key==='Delete')&&e.shiftKey){e.preventDefault();$('reset').click();return}
+  if(k==='c'&&!e.shiftKey&&!window.getSelection()?.toString()&&rollItems.length>1){e.preventDefault();$('copyLook')?.click();return}
+  if(k==='v'&&!e.shiftKey&&rollItems.length>1&&clipboardLook){
+   e.preventDefault();
+   if(!$('pasteCurrent').hidden)$('pasteCurrent').click();
+   else if(!$('pasteLook').disabled)$('pasteLook').click();
+   return;
+  }
+  return;
+ }
+
+ // Tek tuşlu Lightroom tarzı kısayollar
+ if(k==='g'){e.preventDefault();setViewMode('grid')}
+ else if(k==='e'){e.preventDefault();if(lightsLevel>0)setLights(0);setViewMode('loupe')}
+ else if(k==='l'){e.preventDefault();setLights(lightsLevel+1)}
+ else if(e.key==='\\'||k==='b'){e.preventDefault();if(viewMode==='grid')setViewMode('loupe');$('before').click()}
+ else if(k==='j'){e.preventDefault();const next=!(clipLow||clipHigh);clipLow=clipHigh=next;syncClipBtns();paint()}
+ else if(k==='z'){e.preventDefault();if(viewMode==='grid')setViewMode('loupe');setZoom(percent?0:100)}
+ else if(k==='f'){e.preventDefault();$('full')?.click()}
+ else if(k==='r'){e.preventDefault();switchTab('Kırp')}
+ else if(k==='m'){e.preventDefault();switchTab('Maske')}
+ else if(k==='h'){e.preventDefault();switchTab('Geçmiş')}
+ else if(k==='v'){e.preventDefault();change(()=>s.bw=!s.bw)}
+ else if(k==='w'){e.preventDefault();if(tab!=='Temel')switchTab('Temel');whitePicker(picker!=='white')}
+ else if(e.key>='1'&&e.key<='7'){e.preventDefault();switchTab(railNames[Number(e.key)-1])}
+ else if(e.key==='ArrowLeft'&&rollItems.length>1){e.preventDefault();$('prevFrame')?.click()}
+ else if(e.key==='ArrowRight'&&rollItems.length>1){e.preventDefault();$('nextFrame')?.click()}
 });
 
 /* Hafif (5,2 MB) Çevrimdışı RAW sürümü indirme */

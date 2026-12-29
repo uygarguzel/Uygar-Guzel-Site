@@ -1,5 +1,9 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kadraj Paylaş · Uygar Güzel</title>
-<link rel="icon" type="image/svg+xml" href="favicon.svg"><style>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
 *{box-sizing:border-box}body{margin:0;background:#101212;color:#f4f2ed;font:1rem/1.45 system-ui;color-scheme:dark;--gold:#efc68a;--line:#383938;--muted:#bcbdba;display:flex;flex-direction:column;min-height:100dvh}
 header,footer,.row,.brand,.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,footer{background:#161817;padding:12px 2vw;border-bottom:1px solid var(--line)}
 .kicker,output,summary{color:var(--gold)}.kicker{font:600 11px system-ui;letter-spacing:.14em}
@@ -680,4 +684,68 @@ $('batch').onclick=async()=>{
  }catch{say('Paket hazırlanamadı. Dosyaları kontrol edip daha küçük bir grupla dene.')}
  finally{lock=false;bar.hidden=true;controls.forEach(b=>b.disabled=false);$('export').disabled=!current}
 };
-</script></body></html>
+</script>
+<script>
+window.KADRAJ_HELP = {
+  name: 'Paylaş',
+  keysIntro: 'Kadraj Paylaş içinde çoklu fotoğraf geçişi, çerçeveleme ve dışa aktarma için kısayollar.',
+  guide: [
+    {
+      id: 'cerceve', title: 'Çerçeve & Sosyal Oranlar',
+      lead: 'Instagram, portfolyo veya sunum için fotoğraflarını bozulmadan çerçevele ve doğru en-boy oranına oturt.',
+      tools: [
+        { name: 'Paylaşım Biçimi', desc: 'Orijinal oran, Dikey 4:5 (Instagram), 3:4, Kare 1:1, Yatay 1,91:1, Hikâye 9:16 veya çok parçalı Kaydırmalı Panorama (Carousel) seç.' },
+        { name: 'Yerleştirme (Sığdır / Doldur)', desc: '“Kırpmadan sığdır” karenin tamamını kenarlık içinde korur; “Alanı doldur ve kırp” tam çerçeveye yayar ve yatay/dikey konum ayarı açar.' },
+        { name: 'Çerçeve Kalınlığı & Renk', desc: 'Beyaz, Siyah, özel renk seçici veya “Fotoğraftan renkler” paletinden karenin kendi tonuna uyumlu paspartu rengi seç.' }
+      ]
+    },
+    {
+      id: 'filigran', title: 'İmza, Logo & Çapraz Filigran',
+      lead: 'Fotoğraflarına metin imzanı, şeffaf PNG/SVG logonu ya da koruyucu çapraz filigranını ekle.',
+      tools: [
+        { name: 'Metin İmza & Özel Logo', desc: 'Adını/@kullanıcı adını yaz ya da cihazından şeffaf PNG/SVG logonu yükle; boyut, görünürlük, renk ve yumuşak gölgeyi ayarla.' },
+        { name: 'Tek İmza / Serbest Sürükle', desc: 'Köşelerden birini seçebilir veya “Serbest (Sürükle)” modunda önizleme fotoğrafı üzerinde logonu doğrudan fareyle istediğin noktaya taşıyabilirsin.' },
+        { name: 'Çapraz Koruma Filigranı', desc: '“Çapraz Filigran” sekmesiyle tüm fotoğrafın üzerine silik, tekrarlayan koruyucu filigran döşe; açı ve sıklığı ayarla.' }
+      ]
+    },
+    {
+      id: 'exif', title: 'EXIF Şeridi & Toplu İndirme',
+      lead: 'Kameranın çekim bilgilerini otomatik okuyup zarif bir alt şerit olarak ekle ve standart çözünürlükte indir.',
+      tools: [
+        { name: 'EXIF Yerleşimi & Alanlar', desc: 'Çekim bilgilerini alt kenarlığa ya da fotoğraf içine ekle; Makine, Objektif, Odak, Diyafram, Enstantane ve ISO alanlarını tek tek açıp kapat veya düzenle.', tip:'GPS konumu gizlilik gereği asla otomatik eklenmez.' },
+        { name: 'Dışa Aktar & Çoklu ZIP', badge: '⇧+⌘+E', desc: '1080 px, 2048 px veya orijinal genişlikte JPEG/PNG/WebP olarak indir; birden çok fotoğraf veya kaydırmalı panorama seçiliyse tek ZIP paketi hâlinde kaydedilir.' }
+      ]
+    }
+  ],
+  shortcuts: [
+    {
+      title: 'Dosya & Gezinme',
+      rows: [
+        ['Fotoğraf ekle', '⌘ + O', 'Ctrl + O'],
+        ['İndir penceresini aç', '⇧ + ⌘ + E', 'Ctrl + Shift + E'],
+        ['Önceki / Sonraki fotoğrafa geç', '← / →', '← / →'],
+        ['Tam ekran (Sunum modu)', 'F', 'F'],
+        ['Yardım & Kısayollar penceresi', '?', '?'],
+        ['Açık pencereden çık', 'Esc', 'Esc']
+      ]
+    }
+  ],
+  onKey(e, { mod, k }) {
+    if (mod && k === 'o') { e.preventDefault(); document.getElementById('pick')?.click(); return; }
+    if (mod && e.shiftKey && k === 'e') { e.preventDefault(); const ex = document.getElementById('export'); if (ex && !ex.disabled) ex.click(); return; }
+    if (mod) return;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      const strip = document.getElementById('strip');
+      if (!strip) return;
+      const btns = [...strip.querySelectorAll('button')];
+      const idx = btns.findIndex(b => b.getAttribute('aria-pressed') === 'true' || b.classList.contains('on'));
+      if (idx >= 0) {
+        const next = btns[idx + (e.key === 'ArrowLeft' ? -1 : 1)];
+        if (next) { e.preventDefault(); next.click(); }
+      }
+    }
+  }
+};
+</script>
+<link rel="stylesheet" href="kadraj-ortak.css">
+<script src="kadraj-yardim.js"></script></body></html>

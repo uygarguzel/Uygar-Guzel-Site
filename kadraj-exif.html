@@ -2,6 +2,9 @@
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kadraj EXIF · Uygar Güzel</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><meta name="description" content="Fotoğrafın çekim bilgilerini ve varsa GPS koordinatlarını cihazında incele.">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101112;color:#f4f2ed;font:1rem/1.45 system-ui;color-scheme:dark;--gold:#efc68a;--line:#323434;--muted:#b2b5b2;display:flex;flex-direction:column;height:100dvh;min-height:100dvh}
 header,footer,.row,.brand,.tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,footer{background:#181a19;padding:12px 2vw;border-bottom:1px solid var(--line)}
@@ -402,4 +405,60 @@ async function choose(file){
   report(m,file,size);$('empty').hidden=true;$('app').hidden=false;note();
  }catch{if(id===token)note('Dosya okunamadı. Orijinal fotoğrafı seçerek tekrar dene.')}
 }
-</script></body></html>
+</script>
+<script>
+window.KADRAJ_HELP = {
+  name: 'EXIF',
+  keysIntro: 'Kadraj EXIF içinde fotoğraf açmak, örnekle denemek ve sunum moduna geçmek için kısayollar.',
+  guide: [
+    {
+      id: 'genel', title: 'Genel & Desteklenen Dosyalar',
+      lead: 'Fotoğraf dosyasının içindeki tüm teknik çekim verilerini saniyeler içinde ve tamamen gizli biçimde (cihazında) okur.',
+      tools: [
+        { name: 'Desteklenen Biçimler', badge: '⌘+O / Ctrl+O', desc: 'JPEG, PNG, WebP, HEIC, TIFF ve RAW (ARW, RAF, DNG, NEF, CR2, ORF, RW2) dosyalarını doğrudan sürükleyip bırakabilir veya seçebilirsin.' },
+        { name: 'Örnekle Hemen Dene', badge: 'E', desc: 'Yanında dosya yoksa “Örnekle dene” ile örnek bir Fujifilm X-H2 fotoğrafının gerçek EXIF verilerini inceleyebilirsin.' },
+        { name: 'Gizlilik (Cihazda Okuma)', desc: 'Hiçbir fotoğraf sunucuya gönderilmez; tüm metadata tarayıcının belleğinde okunur.' }
+      ]
+    },
+    {
+      id: 'veriler', title: 'Çekim Bilgileri & Teknik Okuma',
+      lead: 'Fotoğrafın nasıl çekildiğini anlamak için temel pozlama dörtlüsünü ve ayrıntılı gövde/objektif kayıtlarını bir arada gör.',
+      tools: [
+        { name: 'Hızlı Özet Kartları', desc: 'Sağ üstte Odak Uzaklığı (ve 35 mm eşdeğeri), Diyafram, Enstantane ve ISO değerleri tek bakışta okunur şekilde listelenir.' },
+        { name: 'Makine & Objektif Bilgisi', desc: 'Gövde markası/modeli, kullanılan objektif, çekim modu (P/A/S/M), ölçüm modu, beyaz dengesi, flaş ve renk uzayı detaylarını gösterir.' },
+        { name: 'Çekim Tarihi & Dosya Boyutu', desc: 'Orijinal çekim tarih-saat bilgisini, piksel çözünürlüğünü ve dosya boyutunu okur.', tip:'Not: WhatsApp veya Instagram üzerinden yeniden kaydedilmiş fotoğraflarda EXIF bilgisi silinmiş olabilir; her zaman orijinal kamera dosyasını seç.' }
+      ]
+    },
+    {
+      id: 'gps', title: 'GPS & Konum Gizliliği',
+      lead: 'Telefon veya GPS destekli makinelerde kaydedilen koordinatları kontrol et.',
+      tools: [
+        { name: 'Koordinat & Haritada Aç', desc: 'Fotoğrafta konum etiketi varsa enlem/boylam bilgisi gösterilir; istersen tek tıkla Google Haritalar’da çekim noktasını açabilirsin.' },
+        { name: 'Paylaşım Öncesi Güvenlik', desc: 'Fotoğrafı internette paylaşmadan önce ev veya özel konum bilgisi içerip içermediğini buradan kontrol edebilirsin.' }
+      ]
+    }
+  ],
+  shortcuts: [
+    {
+      title: 'Dosya & Görünüm',
+      rows: [
+        ['Yeni fotoğraf seç', '⌘ + O', 'Ctrl + O'],
+        ['Örnek fotoğrafla dene', 'E', 'E'],
+        ['Açık fotoğrafı kapat', '⌫', 'Backspace'],
+        ['Tam ekran (Sunum modu)', 'F', 'F'],
+        ['Yardım & Kısayollar penceresi', '?', '?'],
+        ['Açık pencereden çık', 'Esc', 'Esc']
+      ]
+    }
+  ],
+  onKey(e, { mod, k }) {
+    if (mod && k === 'o') { e.preventDefault(); document.getElementById('pick')?.click(); return; }
+    if (mod) return;
+    const loaded = !document.getElementById('app').hidden;
+    if (k === 'e') { e.preventDefault(); document.getElementById('pickExample')?.click(); }
+    else if ((e.key === 'Backspace' || e.key === 'Delete') && loaded) { e.preventDefault(); document.getElementById('remove')?.click(); }
+  }
+};
+</script>
+<link rel="stylesheet" href="kadraj-ortak.css">
+<script src="kadraj-yardim.js"></script></body></html>

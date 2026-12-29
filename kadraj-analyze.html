@@ -2,6 +2,9 @@
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kadraj Analiz · Uygar Güzel</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><meta name="description" content="Kılavuzlarla kompozisyon, kırpma ve perspektif çalış.">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101112;color:#f4f2ed;font:1rem/1.45 system-ui;color-scheme:dark;--gold:#efc68a;--line:#383938;--muted:#bcbdba;display:flex;flex-direction:column;height:100dvh}
 header,footer,.row,.brand,.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,footer{background:#181a19;padding:12px 2vw;border-bottom:1px solid var(--line)}.brand{margin-right:auto;line-height:1}.brand img{width:92px}.brand b{display:block;font:600 31px Georgia;letter-spacing:-1.2px}.brand em,.kicker,output,summary{color:var(--gold)}.kicker{font:600 11px system-ui;letter-spacing:.14em}
@@ -335,4 +338,88 @@ $('jpg').onclick=async()=>{
  let blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.96)),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=outputName+'-kadraj.jpg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);note()}
  catch{note('Çıktı oluşturulamadı. Daha küçük bir kadraj deneyin.')}finally{$('download').close();$('jpg').disabled=false;source=null}
 };
-</script></body></html>
+</script>
+<script>
+window.KADRAJ_HELP = {
+  name: 'Analiz',
+  keysIntro: 'Kadraj Analiz içinde kılavuzları açıp kapatmak, kırpmak ve ilk kareyle kıyaslamak için hızlı kısayollar.',
+  guide: [
+    {
+      id: 'genel', title: 'Genel & Başlangıç',
+      lead: 'Fotoğrafın kompozisyon dengesini, kadraj oranını ve perspektifini cihazından çıkmadan analiz et.',
+      tools: [
+        { name: 'Fotoğraf Seç & Örnekler', badge: 'O', desc: 'JPEG, PNG, WebP veya HEIC dosyanı sürükleyip bırakabilir ya da başlangıç ekranındaki örnek fotoğraflarla hemen deneyebilirsin.' },
+        { name: 'Sığdır / %100 & İlk Kare', badge: 'Z / ⌘+B', desc: 'Z tuşuyla Sığdır ↔ %100 yakınlaştırma arasında geç. İlk Kare (⌘+B / Ctrl+B) ile yaptığın kırpma ve perspektif düzeltmesini orijinal kareyle kıyasla.' },
+        { name: 'JPEG İndir (Kılavuzlu / Kılavuzsuz)', badge: '⇧+⌘+E', desc: 'Düzenlediğin kadrajı yüksek kalitede JPEG olarak indir; istersen ders veya sunum için kılavuz çizgilerini fotoğrafın üzerine basabilirsin.' }
+      ]
+    },
+    {
+      id: 'kilavuz', title: 'Kompozisyon Kılavuzları',
+      lead: 'Üçler kuralı, altın oran, Fibonacci spirali, diyagonaller ve simetri eksenleriyle karenin görsel dengesini oku.',
+      tools: [
+        { name: 'Kılavuz Seçimi & Görünürlük', badge: 'G', desc: 'Sağ paneldeki küçük önizlemelerden istediğin kompozisyon kılavuzunu seç; çizgi opaklığını ve rengini (Beyaz, Altın, Siyah) arka plana göre ayarla.' },
+        { name: 'Spiral / Üçgen Yönü Çevirme', desc: 'Altın spiral veya diyagonal kılavuzlarda Yatay Çevir ve Dikey Çevir düğmeleriyle odak noktasını fotoğrafındaki konunun bulunduğu köşeye hizala.' },
+        { name: 'Kılavuzları Hızlı Gizle / Göster', badge: 'G', desc: 'Kılavuzu tek tuşla kapatıp açarak gözünün fotoğrafı temiz hâlde nasıl okuduğunu kontrol et.' }
+      ]
+    },
+    {
+      id: 'kadraj', title: 'Kadraj & Kırpma',
+      lead: 'Fazlalıkları temizle, konuyu güçlü kesişim noktalarına oturt ve farklı en-boy oranlarını dene.',
+      tools: [
+        { name: 'Kes Modu & Oran Seçimi', badge: 'C', desc: 'Kes düğmesine (veya C tuşuna) bas; Serbest, Orijinal, 3:2, 4:3, 5:4, 1:1, 16:9 veya 2:1 oran seçip köşe/kenarlardan sürükle.' },
+        { name: 'Yatay / Dikey Çevirme', desc: 'Yatay ve Dikey düğmeleriyle seçili kırpma oranını anında çevir; onaylamak için Uygula’ya bas.' },
+        { name: 'Tam Kadraj & Sıfırla', desc: 'Kırpmayı geri almak için Tam Kadraj, tüm analiz ve geometri ayarlarını temizlemek için Sıfırla’yı kullan.' }
+      ]
+    },
+    {
+      id: 'geometri', title: 'Geometri & Perspektif',
+      lead: 'Eğik ufukları düzelt ve geniş açı çekimlerde içe/dışa yatan bina dikeylerini hizala.',
+      tools: [
+        { name: 'Ufuk Döndürme', desc: 'Deniz ufkunu, masa çizgisini veya eğik kadrajı hassas derece adımlarıyla düzelt.' },
+        { name: 'Dikey & Yatay Perspektif', desc: 'Aşağıdan yukarı çekilen binalardaki yatmayı (trapez) veya hafif yandan çekilen cephelerdeki perspektif kaymasını dengele.' }
+      ]
+    }
+  ],
+  shortcuts: [
+    {
+      title: 'Görünüm & Kılavuz',
+      rows: [
+        ['Kılavuz çizgilerini aç / kapat', 'G', 'G'],
+        ['İlk kare / Son hâli karşılaştır', '⌘ + B', 'Ctrl + B', 'B'],
+        ['Sığdır ↔ %100 yakınlaştırma', 'Z', 'Z'],
+        ['Kes (Kırpma) modunu aç / kapat', 'C', 'C'],
+        ['Tam ekran (Sunum modu)', 'F', 'F']
+      ]
+    },
+    {
+      title: 'Dosya & İşlemler',
+      rows: [
+        ['Fotoğraf seç', '⌘ + O', 'Ctrl + O'],
+        ['JPEG indir penceresini aç', '⇧ + ⌘ + E', 'Ctrl + Shift + E'],
+        ['Tümünü sıfırla', '⇧ + ⌘ + ⌫', 'Ctrl + Shift + Backspace'],
+        ['Yardım & Kısayollar penceresi', '?', '?'],
+        ['Açık pencereden çık', 'Esc', 'Esc']
+      ]
+    }
+  ],
+  onKey(e, { mod, k }) {
+    const loaded = !document.getElementById('app').hidden;
+    if (mod && k === 'o') { e.preventDefault(); document.getElementById('pick')?.click(); return; }
+    if (!loaded) return;
+    if (mod && k === 'b') { e.preventDefault(); document.getElementById('before')?.click(); return; }
+    if (mod && e.shiftKey && k === 'e') { e.preventDefault(); const sv = document.getElementById('save'); if (sv && !sv.disabled) sv.click(); return; }
+    if (mod && e.shiftKey && (e.key === 'Backspace' || e.key === 'Delete')) { e.preventDefault(); document.getElementById('reset')?.click(); return; }
+    if (mod) return;
+    if (k === 'g') { e.preventDefault(); document.getElementById('lines')?.click(); }
+    else if (k === 'b' || e.key === '\\') { e.preventDefault(); document.getElementById('before')?.click(); }
+    else if (k === 'c') { e.preventDefault(); document.getElementById('cut')?.click(); }
+    else if (k === 'z') {
+      e.preventDefault();
+      const act = document.getElementById('actual'), fit = document.getElementById('fit');
+      if (act?.getAttribute('aria-pressed') === 'true') fit?.click(); else act?.click();
+    }
+  }
+};
+</script>
+<link rel="stylesheet" href="kadraj-ortak.css">
+<script src="kadraj-yardim.js"></script></body></html>

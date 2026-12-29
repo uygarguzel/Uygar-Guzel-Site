@@ -1,0 +1,362 @@
+/* Kadraj Uygulamaları Ortak Görsel Dil & Yardım Penceresi
+   (Kadraj Lab, Analiz, EXIF, Paylaş, Plan — tek font, tek renk paleti, tek kılavuz modalı) */
+:root{
+  --sans:'DM Sans',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --serif:'Iowan Old Style','Baskerville','Palatino Linotype',Georgia,serif;
+  --ug-bg:#151715;
+  --ug-panel:#1f221f;
+  --ug-card:#252925;
+  --ug-ink:#f7f6f1;
+  --ug-muted:#b9b8b0;
+  --ug-gold:#d6b88b;
+  --ug-line:#ffffff26;
+}
+body{
+  font-family:var(--sans)!important;
+  --gold:#d6b88b;
+  --line:#ffffff26;
+  --muted:#b9b8b0;
+  background:var(--ug-bg);
+  color:var(--ug-ink);
+}
+body h1,body h2{font-family:var(--serif)}
+#ugTop{background:#141614!important;border-bottom:1px solid #ffffff1c!important;font-family:var(--sans)!important}
+#ugTop .ugBack,#ugTop .ugMenu a,#ugTop .ugTools button{font-family:var(--sans)!important}
+#ugTop .ugTools button.ug-help-btn{border-color:#d6b88b66!important;color:#ebca94!important}
+#ugTop .ugTools button.ug-help-btn:hover{background:#d6b88b!important;color:#141614!important;border-color:#d6b88b!important}
+
+/* Ortak koyu yüzey uyumu */
+body:not(.light) aside,
+body:not(.light) footer{background:#1b1e1b;border-color:var(--ug-line)}
+body:not(.light) #stage,
+body:not(.light) #area,
+body:not(.light) #preview{background:#101211}
+
+/* =====================================================================
+   AÇIK TEMA (body.light) — Tüm 4 uygulamada yüksek kontrast & tam okunabilirlik
+   ===================================================================== */
+body.light{
+  --ug-bg:#efeee9;
+  --ug-panel:#f7f6f1;
+  --ug-card:#eae8e0;
+  --ug-ink:#151715;
+  --ug-muted:#55574f;
+  --ug-gold:#835d2e;
+  --ug-line:#181a1729;
+  --gold:#835d2e;
+  --line:#181a1729;
+  --muted:#55574f;
+  background:#efeee9!important;
+  color:#151715!important;
+  color-scheme:light;
+}
+
+/* Ana yüzeyler, paneller, kartlar */
+body.light aside,
+body.light footer,
+body.light #rail,
+body.light .rail-head,
+body.light #visual,
+body.light .panel,
+body.light .card,
+body.light section.card,
+body.light #setup,
+body.light #empty,
+body.light .exif-card,
+body.light #quick .qcell,
+body.light #timeline46,
+body.light #options27,
+body.light #skyNow,
+body.light #sky47,
+body.light .measure46,
+body.light #slots46 > div,
+body.light .est-box{
+  background:#f7f6f1!important;
+  color:#151715!important;
+  border-color:#d2cec2!important;
+}
+body.light #quick .qcell,
+body.light .measure46,
+body.light #slots46 > div,
+body.light #timeline46,
+body.light #options27,
+body.light #skyNow,
+body.light #sky47,
+body.light .est-box{
+  background:#ebe8df!important;
+}
+body.light .exif-warn{
+  background:#faeedc!important;
+  color:#6c4311!important;
+  border-color:#d2a460!important;
+}
+body.light #stage,
+body.light #area,
+body.light #preview{background:#e4e1d7!important}
+
+/* Tüm metinler (koyu-üstü-koyu sızıntısını tamamen engelle) */
+body.light :is(main,#setup,#nav28,#empty,footer,dialog:not(#helpModal)) :is(h1,h2,h3,h4,label,strong,b,dt,dd,td,th,li,span,div){
+  color:inherit;
+}
+body.light :is(main,#setup,#nav28,#empty,footer,dialog:not(#helpModal)) :is(h1,h2,h3,label,strong,.kv-item strong,dd,aside h1,#coach p,#summary46,#timeline46 label,#options27 label,#sky47 strong,.measure46 b,#slots46 strong){
+  color:#151715!important;
+}
+body.light :is(main,#setup,#nav28,#empty,footer,dialog:not(#helpModal)) :is(p,small,.muted,#meta,#fileInfo,#ticks46,.measure46 span,#slots46 span,#sky47 small,#key47 small,#legend,#placeStatus,#source46,#sources,#skyStatus,.wm-hint){
+  color:#4f514a!important;
+}
+body.light :is(main,#setup,#nav28,dialog:not(#helpModal)) :is(.kicker,output,summary,.sec-kicker,#angleText,#areaName,#now46,#where #locationName,#guide46 h3,#calc46 h3,#slots46 b,#nights span,#coach h3,#cover27){
+  color:#835d2e!important;
+}
+/* Fotoğraf üstündeki rozetler her zaman koyu fon üstünde beyaz kalsın */
+body.light #credit,
+body.light #sourceName,
+body.light .empty-sample span,
+body.light #examples button{
+  color:#faf8f3!important;
+}
+
+/* Tüm form alanları (input, select, textarea) — <main> dışındaki #setup dahil! */
+body.light :where(input:not([type=checkbox]):not([type=range]):not([type=color]),textarea,select){
+  background-color:#ffffff!important;
+  color:#151715!important;
+  border-color:#c4c0b3!important;
+}
+body.light select{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10'%3E%3Cpath d='M2 2L7 7 12 2' fill='none' stroke='%23151715' stroke-width='1.5'/%3E%3C/svg%3E")!important;
+  background-repeat:no-repeat!important;
+  background-position:right 8px center!important;
+}
+body.light option{background:#ffffff;color:#151715}
+body.light input::placeholder,
+body.light textarea::placeholder{color:#787a72!important}
+
+/* Düğmeler (#ugTop, #helpModal, fotoğraf/renk önizleme düğmeleri hariç) */
+body.light :is(main,#setup,#nav28,#empty,dialog:not(#helpModal)) button:not(.primary):not([aria-pressed="true"]):not(.swatches button):not(#pal button):not(#examples button):not(.empty-sample):not(#strip button){
+  background:#e9e6dc!important;
+  color:#151715!important;
+  border-color:#c7c3b5!important;
+}
+body.light :is(main,#setup,#nav28,#empty,dialog:not(#helpModal)) button:not(.primary):not([aria-pressed="true"]):not(.swatches button):not(#pal button):not(#examples button):not(.empty-sample):not(#strip button):hover{
+  border-color:#835d2e!important;
+  color:#835d2e!important;
+}
+/* Kadraj Plan: Ülke / İl / İlçe açılır menü listesi (#fields .menu) */
+body.light #fields .menu{
+  background:#ffffff!important;
+  color:#151715!important;
+  border:1px solid #c4c0b3!important;
+  box-shadow:0 12px 26px rgba(0,0,0,.16)!important;
+}
+body.light #fields .menu button{
+  background:transparent!important;
+  color:#151715!important;
+  border:0!important;
+}
+body.light #fields .menu button:hover,
+body.light #fields .menu .active{
+  background:#ede9dd!important;
+  color:#835d2e!important;
+}
+body.light #fields label:after{color:#55574f}
+body.light #openMap{
+  background:rgba(131,93,46,.1)!important;
+  color:#835d2e!important;
+  border-color:#835d2e!important;
+}
+body.light :is(main,#setup,#nav28,#empty,dialog:not(#helpModal)) button.primary,
+body.light #places button[aria-pressed="true"],
+body.light #modes46 button[aria-pressed="true"]{
+  background:#835d2e!important;
+  color:#faf8f3!important;
+  border-color:#835d2e!important;
+}
+body.light :is(main,#setup,#nav28) button[aria-pressed="true"]:not(#places button):not(#modes46 button){
+  background:rgba(131,93,46,.16)!important;
+  color:#6c481f!important;
+  border-color:#835d2e!important;
+}
+body.light #coach a,
+body.light #sources a,
+body.light footer a,
+body.light #map{color:#835d2e}
+body.light #setup #spotInfoCard{
+  background:#ffffff!important;
+  border-color:#d2cec2!important;
+  color:#151715!important;
+}
+body.light #setup #spotInfoCard .spot-info-kicker,
+body.light #setup #spotInfoCard .spot-info-actions a{
+  color:#835d2e!important;
+}
+body.light #setup #spotInfoTitle{color:#151715!important}
+body.light #setup #spotInfoText{color:#262825!important}
+body.light #setup #spotInfoText.loading{color:#66685f!important}
+body.light #setup #spotInfoMeta .spot-pill{
+  background:#efece3!important;
+  border-color:#d5d0c3!important;
+  color:#3c3e38!important;
+}
+body.light #setup #spotInfoMeta .spot-pill.kind{
+  background:rgba(131,93,46,.13)!important;
+  border-color:rgba(131,93,46,.35)!important;
+  color:#744d20!important;
+}
+body.light #setup #spotInfoThumb{border-color:#d2cec2!important;background:#ece8de!important}
+body.light #setup .spot-info-actions{border-top-color:#e3dfd4!important}
+body.light #right #routePanel .route-origin,
+body.light #right #routePanel .route-editor,
+body.light #right #routePanel .route-stat{
+  background:#ebe8df!important;
+  border-color:#d2cec2!important;
+}
+body.light #right #routePanel .route-kicker,
+body.light #right #routePanel .route-stat strong,
+body.light #right #routePanel .route-gmaps-link{
+  color:#835d2e!important;
+}
+body.light #right #routePanel #routeOriginName{color:#151715!important}
+body.light #right #routePanel .route-stat-label,
+body.light #right #routePanel .route-stat small,
+body.light #right #routePanel #routeStatus{color:#4f514a!important}
+body.light #right #routePanel .route-depart{
+  background:rgba(131,93,46,.12)!important;
+  border-color:rgba(131,93,46,.32)!important;
+  color:#6c481f!important;
+}
+body.light #right #routePanel .route-gmaps-cta{
+  background:rgba(131,93,46,.1)!important;
+  border-color:#835d2e!important;
+  color:#835d2e!important;
+}
+body.light #right #routePanel .route-gmaps-cta:hover{
+  background:#835d2e!important;
+  color:#faf8f3!important;
+}
+body.light #right #routeMap{border-color:#c7c3b5!important;background:#e4e1d7!important}
+@media print{
+  body.light{background:#fff!important;color:#171917!important}
+}
+body.light dialog:not(#helpModal){
+  background:#f7f6f1!important;
+  color:#151715!important;
+  border-color:#c4c0b3!important;
+}
+
+/* === Ortak Yardım & Klavye Kısayolları Pop-up Modalı (#helpModal) === */
+dialog#helpModal{
+  width:min(920px,94vw);
+  height:min(660px,88dvh);
+  max-width:none;
+  max-height:88dvh;
+  padding:0!important;
+  border:1px solid var(--ug-line);
+  border-radius:10px;
+  background:#191c1a;
+  color:#f5f2eb;
+  box-shadow:0 24px 64px rgba(0,0,0,.72);
+  overflow:hidden;
+  font-family:var(--sans);
+}
+dialog#helpModal[open]{display:flex;flex-direction:column}
+dialog#helpModal::backdrop{background:rgba(8,10,9,.78);backdrop-filter:blur(4px)}
+body.light dialog#helpModal{background:#f7f5ef;color:#171917;border-color:#181a1730}
+.hm-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:13px 18px;background:#141614;border-bottom:1px solid #ffffff1c;color:#faf8f3;
+}
+.hm-title{
+  display:flex;align-items:center;gap:8px;margin:0;
+  font:500 20px/1.15 var(--serif);letter-spacing:-.02em;color:#faf8f3!important;
+}
+.hm-title em{font-style:italic;color:#debf90}
+.hm-tabs{
+  display:inline-flex;gap:4px;padding:3px;border-radius:8px;
+  background:#202320;border:1px solid #ffffff20;
+}
+.hm-tabs button{
+  padding:6px 13px!important;border:0!important;border-radius:6px!important;
+  background:transparent!important;color:#d6d3cb!important;
+  font:600 12.5px/1.2 var(--sans)!important;cursor:pointer;transition:all .15s;
+}
+.hm-tabs button:hover{color:#fff!important}
+.hm-tabs button[aria-selected="true"]{background:#d6b88b!important;color:#141614!important}
+.hm-close{
+  width:32px;height:32px;padding:0!important;line-height:1;border-radius:7px!important;
+  border:1px solid #ffffff2c!important;background:transparent!important;color:#e7e3d9!important;
+  display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none;
+}
+.hm-close:hover{background:#d6b88b!important;color:#141614!important;border-color:#d6b88b!important}
+.hm-close svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;display:block}
+.hm-body{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+.hm-guide-wrap{flex:1;min-height:0;display:grid;grid-template-columns:205px minmax(0,1fr)}
+.hm-guide-wrap[hidden],.hm-keys-wrap[hidden]{display:none!important}
+.hm-nav{
+  overflow:auto;padding:12px 10px;border-right:1px solid var(--ug-line);
+  background:rgba(0,0,0,.18);display:flex;flex-direction:column;gap:4px;
+}
+body.light .hm-nav{background:#edeae0}
+.hm-nav button{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;
+  text-align:left;padding:8px 11px!important;border-radius:6px!important;
+  border:1px solid transparent!important;background:transparent!important;
+  color:inherit!important;font:500 13px/1.25 var(--sans)!important;cursor:pointer;
+}
+.hm-nav button:hover{background:rgba(214,184,139,.12)!important;color:var(--ug-gold)!important}
+.hm-nav button[aria-current="true"]{
+  background:rgba(214,184,139,.18)!important;border-color:rgba(214,184,139,.48)!important;
+  color:var(--ug-gold)!important;font-weight:650!important;
+}
+.hm-nav button small{font:600 10.5px/1 ui-monospace,monospace;opacity:.65;color:inherit!important}
+.hm-content{overflow:auto;padding:18px 22px 24px}
+.hm-sec-head{margin:0 0 4px;font:500 22px/1.18 var(--serif);color:var(--ug-gold)!important}
+.hm-sec-lead{margin:0 0 14px;font-size:13.5px;color:var(--ug-muted)!important;line-height:1.5}
+.hm-tool-list{display:grid;gap:10px}
+.hm-tool-card{
+  padding:11px 14px;border-radius:7px;background:rgba(255,255,255,.035);
+  border:1px solid var(--ug-line);
+}
+body.light .hm-tool-card{background:#fff}
+.hm-tool-card h4{
+  margin:0 0 4px;font:700 13.5px/1.25 var(--sans);color:var(--ug-gold)!important;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.hm-tool-card h4 span{font:600 11px/1.2 ui-monospace,monospace;opacity:.75;color:inherit}
+.hm-tool-card p{margin:0;font-size:13px;line-height:1.5;color:var(--ug-ink)!important;opacity:.92}
+.hm-tool-card .hm-tip{
+  margin-top:6px;padding-top:6px;border-top:1px dashed var(--ug-line);
+  font-size:12px;color:#cbb894!important;
+}
+body.light .hm-tool-card .hm-tip{color:#7c5223!important}
+.hm-keys-wrap{flex:1;min-height:0;overflow:auto;padding:16px 22px 24px}
+.hm-keys-intro{margin:0 0 14px;font-size:13px;color:var(--ug-muted)!important;line-height:1.48}
+.hm-kgroup{margin-bottom:18px}
+.hm-kgroup h3{
+  margin:0 0 8px;font:700 11px/1.2 var(--sans);letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ug-gold)!important;
+}
+.hm-ktable{
+  width:100%;border-collapse:collapse;font-size:13px;
+  background:rgba(255,255,255,.025);border:1px solid var(--ug-line);border-radius:7px;overflow:hidden;
+}
+body.light .hm-ktable{background:#fff}
+.hm-ktable th{
+  text-align:left;padding:8px 12px;font:700 11.5px/1.2 var(--sans);letter-spacing:.06em;
+  text-transform:uppercase;background:rgba(214,184,139,.12);color:var(--ug-gold);
+  border-bottom:1px solid var(--ug-line);
+}
+.hm-ktable td{padding:8px 12px;border-bottom:1px solid var(--ug-line);vertical-align:middle;color:var(--ug-ink)}
+.hm-ktable tr:last-child td{border-bottom:0}
+.hm-ktable td:nth-child(2),.hm-ktable td:nth-child(3),.hm-ktable th:nth-child(2),.hm-ktable th:nth-child(3){width:27%;white-space:nowrap}
+.hm-ktable kbd{
+  display:inline-block;padding:2px 7px;border-radius:4px;border:1px solid #5c605c;
+  background:#242724;color:#f5efe4;font:600 11.5px/1.35 ui-monospace,monospace;
+  box-shadow:0 1px 0 rgba(0,0,0,.45);
+}
+body.light .hm-ktable kbd{background:#ece9e0;border-color:#c2beb2;color:#171917;box-shadow:0 1px 0 rgba(0,0,0,.1)}
+.hm-ktable .k-alt{opacity:.65;font-size:11.5px;margin:0 4px}
+@media(max-width:740px){
+  .hm-guide-wrap{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+  .hm-nav{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--ug-line);padding:8px}
+  .hm-nav button{width:auto;white-space:nowrap;flex:none}
+  .hm-ktable td:nth-child(2),.hm-ktable td:nth-child(3),.hm-ktable th:nth-child(2),.hm-ktable th:nth-child(3){width:auto;white-space:normal}
+}
