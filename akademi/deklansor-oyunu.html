@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kadraj Yolculuğu · İnteraktif Fotoğrafçılık Oyunu · Uygar Güzel</title>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<meta name="description" content="12 seviyeli animasyonlu fotoğrafçılık oyunu: Manzara, portre, kar, sokak, mimari, makro, şelale, panning, uçan kuş, gece, HDR pozlama basamaklama ve odak basamaklama.">
+<meta name="description" content="12 seviyeli animasyonlu fotoğrafçılık oyunu: Manzara, portre, kar, sokak, mimari, makro, şelale, pan çekim, uçan kuş, gece, HDR pozlama basamaklama ve odak basamaklama.">
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;background:#101211;color:#f5f0e7;font:15px/1.48 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;overflow-x:clip;color-scheme:dark}
@@ -53,15 +53,18 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .tbtn:hover{border-color:var(--gold);color:#fff}
 .tbtn[aria-pressed="true"]{background:rgba(232,194,136,.18);border-color:var(--gold);color:var(--gold)}
 
-/* 12 Bölümlük Rota Şeridi */
-.level-strip{display:flex;gap:6px;overflow-x:auto;padding:3px 2px 10px;margin-bottom:14px;scrollbar-width:thin}
-.lv-pill{flex:0 0 auto;display:flex;align-items:center;gap:7px;padding:7px 11px;border-radius:9px;border:1.5px solid #2b302c;background:#161917;color:#d8d4cb;font:600 12px/1.2 system-ui;transition:all .15s}
-.lv-pill:hover:not(:disabled){border-color:#7d7158;color:#fff}
-.lv-pill:disabled{opacity:.42;cursor:not-allowed}
-.lv-pill.is-cur{border-color:var(--gold);background:#252119;color:#fff;box-shadow:0 0 0 1px var(--gold)}
-.lv-pill.is-done{border-color:#427d59}
-.lv-pill .lv-n{font:700 11px/1 var(--mono);color:var(--gold)}
-.lv-pill .lv-st{font-size:11px;color:#f5c868}
+/* 12 Bölümlük Şık Rota Şeridi */
+.level-strip{display:flex;gap:7px;overflow-x:auto;padding:4px 2px 10px;margin-bottom:14px;scrollbar-width:thin}
+.lv-pill{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 7px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:linear-gradient(180deg,#1d221f 0%,#141715 100%);color:#d6d2c8;font:600 12px/1.2 system-ui;box-shadow:0 3px 10px rgba(0,0,0,.22);transition:transform .15s,border-color .15s,background .15s,box-shadow .15s}
+.lv-pill:hover:not(:disabled){transform:translateY(-1px);border-color:rgba(232,194,136,.58);color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.32)}
+.lv-pill:disabled{opacity:.4;cursor:not-allowed}
+.lv-pill.is-cur{border-color:var(--gold);background:linear-gradient(180deg,#332a1b 0%,#1f1910 100%);color:#fff;box-shadow:0 0 0 1px rgba(232,194,136,.55),0 6px 18px rgba(232,194,136,.16)}
+.lv-pill.is-done{border-color:rgba(110,224,154,.48);background:linear-gradient(180deg,#172b20 0%,#111e17 100%)}
+.lv-pill.is-done.is-cur{border-color:var(--gold);box-shadow:0 0 0 1px rgba(232,194,136,.65)}
+.lv-pill .lv-n{width:22px;height:22px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;background:rgba(232,194,136,.14);border:1px solid rgba(232,194,136,.3);font:700 10.5px/1 var(--mono);color:var(--gold)}
+.lv-pill.is-cur .lv-n{background:var(--gold);color:#141614;border-color:var(--gold)}
+.lv-pill.is-done .lv-n{background:#47b875;color:#0b1f13;border-color:#7bf0a8;font-size:12px}
+.lv-pill .lv-chk{font:800 11.5px/1 system-ui;color:#7bf0a8}
 
 /* Ana Oyun Yerleşimi (Sol: Sahne + Altında Görev Kutusu, Sağ: Kompakt Kamera Kontrolleri) */
 .game-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(290px,.80fr);gap:14px;align-items:start}
@@ -117,10 +120,26 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .ev-val{font:700 12px/1 var(--mono);min-width:52px;text-align:right;color:var(--gold)}
 
 /* Alt Yürüyüş & Etkileşim Barı (3 sabit sütun: sol yürüyüş, orta durum, sağ makineyi kaldır -> asla kaymaz!) */
-.stage-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;background:#161a17;border-top:1px solid var(--line)}
+.stage-footer{display:flex;flex-direction:column;gap:8px;padding:10px 14px;background:#161a17;border-top:1px solid var(--line)}
 .walk-controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;width:100%}
+.walk-controls[hidden]{display:none}
 .walk-btns{display:flex;align-items:center;gap:7px;flex:none}
 .walk-status{min-width:0;text-align:center;font-size:12.5px;line-height:1.3;color:#a8ada6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Canlı Optik Alan Derinliği (DOF) Şeridi (Vizör Modunda Alt Çubukta) */
+.dof-bar{display:flex;flex-direction:column;gap:5px;width:100%}
+.dof-bar[hidden]{display:none}
+.dof-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font:600 11px/1.2 var(--mono);color:#a9afa7}
+.dof-top strong{color:#8be4ad;font-weight:700}
+.dof-top .dof-meta{color:#d8d4cb}
+.dof-track{position:relative;height:12px;border-radius:999px;background:#0f1210;border:1px solid #2e3530;overflow:hidden}
+.dof-sharp{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,rgba(88,201,135,.32),rgba(110,224,154,.78) 25%,rgba(110,224,154,.78) 75%,rgba(88,201,135,.32));border-left:1.5px solid #8be4ad;border-right:1.5px solid #8be4ad;transition:left .12s,width .12s}
+.dof-pin{position:absolute;top:50%;width:8px;height:8px;border-radius:999px;background:var(--gold);border:1.5px solid #121412;transform:translate(-50%,-50%);box-shadow:0 0 8px rgba(232,194,136,.85);transition:left .12s}
+.dof-ticks{display:flex;justify-content:space-between;font:600 9.5px/1 var(--mono);color:#7e857d}
+.dof-legend{display:inline-flex;align-items:center;gap:10px;font:600 10px/1 var(--mono);color:#9aa098}
+.dof-legend i{display:inline-block;width:10px;height:6px;border-radius:3px;vertical-align:middle;margin-right:4px}
+.dof-legend .lg-sharp{background:#6ee09a}
+.dof-legend .lg-blur{background:#232824;border:1px solid #3f4640}
 .wbtn{padding:9px 13px;border-radius:9px;border:1px solid #3c433d;background:#222623;color:#f5f0e7;font:600 13px/1.2 system-ui;user-select:none;white-space:nowrap}
 .wbtn:hover{border-color:var(--gold)}
 .wbtn.gold{background:var(--gold);border-color:var(--gold);color:#131514;font-weight:700}
@@ -144,16 +163,18 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .b-slot strong{display:block;font:700 11.5px/1.25 system-ui;color:#f5f0e7}
 .b-slot small{display:block;font:500 10.5px/1.2 var(--mono);color:#a7ada6}
 
-/* Görev & Hocanın İpucu Kutusu (Fotoğrafın altında temiz yatay kart) */
-.mission-box{padding:13px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px}
-.m-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+/* Görev Başlığı (Fotoğrafın Üstünde) & Hocanın İpucu (Fotoğrafın Altında) */
+.mission-box{padding:10px 15px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.m-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:3px;flex-wrap:wrap}
+.m-title-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .m-badge{font:700 10.5px/1.2 var(--mono);letter-spacing:.1em;color:var(--gold);text-transform:uppercase}
 .m-diff{padding:2px 8px;border-radius:999px;background:#232824;border:1px solid #3a403b;font:600 10.5px/1.2 system-ui;color:#d6d2c9}
-.mission-box h2{margin:0 0 5px;font:400 20px/1.18 var(--serif);color:#faf6ee}
-.mission-box p{margin:0;font-size:13px;line-height:1.48;color:#d3d0c8}
-.hint-row{margin-top:8px}
-.hint-btn{background:transparent;border:0;padding:0;color:var(--gold);font:600 12px/1.2 system-ui;text-decoration:underline;text-underline-offset:3px}
-.hint-text{margin-top:6px;padding:7px 10px;border-radius:8px;background:#231f16;border-left:3px solid var(--gold);font-size:12.5px;line-height:1.45;color:#f4e6c9}
+.mission-box h2{margin:0;font:400 19px/1.18 var(--serif);color:#faf6ee}
+.mission-box p{margin:4px 0 0;font-size:13px;line-height:1.45;color:#d8d4cb}
+.hint-card{padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.hint-row{margin:0}
+.hint-btn{display:inline-flex;align-items:center;gap:6px;background:transparent;border:0;padding:0;color:var(--gold);font:600 12.5px/1.25 system-ui;text-decoration:underline;text-underline-offset:3px}
+.hint-text{margin-top:7px;padding:8px 11px;border-radius:8px;background:#231f16;border-left:3px solid var(--gold);font-size:12.8px;line-height:1.5;color:#f4e6c9}
 .hint-text[hidden]{display:none}
 
 /* Sağ Panel: Kompakt Kamera Gövdesi Kontrolleri */
@@ -174,21 +195,37 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .step-btn:hover{border-color:var(--gold);color:var(--gold)}
 .dial-ctrl input[type=range]{flex:1;accent-color:var(--gold);cursor:pointer;margin:0;height:14px}
 
-/* Odak / Terazi Ek Kontrolleri */
-.sub-pills{display:flex;gap:5px;margin-top:2px}
-.sub-pills button{flex:1;padding:4px 5px;border-radius:6px;border:1px solid #343a35;background:#1d211e;color:#d6d3cb;font:600 11px/1.2 system-ui}
-.sub-pills button:hover,.sub-pills button.is-on{border-color:var(--gold);background:rgba(232,194,136,.16);color:var(--gold)}
+/* Çift Yönlü Merkez-Sıfırlı MF Netleme Halkası (Ortadan Sola/Sağa Dolar) */
+.mf-slider-wrap{position:relative;height:24px;display:flex;align-items:center;flex:1}
+.mf-track{position:relative;width:100%;height:7px;border-radius:999px;background:#232824;border:1px solid #363d37;pointer-events:none}
+.mf-zero{position:absolute;left:50%;top:-4px;bottom:-4px;width:2px;background:#8f968e;transform:translateX(-50%);border-radius:1px;z-index:1}
+.mf-fill{position:absolute;top:0;bottom:0;left:50%;width:0;background:var(--gold);border-radius:999px;z-index:1;transition:background .15s}
+.mf-fill.is-sharp{background:#6ee09a}
+.mf-range{position:absolute;inset:0;width:100%;height:100%;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer;z-index:2}
+.mf-range::-webkit-slider-runnable-track{background:transparent;height:7px}
+.mf-range::-moz-range-track{background:transparent;height:7px}
+.mf-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:16px;height:16px;border-radius:999px;background:#faf6ee;border:2.5px solid var(--gold);box-shadow:0 2px 6px rgba(0,0,0,.55);margin-top:-4.5px;transition:border-color .15s,transform .1s}
+.mf-range.is-sharp::-webkit-slider-thumb{border-color:#6ee09a;background:#e8fff0}
+.mf-range::-moz-range-thumb{width:16px;height:16px;border-radius:999px;background:#faf6ee;border:2.5px solid var(--gold);box-shadow:0 2px 6px rgba(0,0,0,.55)}
+.mf-range.is-sharp::-moz-range-thumb{border-color:#6ee09a;background:#e8fff0}
+.mf-ends{display:flex;justify-content:space-between;align-items:center;font:600 9.8px/1 var(--mono);color:#9aa098;margin-top:1px}
+.mf-ends button{background:transparent;border:0;padding:2px 4px;border-radius:4px;font:inherit;color:#9aa098;cursor:pointer}
+.mf-ends button:hover{color:var(--gold);background:rgba(232,194,136,.1)}
 
-/* AF / Tripod / ND Anahtarları */
-.toggles-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.cam-toggle{display:flex;align-items:center;justify-content:space-between;padding:7px 9px;border-radius:8px;border:1px solid #323833;background:#161a17;font:600 11.5px/1.2 system-ui;color:#dbd8d0}
-.cam-toggle span:last-child{font:700 9.5px/1 var(--mono);padding:2px 6px;border-radius:999px;background:#252a26;color:#9da39b}
-.cam-toggle[aria-pressed="true"]{border-color:#539c6f;background:#15241b;color:#fff}
-.cam-toggle[aria-pressed="true"] span:last-child{background:#6ec28f;color:#0e1b13}
-
-.af-row{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
-.af-btn{padding:6px 5px;border-radius:7px;border:1px solid #343a35;background:#1a1e1b;font:700 11.5px/1.2 var(--mono);color:#c8c4bc}
-.af-btn.is-on{background:var(--gold);border-color:var(--gold);color:#121412}
+/* Zorunlu Karar Satırları (Netleme · Destek · ND Filtre) */
+.choice-row{display:flex;flex-direction:column;gap:4px;padding:7px 10px;border-radius:9px;background:#141715;border:1px solid #292e2a;transition:border-color .18s,box-shadow .18s}
+.choice-row.is-needs{border-color:#e5a95c;box-shadow:0 0 0 2px rgba(229,169,92,.28);animation:needsPulse .55s ease 2}
+@keyframes needsPulse{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.choice-state{font:700 9.5px/1 var(--mono);padding:2px 6px;border-radius:999px;background:#2b2319;color:#e5a95c;border:1px solid rgba(229,169,92,.35)}
+.choice-state.is-set{background:#15271d;color:#6ec28f;border-color:rgba(110,194,143,.4)}
+.choice-pair{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.choice-quad{display:grid;grid-template-columns:1fr 1fr 1fr 1.25fr;gap:5px}
+.af-btn,.choice-btn,.burst-btn{padding:6px 4px;border-radius:7px;border:1px solid #343a35;background:#1a1e1b;font:700 10.8px/1.2 var(--mono);color:#c8c4bc;transition:all .14s;white-space:nowrap}
+.af-btn:hover,.choice-btn:hover,.burst-btn:hover{border-color:var(--gold);color:#fff}
+.af-btn.is-on,.choice-btn.is-on{background:var(--gold);border-color:var(--gold);color:#121412}
+.choice-btn.is-on.is-green{background:#6ec28f;border-color:#6ec28f;color:#0e1b13}
+.burst-btn{border-style:dashed;border-color:#4b4638;color:#d6c7a8}
+.burst-btn[aria-pressed="true"]{border-style:solid;background:#26372d;border-color:#6ec28f;color:#9cf0be}
 
 /* Deklanşör Düğmesi (Kompakt) */
 .shutter-area{display:flex;align-items:center;gap:8px;padding:9px 12px 11px;border-top:1px solid var(--line);background:#141715}
@@ -240,9 +277,10 @@ dialog::backdrop{background:rgba(6,8,7,.82);backdrop-filter:blur(5px)}
   #ugTop{position:static}
   .game-layout{grid-template-columns:1fr;gap:10px}
   .stage-col{display:contents}
-  .stage-card{order:1;position:sticky;top:0;z-index:35;border-radius:0 0 14px 14px;box-shadow:0 12px 30px rgba(0,0,0,.68)}
-  .cam-panel{order:2}
-  .mission-box{order:3}
+  .mission-box{order:1}
+  .stage-card{order:2;position:sticky;top:0;z-index:35;border-radius:0 0 14px 14px;box-shadow:0 12px 30px rgba(0,0,0,.68)}
+  .cam-panel{order:3}
+  .hint-card{order:4}
   .shutter-area{position:sticky;bottom:0;z-index:32;padding:9px 12px max(9px,env(safe-area-inset-bottom));box-shadow:0 -10px 24px rgba(0,0,0,.55)}
 }
 @media(max-width:740px){
@@ -291,7 +329,7 @@ dialog::backdrop{background:rgba(6,8,7,.82);backdrop-filter:blur(5px)}
 </head>
 <body>
 <header id="ugTop"><div class="ugHead">
-  <a class="ugBack" href="../index.html#interaktif"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg>İnteraktif Atölyeler</a>
+  <a class="ugBack" href="../egitim.html#oyun"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg>İnteraktif Atölyeler</a>
   <details class="modules">
     <summary><h1 class="ugTitle">Kadraj <em>Yolculuğu</em></h1></summary>
     <div class="ugMenu">
@@ -318,6 +356,7 @@ dialog::backdrop{background:rgba(6,8,7,.82);backdrop-filter:blur(5px)}
     <div class="top-actions">
       <button type="button" class="tbtn" id="btnFreeMode" aria-pressed="false" title="Tüm 12 bölümü kilitsiz aç (Eğitmen sunumu için)">🔓 Eğitmen / Serbest Mod</button>
       <button type="button" class="tbtn" id="btnAlbum">🖼️ Albümüm (<span id="albumCount">0</span>)</button>
+      <button type="button" class="tbtn" id="btnMusic" aria-pressed="true" title="Yürüyüş sırasında çalan hafif Mario tarzı melodiyi aç/kapat">🎵 Müzik Açık</button>
       <button type="button" class="tbtn" id="btnSound" aria-pressed="true">🔊 Ses Açık</button>
       <button type="button" class="tbtn" id="btnResetGame">Sıfırla</button>
     </div>
@@ -327,8 +366,19 @@ dialog::backdrop{background:rgba(6,8,7,.82);backdrop-filter:blur(5px)}
   <div class="level-strip" id="levelStrip" aria-label="12 oyun bölümü"></div>
 
   <div class="game-layout">
-    <!-- SOL: OYUN & VİZÖR SAHNESİ + ALTINDA GÖREV & HOCANIN NOTU KUTUSU -->
+    <!-- SOL: ÜSTTE GÖREV KARTI · ORTADA OYUN & VİZÖR · ALTTA HOCANIN İPUCU -->
     <div class="stage-col">
+    <section class="mission-box" aria-label="Bölüm görevi">
+      <div class="m-top">
+        <div class="m-title-row">
+          <span class="m-badge" id="mBadge">BÖLÜM 01 · BAŞLANGIÇ</span>
+          <h2 id="mTitle">Güneşli Manzara</h2>
+        </div>
+        <span class="m-diff" id="mDiff">Kolay</span>
+      </div>
+      <p id="mBrief"></p>
+    </section>
+
     <section class="stage-card" aria-label="Oyun ve kamera vizörü ekranı">
       <div class="screen-wrap" id="screenWrap">
         <canvas id="gameCanvas" width="960" height="540"></canvas>
@@ -339,14 +389,16 @@ dialog::backdrop{background:rgba(6,8,7,.82);backdrop-filter:blur(5px)}
           <div class="vf-top">
             <div class="vf-badges">
               <span class="vf-chip m-mode">M</span>
-              <span class="vf-chip" id="hudAf">AF-S</span>
+              <span class="vf-chip" id="hudAf">AF: ?</span>
+              <span class="vf-chip is-on" id="hudBurst" hidden>⚡ SERİ</span>
               <span class="vf-chip" id="hudTripod" hidden>TRIPOD</span>
               <span class="vf-chip" id="hudNd" hidden>ND64 (−6 EV)</span>
               <span class="vf-chip is-warn" id="hudShake" hidden>⚠ ELDE TİTREŞİM</span>
             </div>
             <span class="vf-chip" id="hudSceneTag">BÖLÜM 01</span>
           </div>
-          <div style="display:flex;justify-content:center;margin-top:4px">
+          <div style="display:flex;justify-content:center;margin-top:4px;gap:6px;flex-wrap:wrap">
+            <span class="vf-chip" id="hudAfHint" hidden>🎯 Netlemek için vizörde konuya tıkla</span>
             <span class="vf-chip" id="hudPanHint" hidden>⇄ Fareyle takip et · Vizöre TIKLA veya SPACE ile çek</span>
           </div>
 
@@ -359,7 +411,7 @@ dialog::backdrop{background:rgba(6,8,7,.82);backdrop-filter:blur(5px)}
                 </g>
               </svg>
             </div>
-            <div class="af-reticle" id="afReticle"></div>
+            <div class="af-reticle" id="afReticle" hidden></div>
             <div class="level-gauge" id="levelGauge" hidden>
               <span class="level-deg" id="levelDeg">+4.2°</span>
               <div class="level-bar" id="levelBar"></div>
@@ -368,8 +420,9 @@ dialog::backdrop{background:rgba(6,8,7,.82);backdrop-filter:blur(5px)}
 
           <div class="vf-bottom">
             <div class="vf-nums">
-              <span id="hudSh">1/250</span>
-              <span id="hudAp"><b>f/8.0</b></span>
+              <span id="hudSh">1/125</span>
+              <span id="hudAp"><b>f/2.8</b></span>
+              <span id="hudFocal">35 mm</span>
               <span id="hudIso">ISO 100</span>
             </div>
             <div class="ev-meter" aria-label="Canlı pozometre">
@@ -390,7 +443,7 @@ dialog::backdrop{background:rgba(6,8,7,.82);backdrop-filter:blur(5px)}
       <!-- Basamaklama 3-Kare Çubuğu (HDR & Focus Stack) -->
       <div class="bracket-strip" id="bracketStrip" hidden></div>
 
-      <!-- Alt Çubuk: Yürüyüş veya Panning Kontrolü -->
+      <!-- Alt Çubuk: Yürüyüş veya Vizör DOF / Panning Kontrolü -->
       <div class="stage-footer">
         <div class="walk-controls" id="walkControls">
           <div class="walk-btns">
@@ -401,6 +454,20 @@ dialog::backdrop{background:rgba(6,8,7,.82);backdrop-filter:blur(5px)}
           <button type="button" class="wbtn gold" id="btnRaiseCam">📷 Makineyi Kaldır (Space)</button>
         </div>
 
+        <div class="dof-bar" id="dofBar" hidden aria-label="Canlı alan derinliği göstergesi">
+          <div class="dof-top">
+            <span>NET ALAN (DOF): <strong id="dofRangeTxt">1,8 m – 3,0 m</strong> <span class="dof-meta" id="dofSpanTxt">(1,2 m)</span></span>
+            <span class="dof-legend"><span><i class="lg-sharp"></i>Net</span><span><i class="lg-blur"></i>Bulanık</span></span>
+          </div>
+          <div class="dof-track" title="Diyafram, odak uzaklığı ve netleme mesafesine göre canlı alan derinliği">
+            <div class="dof-sharp" id="dofSharpBand" style="left:40%;width:20%"></div>
+            <div class="dof-pin" id="dofFocusPin" style="left:50%"></div>
+          </div>
+          <div class="dof-ticks">
+            <span>0,2 m</span><span>0,6 m</span><span>2 m</span><span>6 m</span><span>20 m</span><span>∞</span>
+          </div>
+        </div>
+
         <div class="pan-bar" id="panBar" hidden>
           <label for="panSlider">⇄ VİZÖR TAKİP:</label>
           <input type="range" id="panSlider" min="0" max="100" value="50">
@@ -409,14 +476,8 @@ dialog::backdrop{background:rgba(6,8,7,.82);backdrop-filter:blur(5px)}
       </div>
     </section>
 
-    <!-- GÖREV & HOCANIN NOTU (Fotoğrafın altında temiz kart) -->
-    <section class="mission-box" aria-label="Bölüm görevi ve hocanın notu">
-      <div class="m-top">
-        <span class="m-badge" id="mBadge">BÖLÜM 01 · BAŞLANGIÇ</span>
-        <span class="m-diff" id="mDiff">Kolay</span>
-      </div>
-      <h2 id="mTitle">Güneşli Manzara</h2>
-      <p id="mBrief"></p>
+    <!-- HOCANIN İPUCU (Fotoğrafın altında, reçetesiz koçluk notu) -->
+    <section class="hint-card" aria-label="Hocanın ipucu">
       <div class="hint-row">
         <button type="button" class="hint-btn" id="btnHint">💡 Hocanın ipucunu göster</button>
         <div class="hint-text" id="hintText" hidden></div>
@@ -434,20 +495,20 @@ dialog::backdrop{background:rgba(6,8,7,.82);backdrop-filter:blur(5px)}
       <div class="dials-body is-walk-mode" id="dialsBody">
         <!-- Diyafram -->
         <div class="dial-row">
-          <div class="dial-head"><label for="slAp">DİYAFRAM (ALAN DERİNLİĞİ)</label><span class="dial-val" id="valAp">f/8.0</span></div>
+          <div class="dial-head"><label for="slAp">DİYAFRAM (ALAN DERİNLİĞİ)</label><span class="dial-val" id="valAp">f/2.8</span></div>
           <div class="dial-ctrl">
             <button type="button" class="step-btn" data-dial="ap" data-d="-1">−</button>
-            <input type="range" id="slAp" min="0" max="8" value="5">
+            <input type="range" id="slAp" min="0" max="8" value="2">
             <button type="button" class="step-btn" data-dial="ap" data-d="1">+</button>
           </div>
         </div>
 
         <!-- Enstantane -->
         <div class="dial-row">
-          <div class="dial-head"><label for="slSh">ENSTANTANE (HAREKET &amp; SÜRE)</label><span class="dial-val" id="valSh">1/250</span></div>
+          <div class="dial-head"><label for="slSh">ENSTANTANE (HAREKET &amp; SÜRE)</label><span class="dial-val" id="valSh">1/125 sn</span></div>
           <div class="dial-ctrl">
             <button type="button" class="step-btn" data-dial="sh" data-d="-1">−</button>
-            <input type="range" id="slSh" min="0" max="14" value="10">
+            <input type="range" id="slSh" min="0" max="14" value="9">
             <button type="button" class="step-btn" data-dial="sh" data-d="1">+</button>
           </div>
         </div>
@@ -462,16 +523,13 @@ dialog::backdrop{background:rgba(6,8,7,.82);backdrop-filter:blur(5px)}
           </div>
         </div>
 
-        <!-- Odak Halkası (Portre, Makro, Focus Stack) -->
-        <div class="dial-row" id="focusRow" hidden>
-          <div class="dial-head"><label for="slFocus">ODAK HALKASI (MESAFE)</label><span class="dial-val" id="valFocus">Orta</span></div>
+        <!-- Odak Uzaklığı / Zoom (ISO'nun Altında · Her Bölümde) -->
+        <div class="dial-row">
+          <div class="dial-head"><label for="slFocal">ODAK UZAKLIĞI (ZOOM)</label><span class="dial-val" id="valFocal">35 mm</span></div>
           <div class="dial-ctrl">
-            <input type="range" id="slFocus" min="0" max="100" value="50">
-          </div>
-          <div class="sub-pills">
-            <button type="button" data-fpreset="12">Yakın (0.3 m)</button>
-            <button type="button" data-fpreset="50">Orta (3 m)</button>
-            <button type="button" data-fpreset="90">Uzak (∞)</button>
+            <button type="button" class="step-btn" data-dial="focal" data-d="-1">−</button>
+            <input type="range" id="slFocal" min="0" max="8" value="2">
+            <button type="button" class="step-btn" data-dial="focal" data-d="1">+</button>
           </div>
         </div>
 
@@ -483,17 +541,52 @@ dialog::backdrop{background:rgba(6,8,7,.82);backdrop-filter:blur(5px)}
           </div>
         </div>
 
-        <!-- AF Modları -->
-        <div class="af-row" role="group" aria-label="Netleme modu">
-          <button type="button" class="af-btn is-on" data-af="AF-S">AF-S</button>
-          <button type="button" class="af-btn" data-af="AF-C">AF-C</button>
-          <button type="button" class="af-btn" data-af="MF">MF</button>
+        <!-- Destek: Elde / Tripod (Zorunlu Seçim) -->
+        <div class="choice-row" id="tripodChoiceRow">
+          <div class="dial-head"><label>🗼 DESTEK (TRİPOD)</label><span class="choice-state" id="stTripod">Seçilmedi</span></div>
+          <div class="choice-pair" role="group" aria-label="Destek seçimi">
+            <button type="button" class="choice-btn" data-tripod="false">Elde Çekim</button>
+            <button type="button" class="choice-btn" data-tripod="true">Tripod</button>
+          </div>
         </div>
 
-        <!-- Tripod & ND Filtre -->
-        <div class="toggles-grid">
-          <button type="button" class="cam-toggle" id="btnTripod" aria-pressed="false"><span>🗼 Tripod</span><span>KAPALI</span></button>
-          <button type="button" class="cam-toggle" id="btnNd" aria-pressed="false"><span>🕶️ ND64 Filtre</span><span>KAPALI</span></button>
+        <!-- ND Filtre: Yok / ND64 (Zorunlu Seçim) -->
+        <div class="choice-row" id="ndChoiceRow">
+          <div class="dial-head"><label>🕶️ ND FİLTRE</label><span class="choice-state" id="stNd">Seçilmedi</span></div>
+          <div class="choice-pair" role="group" aria-label="ND filtre seçimi">
+            <button type="button" class="choice-btn" data-nd="false">Filtresiz</button>
+            <button type="button" class="choice-btn" data-nd="true">ND64 (−6 EV)</button>
+          </div>
+        </div>
+
+        <!-- Netleme Modu (Son Adım · Zorunlu) + Opsiyonel Seri Çekim -->
+        <div class="choice-row" id="afChoiceRow">
+          <div class="dial-head"><label>NETLEME MODU &amp; SERİ</label><span class="choice-state" id="stAf">Seçilmedi</span></div>
+          <div class="choice-quad" role="group" aria-label="Netleme modu ve seri çekim">
+            <button type="button" class="af-btn" data-af="AF-S">AF-S</button>
+            <button type="button" class="af-btn" data-af="AF-C">AF-C</button>
+            <button type="button" class="af-btn" data-af="MF">MF</button>
+            <button type="button" class="burst-btn" id="btnBurst" aria-pressed="false" title="İsteğe bağlı: Pan çekim, makro ve uçan kuşta 3 hızlı kare çeker">⚡ Seri</button>
+          </div>
+        </div>
+
+        <!-- Netleme Halkası (Yalnızca MF seçilince Netleme Modu altında açılır · Ortadan 0'dan sola/sağa dolar!) -->
+        <div class="dial-row" id="focusRow" hidden>
+          <div class="dial-head"><label for="slFocus">NETLEME HALKASI (MF)</label><span class="dial-val" id="valFocus">0 · 2,6 m</span></div>
+          <div class="dial-ctrl">
+            <div class="mf-slider-wrap">
+              <div class="mf-track">
+                <div class="mf-zero"></div>
+                <div class="mf-fill" id="mfTrackFill"></div>
+              </div>
+              <input type="range" class="mf-range" id="slFocus" min="-100" max="100" value="0">
+            </div>
+          </div>
+          <div class="mf-ends">
+            <span>◀ Yakın</span>
+            <button type="button" id="btnMfZero" title="Halkayı sıfır noktasına al">0 (Orta)</button>
+            <span>Uzak (∞) ▶</span>
+          </div>
         </div>
       </div>
 
@@ -507,7 +600,7 @@ dialog::backdrop{background:rgba(6,8,7,.82);backdrop-filter:blur(5px)}
   </div>
 
   <footer class="foot-note">
-    <span>TRAFOK · Kadraj Yolculuğu · 12 Seviyeli İnteraktif Fotoğrafçılık Oyunu</span>
+    <span>Uygar Güzel Fotoğraf Akademisi · Kadraj Yolculuğu · 12 Seviyeli İnteraktif Fotoğrafçılık Oyunu</span>
     <span>Klavye: ← → Yürü / Pan · ↑ Zıpla · Space: Makineyi Kaldır / Çek · Esc: Yürüyüşe Dön</span>
   </footer>
 </main>
@@ -548,7 +641,7 @@ dialog::backdrop{background:rgba(6,8,7,.82);backdrop-filter:blur(5px)}
   </div>
 </dialog>
 
-<script src="deklansor-oyunu-motor.js?v=4"></script>
+<script src="deklansor-oyunu-motor.js?v=37"></script>
 <script>
 (() => {
   'use strict';
@@ -612,6 +705,11 @@ dialog::backdrop{background:rgba(6,8,7,.82);backdrop-filter:blur(5px)}
   const walkControls = document.getElementById('walkControls');
   const walkStatus = document.getElementById('walkStatus');
   const btnRaiseCam = document.getElementById('btnRaiseCam');
+  const dofBar = document.getElementById('dofBar');
+  const dofRangeTxt = document.getElementById('dofRangeTxt');
+  const dofSpanTxt = document.getElementById('dofSpanTxt');
+  const dofSharpBand = document.getElementById('dofSharpBand');
+  const dofFocusPin = document.getElementById('dofFocusPin');
   const panBar = document.getElementById('panBar');
   const panSlider = document.getElementById('panSlider');
   const bracketStrip = document.getElementById('bracketStrip');
@@ -630,26 +728,38 @@ dialog::backdrop{background:rgba(6,8,7,.82);backdrop-filter:blur(5px)}
   const slAp = document.getElementById('slAp');
   const slSh = document.getElementById('slSh');
   const slIso = document.getElementById('slIso');
+  const slFocal = document.getElementById('slFocal');
   const slFocus = document.getElementById('slFocus');
   const slTilt = document.getElementById('slTilt');
   const valAp = document.getElementById('valAp');
   const valSh = document.getElementById('valSh');
   const valIso = document.getElementById('valIso');
+  const valFocal = document.getElementById('valFocal');
   const valFocus = document.getElementById('valFocus');
   const valTilt = document.getElementById('valTilt');
+  const mfTrackFill = document.getElementById('mfTrackFill');
+  const btnMfZero = document.getElementById('btnMfZero');
   const focusRow = document.getElementById('focusRow');
   const tiltRow = document.getElementById('tiltRow');
-  const btnTripod = document.getElementById('btnTripod');
-  const btnNd = document.getElementById('btnNd');
+  const afChoiceRow = document.getElementById('afChoiceRow');
+  const tripodChoiceRow = document.getElementById('tripodChoiceRow');
+  const ndChoiceRow = document.getElementById('ndChoiceRow');
+  const stAf = document.getElementById('stAf');
+  const stTripod = document.getElementById('stTripod');
+  const stNd = document.getElementById('stNd');
+  const btnBurst = document.getElementById('btnBurst');
 
   const hudAf = document.getElementById('hudAf');
+  const hudBurst = document.getElementById('hudBurst');
   const hudTripod = document.getElementById('hudTripod');
   const hudNd = document.getElementById('hudNd');
   const hudShake = document.getElementById('hudShake');
   const hudSceneTag = document.getElementById('hudSceneTag');
+  const hudAfHint = document.getElementById('hudAfHint');
   const hudPanHint = document.getElementById('hudPanHint');
   const hudSh = document.getElementById('hudSh');
   const hudAp = document.getElementById('hudAp');
+  const hudFocal = document.getElementById('hudFocal');
   const hudIso = document.getElementById('hudIso');
   const hudEv = document.getElementById('hudEv');
   const evNeedle = document.getElementById('evNeedle');
@@ -698,10 +808,10 @@ dialog::backdrop{background:rgba(6,8,7,.82);backdrop-filter:blur(5px)}
     E.LEVELS.forEach((lv, idx) => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      const st = state.stars[lv.id] || 0;
-      btn.className = 'lv-pill' + (idx === state.curIdx ? ' is-cur' : '') + (st > 0 ? ' is-done' : '');
+      const done = (state.stars[lv.id] || 0) > 0;
+      btn.className = 'lv-pill' + (idx === state.curIdx ? ' is-cur' : '') + (done ? ' is-done' : '');
       btn.disabled = !isUnlocked(idx);
-      btn.innerHTML = `<span class="lv-n">${String(lv.id).padStart(2, '0')}</span><span>${lv.short}</span>${st > 0 ? `<span class="lv-st">${'★'.repeat(st)}</span>` : ''}`;
+      btn.innerHTML = `<span class="lv-n">${done ? '✓' : String(lv.id).padStart(2, '0')}</span><span>${lv.short}</span>`;
       btn.addEventListener('click', () => jumpToLevel(idx, state.mode === 'viewfinder'));
       levelStrip.appendChild(btn);
     });
@@ -710,9 +820,10 @@ dialog::backdrop{background:rgba(6,8,7,.82);backdrop-filter:blur(5px)}
   function loadLevelConfig(idx) {
     state.curIdx = idx;
     const lv = E.LEVELS[idx];
-    state.cam = Object.assign({ panX: 0.5 }, lv.startCam);
+    state.cam = Object.assign({ panX: 0.5, panVel: 0 }, lv.startCam);
     state.bracketSlots = [null, null, null];
     clearToast();
+    [afChoiceRow, tripodChoiceRow, ndChoiceRow].forEach(el => el.classList.remove('is-needs'));
     hintText.hidden = true;
 
     mBadge.textContent = lv.badge;
@@ -721,11 +832,13 @@ dialog::backdrop{background:rgba(6,8,7,.82);backdrop-filter:blur(5px)}
     mBrief.textContent = lv.brief;
     hintText.textContent = lv.hint;
 
-    focusRow.hidden = !lv.features.focus;
+    focusRow.hidden = state.cam.af !== 'MF';
     tiltRow.hidden = !lv.features.tilt;
     levelGauge.hidden = !lv.features.tilt;
     bracketStrip.hidden = !(state.mode === 'viewfinder' && lv.features.bracket);
     panBar.hidden = !(state.mode === 'viewfinder' && lv.features.pan);
+    dofBar.hidden = state.mode !== 'viewfinder';
+    walkStatus.textContent = `📍 ${lv.name} · Çekime hazır`;
 
     syncCameraUI();
     renderBracketStrip();
@@ -739,6 +852,7 @@ dialog::backdrop{background:rgba(6,8,7,.82);backdrop-filter:blur(5px)}
       state.playerX = stationX(idx);
       enterViewfinder();
     } else {
+      ensureWalkBgm();
       exitViewfinder();
       state.targetX = stationX(idx);
       if (Math.abs(state.playerX - stationX(idx)) < 8) {
@@ -754,17 +868,19 @@ dialog::backdrop{background:rgba(6,8,7,.82);backdrop-filter:blur(5px)}
     state.raisingCam = 1;
     vfHud.hidden = false;
     walkControls.hidden = true;
+    dofBar.hidden = false;
     dialsBody.classList.remove('is-walk-mode');
     btnShutter.disabled = false;
     btnBackWalk.hidden = false;
     panBar.hidden = !lv.features.pan;
     hudPanHint.hidden = !lv.features.pan;
-    screenWrap.classList.toggle('is-click-shoot', Boolean(lv.features.pan || lv.features.timing));
+    screenWrap.classList.toggle('is-click-shoot', true);
     bracketStrip.hidden = !lv.features.bracket;
     modeBadge.textContent = `VİZÖR MODU · ${lv.name.toUpperCase()}`;
     shutterLbl.textContent = lv.features.bracket === 'hdr'
       ? 'Basamak Karesi Çek (Space)'
       : (lv.features.bracket === 'focus' ? 'Odak Katmanı Çek (Space)' : 'DEKLANŞÖRE BAS (Space)');
+    E.Sound.stopBgm();
     E.Sound.focusBeep();
     syncCameraUI();
     renderBracketStrip();
@@ -775,6 +891,7 @@ dialog::backdrop{background:rgba(6,8,7,.82);backdrop-filter:blur(5px)}
     state.raisingCam = 0;
     vfHud.hidden = true;
     walkControls.hidden = false;
+    dofBar.hidden = true;
     panBar.hidden = true;
     hudPanHint.hidden = true;
     screenWrap.classList.remove('is-click-shoot');
@@ -785,6 +902,13 @@ dialog::backdrop{background:rgba(6,8,7,.82);backdrop-filter:blur(5px)}
     shutterLbl.textContent = 'Önce Makineyi Kaldır';
     modeBadge.textContent = 'KEŞİF MODU · YÜRÜYÜŞ';
     clearToast();
+    if (bgmUnlocked) E.Sound.startBgm();
+  }
+
+  function distToBarPct(m) {
+    if (!isFinite(m) || m >= 50) return 100;
+    const clamped = E.clamp(m, 0.2, 50);
+    return (Math.log(clamped / 0.2) / Math.log(50 / 0.2)) * 100;
   }
 
   function syncCameraUI() {
@@ -792,49 +916,122 @@ dialog::backdrop{background:rgba(6,8,7,.82);backdrop-filter:blur(5px)}
     const ap = E.APERTURES[state.cam.apIdx];
     const sh = E.SHUTTERS[state.cam.shIdx];
     const iso = E.ISOS[state.cam.isoIdx];
+    const focalMm = E.FOCAL_LENGTHS[state.cam.focalIdx !== undefined ? state.cam.focalIdx : 2];
+    const focusDistM = E.getCurrentFocusDistM(lv, state.cam);
+    const dof = E.calcOpticalDOF(focalMm, ap, focusDistM);
     const ev = E.calcMeterEV(lv, state.cam);
 
     slAp.value = state.cam.apIdx;
     slSh.value = state.cam.shIdx;
     slIso.value = state.cam.isoIdx;
-    slFocus.value = state.cam.focus;
+    slFocal.value = state.cam.focalIdx !== undefined ? state.cam.focalIdx : 2;
+    const mfVal = state.cam.mfRing || 0;
+    slFocus.value = mfVal;
     slTilt.value = Math.round((state.cam.tilt || 0) * 10);
     panSlider.value = Math.round((state.cam.panX || 0.5) * 100);
 
     valAp.textContent = `f/${ap.toFixed(ap < 10 ? 1 : 0)}`;
     valSh.textContent = sh.lbl + (sh.lbl.includes('"') ? '' : ' sn');
     valIso.textContent = `ISO ${iso}`;
-    valFocus.textContent = state.cam.focus <= 26 ? 'Yakın (0.3 m)' : (state.cam.focus <= 65 ? 'Orta (3 m)' : 'Uzak (∞)');
+    valFocal.textContent = `${focalMm} mm`;
+    const mfSharpNow = E.isMfSharp(lv, state.cam);
+    valFocus.textContent = `${mfVal === 0 ? '0' : (mfVal > 0 ? '+' + mfVal : mfVal)} · ${E.formatMeters(focusDistM)}`;
     valTilt.textContent = `${state.cam.tilt >= 0 ? '+' : ''}${(state.cam.tilt || 0).toFixed(1)}°`;
 
-    document.querySelectorAll('.af-btn').forEach(b => b.classList.toggle('is-on', b.dataset.af === state.cam.af));
-    document.querySelectorAll('[data-fpreset]').forEach(b => {
-      b.classList.toggle('is-on', Math.abs(Number(b.dataset.fpreset) - state.cam.focus) <= 12);
+    // Çift yönlü merkez-sıfırlı MF dolgu çubuğu (0 noktasından sola veya sağa dolar!)
+    const halfPct = (Math.abs(mfVal) / 100) * 50;
+    mfTrackFill.style.left = mfVal < 0 ? `${50 - halfPct}%` : '50%';
+    mfTrackFill.style.width = `${halfPct}%`;
+    mfTrackFill.classList.toggle('is-sharp', mfSharpNow);
+    slFocus.classList.toggle('is-sharp', mfSharpNow);
+
+    // Canlı Optik Alan Derinliği (DOF) Göstergesi
+    const nearPct = distToBarPct(dof.nearM);
+    const farPct = distToBarPct(dof.farM);
+    const pinPct = distToBarPct(dof.focusDistM);
+    dofSharpBand.style.left = `${nearPct.toFixed(1)}%`;
+    dofSharpBand.style.width = `${Math.max(2.2, farPct - nearPct).toFixed(1)}%`;
+    dofFocusPin.style.left = `${pinPct.toFixed(1)}%`;
+    dofRangeTxt.textContent = `${E.formatMeters(dof.nearM)} – ${E.formatMeters(dof.farM)}`;
+    dofSpanTxt.textContent = !isFinite(dof.dofM)
+      ? `(Geniş · ${focalMm} mm · f/${ap.toFixed(ap < 10 ? 1 : 0)})`
+      : `(${E.formatMeters(dof.dofM)} · ${focalMm} mm · f/${ap.toFixed(ap < 10 ? 1 : 0)})`;
+
+    document.querySelectorAll('.af-btn').forEach(b => b.classList.toggle('is-on', state.cam.af !== null && b.dataset.af === state.cam.af));
+    document.querySelectorAll('[data-tripod]').forEach(b => {
+      const on = state.cam.tripod !== null && String(state.cam.tripod) === b.dataset.tripod;
+      b.classList.toggle('is-on', on);
+      b.classList.toggle('is-green', on && state.cam.tripod === true);
+    });
+    document.querySelectorAll('[data-nd]').forEach(b => {
+      const on = state.cam.ndOn !== null && String(state.cam.ndOn) === b.dataset.nd;
+      b.classList.toggle('is-on', on);
+      b.classList.toggle('is-green', on && state.cam.ndOn === true);
     });
 
-    btnTripod.setAttribute('aria-pressed', String(state.cam.tripod));
-    btnTripod.lastElementChild.textContent = state.cam.tripod ? 'AÇIK' : 'KAPALI';
-    btnNd.setAttribute('aria-pressed', String(state.cam.ndOn));
-    btnNd.lastElementChild.textContent = state.cam.ndOn ? 'AÇIK' : 'KAPALI';
+    stAf.textContent = state.cam.af ? (state.cam.af + (state.cam.burst ? ' · Seri' : '')) : 'Seçilmedi';
+    stAf.classList.toggle('is-set', state.cam.af !== null);
+    btnBurst.setAttribute('aria-pressed', String(Boolean(state.cam.burst)));
+    btnBurst.textContent = state.cam.burst ? '⚡ Seri ✓' : '⚡ Seri';
+    hudBurst.hidden = !state.cam.burst;
+    stTripod.textContent = state.cam.tripod === null ? 'Seçilmedi' : (state.cam.tripod ? 'Tripod' : 'Elde');
+    stTripod.classList.toggle('is-set', state.cam.tripod !== null);
+    stNd.textContent = state.cam.ndOn === null ? 'Seçilmedi' : (state.cam.ndOn ? 'ND64' : 'Filtresiz');
+    stNd.classList.toggle('is-set', state.cam.ndOn !== null);
+
+    // MF seçildiyse Netleme Halkasını Netleme Modu'nun hemen altında aç; AF-S / AF-C'de gizle
+    focusRow.hidden = state.cam.af !== 'MF';
 
     // HUD
-    hudAf.textContent = state.cam.af;
-    hudTripod.hidden = !state.cam.tripod;
+    if (state.cam.af === 'MF') {
+      hudAf.textContent = `MF · ${E.formatMeters(focusDistM)}${mfSharpNow ? ' ✓' : ''}`;
+      hudAf.className = 'vf-chip' + (mfSharpNow ? ' is-on' : '');
+      hudAfHint.hidden = false;
+      hudAfHint.className = 'vf-chip' + (mfSharpNow ? ' is-on' : '');
+      hudAfHint.textContent = mfSharpNow
+        ? '✓ MF Netleme Tamam — Deklanşöre basabilirsin'
+        : '⚙ MF: Netleme Halkasını 0 noktasından sola/sağa çevirerek netleştir';
+    } else if (state.cam.af === 'AF-S') {
+      hudAf.textContent = state.cam.afLocked ? 'AF-S ✓' : 'AF-S';
+      hudAf.className = 'vf-chip' + (state.cam.afLocked && state.cam.afOnSubject ? ' is-on' : '');
+      hudAfHint.hidden = false;
+      hudAfHint.className = 'vf-chip' + (state.cam.afLocked && state.cam.afOnSubject ? ' is-on' : '');
+      hudAfHint.textContent = state.cam.afLocked
+        ? (state.cam.afOnSubject ? '✓ AF-S Konuya Kilitlendi (yeniden tıklayıp değiştirebilirsin)' : '⚠ AF-S Arka Plana Kilitlendi — Konuya tıkla')
+        : '🎯 AF-S: Netlemek istediğin noktaya vizörde tıkla';
+    } else if (state.cam.af === 'AF-C') {
+      hudAf.textContent = state.cam.afTracking ? 'AF-C TAKİP ✓' : 'AF-C';
+      hudAf.className = 'vf-chip' + (state.cam.afTracking ? ' is-on' : '');
+      hudAfHint.hidden = Boolean(lv.features.pan);
+      hudAfHint.className = 'vf-chip' + (state.cam.afTracking ? ' is-on' : '');
+      hudAfHint.textContent = state.cam.afTracking
+        ? '✓ AF-C Konuyu Sürekli Takip Ediyor — İstediğin an çek!'
+        : '🎯 AF-C: Takip başlatmak için vizörde konuya (yaya, kuş, arı) tıkla';
+    } else {
+      hudAf.textContent = 'AF: ?';
+      hudAf.className = 'vf-chip';
+      hudAfHint.hidden = true;
+    }
+    hudTripod.hidden = state.cam.tripod !== true;
     hudTripod.className = 'vf-chip is-on';
-    hudNd.hidden = !state.cam.ndOn;
+    hudNd.hidden = state.cam.ndOn !== true;
     hudNd.className = 'vf-chip is-on';
-    const shakeRisk = !state.cam.tripod && sh.v > (1 / 59) && lv.key !== 'panning';
+    const shakeRisk = state.cam.tripod !== true && sh.v > (1 / 59) && lv.key !== 'panning';
     hudShake.hidden = !shakeRisk;
     hudSceneTag.textContent = `BÖLÜM ${String(lv.id).padStart(2, '0')} · ${lv.short.toUpperCase()}`;
     hudSh.textContent = sh.lbl;
     hudAp.innerHTML = `<b>f/${ap.toFixed(ap < 10 ? 1 : 0)}</b>`;
+    hudFocal.textContent = `${focalMm} mm`;
     hudIso.textContent = `ISO ${iso}`;
 
-    // Pozometre iğnesi (-3..+3 EV -> 0%..100%)
+    // Pozometre iğnesi (-3..+3 EV -> 0%..100%; aralık dışında ◀ / ▶ uyarısı gösterir)
     const clampedEv = E.clamp(ev, -3.2, 3.2);
     const pct = ((clampedEv + 3.2) / 6.4) * 100;
     evNeedle.style.left = pct + '%';
-    hudEv.textContent = `${ev >= 0 ? '+' : ''}${ev.toFixed(1)} EV`;
+    const evPrefix = ev < -3.2 ? '◀ ' : '';
+    const evSuffix = ev > 3.2 ? ' ▶' : '';
+    hudEv.textContent = `${evPrefix}${ev >= 0 ? '+' : ''}${ev.toFixed(1)} EV${evSuffix}`;
+    hudEv.style.color = Math.abs(ev) > 3.0 ? '#ff9b85' : '';
 
     // Hedef bölgeyi pozometrede işaretle (HDR'de dinamik)
     const [tLo, tHi] = lv.targetEV;
@@ -868,9 +1065,9 @@ dialog::backdrop{background:rgba(6,8,7,.82);backdrop-filter:blur(5px)}
           { t: '3 · Kemer İçi', s: '+2.0 EV (Açık)' }
         ]
       : [
-          { t: '1 · Yakın Odak', s: 'Gelincik (0.3 m)' },
-          { t: '2 · Orta Odak', s: 'Kulübe (3 m)' },
-          { t: '3 · Uzak Odak', s: 'Karlı Zirve (∞)' }
+          { t: '1 · Ön Mantar', s: 'Büyük Kırmızı (25 cm)' },
+          { t: '2 · Orta Mantar', s: 'Sarı Mantar (60 cm)' },
+          { t: '3 · Uzak Mantar', s: 'Küçük Kırmızı (1,4 m)' }
         ];
     bracketStrip.innerHTML = meta.map((m, i) => {
       const slot = state.bracketSlots[i];
@@ -895,14 +1092,52 @@ dialog::backdrop{background:rgba(6,8,7,.82);backdrop-filter:blur(5px)}
   function triggerShutter(nowSec) {
     if (state.mode !== 'viewfinder') return;
     const lv = E.LEVELS[state.curIdx];
+
+    // Zorunlu çekim öncesi kararlar (Netleme modu, Destek, ND Filtre)
+    const missing = [];
+    if (state.cam.af === null) missing.push({ el: afChoiceRow, name: 'Netleme Modu (AF-S / AF-C / MF)' });
+    if (state.cam.tripod === null) missing.push({ el: tripodChoiceRow, name: 'Destek (Elde / Tripod)' });
+    if (state.cam.ndOn === null) missing.push({ el: ndChoiceRow, name: 'ND Filtre (Filtresiz / ND64)' });
+    if (missing.length) {
+      E.Sound.fail();
+      missing.forEach(m => {
+        m.el.classList.remove('is-needs');
+        void m.el.offsetWidth;
+        m.el.classList.add('is-needs');
+      });
+      showToast('Çekmeden önce kararını ver: ' + missing.map(m => m.name).join(', ') + ' seçmelisin!', false);
+      return;
+    }
+
+    // AF-S veya AF-C seçildiyse önce vizörde netleme/takip noktası tıklanmış olmalı
+    if ((state.cam.af === 'AF-S' || state.cam.af === 'AF-C') && !state.cam.afLocked) {
+      E.Sound.fail();
+      showToast(state.cam.af === 'AF-S'
+        ? 'AF-S seçtin: Çekmeden önce vizörde netlemek istediğin konuya tıkla!'
+        : 'AF-C seçtin: Takibe başlamak için vizörde hareketli konunun (yaya, kuş, bisikletli, arı) üzerine tıkla!', false);
+      return;
+    }
+
     const sh = E.SHUTTERS[state.cam.shIdx];
     const ap = E.APERTURES[state.cam.apIdx];
     const iso = E.ISOS[state.cam.isoIdx];
+    const focalMm = E.FOCAL_LENGTHS[state.cam.focalIdx !== undefined ? state.cam.focalIdx : 2];
 
-    // Ses + perde animasyonu
-    E.Sound.shutter(sh.v);
-    shutterFlash.classList.add('is-blink');
-    setTimeout(() => shutterFlash.classList.remove('is-blink'), Math.min(260, Math.max(95, sh.v * 180)));
+    // Ses + perde animasyonu (Seri çekimde 3 hızlı deklanşör serisi!)
+    const useBurst = Boolean(state.cam.burst) && !lv.features.bracket && sh.v < 0.5;
+    if (useBurst) {
+      E.Sound.burstShutter(sh.v);
+      [0, 95, 190].forEach(d => {
+        setTimeout(() => {
+          shutterFlash.classList.add('is-blink');
+          setTimeout(() => shutterFlash.classList.remove('is-blink'), 55);
+        }, d);
+      });
+    } else {
+      E.Sound.shutter(sh.v);
+      shutterFlash.classList.add('is-blink');
+      setTimeout(() => shutterFlash.classList.remove('is-blink'), Math.min(260, Math.max(95, sh.v * 180)));
+    }
 
     // Basamaklama bölümleri (11: HDR, 12: Focus Stack)
     if (lv.features.bracket) {
@@ -915,7 +1150,7 @@ dialog::backdrop{background:rgba(6,8,7,.82);backdrop-filter:blur(5px)}
       const dataUrl = captureSnapshot(lv, state.cam, nowSec, { noShake: true });
       const info = lv.features.bracket === 'hdr'
         ? `${res.meterEV >= 0 ? '+' : ''}${res.meterEV.toFixed(1)} EV · ${sh.lbl}`
-        : `${valFocus.textContent} · f/${ap}`;
+        : `${E.formatMeters(E.getCurrentFocusDistM(lv, state.cam))} · ${state.cam.af} · f/${ap}`;
       state.bracketSlots[res.slotIdx] = { dataUrl, info };
       renderBracketStrip();
 
@@ -940,9 +1175,9 @@ dialog::backdrop{background:rgba(6,8,7,.82);backdrop-filter:blur(5px)}
             { ok: true, label: '+2 EV Kemer Gölgesi Katmanı', msg: 'Karanlık taş duvar dokusu tertemiz açıldı ve HDR birleştirildi!' }
           ]
         : [
-            { ok: true, label: 'Yakın Odak Katmanı (Gelincik)', msg: '20 cm ön plandaki çiçek jilet gibi kaydedildi.' },
-            { ok: true, label: 'Orta Odak Katmanı (Kulübe)', msg: 'Orta plandaki dağ kulübesi kusursuz netlendi.' },
-            { ok: true, label: 'Uzak Odak Katmanı (Karlı Zirve)', msg: 'Üç odak düzlemi baştan sona keskin Focus-Stack karede birleşti!' }
+            { ok: true, label: '1. Ön Mantar Katmanı (Büyük Kırmızı · 25 cm)', msg: 'Ön plandaki büyük kırmızı mantar ve su damlaları jilet gibi kaydedildi.' },
+            { ok: true, label: '2. Orta Mantar Katmanı (Sarı Mantar · 60 cm)', msg: 'Ortadaki altın sarı mantar ve lamelleri kusursuz netlendi.' },
+            { ok: true, label: '3. Uzak Mantar Katmanı (Küçük Kırmızı · 1,4 m)', msg: 'Üç mantar düzlemi baştan sona keskin Focus-Stack karede birleşti!' }
           ];
       finishLevelResult(lv, { passed: true, stars: 3, checks }, mergedUrl,
         isHdr ? `HDR BİRLEŞTİRME (−2 / 0 / +2 EV) · f/${ap} · ISO ${iso}` : `ODAK BASAMAKLAMA (3 Katman) · f/${ap} · ${sh.lbl} · ISO ${iso}`);
@@ -953,7 +1188,7 @@ dialog::backdrop{background:rgba(6,8,7,.82);backdrop-filter:blur(5px)}
     const motion = E.getSceneMotion(lv, nowSec);
     const evalRes = E.evaluateShot(lv, state.cam, motion);
     const snapUrl = captureSnapshot(lv, state.cam, nowSec);
-    const exifLine = `M · f/${ap} · ${sh.lbl} sn · ISO ${iso} · ${state.cam.af}` + (state.cam.tripod ? ' · Tripod' : '') + (state.cam.ndOn ? ' · ND64' : '');
+    const exifLine = `M · ${focalMm} mm · f/${ap} · ${sh.lbl} sn · ISO ${iso} · ${state.cam.af}` + (state.cam.burst ? ' · Seri Çekim' : '') + (state.cam.tripod ? ' · Tripod' : '') + (state.cam.ndOn ? ' · ND64' : '');
     finishLevelResult(lv, evalRes, snapUrl, exifLine);
   }
 
@@ -1006,53 +1241,117 @@ dialog::backdrop{background:rgba(6,8,7,.82);backdrop-filter:blur(5px)}
   bindDial(slAp, 'apIdx', E.APERTURES.length - 1);
   bindDial(slSh, 'shIdx', E.SHUTTERS.length - 1);
   bindDial(slIso, 'isoIdx', E.ISOS.length - 1);
+  bindDial(slFocal, 'focalIdx', E.FOCAL_LENGTHS.length - 1);
 
   document.querySelectorAll('.step-btn').forEach(b => {
     b.addEventListener('click', () => {
-      const map = { ap: ['apIdx', E.APERTURES.length - 1], sh: ['shIdx', E.SHUTTERS.length - 1], iso: ['isoIdx', E.ISOS.length - 1] };
+      const map = {
+        ap: ['apIdx', E.APERTURES.length - 1],
+        sh: ['shIdx', E.SHUTTERS.length - 1],
+        iso: ['isoIdx', E.ISOS.length - 1],
+        focal: ['focalIdx', E.FOCAL_LENGTHS.length - 1]
+      };
       const [key, max] = map[b.dataset.dial];
-      state.cam[key] = E.clamp(state.cam[key] + Number(b.dataset.d), 0, max);
+      state.cam[key] = E.clamp((state.cam[key] || 0) + Number(b.dataset.d), 0, max);
       E.Sound.dial();
       syncCameraUI();
     });
   });
 
-  slFocus.addEventListener('input', () => { state.cam.focus = Number(slFocus.value); syncCameraUI(); });
-  document.querySelectorAll('[data-fpreset]').forEach(b => {
-    b.addEventListener('click', () => {
-      state.cam.focus = Number(b.dataset.fpreset);
-      E.Sound.dial();
-      syncCameraUI();
-    });
+  slFocus.addEventListener('input', () => { state.cam.mfRing = Number(slFocus.value); syncCameraUI(); });
+  btnMfZero.addEventListener('click', () => {
+    state.cam.mfRing = 0;
+    E.Sound.dial();
+    syncCameraUI();
   });
 
   slTilt.addEventListener('input', () => { state.cam.tilt = Number(slTilt.value) / 10; syncCameraUI(); });
   panSlider.addEventListener('input', () => { state.cam.panX = Number(panSlider.value) / 100; });
 
-  // Vizör üzerinde fare/dokunma ile doğrudan Panning takibi
+  // Vizör üzerinde fare/dokunma ile 1:1 doğrudan Pan Çekim takibi (zoom'da bile fare ucuna kilitli!)
+  function screenNormToPanX(nx) {
+    const fIdx = E.clamp(state.cam.focalIdx !== undefined ? state.cam.focalIdx : 2, 0, E.FOCAL_LENGTHS.length - 1);
+    const zoomScale = 1 + (fIdx / (E.FOCAL_LENGTHS.length - 1)) * 0.44;
+    return E.clamp(0.5 + (nx - 0.5) / zoomScale, 0, 1);
+  }
   screenWrap.addEventListener('pointermove', e => {
     const lv = E.LEVELS[state.curIdx];
     if (state.mode !== 'viewfinder' || !lv.features.pan) return;
-    const rect = screenWrap.getBoundingClientRect();
-    state.cam.panX = E.clamp((e.clientX - rect.left) / rect.width, 0, 1);
+    const rect = canvas.getBoundingClientRect();
+    const nx = E.clamp((e.clientX - rect.left) / rect.width, 0, 1);
+    state.cam.panX = screenNormToPanX(nx);
     panSlider.value = Math.round(state.cam.panX * 100);
   });
 
   document.querySelectorAll('.af-btn').forEach(b => {
     b.addEventListener('click', () => {
-      state.cam.af = b.dataset.af;
+      const lv = E.LEVELS[state.curIdx];
+      const nextAf = b.dataset.af;
+      state.cam.af = nextAf;
+      state.cam.afPoint = null;
+      state.cam.afLocked = false;
+      state.cam.afTracking = false;
+      state.cam.afOnSubject = false;
+      if (nextAf === 'MF') {
+        state.cam.mfRing = 0;
+        showToast('MF (Manuel Netleme) seçildi: Netleme halkası 0 noktasında — sola (Yakın) veya sağa (Uzak) çevirerek netleştir!', true);
+      } else if (nextAf === 'AF-S') {
+        showToast('AF-S seçildi: Netlemek istediğin yere vizörde tıkla!', true);
+      } else if (nextAf === 'AF-C') {
+        showToast(lv.features.pan
+          ? 'AF-C seçildi: Önce bisikletliye tıklayarak takibe kilitle, sonra takip ederken tekrar tıklayıp (veya Space ile) çek!'
+          : 'AF-C seçildi: Sürekli takip için vizörde doğrudan konunun üzerine tıkla!', true);
+      }
+      afChoiceRow.classList.remove('is-needs');
       E.Sound.dial();
       syncCameraUI();
     });
   });
-  btnTripod.addEventListener('click', () => { state.cam.tripod = !state.cam.tripod; E.Sound.dial(); syncCameraUI(); });
-  btnNd.addEventListener('click', () => { state.cam.ndOn = !state.cam.ndOn; E.Sound.dial(); syncCameraUI(); });
+  btnBurst.addEventListener('click', () => {
+    state.cam.burst = !state.cam.burst;
+    E.Sound.dial();
+    showToast(state.cam.burst
+      ? '⚡ Seri Çekim AÇIK (opsiyonel): Pan çekim, makro ve uçan kuşta 3 hızlı kare çekerek isabeti artırır.'
+      : 'Tek Kare çekim moduna dönüldü.', true);
+    syncCameraUI();
+  });
+  document.querySelectorAll('[data-tripod]').forEach(b => {
+    b.addEventListener('click', () => {
+      state.cam.tripod = b.dataset.tripod === 'true';
+      tripodChoiceRow.classList.remove('is-needs');
+      clearToast();
+      E.Sound.dial();
+      syncCameraUI();
+    });
+  });
+  document.querySelectorAll('[data-nd]').forEach(b => {
+    b.addEventListener('click', () => {
+      state.cam.ndOn = b.dataset.nd === 'true';
+      ndChoiceRow.classList.remove('is-needs');
+      clearToast();
+      E.Sound.dial();
+      syncCameraUI();
+    });
+  });
 
   document.getElementById('btnHint').addEventListener('click', () => { hintText.hidden = !hintText.hidden; });
 
-  // Yürüyüş düğmeleri (basılı tutma + tıklama)
+  // Yürüyüş düğmeleri (basılı tutma + tıklama) + Sayfa açılışında & ilk herhangi bir tıklama/tuşta Mario yürüyüş müziğini başlat!
+  let bgmUnlocked = false;
+  function ensureWalkBgm() {
+    bgmUnlocked = true;
+    if (state.mode === 'walk' && E.Sound.isEnabled() && E.Sound.isBgmEnabled()) {
+      E.Sound.startBgm();
+    }
+  }
+  const unlockBgmOnAnyGesture = e => {
+    if (e.target && e.target.closest && e.target.closest('#btnMusic, #btnSound')) return;
+    ensureWalkBgm();
+  };
+  window.addEventListener('pointerdown', unlockBgmOnAnyGesture, { capture: true, passive: true });
+  window.addEventListener('keydown', unlockBgmOnAnyGesture, { capture: true });
   const holdWalk = (btn, dir) => {
-    const on = () => { state.targetX = null; state.keys[dir] = true; };
+    const on = () => { ensureWalkBgm(); state.targetX = null; state.keys[dir] = true; };
     const off = () => { state.keys[dir] = false; };
     btn.addEventListener('pointerdown', on);
     btn.addEventListener('pointerup', off);
@@ -1062,21 +1361,58 @@ dialog::backdrop{background:rgba(6,8,7,.82);backdrop-filter:blur(5px)}
   holdWalk(document.getElementById('btnWalkL'), 'left');
   holdWalk(document.getElementById('btnWalkR'), 'right');
 
-  // Canvas tıklama: Yürüyüşte istasyona git, Vizörde (Panning/Sokak/Kuş) doğrudan DEKLANŞÖR!
+  // Canvas tıklama: Yürüyüşte istasyona git; Vizörde AF-S/AF-C netleme & takip (Panning'de deklanşör!)
   canvas.addEventListener('click', e => {
     if (state.mode === 'viewfinder') {
       const lv = E.LEVELS[state.curIdx];
-      if (lv.features.pan || lv.features.timing) {
-        if (lv.features.pan) {
-          const rect = screenWrap.getBoundingClientRect();
-          state.cam.panX = E.clamp((e.clientX - rect.left) / rect.width, 0, 1);
-          panSlider.value = Math.round(state.cam.panX * 100);
+      const rect = canvas.getBoundingClientRect();
+      const nx = E.clamp((e.clientX - rect.left) / rect.width, 0, 1);
+      const ny = E.clamp((e.clientY - rect.top) / rect.height, 0, 1);
+
+      if (lv.features.pan) {
+        state.cam.panX = screenNormToPanX(nx);
+        panSlider.value = Math.round(state.cam.panX * 100);
+        // Önce Netleme Modu seçilmemişse uyar — hem seçip hem çekmeye çalışma!
+        if (state.cam.af === null) {
+          afChoiceRow.classList.remove('is-needs');
+          void afChoiceRow.offsetWidth;
+          afChoiceRow.classList.add('is-needs');
+          showToast('Önce sağdan Destek, ND Filtre ve Netleme Modunu (AF-S / AF-C / MF) seç!', false);
+          return;
+        }
+        // AF-S veya AF-C henüz kilitlenmediyse ilk tıklama YALNIZCA netleme/takip kilitler, çekmez!
+        if ((state.cam.af === 'AF-S' || state.cam.af === 'AF-C') && !state.cam.afLocked) {
+          const motion = E.getSceneMotion(lv, latestT);
+          const res = E.handleViewfinderFocusClick(lv, state.cam, nx, ny, motion);
+          if (res.handled) {
+            if (res.onSubject) E.Sound.focusBeep(); else E.Sound.dial();
+            showToast(res.msg + (res.onSubject ? ' Şimdi takip edip tekrar tıkla veya Space ile çek!' : ''), res.onSubject);
+            syncCameraUI();
+          }
+          return;
         }
         triggerShutter(latestT);
+        return;
+      }
+
+      if (state.cam.af === 'AF-S' || state.cam.af === 'AF-C') {
+        const motion = E.getSceneMotion(lv, latestT);
+        const res = E.handleViewfinderFocusClick(lv, state.cam, nx, ny, motion);
+        if (res.handled) {
+          if (res.onSubject) E.Sound.focusBeep(); else E.Sound.dial();
+          showToast(res.msg, res.onSubject);
+          syncCameraUI();
+        }
+      } else if (state.cam.af === null) {
+        afChoiceRow.classList.remove('is-needs');
+        void afChoiceRow.offsetWidth;
+        afChoiceRow.classList.add('is-needs');
+        showToast('Önce sağdan bir Netleme Modu (AF-S, AF-C veya MF) seç!', false);
       }
       return;
     }
     if (state.mode !== 'walk') return;
+    ensureWalkBgm();
     const rect = canvas.getBoundingClientRect();
     const cx = ((e.clientX - rect.left) / rect.width) * canvas.width;
     const cy = ((e.clientY - rect.top) / rect.height) * canvas.height;
@@ -1116,11 +1452,14 @@ dialog::backdrop{background:rgba(6,8,7,.82);backdrop-filter:blur(5px)}
   document.addEventListener('keydown', e => {
     if (resultDialog.open || albumDialog.open) return;
     if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+      ensureWalkBgm();
       state.targetX = null; state.keys.left = true;
     } else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+      ensureWalkBgm();
       state.targetX = null; state.keys.right = true;
     } else if ((e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') && state.mode === 'walk') {
       e.preventDefault();
+      ensureWalkBgm();
       triggerHop(false, 315);
     } else if (e.key === ' ') {
       e.preventDefault();
@@ -1146,12 +1485,25 @@ dialog::backdrop{background:rgba(6,8,7,.82);backdrop-filter:blur(5px)}
     renderLevelStrip();
   });
 
+  const btnMusic = document.getElementById('btnMusic');
+  btnMusic.addEventListener('click', () => {
+    const next = !E.Sound.isBgmEnabled();
+    E.Sound.setBgmEnabled(next);
+    btnMusic.setAttribute('aria-pressed', String(next));
+    btnMusic.textContent = next ? '🎵 Müzik Açık' : '🎵 Müzik Kapalı';
+    if (next && state.mode === 'walk') {
+      bgmUnlocked = true;
+      E.Sound.startBgm();
+    }
+  });
+
   const btnSound = document.getElementById('btnSound');
   btnSound.addEventListener('click', () => {
     const next = !E.Sound.isEnabled();
     E.Sound.setEnabled(next);
     btnSound.setAttribute('aria-pressed', String(next));
     btnSound.textContent = next ? '🔊 Ses Açık' : '🔇 Sessiz';
+    if (next && state.mode === 'walk' && bgmUnlocked && E.Sound.isBgmEnabled()) E.Sound.startBgm();
   });
 
   document.getElementById('btnResetGame').addEventListener('click', () => {
@@ -1200,6 +1552,7 @@ dialog::backdrop{background:rgba(6,8,7,.82);backdrop-filter:blur(5px)}
   // ANA 60 FPS OYUN DÖNGÜSÜ
   // =========================================================================
   let prevMs = performance.now();
+  const panHist = []; // ~180 ms kayan pencere ile el titremesiz & tıklama-dostu gerçek kamera hızı (panVel)!
   function loop(nowMs) {
     const dt = Math.min(0.05, (nowMs - prevMs) / 1000);
     prevMs = nowMs;
@@ -1260,9 +1613,15 @@ dialog::backdrop{background:rgba(6,8,7,.82);backdrop-filter:blur(5px)}
         ? `📍 ${E.LEVELS[state.curIdx].name} · Çekime hazır`
         : '← → ile sahneye yürü veya pedlere tıkla';
 
+      // Gece bölümüne yaklaşırken müziği yumuşak yıldızlı çelesta tınısına geçir
+      const distNight = Math.abs(state.playerX - stationX(9));
+      E.Sound.setBgmNight(E.clamp(1 - distNight / SPACING, 0, 1));
       E.drawOverworld(ctx, canvas.width, canvas.height, state, t);
     } else if (state.mode === 'raising') {
       state.raisingCam += dt * 3.4;
+      // Gece bölümüne yaklaşırken müziği yumuşak yıldızlı çelesta tınısına geçir
+      const distNight = Math.abs(state.playerX - stationX(9));
+      E.Sound.setBgmNight(E.clamp(1 - distNight / SPACING, 0, 1));
       E.drawOverworld(ctx, canvas.width, canvas.height, state, t);
       // Sinematik vizör kararma geçişi
       const fade = E.clamp((state.raisingCam - 0.55) / 0.45, 0, 1);
@@ -1273,35 +1632,70 @@ dialog::backdrop{background:rgba(6,8,7,.82);backdrop-filter:blur(5px)}
       if (state.raisingCam >= 1) enterViewfinder();
     } else if (state.mode === 'viewfinder') {
       const lv = E.LEVELS[state.curIdx];
-      // Panning bölümünde klavye ile de vizör kaydırma (bisiklet hızına uyumlu)
+      // Panning bölümünde klavye ile de vizör kaydırma (bisiklet hızına = 0.25/sn birebir uyumlu!) + kayan pencereli gerçek kamera hızı (panVel)
       if (lv.features.pan) {
-        if (state.keys.left) { state.cam.panX = E.clamp(state.cam.panX - dt * 0.34, 0, 1); panSlider.value = Math.round(state.cam.panX * 100); }
-        if (state.keys.right) { state.cam.panX = E.clamp(state.cam.panX + dt * 0.34, 0, 1); panSlider.value = Math.round(state.cam.panX * 100); }
+        if (state.keys.left) { state.cam.panX = E.clamp(state.cam.panX - dt * 0.25, 0, 1); panSlider.value = Math.round(state.cam.panX * 100); }
+        if (state.keys.right) { state.cam.panX = E.clamp(state.cam.panX + dt * 0.25, 0, 1); panSlider.value = Math.round(state.cam.panX * 100); }
+        panHist.push({ t, x: state.cam.panX });
+        while (panHist.length > 2 && (t - panHist[0].t) > 0.24) panHist.shift();
+        // Tıklama anında parmağın ~40-70ms durmasını tolere etmek için 0.05..0.22 sn önceki örnekten ortalama hızı al!
+        let ref = panHist[0];
+        let end = panHist[panHist.length - 1];
+        // En son 45ms'de ani duruş olduysa (tıklama anı), 45ms önceki örneği bitiş kabul et
+        for (let i = panHist.length - 1; i >= 1; i--) {
+          if (t - panHist[i].t >= 0.045) { end = panHist[i]; break; }
+        }
+        const spanT = end.t - ref.t;
+        const recentMove = Math.abs(state.cam.panX - panHist[Math.max(0, panHist.length - 4)].x);
+        if (spanT >= 0.04 && (recentMove > 0.0015 || Math.abs(end.x - ref.x) > 0.006)) {
+          const winVel = (end.x - ref.x) / spanT;
+          state.cam.panVel = (state.cam.panVel || 0) * 0.45 + winVel * 0.55;
+        } else {
+          state.cam.panVel = (state.cam.panVel || 0) * Math.exp(-dt * 7.5);
+          if (Math.abs(state.cam.panVel) < 0.005) state.cam.panVel = 0;
+        }
+      } else {
+        panHist.length = 0;
+        state.cam.panVel = 0;
       }
       E.renderViewfinderScene(ctx, canvas.width, canvas.height, lv, state.cam, t);
       // AF kilit görseli
       const mot = E.getSceneMotion(lv, t);
-      const panLocked = lv.key === 'panning' && Math.abs((mot.bikeX || 0) - state.cam.panX) <= 0.15 && mot.inZone;
+      const pv = state.cam.panVel || 0;
+      const shV = E.SHUTTERS[state.cam.shIdx].v;
+      const slowPen = shV > (1 / 12) ? E.clamp((1 / 15) / shV, 0.22, 1) : 1;
+      const matchTol = (state.cam.burst ? 0.105 : 0.085) * slowPen;
+      const bikeBlurNow = Math.max(0, Math.abs(0.25 - pv) - matchTol) * shV * 2800;
+      const bgBlurNow = Math.abs(pv) * shV * 3200;
+      const panLocked = lv.key === 'panning'
+        && Math.abs((mot.bikeX || 0) - state.cam.panX) <= (state.cam.burst ? 0.16 : 0.135)
+        && mot.inZone
+        && bikeBlurNow <= 0.5
+        && bgBlurNow >= 9.0;
       if (lv.features.pan) {
         hudPanHint.className = 'vf-chip ' + (panLocked ? 'is-on' : '');
         hudPanHint.textContent = panLocked
-          ? '✓ KİLİTLENDİ — ŞİMDİ VİZÖRE TIKLA (veya SPACE)!'
-          : '⇄ Fareyle bisikletliyi takip et · Vizöre TIKLA veya SPACE ile çek';
+          ? '✓ BİSİKLETLİ JİLET GİBİ NET — ŞİMDİ SPACE veya TIKLA!'
+          : (pv < 0.04
+            ? '⇄ Çerçeveyi bisikletlide tutup SAĞA KAYDIR (İpucu: kaydırırken SPACE kolaydır!)'
+            : '⇄ Bisikletliyle aynı hızda kaydır — çerçeve yeşil yanınca SPACE veya tıkla!');
       }
       const locked = (lv.key === 'street' && mot.inBeam)
         || (lv.key === 'bird' && mot.inZone && state.cam.af === 'AF-C')
         || panLocked
-        || (lv.key === 'portrait' && state.cam.focus >= 38 && state.cam.focus <= 62)
-        || (lv.key === 'macro' && state.cam.focus <= 26);
+        || (state.cam.af === 'MF' && E.isMfSharp(lv, state.cam))
+        || (state.cam.afLocked && state.cam.afOnSubject);
       afReticle.classList.toggle('is-lock', locked);
     }
 
     requestAnimationFrame(loop);
   }
 
-  // Başlangıç
+  // Başlangıç (tarayıcı izin veriyorsa açılışta hemen müziği başlat; engel koyarsa ilk tıklama/tuşla anında başlar!)
   loadLevelConfig(0);
   exitViewfinder();
+  bgmUnlocked = true;
+  E.Sound.startBgm();
   requestAnimationFrame(loop);
 })();
 </script>

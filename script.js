@@ -54,12 +54,14 @@
   const filters = document.querySelectorAll('#portfoy .filter-button');
   let shown = 24;
   function renderWorks(category) {
+    if (!workGrid || !more || !load) return;
     cards.forEach((card,i) => {
       card.hidden = category === 'all' ? i >= shown : card.dataset.category !== category;
     });
     more.hidden = category !== 'all';
     load.hidden = shown >= cards.length;
-    document.getElementById('workCount').textContent = cards.length + ' fotoğraftan ' + shown + ' tanesi gösteriliyor';
+    const wc = document.getElementById('workCount');
+    if (wc) wc.textContent = cards.length + ' fotoğraftan ' + shown + ' tanesi gösteriliyor';
   }
   const updatePortfolioBar = () => {
     if (!portfolioBar || !workGrid) return;
@@ -67,9 +69,11 @@
     const gridRect = workGrid.getBoundingClientRect();
     portfolioBar.classList.toggle('is-stuck', barRect.top <= 1 && gridRect.top < barRect.bottom + 8);
   };
-  window.addEventListener('scroll', updatePortfolioBar, {passive: true});
-  window.addEventListener('resize', updatePortfolioBar, {passive: true});
-  updatePortfolioBar();
+  if (portfolioBar && workGrid) {
+    window.addEventListener('scroll', updatePortfolioBar, {passive: true});
+    window.addEventListener('resize', updatePortfolioBar, {passive: true});
+    updatePortfolioBar();
+  }
 
   filters.forEach(button => button.addEventListener('click', () => {
     filters.forEach(b => {
@@ -87,13 +91,15 @@
       }
     }
   }));
-  load.addEventListener('click', () => {
-    const start = shown;
-    shown = Math.min(cards.length, shown + 24);
-    renderWorks('all');
-    cards[start]?.focus({preventScroll:true});
-  });
-  renderWorks('all');
+  if (load) {
+    load.addEventListener('click', () => {
+      const start = shown;
+      shown = Math.min(cards.length, shown + 24);
+      renderWorks('all');
+      cards[start]?.focus({preventScroll:true});
+    });
+  }
+  if (workGrid && more && load) renderWorks('all');
   bindFilters('#videolar',document.querySelectorAll('.ug-films article'));
 
 
@@ -369,9 +375,9 @@ if(eduInput&&eduOut){
   items.push({
    tag:'OYUN · 12 SEVİYE',cls:'t-work',
    title:'Kadraj Yolculuğu (İnteraktif Oyun)',
-   desc:'Manzara, portre, kar, sokak, mimari, makro, şelale, panning, kuş, gece, HDR ve odak basamaklama.',
+   desc:'Manzara, portre, kar, sokak, mimari, makro, şelale, pan çekim, kuş, gece, HDR ve odak basamaklama.',
    href:gameEl.getAttribute('href'),
-   keys:normTr('oyun kadraj yolculugu manzara portre kar sokak mimari makro selale panning kus gece hdr aeb odak basamaklama focus stack tripod nd')
+   keys:normTr('oyun kadraj yolculugu manzara portre kar sokak mimari makro selale panning pan cekim seri cekim kus gece hdr aeb odak basamaklama focus stack tripod nd')
   });
  }
  items.push(
@@ -380,6 +386,7 @@ if(eduInput&&eduOut){
   {tag:'UYGULAMA',cls:'t-work',title:'Kadraj EXIF (EXIF Okuyucu)',desc:'Fotoğrafın kamera, lens, diyafram, enstantane ve ISO bilgisini incele.',href:'kadraj-exif.html',keys:normTr('kadraj exif metadata cekim bilgisi kamera lens')},
   {tag:'UYGULAMA',cls:'t-work',title:'Kadraj Analiz (Kompozisyon & Işık)',desc:'Fotoğrafına üçler, altın oran, Fibonacci ve ton analizi uygula.',href:'kadraj-analyze.html',keys:normTr('kadraj analiz kompozisyon altin oran ucler histogram')},
   {tag:'UYGULAMA',cls:'t-work',title:'Kadraj Paylaş (Çerçeve & Filigran)',desc:'EXIF çerçeveli ve logolu/filigranlı sosyal medya paylaşımı hazırla.',href:'kadraj-social.html',keys:normTr('kadraj paylas social cerceve filigran logo instagram')},
+  {tag:'UYGULAMA',cls:'t-work',title:'Kadraj Plan (Işık, Rota & Saha Raporu)',desc:'Güneş/ay açısı, 3B gölge haritası, hava durumu, yol süresi ve yazdırılabilir A4 saha raporu.',href:'kadraj-plan.html',keys:normTr('kadraj plan isik haritasi gun dogumu batimi altin saat mavi saat hava durumu rota canta rapor pdf')},
   {tag:'3B SERGİ',cls:'t-card',title:'3B Sanal Sergi Salonu (136 Eser)',desc:'Açık planlı, giriş afişli ve spot aydınlatmalı 3 boyutlu sergiyi gez.',href:'sergi.html',keys:normTr('3b sergi sanal galeri portfoy')}
  );
 
