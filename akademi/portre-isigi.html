@@ -7,212 +7,231 @@
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<meta name="description" content="Mona Lisa bel planı stüdyosunda Anahtar, Dolgu, Kontur ve Arka Plan ışıklarını yerleştirip kaldır; Siyah, Gri ve Beyaz kağıt fonda Rembrandt, Split, Kelebek, Loop, Broad/Short, Jaluzi, Tiyatro Spotu, Low-Key ve High-Key aydınlatmalarını canlı dene.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<meta name="description" content="3B bel planı stüdyosunda Anahtar, Dolgu, Kontur ve Arka Plan ışıklarını yerleştirip kaldır; Siyah, Gri ve Beyaz kağıt fonda Rembrandt, Split, Kelebek, Loop, Broad/Short, Jaluzi, Tiyatro Spotu, Low-Key ve High-Key aydınlatmalarını canlı dene.">
 <style>
-*{box-sizing:border-box}
-:root{
- --bg:#101211;--card:#171a18;--card2:#1d211e;--line:#2d312e;
- --ink:#f5f2eb;--muted:#b2b6ae;--gold:#e8c288;--ok:#6fd195;--warn:#f0a85b;--err:#ef7c6d;--sky:#6fb8ff;
-}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,sans-serif;color-scheme:dark;min-height:100dvh}
+:root{--sans:'DM Sans',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--serif:'Iowan Old Style','Baskerville','Palatino Linotype',Georgia,serif}
+*{box-sizing:border-box;font-size:inherit}
+html{background:#121413;scroll-behavior:smooth}
+body{margin:0;min-height:100dvh;--bg:#121413;--panel:#1b1e1c;--card:#232724;--fg:#f6f3eb;--muted:#a4a8a2;--gold:#e3c18c;--green:#6ee09a;--sky:#7ec4ff;--warm:#f5a957;--err:#ef7c6d;--line:rgba(255,255,255,.11);--line2:rgba(255,255,255,.18);background:var(--bg);color:var(--fg);font:13px/1.35 var(--sans);-webkit-font-smoothing:antialiased;color-scheme:dark}
+body.light{--bg:#eeede7;--panel:#f8f7f2;--card:#efede6;--fg:#181a17;--muted:#5e625b;--gold:#8b5d22;--green:#197a54;--sky:#1d67a8;--warm:#c46a1c;--err:#b93b32;--line:rgba(24,26,23,.12);--line2:rgba(24,26,23,.22);color-scheme:light}
 a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+p{margin:0}
+small,em,summary{color:var(--gold)}
 [hidden]{display:none!important}
+button{font:inherit;font-size:12px;font-weight:500;color:var(--fg);background:var(--card);border:1px solid var(--line2);padding:5px 10.5px;border-radius:8px;cursor:pointer;max-width:100%;transition:background .15s,color .15s,border-color .15s}
+button:hover,button.on,button[aria-pressed=true]{background:var(--gold);color:#141614;border-color:var(--gold);font-weight:600}
+body.light button:hover,body.light button.on,body.light button[aria-pressed=true]{color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+main{width:min(1440px,96%);margin:8px auto 22px}
 
-/* Sticky Üst Bar (#ugTop) */
-#ugTop{position:sticky;top:0;isolation:isolate;z-index:65;box-sizing:border-box;display:block;width:100%;margin:0;padding:0;background:#141614;color:#faf8f3;border-bottom:1px solid #ffffff1c;box-shadow:0 6px 20px rgba(0,0,0,.22);font:14px/1.3 system-ui,sans-serif}
+/* Üst Bar (#ugTop) */
+#ugTop{position:relative;isolation:isolate;z-index:65;box-sizing:border-box;display:block;width:100%;margin:0;padding:0;background:#141614;color:#faf8f3;border-bottom:1px solid #ffffff1c;font:14px/1.3 var(--sans)}
 #ugTop *{box-sizing:border-box}
-#ugTop .ugHead{display:grid;grid-template-columns:1fr minmax(0,auto) 1fr;align-items:center;gap:15px;width:100%;max-width:1520px;min-height:68px;padding:10px clamp(16px,3vw,44px);margin:auto}
-#ugTop .ugHome,#ugTop .ugBack{margin:0;border:0;background:none;display:flex;align-items:center;padding:4px 0;white-space:nowrap;min-height:34px}
+#ugTop .ugHead{display:grid;grid-template-columns:1fr minmax(0,auto) 1fr;align-items:center;gap:14px;width:100%;max-width:1600px;min-height:58px;padding:8px clamp(16px,3vw,44px);margin:auto}
+#ugTop .ugHome,#ugTop .ugBack{margin:0;border:0;background:none;display:flex;align-items:center;padding:4px 0;white-space:nowrap;min-height:32px}
 #ugTop .ugHome{justify-self:end}
-#ugTop .ug-name{color:#ddbf91;font:italic 400 clamp(20px,1.8vw,26px)/1.2 'Iowan Old Style',Baskerville,Georgia,serif;letter-spacing:-.02em}
-#ugTop .ugBack{justify-self:start;gap:9px;font:500 14px/1.3 system-ui,sans-serif;color:#cccac5}
+#ugTop .ug-name{color:#ddbf91;font:italic 400 clamp(19px,1.8vw,25px)/1.2 var(--serif);letter-spacing:-.02em}
+#ugTop .ugBack{justify-self:start;gap:9px;font:500 13.5px/1.3 var(--sans);color:#cccac5}
 #ugTop .ugBack svg{display:block;flex:none;width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6}
 #ugTop .ugBack:hover,#ugTop .ugHome:hover .ug-name{color:#ffe1ac}
 #ugTop .modules{display:block;position:relative;min-width:0;max-width:54vw;width:fit-content;justify-self:center;text-align:center}
-#ugTop summary{display:flex;align-items:center;justify-content:center;padding:3px 0;gap:10px;list-style:none;cursor:pointer;color:#faf8f3}
+#ugTop summary{display:flex;align-items:center;justify-content:center;padding:2px 0;gap:10px;list-style:none;cursor:pointer;color:#faf8f3}
 #ugTop summary::-webkit-details-marker{display:none}
 #ugTop summary:after{content:'';display:block;width:8px;height:8px;border:solid #dbbb88;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);flex:none}
 #ugTop details[open] summary:after{transform:translateY(3px) rotate(225deg)}
-#ugTop .ugTitle{display:inline;margin:0;font:500 clamp(21px,2.2vw,33px)/1.14 'Iowan Old Style',Baskerville,Georgia,serif;letter-spacing:-.024em;color:inherit}
+#ugTop .ugTitle{display:inline;margin:0;font:500 clamp(21px,2.2vw,31px)/1.12 var(--serif);letter-spacing:-.024em;color:inherit}
 #ugTop .ugTitle em{font:inherit;font-style:italic;color:#debf90}
-#ugTop .ugMenu{position:absolute;z-index:5;top:calc(100% + 7px);left:50%;transform:translateX(-50%);width:min(330px,92vw);max-height:65dvh;overflow:auto;padding:6px;background:#202320;border:1px solid #ffffff2b;box-shadow:0 16px 40px #0007;border-radius:10px}
-#ugTop .ugMenu a{display:block;text-align:left;font:14px/1.35 system-ui;color:#f2efe8;padding:10px 12px;border-radius:5px}
+#ugTop .ugMenu{position:absolute;z-index:20;top:calc(100% + 7px);left:50%;transform:translateX(-50%);width:min(330px,92vw);max-height:65dvh;overflow:auto;padding:6px;background:#202320;border:1px solid #ffffff2b;box-shadow:0 16px 40px #0007;border-radius:10px}
+#ugTop .ugMenu a{display:block;text-align:left;font:14px/1.35 var(--sans);color:#f2efe8;padding:9px 12px;border-radius:5px}
 #ugTop .ugMenu a:is(:hover,:focus,[aria-current]){color:#efcd98;background:#ffffff0e}
-#ugTop .ugTools{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;width:100%;padding:6px 10px;background:#1a1c1a;border-top:1px solid #ffffff12}
-#ugTop .ugTools button{min-height:30px;padding:5px 11px;font:500 12px/1.3 system-ui;border-radius:6px;background:#ffffff08;color:#f2eee7;border:1px solid #ffffff2e}
-#ugTop .ugTools button[aria-pressed=true]{background:var(--gold);color:#141614;border-color:var(--gold);font-weight:650}
-#ugTop .ugTools button:hover{border-color:var(--gold);color:#ffe4b5}
-#ugTop .ugTools button[aria-pressed=true]:hover{color:#141614}
 
-main{max-width:1380px;margin:0 auto;padding:16px clamp(14px,2.8vw,34px) 52px}
+/* Kompakt Üst Araç Çubuğu & Stil Barı */
+.top-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;padding:6px 10px;background:var(--panel);border:1px solid var(--line);border-radius:11px;margin:0 0 8px}
+.top-tools button{min-height:29px;padding:4.5px 11px;font-size:11.6px}
+.tool-sep{width:1px;height:16px;background:var(--line2);margin:0 2px}
+.btn-accent{background:rgba(110,224,154,.12);border-color:rgba(110,224,154,.38);color:var(--green);font-weight:600}
+.btn-accent:hover,.btn-accent[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#101713}
+body.light .btn-accent{background:rgba(25,122,84,.09);border-color:rgba(25,122,84,.34);color:var(--green)}
+body.light .btn-accent:hover,body.light .btn-accent[aria-pressed=true]{background:var(--green);color:#fff}
 
-/* Görev Barı */
-.mission-bar{background:var(--card);border:1px solid #524733;border-radius:14px;padding:14px 18px;margin-bottom:14px}
-.mission-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px}
-.mission-pills{display:flex;gap:6px;flex-wrap:wrap}
-.mission-pills button{padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:#1f2320;color:#d6d2c9;font:600 12px/1.2 system-ui}
-.mission-pills button.is-on{background:var(--gold);color:#141614;border-color:var(--gold)}
-.mission-pills button.is-done{border-color:rgba(111,209,149,.65);color:var(--ok)}
-.mission-pills button.is-on.is-done{background:var(--ok);color:#101a13;border-color:var(--ok)}
-.mission-body{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
-.mission-body h2{margin:0 0 4px;font:500 18px/1.25 Georgia,serif;color:#faf6ee}
-.mission-body p{margin:0;font-size:13.5px;color:#d4d0c7}
-.mission-status{padding:7px 12px;border-radius:8px;font:600 12.5px/1.35 system-ui;background:#232724;border:1px solid var(--line);color:#ddd9cf;max-width:350px}
-.mission-status.ok{background:rgba(111,209,149,.13);border-color:rgba(111,209,149,.5);color:#bdf3d0}
-.mission-status.warn{background:rgba(240,168,91,.13);border-color:rgba(240,168,91,.5);color:#fae0bc}
+/* 7 Pratik Görev Şeridi */
+.mission-bar{background:var(--panel);border:1px solid rgba(227,193,140,.42);border-radius:11px;padding:9px 13px;margin-bottom:8px}
+.mission-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.mission-pills{display:flex;gap:5px;flex-wrap:wrap}
+.mission-pills button{padding:3.5px 9px;border-radius:999px;font-size:11px;background:var(--card);border:1px solid var(--line2);color:var(--fg)}
+.mission-pills button.is-on{background:var(--gold);color:#141614;border-color:var(--gold);font-weight:700}
+.mission-pills button.is-done{border-color:var(--green);color:var(--green)}
+.mission-pills button.is-on.is-done{background:var(--green);color:#101713;border-color:var(--green)}
+body.light .mission-pills button.is-on,body.light .mission-pills button.is-on.is-done{color:#fff}
+.mission-body{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding-top:6px;border-top:1px solid var(--line)}
+.mission-body h2{margin:0 0 2px;font:500 15.5px/1.22 var(--serif);color:var(--fg)}
+.mission-body p{margin:0;font-size:12.2px;color:var(--muted)}
+.mission-status{padding:6px 10px;border-radius:8px;font:600 11.4px/1.3 var(--sans);background:var(--card);border:1px solid var(--line2);color:var(--fg);max-width:340px}
+.mission-status.ok{background:rgba(110,224,154,.14);border-color:rgba(110,224,154,.48);color:var(--green)}
+.mission-status.warn{background:rgba(245,169,87,.14);border-color:rgba(245,169,87,.48);color:var(--warm)}
 
-/* Aydınlatma Stilleri: 3 Sekme × 6 Stil (18 Stil) */
-.style-bar{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:10px 12px;margin-bottom:14px}
-.style-tabs{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
-.tab-group{display:flex;gap:6px;flex-wrap:wrap}
-.tab-btn{padding:5px 11px;border-radius:999px;border:1px solid #353936;background:#141715;color:#cbc7be;font:600 11.5px/1.2 system-ui}
-.tab-btn:hover{border-color:var(--gold)}
-.tab-btn[aria-pressed=true]{background:rgba(232,194,136,.18);border-color:var(--gold);color:var(--gold)}
-.preset-strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
-.pbtn{display:flex;flex-direction:column;gap:2px;text-align:left;padding:7px 9px;border-radius:9px;border:1px solid #2f3330;background:#141715;color:#dad6cd;transition:border-color .15s,background .15s}
-.pbtn strong{font:600 12px/1.25 system-ui;color:#f5f1e8}
-.pbtn small{font:500 10.4px/1.25 system-ui;color:#9ea39b}
-.pbtn:hover{border-color:#7d6b4e;background:#1c201d}
-.pbtn[aria-pressed=true]{border-color:var(--gold);background:rgba(232,194,136,.14)}
-.pbtn[aria-pressed=true] strong{color:var(--gold)}
+/* Kompakt 18 Aydınlatma Stili Barı */
+.style-bar{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:7px 10px;margin-bottom:8px}
+.style-tabs{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.tab-group{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.style-kicker{font:700 9.6px/1.2 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-right:3px}
+.tab-btn{padding:3.5px 9.5px;border-radius:999px;font-size:11px;background:var(--card);border:1px solid var(--line2);color:var(--muted)}
+.tab-btn:hover{border-color:var(--gold);color:var(--fg);background:var(--card)}
+.tab-btn[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#141614;font-weight:700}
+body.light .tab-btn[aria-pressed=true]{color:#fff}
+.style-hint{font-size:11px;color:var(--muted)}
+.preset-strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.pbtn{display:flex;flex-direction:column;gap:1px;text-align:left;padding:5px 8px;border-radius:8px;border:1px solid var(--line2);background:var(--card);color:var(--fg)}
+.pbtn strong{font:600 11.4px/1.18 var(--sans);color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbtn small{font:500 9.6px/1.15 var(--sans);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbtn:hover{border-color:var(--gold);background:rgba(227,193,140,.14);color:var(--fg)}
+.pbtn:hover strong{color:var(--gold)}
+.pbtn[aria-pressed=true]{border-color:var(--gold);background:var(--gold);color:#141614}
+.pbtn[aria-pressed=true] strong{color:#141614}
+.pbtn[aria-pressed=true] small{color:#2a261d}
+body.light .pbtn[aria-pressed=true],body.light .pbtn[aria-pressed=true] strong{color:#fff}
+body.light .pbtn[aria-pressed=true] small{color:rgba(255,255,255,.85)}
 
-/* Ana 2 Sütun */
-.stage{display:grid;grid-template-columns:minmax(0,1.34fr) minmax(375px,1fr);gap:16px;align-items:start}
-.studio-panel,.ctrl-panel{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.panel-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:9px 14px;background:#141715;border-bottom:1px solid var(--line)}
-.panel-bar-title{font:600 11.2px/1.2 system-ui;letter-spacing:.11em;text-transform:uppercase;color:var(--gold)}
-.val-pill{font:600 11.5px/1.2 ui-monospace,monospace;padding:3px 8px;border-radius:999px;background:#121513;border:1px solid #353936;color:var(--gold)}
-.bar-mini-group{display:flex;gap:5px;flex-wrap:wrap}
-.mini-btn{padding:4px 9px;border-radius:6px;border:1px solid #353936;background:#1f2320;color:#dedad1;font:600 11px/1.2 system-ui}
-.mini-btn:hover{border-color:var(--gold)}
-.mini-btn[aria-pressed=true]{background:var(--gold);color:#141614;border-color:var(--gold)}
+/* Kompakt 3 Sütun: Sol Dar Işık Masası | Orta Dengeli 3B Portre | Sağ Stüdyo Planı + Analiz + Hoca Notu */
+.desk{display:grid;grid-template-columns:clamp(278px,22vw,314px) minmax(0,1fr) clamp(264px,21vw,306px);gap:11px;align-items:stretch}
 
-/* Mona Lisa Stüdyo Vizörü (Tek veya Yan Yana Sert/Yumuşak) */
-.view-stage{position:relative;display:flex;gap:1px;background:#090b0a;aspect-ratio:16/11;width:100%;overflow:hidden;cursor:grab;touch-action:none;user-select:none}
+.ctrl-panel,.studio-panel,.right-panel{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden;display:flex;flex-direction:column;height:100%}
+.panel-bar{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;padding:7px 10px;background:var(--card);border-bottom:1px solid var(--line)}
+.panel-bar-title{font:700 9.8px/1.2 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--gold)}
+.val-pill{font:700 10.4px/1.1 var(--sans);font-variant-numeric:tabular-nums;padding:2.5px 7px;border-radius:999px;background:rgba(227,193,140,.14);border:1px solid rgba(227,193,140,.35);color:var(--gold);white-space:nowrap}
+.bar-mini-group{display:flex;gap:4px;flex-wrap:wrap}
+.mini-btn{padding:3.5px 8.5px;border-radius:6px;font-size:11px;background:var(--panel);border:1px solid var(--line2);color:var(--fg)}
+body.light .mini-btn[aria-pressed=true]{color:#fff}
+
+/* Sol Panel İçi (Dar, Sakin & Göz Dostu) */
+.ctrl-body{padding:8px;display:flex;flex-direction:column;gap:6px;flex:1}
+.ctrl-group{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:7px 8px}
+.ctrl-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px;flex-wrap:wrap}
+.ctrl-head h3{margin:0;font:700 9.6px/1.15 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+
+.bg-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.bg-btn{display:flex;align-items:center;justify-content:center;gap:5px;padding:4.5px 5px;border-radius:6px;border:1px solid var(--line2);background:var(--panel);color:var(--fg);font:600 11px/1.15 var(--sans)}
+.bg-btn i{width:10px;height:10px;border-radius:50%;border:1px solid rgba(128,128,128,.55);display:inline-block;flex:none}
+.bg-btn[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#141614}
+body.light .bg-btn[aria-pressed=true]{color:#fff}
+
+.light-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4.5px}
+.lcard{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:5px 6.5px;border-radius:8px;border:1px solid var(--line2);background:var(--panel);cursor:pointer;transition:border-color .15s,background .15s}
+.lcard.is-selected{border-color:var(--gold);background:rgba(227,193,140,.13)}
+.lcard-info{min-width:0}
+.lcard-info strong{display:block;font:600 11px/1.15 var(--sans);color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lcard-info small{display:block;font:500 9.2px/1.15 var(--sans);color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lcard.is-selected .lcard-info strong{color:var(--gold)}
+.sw{flex:none;padding:2.5px 5.5px;border-radius:999px;border:1px solid var(--line2);background:var(--card);color:var(--muted);font:700 8.8px/1 var(--sans)}
+.sw:hover{border-color:var(--gold);color:var(--fg);background:var(--card)}
+.sw[aria-pressed=true]{background:var(--green);color:#101713;border-color:var(--green)}
+body.light .sw[aria-pressed=true]{color:#fff}
+
+.detail-panel{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:9px;padding:7px 8.5px;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:5px}
+.detail-head{display:flex;justify-content:space-between;align-items:center;gap:6px;padding-bottom:4.5px;border-bottom:1px solid var(--line)}
+.detail-head strong{font:700 11px/1.2 var(--sans);color:var(--gold)}
+.slider-row{display:flex;flex-direction:column;gap:2px}
+.slider-lbl{display:flex;justify-content:space-between;font:600 10.6px/1.15 var(--sans);color:var(--muted)}
+.slider-lbl output{color:var(--gold);font:700 10.6px/1.15 var(--sans);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;appearance:none;height:5px;border-radius:999px;background:var(--line2);cursor:pointer;margin:1.5px 0}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:13px;height:13px;border-radius:50%;background:#faf6ee;border:2px solid #141614;box-shadow:0 0 0 1.5px var(--gold);cursor:ew-resize}
+input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:#faf6ee;border:2px solid #141614}
+.chip-row{display:flex;gap:4px;flex-wrap:wrap;margin-top:2px}
+.chip-row button{flex:1;min-width:54px;padding:3.5px 5px;border-radius:6px;border:1px solid var(--line2);background:var(--panel);color:var(--fg);font:600 10.2px/1.15 var(--sans)}
+.chip-row button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#141614}
+body.light .chip-row button[aria-pressed=true]{color:#fff}
+.gel-row{display:flex;gap:5px;flex-wrap:wrap;margin-top:1px}
+.gel-btn{width:20px;height:20px;border-radius:50%;border:2px solid var(--line2);padding:0}
+.gel-btn:hover{transform:scale(1.08)}
+.gel-btn[aria-pressed=true]{border-color:var(--fg);box-shadow:0 0 0 2px var(--gold)}
+
+.btn-check{width:100%;padding:7.5px 10px;border-radius:8px;background:var(--green);border:1px solid var(--green);color:#101713;font:700 12px/1.2 var(--sans)}
+.btn-check:hover{filter:brightness(1.06);background:var(--green);color:#101713}
+body.light .btn-check{color:#fff}
+
+/* Orta: Dengeli 3B Portre Stüdyo Vizörü */
+.view-stage{position:relative;display:flex;gap:1px;background:#090b0a;width:100%;overflow:hidden;cursor:grab;touch-action:none;user-select:none;flex:1;min-height:430px}
 .view-stage:active{cursor:grabbing}
 .view-stage figure{margin:0;flex:1;min-width:0;position:relative;display:flex;align-items:center;justify-content:center;background:#0b0d0c}
 .view-stage:not(.pair) figure+figure{display:none}
 .view-stage canvas{display:block;width:100%;height:100%;object-fit:cover}
-.view-stage figure .fig-tag{position:absolute;top:10px;left:10px;z-index:2;padding:4px 8px;border-radius:5px;background:rgba(12,14,13,.82);border:1px solid rgba(255,255,255,.16);color:#ece9e0;font:600 11px/1 ui-monospace,monospace;backdrop-filter:blur(4px);pointer-events:none}
-.view-hud-rt{position:absolute;top:10px;right:10px;z-index:2;display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;pointer-events:none}
-.hud-chip{padding:4px 8px;border-radius:5px;background:rgba(12,14,13,.82);border:1px solid rgba(255,255,255,.16);color:#ece9e0;font:600 11px/1 ui-monospace,monospace;backdrop-filter:blur(4px)}
-.hud-chip.gold{border-color:rgba(232,194,136,.65);color:var(--gold)}
-.view-hint{position:absolute;left:10px;right:10px;bottom:10px;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;pointer-events:none}
+.view-stage figure .fig-tag{position:absolute;top:9px;left:9px;z-index:2;padding:3.5px 8px;border-radius:7px;background:rgba(12,14,13,.82);border:1px solid rgba(255,255,255,.16);color:#ece9e0;font:600 10.5px/1.1 var(--sans);font-variant-numeric:tabular-nums;backdrop-filter:blur(6px);pointer-events:none}
+.view-hud-rt{position:absolute;top:9px;right:9px;z-index:2;display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;pointer-events:none}
+.hud-chip{padding:3.5px 8px;border-radius:7px;background:rgba(12,14,13,.82);border:1px solid rgba(255,255,255,.16);color:#ece9e0;font:600 10.5px/1.1 var(--sans);font-variant-numeric:tabular-nums;backdrop-filter:blur(6px)}
+.hud-chip.gold{border-color:rgba(227,193,140,.65);color:#f0ca8b}
+.view-hint{position:absolute;left:9px;right:9px;bottom:9px;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:5px;flex-wrap:wrap;pointer-events:none}
 
-/* Kuş Bakışı Stüdyo Haritası + Metrikler */
-.floor-row{display:grid;grid-template-columns:1.15fr 1fr;gap:12px;padding:12px 14px;border-top:1px solid var(--line);background:#121513;align-items:center}
-.floor-box{position:relative;background:#0c0f0e;border:1px solid #2b2f2c;border-radius:10px;overflow:hidden}
-.floor-head{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:#141715;border-bottom:1px solid #262a27;font-size:11px;color:#b8bcb4}
-.floor-head strong{color:var(--gold);font-weight:600}
+/* Sağ Sütun: Kuş Bakışı Stüdyo Planı + Analiz Kartları + Canlı Hoca Notu */
+.right-body{padding:8px;display:flex;flex-direction:column;gap:7px;flex:1}
+.floor-box{position:relative;background:var(--card);border:1px solid var(--line2);border-radius:9px;overflow:hidden}
+.floor-head{display:flex;justify-content:space-between;align-items:center;padding:4.5px 8px;background:var(--panel);border-bottom:1px solid var(--line);font-size:10px;color:var(--muted)}
+.floor-head strong{color:var(--gold);font-weight:700}
 #planCanvas{display:block;width:100%;height:208px;cursor:grab;touch-action:none}
 #planCanvas:active{cursor:grabbing}
-.metrics-box{display:flex;flex-direction:column;gap:8px}
-.m-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-.m-card{padding:7px 9px;border-radius:8px;background:#171b18;border:1px solid #292d2a}
-.m-card small{display:block;font-size:10.5px;color:#9ea39b}
-.m-card strong{display:block;font:700 13px/1.25 ui-monospace,monospace;color:#f5f1e8;margin-top:2px}
+.active-lights-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.ltag{padding:3.5px 4px;border-radius:6px;font:600 9.6px/1.15 var(--sans);border:1px solid var(--line);background:var(--card);color:var(--muted);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ltag.on-key{border-color:rgba(244,205,124,.7);background:rgba(244,205,124,.15);color:var(--gold)}
+.ltag.on-fill{border-color:rgba(126,196,255,.7);background:rgba(126,196,255,.15);color:var(--sky)}
+.ltag.on-rim{border-color:rgba(110,224,154,.7);background:rgba(110,224,154,.15);color:var(--green)}
+.ltag.on-bg{border-color:rgba(232,140,210,.7);background:rgba(232,140,210,.15);color:#e498d2}
+body.light .ltag.on-bg{color:#9a3c85}
+.m-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.m-card{padding:6px 7px;border-radius:8px;background:var(--card);border:1px solid var(--line);text-align:center}
+.m-card small{display:block;font:700 8.6px/1.15 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.m-card strong{display:block;font:700 11.4px/1.2 var(--sans);font-variant-numeric:tabular-nums;color:var(--fg);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .m-card strong.gold{color:var(--gold)}
-.m-card strong.ok{color:var(--ok)}
-.active-lights-list{display:flex;gap:5px;flex-wrap:wrap}
-.ltag{padding:4px 8px;border-radius:6px;font:600 11px/1.2 system-ui;border:1px solid #2d312e;background:#161917;color:#7a7f78}
-.ltag.on-key{border-color:rgba(244,205,124,.7);background:rgba(244,205,124,.14);color:#fbe0a4}
-.ltag.on-fill{border-color:rgba(128,196,255,.7);background:rgba(128,196,255,.14);color:#b0dcff}
-.ltag.on-rim{border-color:rgba(111,209,149,.7);background:rgba(111,209,149,.14);color:#aef2c8}
-.ltag.on-bg{border-color:rgba(232,140,210,.7);background:rgba(232,140,210,.14);color:#f3c0e6}
+.m-card strong.ok{color:var(--green)}
 
-/* Sağ Kontrol Paneli */
-.ctrl-body{padding:11px 13px 13px;display:flex;flex-direction:column;gap:9px}
-.ctrl-group{background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:10px 11px}
-.ctrl-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;flex-wrap:wrap}
-.ctrl-head h3{margin:0;font:600 11px/1.2 system-ui;letter-spacing:.1em;text-transform:uppercase;color:#d9d5cc}
+/* Sağ Sütuna Gömülü Canlı Hoca Notu */
+#coachBox{margin:0;padding:8px 9.5px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:9px;color:var(--muted);line-height:1.42;font-size:11.2px;flex:1;display:flex;align-items:center}
+#coachBox>span,#coachBox{display:block}
+#coachBox b,#coachBox strong{color:var(--fg)}
 
-.bg-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
-.bg-btn{display:flex;align-items:center;justify-content:center;gap:6px;padding:6px 7px;border-radius:8px;border:1px solid #353936;background:#141715;color:#dcd8cf;font:600 11.5px/1.2 system-ui}
-.bg-btn i{width:12px;height:12px;border-radius:50%;border:1px solid rgba(255,255,255,.35);display:inline-block;flex:none}
-.bg-btn:hover{border-color:var(--gold)}
-.bg-btn[aria-pressed=true]{background:rgba(232,194,136,.16);border-color:var(--gold);color:var(--gold)}
+/* Açılır Rehber & Yardım */
+.ref-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:14px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.ref-card h3{margin:0 0 4px;font:500 15.5px/1.2 var(--serif);color:var(--gold)}
+.ref-card>p{margin:0 0 8px;font-size:12px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:12px;line-height:1.4}
+th,td{padding:6px 7px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--gold);font:700 9.8px/1.2 var(--sans);letter-spacing:.09em;text-transform:uppercase;background:var(--card)}
+td strong,td b{color:var(--fg)}
 
-.light-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-.lcard{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:7px 8px;border-radius:9px;border:1px solid #303431;background:#141715;cursor:pointer;transition:border-color .15s,background .15s}
-.lcard.is-selected{border-color:var(--gold);background:rgba(232,194,136,.12)}
-.lcard-info{min-width:0}
-.lcard-info strong{display:block;font:600 12px/1.2 system-ui;color:#f5f1e8}
-.lcard-info small{display:block;font:500 10.2px/1.2 system-ui;color:#9ea39b;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lcard.is-selected .lcard-info strong{color:var(--gold)}
-.sw{flex:none;padding:4px 7px;border-radius:999px;border:1px solid #3d423e;background:#202421;color:#9aa098;font:700 10px/1 system-ui}
-.sw[aria-pressed=true]{background:var(--ok);color:#0f1912;border-color:var(--ok)}
+.help-box{margin-top:10px;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:9px 14px;width:100%}
+.help-box summary{cursor:pointer;font-weight:600;font-size:12.8px}
+.help-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:16px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.help-col h3{margin:0 0 7px;font:500 15px/1.2 var(--serif);color:var(--gold)}
+.help-col ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;font-size:12.3px;line-height:1.45;color:var(--muted)}
+.help-col li b{color:var(--fg)}
+.help-col dl{margin:0;display:flex;flex-direction:column;gap:7px;font-size:12.2px;line-height:1.42}
+.help-col dt{font-weight:700;color:var(--fg)}
+.help-col dd{margin:1px 0 0;color:var(--muted)}
+.help-col a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
 
-.detail-panel{background:#151816;border:1px solid #353936;border-radius:10px;padding:10px 11px}
-.detail-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
-.detail-head strong{font:600 12.8px/1.2 system-ui;color:var(--gold)}
-.slider-row{margin-bottom:8px}
-.slider-row:last-child{margin-bottom:0}
-.slider-lbl{display:flex;justify-content:space-between;font-size:11.8px;color:#c8ccc4;margin-bottom:3px}
-.slider-lbl output{color:var(--gold);font:600 11.2px/1.2 ui-monospace,monospace}
-input[type=range]{width:100%;appearance:none;height:6px;border-radius:999px;background:#2b302d;cursor:pointer}
-input[type=range]::-webkit-slider-thumb{appearance:none;width:16px;height:16px;border-radius:50%;background:#faf6ee;border:2px solid #141614;box-shadow:0 0 0 1.5px var(--gold)}
-input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#faf6ee;border:2px solid #141614}
-.chip-row{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}
-.chip-row button{flex:1;min-width:62px;padding:5px 6px;border-radius:6px;border:1px solid #343835;background:#1a1e1b;color:#d6d2c9;font:600 10.8px/1.2 system-ui}
-.chip-row button:hover{border-color:var(--gold)}
-.chip-row button[aria-pressed=true]{background:rgba(232,194,136,.18);border-color:var(--gold);color:var(--gold)}
-.gel-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
-.gel-btn{width:24px;height:24px;border-radius:50%;border:2px solid #3c403d;padding:0}
-.gel-btn[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 2px var(--gold)}
-
-.btn-check{width:100%;padding:9px 12px;border-radius:9px;background:rgba(111,209,149,.18);border:1px solid rgba(111,209,149,.55);color:#bcf4d0;font:600 13px/1.2 system-ui}
-.btn-check:hover{background:var(--ok);color:#101a13}
-.coach-box{padding:10px 12px;border-radius:10px;background:rgba(232,194,136,.08);border:1px solid rgba(232,194,136,.32);font-size:12.6px;color:#ebd9bc;line-height:1.48}
-.coach-box strong{color:var(--gold)}
-
-/* Alt Rehber */
-.ref-section{margin-top:20px;display:grid;grid-template-columns:1.05fr 1fr;gap:16px}
-.ref-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.ref-card h3{margin:0 0 6px;font:400 20px/1.2 Georgia,serif;color:#faf6ee}
-.ref-card>p{margin:0 0 11px;font-size:13px;color:var(--muted)}
-table{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.45}
-th,td{padding:7.5px 8px;text-align:left;border-bottom:1px solid #272b28;vertical-align:top}
-th{color:var(--gold);font:600 10.8px/1.2 system-ui;letter-spacing:.08em;text-transform:uppercase;background:#141715}
-td strong{color:#f5f1e8}
-
-footer{max-width:1380px;margin:0 auto;padding:18px clamp(14px,2.8vw,34px) 32px;border-top:1px solid #252926;color:#939790;font-size:12.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-footer a{color:var(--gold)}
-.topbtn{position:fixed;right:20px;bottom:20px;z-index:70;padding:10px 15px;border-radius:999px;background:rgba(20,22,20,.92);border:1px solid rgba(232,194,136,.55);color:#f5efe4;font:600 12px/1 system-ui;letter-spacing:.1em;box-shadow:0 10px 24px rgba(0,0,0,.35);backdrop-filter:blur(8px)}
+.topbtn{position:fixed;right:20px;bottom:20px;z-index:70;padding:8px 13px;border-radius:999px;background:rgba(20,22,20,.92);border:1px solid rgba(227,193,140,.55);color:#f5efe4;font:600 11px/1 var(--sans);letter-spacing:.1em;box-shadow:0 10px 24px rgba(0,0,0,.35);backdrop-filter:blur(8px)}
 .topbtn:hover{background:var(--gold);color:#141614}
 
-@media(max-width:1120px){
- .preset-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
- .stage,.ref-section{grid-template-columns:1fr}
+@media(max-width:1180px){
+ .desk{grid-template-columns:clamp(270px,30vw,314px) minmax(0,1fr)}
+ .right-panel{grid-column:1/-1;height:auto}
+ .right-body{display:grid;grid-template-columns:1fr 1fr;align-items:start}
+ #coachBox{grid-column:1/-1}
 }
-@media(max-width:760px){
+@media(max-width:860px){
+ .preset-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .desk,.ref-grid,.help-grid,.right-body,.mission-body{grid-template-columns:1fr}
+ .studio-panel{order:-1}
+ .view-stage{min-height:320px;aspect-ratio:16/11}
+}
+@media(max-width:600px){
  #ugTop .ugHead{grid-template-columns:1fr 1fr;gap:0 6px;padding:6px 14px 9px}
  #ugTop .ugHome{grid-area:1/2}
  #ugTop .ug-name{font-size:18px}
  #ugTop .modules{grid-area:2/1/3/3;max-width:100%}
  #ugTop .ugTitle{font-size:20px}
  .preset-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
- .floor-row{grid-template-columns:1fr}
- .mission-body{grid-template-columns:1fr}
 }
-
-/* === MOBIL SABIT ONIZLEME === */
-@media(max-width:1120px){
-  #ugTop{position:static}
-  .stage>.studio-panel{position:sticky;top:0;z-index:25;box-shadow:0 12px 26px rgba(0,0,0,.62)}
-}
-@media(max-width:760px){
-  .wrap{padding:10px 10px 36px}
-  .stage>.studio-panel{margin-inline:-10px;border-radius:0 0 12px 12px;border-left:0;border-right:0}
-  .view-stage,.viewStage{max-height:35dvh}
-  .studio-panel canvas{max-height:31dvh;object-fit:contain}
-}
-
 </style>
-<link rel="stylesheet" href="sim-ortak.css">
 </head>
 <body>
 <header id="ugTop">
@@ -230,30 +249,36 @@ footer a{color:var(--gold)}
     <a href="../akademi/saat-kelvin.html">Saat ve Kelvin (Beyaz Dengesi)</a>
     <a href="../akademi/netleme-simulatoru.html">Netleme ve Konu Takibi</a>
     <a href="../akademi/olcum-simulatoru.html">Ölçüm Modları</a>
-    <a href="../akademi/histogram-simulatoru.html">Histogram ve Detay Kaybı</a><a href="../akademi/cekim-modlari.html">Çekim Modları (P / A / S / M)</a><a href="../akademi/sensor-simulatoru.html">Sensör Boyutları ve Çarpan</a>
+    <a href="../akademi/histogram-simulatoru.html">Histogram ve Detay Kaybı</a>
+    <a href="../akademi/cekim-modlari.html">Çekim Modları (P / A / S / M)</a>
+    <a href="../akademi/sensor-simulatoru.html">Sensör Boyutları ve Çarpan</a>
    </div>
   </details>
   <a class="ugHome" href="../index.html" aria-label="Uygar Güzel · Ana sayfa"><span class="ug-name">Uygar Güzel</span></a>
- </div>
- <div class="ugTools">
-  <button type="button" id="modeFree" aria-pressed="true">Serbest Stüdyo</button>
-  <button type="button" id="modeMission" aria-pressed="false">7 Pratik Görev</button>
-  <button type="button" id="btnCompare" aria-pressed="false">Sert ↔ Yumuşak Karşılaştır</button>
-  <button type="button" id="btnAllOn">4 Işığı Aç</button>
-  <button type="button" id="btnKeyOnly">Sadece Anahtar</button>
-  <button type="button" id="btnReset">Sıfırla</button>
-  <button type="button" onclick="document.body.classList.toggle('light')">◐ Tema</button>
-  <button type="button" id="btnFull">⛶ Sunum</button>
  </div>
 </header>
 <script>(()=>{const m=document.querySelector('#ugTop details');document.addEventListener('click',e=>{if(!m.contains(e.target)||e.target.closest('.ugMenu a'))m.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}})})()</script>
 
 <main>
+ <!-- Kompakt Üst Araç Çubuğu -->
+ <div class="top-tools" role="toolbar" aria-label="Stüdyo araçları">
+  <button type="button" id="btnTheme">◐ Tema</button>
+  <button type="button" id="btnFull">⛶ Sunum</button>
+  <button type="button" id="btnReset">↺ Sıfırla</button>
+  <span class="tool-sep" aria-hidden="true"></span>
+  <button type="button" id="modeFree" aria-pressed="true">Serbest Stüdyo</button>
+  <button type="button" id="modeMission" class="btn-accent" aria-pressed="false">7 Pratik Görev</button>
+  <span class="tool-sep" aria-hidden="true"></span>
+  <button type="button" id="btnCompare" aria-pressed="false">Sert ↔ Yumuşak</button>
+  <button type="button" id="btnAllOn">4 Işığı Aç</button>
+  <button type="button" id="btnKeyOnly">Sadece Anahtar</button>
+ </div>
+
  <!-- 7 Pratik Görev -->
  <section class="mission-bar" id="missionBar" hidden>
   <div class="mission-top">
    <div class="mission-pills" id="missionPills"></div>
-   <span style="font-size:12px;color:#b8bcb4" id="missionScore">Tamamlanan: 0 / 7</span>
+   <span style="font-size:12px;font-weight:700;color:var(--gold)" id="missionScore">Tamamlanan: 0 / 7</span>
   </div>
   <div class="mission-body">
    <div>
@@ -265,115 +290,60 @@ footer a{color:var(--gold)}
  </section>
 
  <!-- 18 Aydınlatma Stili (3 Sekme × 6 Stil) -->
- <section class="style-bar" aria-label="Stüdyo aydınlatma stilleri">
+ <nav class="style-bar" aria-label="Stüdyo aydınlatma stilleri">
   <div class="style-tabs">
    <div class="tab-group" id="styleTabs" role="group" aria-label="Aydınlatma kategorisi">
+    <span class="style-kicker">Stil</span>
     <button type="button" class="tab-btn" data-cat="studio" aria-pressed="true">1. Stüdyo Temel (6)</button>
     <button type="button" class="tab-btn" data-cat="classic" aria-pressed="false">2. Klasik Portre Açıları (6)</button>
     <button type="button" class="tab-btn" data-cat="creative" aria-pressed="false">3. Dramatik, Gobo &amp; Renk (6)</button>
    </div>
-   <span style="font-size:11.5px;color:#9ea39b">Mona Lisa Stüdyosu · Portre üzerinde sürükleyerek de Anahtar ışığı çevirebilirsin</span>
+   <span class="style-hint">Portre üzerinde sürükleyerek de Anahtar ışığı çevirebilirsin</span>
   </div>
   <div class="preset-strip" id="presetStrip" role="group" aria-label="Hazır aydınlatma stili seç"></div>
- </section>
+ </nav>
 
- <section class="stage">
-  <!-- Sol: Mona Lisa Bel Planı Stüdyo Vizörü + Kuş Bakışı Stüdyo Planı -->
-  <div class="studio-panel">
-   <div class="panel-bar">
-    <span class="panel-bar-title" id="sceneTitle">MONA LİSA STÜDYOSU · 4 IŞIKLI OPTİMUM</span>
-    <div class="bar-mini-group" role="group" aria-label="Kadraj seçimi">
-     <button type="button" class="mini-btn" id="btnFramingWaist" aria-pressed="true">Bel Planı</button>
-     <button type="button" class="mini-btn" id="btnFramingClose" aria-pressed="false">Yakın Portre</button>
-    </div>
-   </div>
-
-   <div class="view-stage" id="viewStage">
-    <figure>
-     <span class="fig-tag" id="tagLeft">Yükleniyor…</span>
-     <canvas id="cLeft" width="720" height="495" aria-label="Stüdyoda aydınlatılmış Mona Lisa portresi"></canvas>
-    </figure>
-    <figure>
-     <span class="fig-tag" id="tagRight">Yumuşak Softbox</span>
-     <canvas id="cRight" width="720" height="495" aria-label="Yumuşak kaynakla karşılaştırma portresi"></canvas>
-    </figure>
-    <div class="view-hud-rt">
-     <span class="hud-chip gold" id="hudPattern">4 IŞIK OPTİMUM</span>
-     <span class="hud-chip" id="hudPaper">FON: GRİ</span>
-    </div>
-    <div class="view-hint">
-     <span class="hud-chip" id="hudRatio">ANAHTAR : DOLGU = 3,0 : 1</span>
-     <span class="hud-chip" id="hudActive">4 / 4 IŞIK AÇIK</span>
-    </div>
-   </div>
-
-   <!-- Kuş Bakışı Sürüklenebilir Stüdyo Planı + Metrikler -->
-   <div class="floor-row">
-    <div class="floor-box">
-     <div class="floor-head">
-      <span><strong>Kuş Bakışı Stüdyo Planı</strong> · Işıkları sürükleyerek taşı</span>
-      <span>Tıkla &amp; Sürükle</span>
-     </div>
-     <canvas id="planCanvas" width="420" height="208"></canvas>
-    </div>
-
-    <div class="metrics-box">
-     <div class="m-grid">
-      <div class="m-card"><small>Aydınlatma Stili</small><strong class="gold" id="statPattern">4 Işık Optimum</strong></div>
-      <div class="m-card"><small>Görünen Kaynak Çapı</small><strong id="statAngle">38° (Softbox)</strong></div>
-      <div class="m-card"><small>Anahtar : Dolgu</small><strong id="statRatio">3,0 : 1</strong></div>
-      <div class="m-card"><small>Fon Ayrımı &amp; Gobo</small><strong class="ok" id="statSep">Kontur Açık</strong></div>
-     </div>
-     <div class="active-lights-list">
-      <span class="ltag" id="tagKey">● Anahtar</span>
-      <span class="ltag" id="tagFill">● Dolgu</span>
-      <span class="ltag" id="tagRim">● Kontur</span>
-      <span class="ltag" id="tagBg">● Arka Plan</span>
-     </div>
-    </div>
-   </div>
-  </div>
-
-  <!-- Sağ: Kağıt Fon + Model Duruşu + 4 Işık Masası + Detay Ayarları -->
+ <!-- Kompakt 3 Sütun: Sol Dar Işık Masası | Orta Dengeli 3B Portre | Sağ Stüdyo Planı & Analiz -->
+ <section class="desk">
   <aside class="ctrl-panel">
    <div class="panel-bar">
-    <span class="panel-bar-title">STÜDYO IŞIK MASASI</span>
+    <span class="panel-bar-title">ÇEKİM &amp; IŞIK AYARLARI</span>
     <span class="val-pill" id="selLightBadge">Anahtar Işık</span>
    </div>
    <div class="ctrl-body">
-    <!-- 1. Kağıt Fon & Model Duruşu (Broad / Short için!) -->
+    <!-- 1. Kağıt Fon & Model Duruşu -->
     <div class="ctrl-group">
-     <div class="ctrl-head"><h3>1. Kağıt Fon &amp; Model Duruşu</h3><span class="val-pill" id="bgPill">Orta Gri · 0°</span></div>
+     <div class="ctrl-head"><h3>1 · Kağıt Fon &amp; Duruş</h3><span class="val-pill" id="bgPill">Orta Gri · 0°</span></div>
      <div class="bg-seg" role="group" aria-label="Kağıt fon rengi">
-      <button type="button" class="bg-btn" data-paper="black" aria-pressed="false"><i style="background:#151719"></i>Siyah Fon</button>
-      <button type="button" class="bg-btn" data-paper="gray" aria-pressed="true"><i style="background:#7a7d80"></i>Gri Fon</button>
-      <button type="button" class="bg-btn" data-paper="white" aria-pressed="false"><i style="background:#f0eee8"></i>Beyaz Fon</button>
+      <button type="button" class="bg-btn" data-paper="black" aria-pressed="false"><i style="background:#151719"></i>Siyah</button>
+      <button type="button" class="bg-btn" data-paper="gray" aria-pressed="true"><i style="background:#7a7d80"></i>Gri</button>
+      <button type="button" class="bg-btn" data-paper="white" aria-pressed="false"><i style="background:#f0eee8"></i>Beyaz</button>
      </div>
-     <div class="chip-row" style="margin-top:7px" role="group" aria-label="Modelin duruş açısı (Broad ve Short ışık için)">
-      <button type="button" data-yaw="-22" aria-pressed="false">Model Sola (−22°)</button>
-      <button type="button" data-yaw="0" aria-pressed="true">Kameraya Karşı (0°)</button>
-      <button type="button" data-yaw="22" aria-pressed="false">Model Sağa (+22°)</button>
+     <div class="chip-row" style="margin-top:4px" role="group" aria-label="Modelin duruş açısı (Broad ve Short ışık için)">
+      <button type="button" data-yaw="-22" aria-pressed="false">Sola (−22°)</button>
+      <button type="button" data-yaw="0" aria-pressed="true">Karşıya (0°)</button>
+      <button type="button" data-yaw="22" aria-pressed="false">Sağa (+22°)</button>
      </div>
     </div>
 
     <!-- 2. 4 Işığı Yerleştir / Kaldır -->
     <div class="ctrl-group">
-     <div class="ctrl-head"><h3>2. Işıkları Yerleştir / Kaldır (Ayarlamak için Karta Tıkla)</h3></div>
+     <div class="ctrl-head"><h3>2 · 4 Stüdyo Işığı</h3></div>
      <div class="light-cards">
       <div class="lcard is-selected" data-select="key" role="button" tabindex="0">
-       <div class="lcard-info"><strong>1. Anahtar (Key)</strong><small id="subKey">42° Sol · Softbox</small></div>
+       <div class="lcard-info"><strong>Anahtar</strong><small id="subKey">42° Sol · Softbox</small></div>
        <button type="button" class="sw" data-toggle="key" aria-pressed="true">AÇIK</button>
       </div>
       <div class="lcard" data-select="fill" role="button" tabindex="0">
-       <div class="lcard-info"><strong>2. Dolgu (Fill)</strong><small id="subFill">Karşı · −1,2 EV</small></div>
+       <div class="lcard-info"><strong>Dolgu</strong><small id="subFill">Karşı · −1,2 EV</small></div>
        <button type="button" class="sw" data-toggle="fill" aria-pressed="true">AÇIK</button>
       </div>
       <div class="lcard" data-select="rim" role="button" tabindex="0">
-       <div class="lcard-info"><strong>3. Kontur (Rim)</strong><small id="subRim">Sağ Arka · +0,5 EV</small></div>
+       <div class="lcard-info"><strong>Kontur</strong><small id="subRim">Sağ Arka · +0,5 EV</small></div>
        <button type="button" class="sw" data-toggle="rim" aria-pressed="true">AÇIK</button>
       </div>
       <div class="lcard" data-select="bg" role="button" tabindex="0">
-       <div class="lcard-info"><strong>4. Arka Plan (BG)</strong><small id="subBg">Hale · +0,3 EV</small></div>
+       <div class="lcard-info"><strong>Arka Plan</strong><small id="subBg">Hale · +0,3 EV</small></div>
        <button type="button" class="sw" data-toggle="bg" aria-pressed="true">AÇIK</button>
       </div>
      </div>
@@ -392,12 +362,12 @@ footer a{color:var(--gold)}
      </div>
 
      <div class="slider-row" id="rowAz">
-      <div class="slider-lbl"><span id="lblAz">Yatay Açı (−Sol / 0° Ön / +Sağ)</span><output id="outAz">42° Sol</output></div>
+      <div class="slider-lbl"><span id="lblAz">Yatay Açı (−Sol / +Sağ)</span><output id="outAz">42° Sol</output></div>
       <input type="range" id="inAz" min="-115" max="115" step="5" value="-42">
      </div>
 
      <div class="slider-row" id="rowEl">
-      <div class="slider-lbl"><span>Yükseklik Açısı (Yukarı / Aşağı)</span><output id="outEl">+32°</output></div>
+      <div class="slider-lbl"><span>Yükseklik Açısı</span><output id="outEl">+32°</output></div>
       <input type="range" id="inEl" min="-40" max="85" step="5" value="32">
      </div>
 
@@ -418,71 +388,135 @@ footer a{color:var(--gold)}
     </div>
 
     <button type="button" class="btn-check" id="btnCheck" hidden>✓ Görevi Kontrol Et</button>
+   </div>
+  </aside>
 
-    <!-- Canlı Hoca Notu -->
-    <div class="coach-box" id="coachBox"></div>
+  <!-- Orta: Dengeli 3B Portre Stüdyo Vizörü -->
+  <div class="studio-panel">
+   <div class="panel-bar">
+    <span class="panel-bar-title" id="sceneTitle">3B PORTRE STÜDYOSU · 4 IŞIKLI OPTİMUM</span>
+    <div class="bar-mini-group" role="group" aria-label="Kadraj seçimi">
+     <button type="button" class="mini-btn" id="btnFramingWaist" aria-pressed="true">Bel Planı</button>
+     <button type="button" class="mini-btn" id="btnFramingClose" aria-pressed="false">Yakın Portre</button>
+    </div>
+   </div>
+
+   <div class="view-stage" id="viewStage">
+    <figure>
+     <span class="fig-tag" id="tagLeft">Yükleniyor…</span>
+     <canvas id="cLeft" width="720" height="495" aria-label="Stüdyoda aydınlatılmış 3B portre"></canvas>
+    </figure>
+    <figure>
+     <span class="fig-tag" id="tagRight">Yumuşak Softbox</span>
+     <canvas id="cRight" width="720" height="495" aria-label="Yumuşak kaynakla karşılaştırma portresi"></canvas>
+    </figure>
+    <div class="view-hud-rt">
+     <span class="hud-chip gold" id="hudPattern">4 IŞIK OPTİMUM</span>
+     <span class="hud-chip" id="hudPaper">FON: GRİ</span>
+    </div>
+    <div class="view-hint">
+     <span class="hud-chip" id="hudRatio">ANAHTAR : DOLGU = 3,0 : 1</span>
+     <span class="hud-chip" id="hudActive">4 / 4 IŞIK AÇIK</span>
+    </div>
+   </div>
+  </div>
+
+  <!-- Sağ: Kuş Bakışı Stüdyo Planı + Analiz Kartları + Canlı Hoca Notu -->
+  <aside class="right-panel" aria-label="Kuş bakışı stüdyo planı ve ışık analizi">
+   <div class="panel-bar">
+    <span class="panel-bar-title">STÜDYO PLANI &amp; ANALİZ</span>
+    <span class="val-pill">Sürükle &amp; Taşı</span>
+   </div>
+   <div class="right-body">
+    <div class="floor-box">
+     <div class="floor-head">
+      <span><strong>Kuş Bakışı Plan</strong></span>
+      <span>Işıkları Sürükle</span>
+     </div>
+     <canvas id="planCanvas" width="320" height="224"></canvas>
+    </div>
+
+    <div class="active-lights-list">
+     <span class="ltag" id="tagKey">● Anahtar</span>
+     <span class="ltag" id="tagFill">● Dolgu</span>
+     <span class="ltag" id="tagRim">● Kontur</span>
+     <span class="ltag" id="tagBg">● Fon</span>
+    </div>
+
+    <div class="m-grid">
+     <div class="m-card"><small>Aydınlatma Stili</small><strong class="gold" id="statPattern">4 Işık Optimum</strong></div>
+     <div class="m-card"><small>Kaynak Çapı</small><strong id="statAngle">38° (Softbox)</strong></div>
+     <div class="m-card"><small>Anahtar : Dolgu</small><strong id="statRatio">3,0 : 1</strong></div>
+     <div class="m-card"><small>Fon &amp; Gobo</small><strong class="ok" id="statSep">Kontur Açık</strong></div>
+    </div>
+
+    <div id="coachBox" role="status"></div>
    </div>
   </aside>
  </section>
 
- <!-- Alt Rehber -->
- <section class="ref-section" aria-label="Stüdyo ve portre aydınlatma rehberi">
-  <div class="ref-card">
-   <h3>Stüdyoda 4 Temel Işık &amp; Broad / Short Ayrımı</h3>
-   <p>Profesyonel stüdyoda her ışık belirli bir görsel görevi çözer; modelin duruşu ise ışığın yüzü geniş mi dar mı göstereceğini belirler:</p>
-   <table>
-    <thead><tr><th>Kavram</th><th>Ne İşe Yarar?</th></tr></thead>
-    <tbody>
-     <tr><td><strong>Anahtar (Key)</strong></td><td>Ana yönü, sertliği (kaynak çapı) ve gölge desenini (Rembrandt, Loop, Split, Kelebek) belirler.</td></tr>
-     <tr><td><strong>Dolgu (Fill)</strong></td><td>Anahtarın bıraktığı gölge tarafı kontrollü açarak kontrast oranını (2:1, 4:1, 8:1) ayarlar.</td></tr>
-     <tr><td><strong>Kontur (Rim)</strong></td><td>Arkadan saç ve omuz çizgisini parlatıp modeli özellikle siyah kağıt fondan 3B ayırır.</td></tr>
-     <tr><td><strong>Arka Plan (BG)</strong></td><td>Kağıt fonun tonunu (siyah, gri hale, bembeyaz High-Key veya renkli) bağımsız yönetir.</td></tr>
-     <tr><td><strong>Broad vs Short</strong></td><td>Model hafif yan döndüğünde ışık kameraya <b>yakın</b> yanağa vurursa <b>Broad (Geniş)</b>, kameradan <b>uzak</b> yanağa vurursa <b>Short (Dar / İnceltici)</b> aydınlatma olur.</td></tr>
-    </tbody>
-   </table>
-  </div>
+ <!-- Açılır Stüdyo Işık & Gobo Rehberi -->
+ <details class="help-box">
+  <summary>Stüdyo Işıkları, Broad/Short &amp; Yaratıcı Gobo Rehberi</summary>
+  <div class="ref-grid">
+   <div class="ref-card">
+    <h3>4 Temel Işık &amp; Broad / Short Ayrımı</h3>
+    <p>Profesyonel stüdyoda her ışık belirli bir görsel görevi çözer; modelin duruşu ise ışığın yüzü geniş mi dar mı göstereceğini belirler:</p>
+    <table>
+     <thead><tr><th>Kavram</th><th>Ne İşe Yarar?</th></tr></thead>
+     <tbody>
+      <tr><td><strong>Anahtar (Key)</strong></td><td>Ana yönü, sertliği (kaynak çapı) ve gölge desenini (Rembrandt, Loop, Split, Kelebek) belirler.</td></tr>
+      <tr><td><strong>Dolgu (Fill)</strong></td><td>Anahtarın bıraktığı gölge tarafı kontrollü açarak kontrast oranını (2:1, 4:1, 8:1) ayarlar.</td></tr>
+      <tr><td><strong>Kontur (Rim)</strong></td><td>Arkadan saç ve omuz çizgisini parlatıp modeli özellikle siyah kağıt fondan 3B ayırır.</td></tr>
+      <tr><td><strong>Arka Plan (BG)</strong></td><td>Kağıt fonun tonunu (siyah, gri hale, bembeyaz High-Key veya renkli) bağımsız yönetir.</td></tr>
+      <tr><td><strong>Broad vs Short</strong></td><td>Model hafif yan döndüğünde ışık kameraya <b>yakın</b> yanağa vurursa <b>Broad (Geniş)</b>, kameradan <b>uzak</b> yanağa vurursa <b>Short (Dar / İnceltici)</b> aydınlatma olur.</td></tr>
+     </tbody>
+    </table>
+   </div>
 
-  <div class="ref-card">
-   <h3>Yaratıcı Gobo &amp; Sinematik Aydınlatma Stilleri</h3>
-   <p>Aynı 4 ışık düzenine şekillendirici, gobo maskesi ve renk jeli ekleyerek sinematik atmosferler üretebilirsin:</p>
-   <table>
-    <thead><tr><th>Stil</th><th>Nasıl Kurulur?</th></tr></thead>
-    <tbody>
-     <tr><td><strong>Jaluzi (Venetian Blinds)</strong></td><td>Sert Anahtar ışığın önüne yatay şerit gobo konularak yüz ve fonda film-noir çizgileri üretilir.</td></tr>
-     <tr><td><strong>Yaprak (Dappled)</strong></td><td>Sert ışık yaprak desenli gobodan geçirilerek güneşli gölge lekeleri oluşturulur.</td></tr>
-     <tr><td><strong>Tiyatro Spotu (Theatrical)</strong></td><td>Siyah fonda tam tepeden dar konik spot ışığıyla sahne ortasında dramatik ışık sütunu kurulur.</td></tr>
-     <tr><td><strong>Siluet (Silhouette)</strong></td><td>Öndeki tüm ışıklar kapatılır; yalnızca güçlü Arka Plan ışığıyla beyaz fon önünde koyu form çizilir.</td></tr>
-     <tr><td><strong>Teal &amp; Orange / Kızıl</strong></td><td>Sıcak Turuncu Anahtar + Soğuk Camgöbeği Kontur veya tek Kızıl Monokrom jel ile güçlü renk atmosferi kurulur.</td></tr>
-    </tbody>
-   </table>
+   <div class="ref-card">
+    <h3>Yaratıcı Gobo &amp; Sinematik Aydınlatma Stilleri</h3>
+    <p>Aynı 4 ışık düzenine şekillendirici, gobo maskesi ve renk jeli ekleyerek sinematik atmosferler üretebilirsin:</p>
+    <table>
+     <thead><tr><th>Stil</th><th>Nasıl Kurulur?</th></tr></thead>
+     <tbody>
+      <tr><td><strong>Jaluzi (Venetian Blinds)</strong></td><td>Sert Anahtar ışığın önüne yatay şerit gobo konularak yüz ve fonda film-noir çizgileri üretilir.</td></tr>
+      <tr><td><strong>Yaprak (Dappled)</strong></td><td>Sert ışık yaprak desenli gobodan geçirilerek güneşli gölge lekeleri oluşturulur.</td></tr>
+      <tr><td><strong>Tiyatro Spotu (Theatrical)</strong></td><td>Siyah fonda tam tepeden dar konik spot ışığıyla sahne ortasında dramatik ışık sütunu kurulur.</td></tr>
+      <tr><td><strong>Siluet (Silhouette)</strong></td><td>Öndeki tüm ışıklar kapatılır; yalnızca güçlü Arka Plan ışığıyla beyaz fon önünde koyu form çizilir.</td></tr>
+      <tr><td><strong>Teal &amp; Orange / Kızıl</strong></td><td>Sıcak Turuncu Anahtar + Soğuk Camgöbeği Kontur veya tek Kızıl Monokrom jel ile güçlü renk atmosferi kurulur.</td></tr>
+     </tbody>
+    </table>
+   </div>
   </div>
- </section>
+ </details>
+
+ <details class="help-box"><summary>Yardım · Simülatör Kılavuzu &amp; Terimler Sözlüğü</summary>
+ <div class="help-grid">
+  <div class="help-col">
+   <h3>Nasıl Kullanılır?</h3>
+   <ul>
+    <li><b>Hazır aydınlatma stilleri:</b> Rembrandt, Split, Kelebek (Paramount), Loop, Geniş/Dar Işık, Low-Key, High-Key veya Jaluzi (Gobo) gibi 18 stilden birini seçip ışık yerleşimini anında gör.</li>
+    <li><b>4 ışığı tek tek yönet:</b> <b>Anahtar, Dolgu, Kontur</b> ve <b>Arka Plan</b> ışıklarını aç/kapat; güç, yön, yükseklik ve ışık şekillendiricisini (Softbox, Şemsiye, Snoot, Reflektör) değiştir.</li>
+    <li><b>Kuşbakışı stüdyo haritası:</b> Üstten plandaki ışık kaynaklarını sürükleyerek modelin etrafında döndür ve yüzdeki gölge üçgenini canlı izle.</li>
+    <li><b>Kağıt fon &amp; 7 Görev:</b> Siyah, gri veya beyaz fonu dene; <em>7 Pratik Görev</em> moduyla istenen aydınlatma stilini kendi ellerinle kur.</li>
+   </ul>
+  </div>
+  <div class="help-col">
+   <h3>Temel Stüdyo Işığı Terimleri</h3>
+   <dl>
+    <div><dt>Anahtar Işık (Key Light)</dt><dd>Sahnenin ana karakterini ve gölge yönünü belirleyen temel ışıktır; genellikle modelin 30°–45° yanından ve göz hizasının biraz üstünden verilir.</dd></div>
+    <div><dt>Dolgu Işığı (Fill Light)</dt><dd>Anahtar ışığın bıraktığı koyu gölgeleri yumuşatmak için karşı taraftan daha düşük güçte (veya reflektörle) verilen yardımcı ışıktır.</dd></div>
+    <div><dt>Kontur / Saç Işığı (Rim Light)</dt><dd>Modelin arkasından omuz ve saç kenarlarına vurarak konuyu arka fondan ayırır ve üç boyutlu derinlik katar.</dd></div>
+    <div><dt>Low-Key &amp; High-Key</dt><dd><b>Low-Key</b> koyu fon ve yüksek kontrastlı dramatik gölgeler kullanır; <b>High-Key</b> aydınlık beyaz fon ve minimum gölgeyle ferah tonlar üretir.</dd></div>
+    <div><dt>İlgili Ders Notları</dt><dd><a href="isik-ders-notu.html">Ders 08: Işığı Tanımak</a> · <a href="flas-ders-notu.html">Ders 22: Yapay Işık ve Flaş</a></dd></div>
+   </dl>
+  </div>
+ </div>
+ </details>
 </main>
 
 <button type="button" id="topBtn" class="topbtn" hidden aria-label="Yukarı çık">↑ YUKARI</button>
-<details class="help-box"><summary>Yardım · Simülatör Kılavuzu &amp; Terimler Sözlüğü</summary>
-<div class="help-grid">
- <div class="help-col">
-  <h3>Nasıl Kullanılır?</h3>
-  <ul>
-   <li><b>Hazır aydınlatma stilleri:</b> Rembrandt, Split, Kelebek (Paramount), Loop, Geniş/Dar Işık, Low-Key, High-Key veya Jaluzi (Gobo) gibi 18 stilden birini seçip ışık yerleşimini anında gör.</li>
-   <li><b>4 ışığı tek tek yönet:</b> <b>Anahtar, Dolgu, Kontur</b> ve <b>Arka Plan</b> ışıklarını aç/kapat; güç, yön, yükseklik ve ışık şekillendiricisini (Softbox, Şemsiye, Snoot, Reflektör) değiştir.</li>
-   <li><b>Kuşbakışı stüdyo haritası:</b> Üstten plandaki ışık kaynaklarını sürükleyerek modelin etrafında döndür ve yüzdeki gölge üçgenini canlı izle.</li>
-   <li><b>Kağıt fon &amp; 7 Görev:</b> Siyah, gri veya beyaz fonu dene; <em>7 Pratik Görev</em> moduyla istenen aydınlatma stilini kendi ellerinle kur.</li>
-  </ul>
- </div>
- <div class="help-col">
-  <h3>Temel Stüdyo Işığı Terimleri</h3>
-  <dl>
-   <div><dt>Anahtar Işık (Key Light)</dt><dd>Sahnenin ana karakterini ve gölge yönünü belirleyen temel ışıktır; genellikle modelin 30°–45° yanından ve göz hizasının biraz üstünden verilir.</dd></div>
-   <div><dt>Dolgu Işığı (Fill Light)</dt><dd>Anahtar ışığın bıraktığı koyu gölgeleri yumuşatmak için karşı taraftan daha düşük güçte (veya reflektörle) verilen yardımcı ışıktır.</dd></div>
-   <div><dt>Kontur / Saç Işığı (Rim Light)</dt><dd>Modelin arkasından omuz ve saç kenarlarına vurarak konuyu arka fondan ayırır ve üç boyutlu derinlik katar.</dd></div>
-   <div><dt>Low-Key &amp; High-Key</dt><dd><b>Low-Key</b> koyu fon ve yüksek kontrastlı dramatik gölgeler kullanır; <b>High-Key</b> aydınlık beyaz fon ve minimum gölgeyle ferah tonlar üretir.</dd></div>
-   <div><dt>İlgili Ders Notları</dt><dd><a href="isik-ders-notu.html">Ders 08: Işığı Tanımak</a> · <a href="flas-ders-notu.html">Ders 22: Yapay Işık ve Flaş</a></dd></div>
-  </dl>
- </div>
-</div>
-</details>
 
 <script>
 (() => {
@@ -509,7 +543,6 @@ footer a{color:var(--gold)}
  };
  const PAPER_NAME = { black: 'Siyah', gray: 'Orta Gri', white: 'Beyaz' };
 
- /* 18 Aydınlatma Stili (3 Kategori × 6 Stil) */
  const PRESETS = [
   /* 1. STÜDYO TEMEL (6) */
   {
@@ -522,7 +555,7 @@ footer a{color:var(--gold)}
     rim:  { on: true,  power: 0.5,   az: 136, mod: 'right', gel: 'day' },
     bg:   { on: true,  power: 0.25,  mod: 'spot', gel: 'day' }
    },
-   teach: '<b>4 Işıklı Optimum Stüdyo:</b> Anahtar ışık yüzü 42° çaprazdan şekillendirir, Dolgu gölgeyi yumuşatır, Kontur dalgalı saçları ve omuzu fondan ayırır, Arka Plan ışığı gri kağıt fonda zarif bir hale kurar. Her ışığı tek tek kapatıp etkisini izle!'
+   teach: '<b>4 Işıklı Optimum Stüdyo:</b> Anahtar ışık yüzü 42° çaprazdan şekillendirir, Dolgu gölgeyi yumuşatır, Kontur saç ve omuzu fondan ayırır, Arka Plan ışığı gri kağıt fonda zarif bir hale kurar. Her ışığı tek tek kapatıp etkisini izle!'
   },
   {
    id: 'highkey', cat: 'studio', short: 'High-Key', sub: 'Bembeyaz ferah stüdyo',
@@ -546,7 +579,7 @@ footer a{color:var(--gold)}
     rim:  { on: true,  power: 0.75,  az: 136, mod: 'right', gel: 'day' },
     bg:   { on: false, power: -1.5,  mod: 'spot', gel: 'day' }
    },
-   teach: '<b>Low-Key Aydınlatma:</b> Siyah kağıt fon, kapalı Dolgu ve kapalı Fon ışığı! Sadece yandan gelen tek Anahtar ve arkadaki ince <b>Kontur Işığı</b> Mona Lisa’nın saç ve kadife omuzlarını karanlıktan keskin biçimde ayırır.'
+   teach: '<b>Low-Key Aydınlatma:</b> Siyah kağıt fon, kapalı Dolgu ve kapalı Fon ışığı! Sadece yandan gelen tek Anahtar ve arkadaki ince <b>Kontur Işığı</b> saç ve omuz hattını karanlıktan keskin biçimde ayırır.'
   },
   {
    id: 'flat', cat: 'studio', short: 'Düz (Flat)', sub: '0° önden gölgesiz',
@@ -582,7 +615,7 @@ footer a{color:var(--gold)}
     rim:  { on: false, power: 0.5,  az: 136, mod: 'both', gel: 'day' },
     bg:   { on: true,  power: 2.25, mod: 'even', gel: 'day' }
    },
-   teach: '<b>Siluet (Silhouette):</b> Öndeki Anahtar ve Dolgu tamamen kapalı, yalnızca Beyaz Fon üzerindeki Arka Plan ışığı güçlü yanar! Yüz detayları yerine yalnızca kafa, saç ve elbise silueti konuşur.'
+   teach: '<b>Siluet (Silhouette):</b> Öndeki Anahtar ve Dolgu tamamen kapalı, yalnızca Beyaz Fon üzerindeki Arka Plan ışığı güçlü yanar! Yüz detayları yerine yalnızca kafa, saç ve omuz silueti konuşur.'
   },
 
   /* 2. KLASİK PORTRE AÇILARI (6) */
@@ -670,7 +703,7 @@ footer a{color:var(--gold)}
     rim:  { on: true,  power: 1.5,  az: 136, mod: 'both', gel: 'day' },
     bg:   { on: false, power: -1.0, mod: 'spot', gel: 'day' }
    },
-   teach: '<b>Kontur / Rim Light:</b> Öndeki ışıklar kapalı, yalnızca arkadan gelen Çift Kontur ışığı Mona Lisa’nın dalgalı saç kenarlarını ve omuz hattını parlak bir çizgiyle ayırır.'
+   teach: '<b>Kontur / Rim Light:</b> Öndeki ışıklar kapalı, yalnızca arkadan gelen Çift Kontur ışığı saç kenarlarını ve omuz hattını parlak bir çizgiyle ayırır.'
   },
   {
    id: 'toplight', cat: 'creative', short: 'Tepeden (Top)', sub: 'Chiaroscuro / derin gölge',
@@ -706,7 +739,7 @@ footer a{color:var(--gold)}
     rim:  { on: true,  power: 0.35, az: 138, mod: 'right', gel: 'cool' },
     bg:   { on: false, power: -1.0, mod: 'spot', gel: 'day' }
    },
-   teach: '<b>Jaluzi (Venetian Blinds):</b> Sert Anahtar ışığın önüne yerleştirilen şerit gobo hem Mona Lisa’nın yüz/elbisesinde hem de kağıt fonda keskin film-noir çizgileri oluşturur. Kaynak çapını büyütürsen şeritlerin nasıl yumuşadığını izle!'
+   teach: '<b>Jaluzi (Venetian Blinds):</b> Sert Anahtar ışığın önüne yerleştirilen şerit gobo hem yüz/elbisede hem de kağıt fonda keskin film-noir çizgileri oluşturur. Kaynak çapını büyütürsen şeritlerin nasıl yumuşadığını izle!'
   },
   {
    id: 'theatrical', cat: 'creative', short: 'Tiyatro Spotu', sub: 'Tepeden konik sahne ışığı',
@@ -718,7 +751,7 @@ footer a{color:var(--gold)}
     rim:  { on: true,  power: 0.75, az: 180, mod: 'hair', gel: 'day' },
     bg:   { on: true,  power: 0.45, mod: 'cone', gel: 'day' }
    },
-   teach: '<b>Tiyatro Spotu (Theatrical):</b> Karanlık sahnede tam tepeden inen dar konik ışık sütunu! Mona Lisa tam sahne odağında parlar, yanlar derin karanlığa gömülür.'
+   teach: '<b>Tiyatro Spotu (Theatrical):</b> Karanlık sahnede tam tepeden inen dar konik ışık sütunu! Model tam sahne odağında parlar, yanlar derin karanlığa gömülür.'
   },
   {
    id: 'tealorange', cat: 'creative', short: 'Teal & Orange', sub: 'Turuncu + Camgöbeği jel',
@@ -757,7 +790,7 @@ footer a{color:var(--gold)}
    initPreset: 'broad',
    check(st) { return st.yaw >= 15 && st.lights.key.on && st.lights.key.az >= 45 && st.lights.key.az <= 90; },
    okMsg: 'Tam isabet! Model sağa dönükken sağdan gelen ışık uzak yanağı aydınlattı — klasik Short Light!',
-   hintMsg: 'İpucu: Model Duruşu “Model Sağa (+22°)” olsun, Anahtar ışığın yatay açısını +55°–+70° Sağ tarafa getir!'
+   hintMsg: 'İpucu: Model Duruşu “Sağa (+22°)” olsun, Anahtar ışığın yatay açısını +55°–+70° Sağ tarafa getir!'
   },
   {
    title: 'Görev 4 · Kelebek (Butterfly) Portre Işığı',
@@ -799,7 +832,7 @@ footer a{color:var(--gold)}
   missionsDone: new Set(),
   activeCat: 'studio',
   activePreset: 'optimum',
-  framing: 'waist', // waist | close
+  framing: 'waist',
   compare: false,
   paper: 'gray',
   yaw: 0,
@@ -815,9 +848,9 @@ footer a{color:var(--gold)}
  const planCanvas = $('planCanvas'), plctx = planCanvas.getContext('2d');
 
  /* =========================================================
-    MONA LİSA 2.5D/3D ANATOMİK YÜKSEKLİK + NORMAL + RAYMARCH MOTORU
+    3B ANATOMİK YÜKSEKLİK + NORMAL + RAYMARCH RELİGHTİNG MOTORU
     ========================================================= */
- const MW = 720, MH = 495; // mona-lisa-studio.png doğal boyutu!
+ const MW = 720, MH = 495;
  const albR = new Float32Array(MW * MH);
  const albG = new Float32Array(MW * MH);
  const albB = new Float32Array(MW * MH);
@@ -826,10 +859,9 @@ footer a{color:var(--gold)}
  const normX = new Float32Array(MW * MH);
  const normY = new Float32Array(MW * MH);
  const normZ = new Float32Array(MW * MH);
- const edgeMap = new Float32Array(MW * MH); // Saç/omuz dış kenar yakınlığı (gerçek kontur ışığı için!)
- const faceFlag = new Uint8Array(MW * MH);  // 1 = yüz bölgesi (gölge dökümü & kontrast ölçümü)
+ const edgeMap = new Float32Array(MW * MH);
+ const faceFlag = new Uint8Array(MW * MH);
 
- // Mona Lisa tam ölçülmüş yüz koordinatları (normalize 0..1)
  const FACE = { cx: 0.486, cy: 0.244, rx: 0.088, ry: 0.146, eyeL: [0.456, 0.230], eyeR: [0.516, 0.230] };
 
  const bufCanvas = document.createElement('canvas');
@@ -843,7 +875,6 @@ footer a{color:var(--gold)}
 
  function buildMonaMaps(pxData) {
   const N = MW * MH;
-  // 1) Lineer Albedo & Alpha çıkar
   for (let i = 0; i < N; i++) {
    const o = i * 4;
    albR[i] = Math.pow(pxData[o] / 255, 2.15);
@@ -852,7 +883,6 @@ footer a{color:var(--gold)}
    alphaMap[i] = pxData[o + 3] / 255;
   }
 
-  // 2) Gerçek siluet dış kenar mesafesi (Kontur ışığının Mona Lisa'nın gerçek dalgalı saçlarında ve kadife omuzlarında parlaması için!)
   const dist = new Uint8Array(N);
   const q = new Int32Array(N);
   let qh = 0, qt = 0;
@@ -872,7 +902,6 @@ footer a{color:var(--gold)}
    if (y < MH - 1 && dist[idx + MW] > nd) { dist[idx + MW] = nd; q[qt++] = idx + MW; }
   }
 
-  // 3) Tamamen C∞ Pürüzsüz 3B Anatomik Yükseklik Haritası (Sert if-kesiği YOK!)
   const fcx = FACE.cx * MW, fcy = FACE.cy * MH, frx = FACE.rx * MW, fry = FACE.ry * MH;
   for (let py = 0; py < MH; py++) {
    const nyN = py / MH;
@@ -883,52 +912,38 @@ footer a{color:var(--gold)}
 
     const nxN = px / MW;
     const dEdge = dist[idx];
-    // Dış kontur ışığı için pürüzsüz kenar faktörü
     edgeMap[idx] = Math.exp(-Math.pow(Math.max(0, dEdge - 1) / 9.5, 1.5));
 
-    // Genel vücut / gövde / saç pürüzsüz 3B hacmi (dış kenara doğru yumuşak yuvarlanır, sert basamak yok!)
     const bodyX = (nxN - 0.495) / 0.28;
     const bodyRound = Math.exp(-0.5 * bodyX * bodyX * 0.95);
     const edgeSoft = 1.0 - Math.exp(-dEdge / 14.0);
     let z = 0.16 + 0.34 * bodyRound * (0.35 + 0.65 * edgeSoft);
 
-    // Boyun & göğüs dekoltesi (pürüzsüz Gaussian — sıfır yatay kesik!)
     z += 0.16 * gauss2((nxN - 0.495) / 0.10, (nyN - 0.45) / 0.15, 1, 1);
-
-    // Kavuşmuş eller (bel önünde doğal kabartı)
     z += 0.18 * gauss2((nxN - 0.48) / 0.16, (nyN - 0.91) / 0.12, 1, 1);
 
-    // Yüz 3B Anatomisi (tamamen pürüzsüz Gaussian toplamı — çene/saç sınırında halka çizgisi YOK!)
     const u = (px - fcx) / frx;
     const v = (py - fcy) / fry;
-    // Yüzün temel 3B kubbesi
     z += 0.56 * gauss2(u / 0.96, v / 1.02, 1, 1);
-    // Alın ve kaş kemeri
     z += 0.075 * gauss2(u / 0.62, (v + 0.36) / 0.22, 1, 1);
-    // Göz çukurları (kaş altı yumuşak gölge)
     z -= 0.105 * gauss2((u + 0.34) / 0.22, (v + 0.11) / 0.14, 1, 1);
     z -= 0.105 * gauss2((u - 0.34) / 0.22, (v + 0.11) / 0.14, 1, 1);
-    // Elmacık kemikleri (Rembrandt üçgeninin parladığı 3B yüzey!)
     z += 0.105 * gauss2((u + 0.44) / 0.30, (v - 0.14) / 0.22, 1, 1);
     z += 0.105 * gauss2((u - 0.44) / 0.30, (v - 0.14) / 0.22, 1, 1);
-    // Pürüzsüz 3B Burun sırtı + ucu + kanatları (doğal zarif kelebek ve rembrandt gölgesi!)
     z += 0.16 * gauss2(u / 0.15, (v - 0.08) / 0.24, 1, 1);
     z += 0.085 * gauss2(u / 0.14, (v - 0.25) / 0.10, 1, 1);
     z += 0.038 * gauss2((u + 0.15) / 0.09, (v - 0.27) / 0.07, 1, 1);
     z += 0.038 * gauss2((u - 0.15) / 0.09, (v - 0.27) / 0.07, 1, 1);
-    // Dudak & Çene çıkıntısı
     z += 0.065 * gauss2(u / 0.26, (v - 0.50) / 0.10, 1, 1);
     z += 0.085 * gauss2(u / 0.34, (v - 0.78) / 0.18, 1, 1);
 
     if (u * u + v * v < 1.15) faceFlag[idx] = 1;
 
-    // Kumaş pilileri & saç dalgaları ince mikro-kabartısı
     const lum = albR[idx] * 0.3 + albG[idx] * 0.59 + albB[idx] * 0.11;
     heightMap[idx] = z + lum * (faceFlag[idx] ? 0.014 : 0.055);
    }
   }
 
-  // 3b) Yükseklik haritasını 2 geçişli ayrılabilir kutu filtresiyle yumuşat (sıfır halka/basamak!)
   const tmpH = new Float32Array(N);
   for (let pass = 0; pass < 2; pass++) {
    const R = 3;
@@ -958,16 +973,13 @@ footer a{color:var(--gold)}
    }
   }
 
-  // 4) Pürüzsüz 3B Yüzey Normalleri + Gerçekçi Baş/Gövde Silindirik Kavis (Split/Rembrandt netliği için!)
   const zScale = 36.0;
   for (let py = 2; py < MH - 2; py++) {
-   const nyN = py / MH;
    for (let px = 2; px < MW - 2; px++) {
     const idx = py * MW + px;
     if (alphaMap[idx] < 0.02) continue;
     const dzdx = (heightMap[idx + 2] - heightMap[idx - 2]) * 0.25 * zScale;
     const dzdy = (heightMap[idx + MW * 2] - heightMap[idx - MW * 2]) * 0.25 * zScale;
-    // Baş ve gövdeye yatay 3B küresel kavis ekle ki yandan ışık (Split, Rembrandt, Broad/Short) gerçek derinlik versin!
     const uHead = (px - fcx) / (frx * 0.92);
     const vHead = (py - fcy) / (fry * 1.05);
     const headW = gauss2(uHead / 1.15, vHead / 1.18, 1, 1);
@@ -984,7 +996,6 @@ footer a{color:var(--gold)}
   }
  }
 
- /* Yumuşak Heightfield Ray-March Gölge (Burun, Kaş & Çene Doğal Gölgesi — bıyık lekesi yok!) */
  function castFaceShadow(px, py, z0, lx, ly, lz, softness) {
   if (lz < -0.2) return 0.35;
   const stepX = lx * 2.2;
@@ -1012,7 +1023,6 @@ footer a{color:var(--gold)}
   return [Math.sin(a) * ce, Math.sin(e), Math.cos(a) * ce];
  }
 
- /* Gobo Maskesi (Jaluzi, Yaprak, Tiyatro Spotu) */
  function goboMask(gobo, nxN, nyN, softNorm) {
   if (gobo === 'none') return 1.0;
   if (gobo === 'blinds') {
@@ -1033,7 +1043,6 @@ footer a{color:var(--gold)}
   return 1.0;
  }
 
- /* Tek Bir Stüdyo Görünümünü Hedef Kanvasa Çizer */
  function renderOne(targetCanvas, keySizeOverride) {
   if (!state.ready) return 3.0;
   const L = state.lights;
@@ -1041,7 +1050,6 @@ footer a{color:var(--gold)}
   const fill = L.fill, rim = L.rim, bg = L.bg;
   const paper = PAPER_RGB[state.paper];
 
-  // Model duruşu (Broad / Short): yaw != 0 iken yüz normali yatayda döner (yüzün bakış açısı değişir!)
   const yawRad = state.yaw * Math.PI / 180;
   const cyaw = Math.cos(yawRad), syaw = Math.sin(yawRad);
 
@@ -1086,7 +1094,6 @@ footer a{color:var(--gold)}
     const p4 = idx * 4;
     const nxN = px / MW;
 
-    // 1) KAĞIT FON RENGİ (Her pikselde hesaplanır — yumuşak saç alpha birleşimi için!)
     const dxBg = (nxN - 0.49) / 0.45;
     const d2 = dxBg * dxBg + dyBg * dyBg;
     const gBg = kl.on ? goboMask(kl.gobo, nxN, nyN, softNorm) : 1.0;
@@ -1108,7 +1115,6 @@ footer a{color:var(--gold)}
     let bgc = (paper[1] * (amb + fSpill) + paper[1] * kSpill * kRgb[1] + (paper[1] * 0.86 + 0.14) * bgBeam * bgRgb[1]) * vig;
     let bb = (paper[2] * (amb + fSpill) + paper[2] * kSpill * kRgb[2] + (paper[2] * 0.86 + 0.14) * bgBeam * bgRgb[2]) * vig;
 
-    // Tiyatro spotu hacimsel ışık sütunu
     if (kl.on && kl.gobo === 'theatrical') {
      const bw = 0.08 + nyN * 0.38;
      const bd = Math.abs(nxN - 0.49) / bw;
@@ -1126,10 +1132,8 @@ footer a{color:var(--gold)}
      continue;
     }
 
-    // 2) MONA LİSA 3B RELİGHTİNG (Normal + Model Duruşu Yaw + Ray-Marched Yüz Gölgesi + 4 Işık)
     let nx = normX[idx], ny = normY[idx], nz = normZ[idx];
     if (state.yaw !== 0 && faceFlag[idx]) {
-     // Broad / Short için yüz 3B normalini modelin dönüş açısına göre döndür!
      const rnx = nx * cyaw + nz * syaw;
      const rnz = -nx * syaw + nz * cyaw;
      nx = rnx; nz = rnz;
@@ -1169,8 +1173,8 @@ footer a{color:var(--gold)}
     if (rim.on) {
      const edge = edgeMap[idx];
      if (edge > 0.02) {
-      const dirSideX = (nxN - 0.49) * 3.2; // sağ kenar +, sol kenar -
-      const dirSideY = (0.35 - nyN) * 2.2; // baş tepesi +
+      const dirSideX = (nxN - 0.49) * 3.2;
+      const dirSideY = (0.35 - nyN) * 2.2;
       const il = 1 / (Math.hypot(dirSideX, dirSideY) || 1);
       const sx = dirSideX * il, sy = dirSideY * il;
       for (let d = 0; d < rimDirs.length; d++) {
@@ -1189,7 +1193,6 @@ footer a{color:var(--gold)}
      ir += ew; ig += ew; ib += ew;
     }
 
-    // Yanak parlaklık ölçümü (Key : Fill oranı)
     if (faceFlag[idx] && nyN > 0.25 && nyN < 0.31) {
      const lum = ir * 0.3 + ig * 0.59 + ib * 0.11;
      if (nxN > 0.42 && nxN < 0.47) { lumL += lum; cntL++; }
@@ -1200,7 +1203,6 @@ footer a{color:var(--gold)}
     const fg = albG[idx] * ig + sg;
     const fb = albB[idx] * ib + sb;
 
-    // Yumuşak filmik ton eğrisi + şeffaf saç kenarı alfa birleşimi
     const toneF = x => x / (1 + x * 0.30);
     const toneB = x => x / (1 + x * 0.22);
     const mr = toneF(fr) * a + toneB(br) * (1 - a);
@@ -1216,7 +1218,6 @@ footer a{color:var(--gold)}
 
   bctx.putImageData(outImg, 0, 0);
 
-  // Göz bebeklerinde gerçek Catchlight (Anahtar & Dolgu ışığının konumuna göre!)
   const eyes = [
    { x: FACE.eyeL[0] * MW, y: FACE.eyeL[1] * MH },
    { x: FACE.eyeR[0] * MW, y: FACE.eyeR[1] * MH }
@@ -1238,12 +1239,10 @@ footer a{color:var(--gold)}
    }
   }
 
-  // Hedef kanvasa Bel Planı veya Yakın Portre kadrajıyla pürüzsüz çiz!
   const tctx = targetCanvas.getContext('2d');
   tctx.imageSmoothingEnabled = true;
   tctx.clearRect(0, 0, targetCanvas.width, targetCanvas.height);
   if (state.framing === 'close') {
-   // Yakın Portre: Mona Lisa'nın baş, boyun ve omuz üstü (temiz 16:11 yakın kadraj!)
    const cw = MW * 0.50, ch = MH * 0.50;
    const sx = MW * 0.49 - cw * 0.5, sy = MH * 0.03;
    tctx.drawImage(bufCanvas, sx, sy, cw, ch, 0, 0, targetCanvas.width, targetCanvas.height);
@@ -1266,10 +1265,10 @@ footer a{color:var(--gold)}
   renderFloorPlan();
  }
 
- /* Kuş Bakışı Stüdyo Planı */
+ /* Kuş Bakışı Stüdyo Planı (Koyu & Açık Tema Uyumlu) */
  function getPlanNodes() {
   const W = planCanvas.width, H = planCanvas.height;
-  const mx = W * 0.5, my = H * 0.43, R = 74;
+  const mx = W * 0.5, my = H * 0.48, R = 64;
   const posFromAz = (azDeg, radR) => {
    const a = azDeg * Math.PI / 180;
    return { x: mx + Math.sin(a) * radR, y: my + Math.cos(a) * radR };
@@ -1277,10 +1276,10 @@ footer a{color:var(--gold)}
   const L = state.lights;
   const keyP = posFromAz(L.key.az, R);
   const fillAz = L.fill.mod === 'clamshell' ? 0 : L.fill.mod === 'camera' ? 10 : L.fill.az;
-  const fillP = posFromAz(fillAz, R * 0.90);
+  const fillP = posFromAz(fillAz, R * 0.88);
   const rimAz = L.rim.mod === 'hair' ? 180 : L.rim.mod === 'left' ? -(Math.abs(L.rim.az) || 136) : (Math.abs(L.rim.az) || 136);
   const rimP = posFromAz(rimAz, R * 0.72);
-  const bgP = { x: mx, y: my - 46 };
+  const bgP = { x: mx, y: my - 48 };
   return { mx, my, R, nodes: { key: keyP, fill: fillP, rim: rimP, bg: bgP } };
  }
 
@@ -1288,69 +1287,72 @@ footer a{color:var(--gold)}
   const W = planCanvas.width, H = planCanvas.height;
   const { mx, my, R, nodes } = getPlanNodes();
   const L = state.lights;
-  plctx.clearRect(0, 0, W, H);
+  const isLight = document.body.classList.contains('light');
+  plctx.fillStyle = isLight ? '#ece9e0' : '#0f1210';
+  plctx.fillRect(0, 0, W, H);
 
-  plctx.strokeStyle = 'rgba(255,255,255,0.05)'; plctx.lineWidth = 1;
+  plctx.strokeStyle = isLight ? 'rgba(24,26,23,0.07)' : 'rgba(255,255,255,0.05)';
+  plctx.lineWidth = 1;
   for (let x = 20; x < W; x += 28) { plctx.beginPath(); plctx.moveTo(x, 0); plctx.lineTo(x, H); plctx.stroke(); }
   for (let y = 20; y < H; y += 28) { plctx.beginPath(); plctx.moveTo(0, y); plctx.lineTo(W, y); plctx.stroke(); }
 
-  const paperHex = state.paper === 'white' ? '#f0eee8' : state.paper === 'gray' ? '#8c9094' : '#35393d';
+  const paperHex = state.paper === 'white' ? '#faf8f2' : state.paper === 'gray' ? '#84888c' : '#25292d';
   plctx.strokeStyle = paperHex; plctx.lineWidth = 6; plctx.lineCap = 'round';
-  plctx.beginPath(); plctx.moveTo(mx - 125, 16); plctx.lineTo(mx + 125, 16); plctx.stroke();
-  plctx.fillStyle = '#9ea39b'; plctx.font = '600 10px system-ui'; plctx.textAlign = 'center';
-  plctx.fillText('KAĞIT FON (' + PAPER_NAME[state.paper].toUpperCase() + ')', mx, 31);
+  plctx.beginPath(); plctx.moveTo(mx - 104, 15); plctx.lineTo(mx + 104, 15); plctx.stroke();
+  plctx.fillStyle = isLight ? '#555952' : '#9ea39b'; plctx.font = '600 9.5px "DM Sans",system-ui,sans-serif'; plctx.textAlign = 'center';
+  plctx.fillText('KAĞIT FON (' + PAPER_NAME[state.paper].toUpperCase() + ')', mx, 29);
 
-  plctx.strokeStyle = 'rgba(232,194,136,0.16)'; plctx.lineWidth = 1; plctx.setLineDash([4, 4]);
+  plctx.strokeStyle = isLight ? 'rgba(139,93,34,0.25)' : 'rgba(227,193,140,0.18)'; plctx.lineWidth = 1; plctx.setLineDash([4, 4]);
   plctx.beginPath(); plctx.arc(mx, my, R, 0, Math.PI * 2); plctx.stroke();
   plctx.setLineDash([]);
 
   const drawBeam = (pt, tx, ty, col, alpha) => {
    const ang = Math.atan2(ty - pt.y, tx - pt.x);
    const dist = Math.hypot(tx - pt.x, ty - pt.y);
-   plctx.save(); plctx.fillStyle = col; plctx.globalAlpha = alpha;
+   plctx.save(); plctx.fillStyle = col; plctx.globalAlpha = isLight ? alpha * 1.15 : alpha;
    plctx.beginPath(); plctx.moveTo(pt.x, pt.y); plctx.arc(pt.x, pt.y, dist * 0.92, ang - 0.34, ang + 0.34); plctx.closePath(); plctx.fill();
    plctx.restore();
   };
   if (L.bg.on)   drawBeam(nodes.bg, mx, 16, gelById(L.bg.gel).hex, 0.22);
   if (L.key.on)  drawBeam(nodes.key, mx, my, gelById(L.key.gel).hex, 0.22);
-  if (L.fill.on) drawBeam(nodes.fill, mx, my, '#80c4ff', 0.16);
+  if (L.fill.on) drawBeam(nodes.fill, mx, my, '#7ec4ff', 0.16);
   if (L.rim.on)  drawBeam(nodes.rim, mx, my, gelById(L.rim.gel).hex, 0.20);
 
   const camY = H - 22;
-  plctx.fillStyle = '#252926'; plctx.strokeStyle = '#d4d0c7'; plctx.lineWidth = 1.5;
+  plctx.fillStyle = isLight ? '#d8d4ca' : '#252926'; plctx.strokeStyle = isLight ? '#3c403a' : '#d4d0c7'; plctx.lineWidth = 1.5;
   plctx.beginPath(); plctx.roundRect(mx - 16, camY - 10, 32, 18, 4); plctx.fill(); plctx.stroke();
   plctx.fillRect(mx - 6, camY - 15, 12, 6);
-  plctx.fillStyle = '#b8bcb4'; plctx.font = '600 9.5px system-ui';
+  plctx.fillStyle = isLight ? '#4f534c' : '#b8bcb4'; plctx.font = '600 9.5px "DM Sans",system-ui';
   plctx.fillText('KAMERA', mx, camY + 17);
 
   plctx.save();
   plctx.translate(mx, my);
   plctx.rotate(-state.yaw * Math.PI / 180);
-  plctx.fillStyle = '#2a302d'; plctx.strokeStyle = '#9aa098'; plctx.lineWidth = 1.4;
-  plctx.beginPath(); plctx.ellipse(0, 0, 24, 11, 0, 0, Math.PI * 2); plctx.fill(); plctx.stroke();
+  plctx.fillStyle = isLight ? '#515752' : '#2a302d'; plctx.strokeStyle = isLight ? '#2a2e2b' : '#9aa098'; plctx.lineWidth = 1.4;
+  plctx.beginPath(); plctx.ellipse(0, 0, 23, 10.5, 0, 0, Math.PI * 2); plctx.fill(); plctx.stroke();
   plctx.fillStyle = '#d8b496';
-  plctx.beginPath(); plctx.arc(0, 2, 11, 0, Math.PI * 2); plctx.fill();
+  plctx.beginPath(); plctx.arc(0, 2, 10.5, 0, Math.PI * 2); plctx.fill();
   plctx.beginPath(); plctx.moveTo(-3, 12); plctx.lineTo(3, 12); plctx.lineTo(0, 17); plctx.closePath(); plctx.fill();
   plctx.restore();
 
   const meta = [
    { k: 'key',  lbl: 'ANAHTAR', col: '#f4cd7c' },
-   { k: 'fill', lbl: 'DOLGU',   col: '#80c4ff' },
-   { k: 'rim',  lbl: 'KONTUR',  col: '#6fd195' },
+   { k: 'fill', lbl: 'DOLGU',   col: '#7ec4ff' },
+   { k: 'rim',  lbl: 'KONTUR',  col: '#6ee09a' },
    { k: 'bg',   lbl: 'FON',     col: '#e88cd2' }
   ];
   for (const m of meta) {
    const pt = nodes[m.k], on = L[m.k].on, sel = state.selectedLight === m.k;
    plctx.save();
-   plctx.fillStyle = on ? m.col : '#252926';
-   plctx.strokeStyle = sel ? '#ffffff' : (on ? '#141614' : '#555b57');
+   plctx.fillStyle = on ? m.col : (isLight ? '#d3cfc4' : '#252926');
+   plctx.strokeStyle = sel ? (isLight ? '#181a17' : '#ffffff') : (on ? '#141614' : '#6c726d');
    plctx.lineWidth = sel ? 2.5 : 1.5;
    plctx.beginPath(); plctx.arc(pt.x, pt.y, sel ? 11.5 : 9.5, 0, Math.PI * 2); plctx.fill(); plctx.stroke();
-   plctx.fillStyle = on ? '#111412' : '#858a83';
-   plctx.font = '700 10px ui-monospace,monospace'; plctx.textAlign = 'center'; plctx.textBaseline = 'middle';
+   plctx.fillStyle = on ? '#111412' : '#737872';
+   plctx.font = '700 10px "DM Sans",system-ui,sans-serif'; plctx.textAlign = 'center'; plctx.textBaseline = 'middle';
    plctx.fillText(m.lbl[0], pt.x, pt.y + 0.5);
-   plctx.fillStyle = on ? '#f5f1e8' : '#737872';
-   plctx.font = '600 9px system-ui';
+   plctx.fillStyle = on ? (isLight ? '#181a17' : '#f5f1e8') : '#7d827b';
+   plctx.font = '600 9px "DM Sans",system-ui';
    plctx.fillText(m.lbl, pt.x, pt.y + 18);
    plctx.restore();
   }
@@ -1464,9 +1466,11 @@ footer a{color:var(--gold)}
   ['key', 'fill', 'rim', 'bg'].forEach(k => {
    const card = document.querySelector('[data-select="' + k + '"]');
    const sw = document.querySelector('[data-toggle="' + k + '"]');
-   card.classList.toggle('is-selected', state.selectedLight === k);
-   sw.setAttribute('aria-pressed', String(L[k].on));
-   sw.textContent = L[k].on ? 'AÇIK' : 'KAPALI';
+   if (card) card.classList.toggle('is-selected', state.selectedLight === k);
+   if (sw) {
+    sw.setAttribute('aria-pressed', String(L[k].on));
+    sw.textContent = L[k].on ? 'AÇIK' : 'KAPALI';
+   }
   });
 
   $('tagKey').className  = 'ltag' + (L.key.on  ? ' on-key'  : '');
@@ -1550,12 +1554,11 @@ footer a{color:var(--gold)}
   state.paper = pre.paper;
   state.yaw = pre.yaw;
   state.lights = JSON.parse(JSON.stringify(pre.lights));
-  $('sceneTitle').textContent = 'MONA LİSA STÜDYOSU · ' + pre.title.toUpperCase();
+  $('sceneTitle').textContent = '3B PORTRE STÜDYOSU · ' + pre.title.toUpperCase();
   renderPresetStrip();
   renderStudio();
  }
 
- /* Görev Modu */
  function renderMission() {
   const m = MISSIONS[state.missionIdx];
   $('missionBar').hidden = state.appMode !== 'mission';
@@ -1598,7 +1601,6 @@ footer a{color:var(--gold)}
   }
  };
 
- /* Olaylar */
  document.querySelectorAll('#styleTabs .tab-btn').forEach(b => b.onclick = () => {
   state.activeCat = b.dataset.cat; renderPresetStrip(); updateUI();
  });
@@ -1634,7 +1636,6 @@ footer a{color:var(--gold)}
  $('inEl').oninput = e => { state.lights[state.selectedLight].el = Number(e.target.value); state.activePreset = null; renderStudio(); };
  $('inSize').oninput = e => { state.lights.key.size = Number(e.target.value); state.activePreset = null; renderStudio(); };
 
- /* Portre Üzerinde Sürükleyerek Anahtar Işık Çevirme */
  let dragView = null;
  viewStage.addEventListener('pointerdown', e => {
   if (!e.isPrimary) return;
@@ -1652,7 +1653,6 @@ footer a{color:var(--gold)}
  viewStage.addEventListener('pointerup', () => { dragView = null; });
  viewStage.addEventListener('pointercancel', () => { dragView = null; });
 
- /* Kuş Bakışı Planda Sürükleme */
  function planCoords(e) {
   const r = planCanvas.getBoundingClientRect();
   return { x: (e.clientX - r.left) * (planCanvas.width / r.width), y: (e.clientY - r.top) * (planCanvas.height / r.height) };
@@ -1690,6 +1690,7 @@ footer a{color:var(--gold)}
  $('btnAllOn').onclick = () => { ['key', 'fill', 'rim', 'bg'].forEach(k => state.lights[k].on = true); state.activePreset = null; renderStudio(); };
  $('btnKeyOnly').onclick = () => { state.lights.key.on = true; state.lights.fill.on = false; state.lights.rim.on = false; state.lights.bg.on = false; state.activePreset = null; renderStudio(); };
  $('btnReset').onclick = () => { state.compare = false; state.framing = 'waist'; applyPreset('optimum'); };
+ $('btnTheme').onclick = () => { document.body.classList.toggle('light'); renderFloorPlan(); };
  $('btnFull').onclick = async () => {
   try {
    if (document.fullscreenElement) await document.exitFullscreen();
@@ -1698,7 +1699,7 @@ footer a{color:var(--gold)}
  };
 
  const topBtn = $('topBtn');
- const syncTop = () => { topBtn.hidden = window.scrollY < 260; };
+ const syncTop = () => { topBtn.hidden = (window.scrollY || 0) < 260; };
  window.addEventListener('scroll', syncTop, { passive: true });
  topBtn.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
  syncTop();
@@ -1707,7 +1708,6 @@ footer a{color:var(--gold)}
  updateUI();
  renderFloorPlan();
 
- /* Mona Lisa Stüdyo Görselini Yükle & 3B Relighting Haritalarını Hazırla */
  const srcImg = new Image();
  srcImg.onload = () => {
   bctx.clearRect(0, 0, MW, MH);
@@ -1718,7 +1718,7 @@ footer a{color:var(--gold)}
   applyPreset('optimum');
  };
  srcImg.onerror = () => {
-  $('coachBox').textContent = 'Mona Lisa stüdyo görseli yüklenemedi. Lütfen sayfayı yenile.';
+  $('coachBox').textContent = 'Stüdyo portre görseli yüklenemedi. Lütfen sayfayı yenile.';
  };
  srcImg.src = 'mona-lisa-studio.png';
 })();

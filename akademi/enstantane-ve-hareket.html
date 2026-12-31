@@ -2,57 +2,83 @@
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <style>
 :root{--sans:'DM Sans',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--serif:'Iowan Old Style','Baskerville','Palatino Linotype',Georgia,serif}
 *{box-sizing:border-box;font-size:inherit}
-html{background:#151715}
-body{margin:0;min-height:100dvh;--bg:#151715;--panel:#212420;--fg:#f7f6f1;--gold:#d6b88b;--line:#ffffff30;--gap:clamp(6px,1.1vh,12px);background:var(--bg);color:var(--fg);font:clamp(12px,1.54vh,14px)/1.35 var(--sans);color-scheme:dark}
-body.light{--bg:#efeee9;--panel:#f7f6f1;--fg:#151715;--gold:#835d2e;--line:#181a172b;color-scheme:light}
-main{width:min(1400px,96%);margin:0 auto 24px}
-nav,.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-small{letter-spacing:.16em;font-size:10px;font-weight:700;text-transform:uppercase;color:var(--gold)}
-em,summary{color:var(--gold)}
-h1,h2{font:400 clamp(20px,2vw,28px)/1.12 var(--serif);letter-spacing:-.03em;margin:0;color:var(--fg)}
-button,select{font:inherit;font-weight:500;border:1px solid var(--line);padding:clamp(4px,.6vh,7px) 10px;background:var(--panel);color:var(--fg);border-radius:2px;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+html{background:#121413}
+body{margin:0;min-height:100dvh;--bg:#121413;--panel:#1b1e1c;--card:#232724;--fg:#f6f3eb;--muted:#a4a8a2;--gold:#e3c18c;--green:#6ee09a;--line:rgba(255,255,255,.11);--line2:rgba(255,255,255,.18);background:var(--bg);color:var(--fg);font:13.5px/1.38 var(--sans);-webkit-font-smoothing:antialiased;color-scheme:dark}
+body.light{--bg:#eeede7;--panel:#f8f7f2;--card:#efede6;--fg:#181a17;--muted:#5e625b;--gold:#8b5d22;--green:#197a54;--line:rgba(24,26,23,.12);--line2:rgba(24,26,23,.22);color-scheme:light}
+main{width:min(1440px,96%);margin:10px auto 28px}
+small,em,summary{color:var(--gold)}
+h1,h2{font:500 clamp(17px,1.5vw,21px)/1.18 var(--serif);letter-spacing:-.02em;margin:0;color:var(--fg)}
+
+/* Modern Stüdyo Araç Çubukları */
+.top-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;padding:8px 12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:0 0 10px}
+.top-tools button{min-height:31px;padding:6px 13px;font-size:12px;font-weight:500}
+nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:0 0 10px}
+nav small{font:700 10px/1.2 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-right:4px}
+button,select{font:inherit;font-size:12.5px;font-weight:500;border:1px solid var(--line2);padding:6px 12px;background:var(--card);color:var(--fg);border-radius:8px;cursor:pointer;transition:background .15s,color .15s,border-color .15s,transform .12s}
 option{color:var(--fg);background:var(--panel)}
-button:hover,button.on{background:var(--gold);color:var(--bg);border-color:var(--gold)}
-nav{margin:clamp(8px,1.2vh,14px) 0}
+button:hover,button.on{background:var(--gold);color:#141614;border-color:var(--gold);font-weight:600}
+select:hover,select:focus{border-color:var(--gold);outline:none}
 .push{margin-left:auto}
-.scenes{padding-bottom:10px;border-bottom:1px solid var(--line)}
-.scenes small{margin-right:6px}
-.grid{display:grid;grid-template-columns:clamp(212px,18vw,258px) minmax(0,1fr);gap:12px;align-items:stretch}
-.grid>div{min-width:0;display:flex;flex-direction:column}
-aside,article{background:var(--panel);border:1px solid var(--line);border-radius:2px;padding:clamp(10px,1.4vh,15px)}
-aside{display:flex;flex-direction:column;gap:clamp(8px,1.2vh,13px)}
-label{display:block;color:var(--fg)}
-.row{justify-content:space-between}
-input[type=range]{width:100%;accent-color:var(--gold);margin:8px 0 0;padding:0;height:16px;cursor:pointer;display:block}
-aside select{width:100%;margin-top:5px}
-b,output{color:var(--gold);font-weight:600}
-aside output{font-family:var(--serif);font-size:clamp(20px,2.9vh,28px);letter-spacing:-.02em;font-weight:400;display:block;margin-top:2px;color:var(--fg)}
-hr{border:0;border-top:1px solid var(--line);margin:0}
-#ticks{display:flex;justify-content:space-between;font-size:11px;opacity:.82;margin-top:2px}
-aside p{font-size:clamp(11.5px,1.4vh,13px);margin:0;opacity:.92;line-height:1.45}
-#ratio{font-weight:600;color:var(--gold);opacity:1}
-#views,#models{display:flex;gap:12px;align-items:start;min-width:0;width:100%}
-article{flex:1;min-width:0;padding:0;overflow:hidden}
-article>div{padding:10px 14px}
-article .visual{padding:0;position:relative;background:#a3bfc4}
-svg{width:100%;display:block}
-#views svg,#models svg{aspect-ratio:1080/480}
-.line{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.line b{white-space:nowrap}
-#views h2,#models h2{font-size:clamp(18px,1.75vw,24px)}
-#views .line select,#models select{color:var(--gold);font-weight:600;background:var(--bg)}
-.meta{display:flex;gap:8px;justify-content:space-between;border-top:1px solid var(--line);flex-wrap:wrap;font-size:clamp(12px,1.45vh,13px)}
-#views .meta span{flex:auto}
-#extra .meta b{white-space:nowrap}
-p{margin:0}
-.hint{padding:11px 14px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:2px;margin-top:12px;line-height:1.52;flex:1}
-.help-box{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:2px;padding:10px 14px}
-.help-box summary{cursor:pointer;font-weight:500}
-.help-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:18px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.btn-play{background:rgba(110,224,154,.12);border-color:rgba(110,224,154,.38);color:var(--green);font-weight:600}
+.btn-play:hover,.btn-play.playing{background:var(--green);border-color:var(--green);color:#101713}
+body.light .btn-play{background:rgba(25,122,84,.09);border-color:rgba(25,122,84,.34);color:var(--green)}
+body.light .btn-play:hover,body.light .btn-play.playing{background:var(--green);color:#fff}
+
+/* Ana 2 Sütun Stüdyo Izgarası — Sol panel & görsel kartları birebir aynı yükseklikte! */
+.grid{display:grid;grid-template-columns:clamp(260px,21vw,300px) minmax(0,1fr);gap:14px;align-items:stretch}
+
+/* Sol Kontrol Paneli & Kartlar */
+aside{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 11px;display:flex;flex-direction:column;gap:7px;height:100%}
+aside .metric-hero:last-child,aside .side-note:last-child{margin-top:auto}
+.panel-head{display:flex;align-items:center;justify-content:space-between;padding:0 2px 6px;border-bottom:1px solid var(--line)}
+.panel-head b{font:700 10.5px/1.2 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
+.panel-head span{font:600 10.5px/1.2 var(--sans);color:var(--muted)}
+.ctrl-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:5px}
+.ctrl-card.is-shutter{border-color:rgba(227,193,140,.30)}
+.ctrl-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ctrl-lbl{font:700 10.5px/1.2 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
+.ctrl-val-pill{font:700 12.5px/1.1 var(--sans);color:var(--gold);background:rgba(227,193,140,.13);border:1px solid rgba(227,193,140,.35);padding:2.5px 9px;border-radius:999px;white-space:nowrap}
+.ctrl-ends{display:flex;justify-content:space-between;font:600 10px/1.1 var(--sans);color:var(--muted);margin-top:-2px}
+input[type=range]{width:100%;accent-color:var(--gold);margin:1px 0;padding:0;height:16px;cursor:pointer;display:block;background:transparent;border:0}
+i.shutter-ico{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--panel);border:1px solid var(--line2);color:var(--gold);flex:none}
+i.shutter-ico svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* Özet Metrik Kartı */
+.metric-hero{background:var(--card);border:1px solid rgba(227,193,140,.28);border-radius:10px;padding:9px 10px;display:flex;flex-direction:column;gap:4px}
+.metric-hero small{font:700 10px/1.2 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--gold)}
+.metric-hero output{font:500 clamp(18px,1.9vw,23px)/1.1 var(--serif);letter-spacing:-.02em;color:var(--fg);display:block}
+.metric-bar{height:5px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:2px}
+.metric-bar span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--green),var(--gold));transition:width .16s ease}
+.spec-pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:3px}
+.spec-pills span{font:600 10.5px/1.2 var(--sans);color:var(--muted);background:var(--panel);border:1px solid var(--line);padding:3px 7px;border-radius:6px}
+.side-note{font:12px/1.48 var(--sans);color:var(--muted);margin:0;padding:8px 10px;background:var(--card);border:1px solid var(--line);border-radius:9px}
+#ratio{font:600 12.5px/1.42 var(--sans);color:var(--gold);margin:0}
+
+/* Sahne Kartları (A / B Görünümleri) */
+#views,#models{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch;width:100%;height:100%}
+article{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;height:100%}
+.line{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--panel)}
+.line-title{display:flex;align-items:center;gap:8px;min-width:0}
+.cam-tag{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:rgba(227,193,140,.14);border:1px solid rgba(227,193,140,.35);color:var(--gold);font:700 11px/1 var(--sans);flex:none}
+.line b{font:700 12.5px/1.1 var(--sans);color:var(--gold);background:rgba(227,193,140,.12);border:1px solid rgba(227,193,140,.32);padding:4px 10px;border-radius:999px;white-space:nowrap}
+.line select{color:var(--gold);font-weight:700;background:var(--card);padding:4px 10px;border-radius:999px;border-color:rgba(227,193,140,.38)}
+article .visual{padding:0;position:relative;background:#101518;line-height:0}
+article .visual canvas,article .visual svg{width:100%;display:block;aspect-ratio:1080/480}
+.meta{display:flex;gap:8px 14px;justify-content:space-between;align-items:center;padding:9px 14px;border-top:1px solid var(--line);background:var(--card);flex-wrap:wrap;font-size:12.5px}
+.meta span{display:inline-flex;align-items:center;gap:7px;color:var(--muted)}
+.meta b{color:var(--fg);font-weight:700;white-space:nowrap}
+.meta b.is-sharp{color:var(--green)}
+.meta b.is-blur{color:var(--gold)}
+
+/* Alt İpucu & Yardım Kartları (Tam genişlik · Yardım kutusuyla birebir hizalı) */
+.hint{padding:11px 16px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:12px;margin:12px 0 0;line-height:1.52;font-size:13px;color:var(--fg);width:100%}
+.help-box{margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 16px;width:100%}
+.help-box summary{cursor:pointer;font-weight:600;font-size:13.5px}
+.help-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:18px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
 .help-col h3{margin:0 0 8px;font:500 16px/1.25 var(--serif);color:var(--gold)}
 .help-col ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;line-height:1.48}
 .help-col dl{margin:0;display:grid;gap:7px}
@@ -61,34 +87,32 @@ p{margin:0}
 [hidden]{display:none!important}
 @media(max-width:1100px){
   .grid{grid-template-columns:1fr}
-  aside{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;align-items:center}
-  aside hr,aside p,aside small{display:none}
-  #extra aside #ratio{display:block}
+  aside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+  .panel-head,.metric-hero,.side-note{grid-column:1/-1}
+}
+@media(max-width:860px){
+  #views,#models{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:780px){
   .help-grid{grid-template-columns:1fr}
-  #views,#models{display:grid;grid-template-columns:minmax(0,1fr)}
-  .grid{gap:10px}
-  aside{padding:10px}
-  aside output{font-size:18px}
-  nav{gap:5px}
+  aside{grid-template-columns:1fr}
+  nav{gap:6px;padding:8px 10px}
   nav small{display:none}
-  button,select{padding:6px 8px;font-size:13px}
-  nav .push{margin:0}
-  .scenes{gap:4px}
+  button,select{padding:6px 9px;font-size:12.5px}
+  nav .push{margin-left:0}
 }
 </style>
-<link rel="stylesheet" href="ortak.css"><style>.ug-name{display:inline-block;white-space:nowrap;color:#d9bd92;font:italic 400 24px/1.2 'Iowan Old Style','Baskerville','Palatino Linotype',Georgia,serif;letter-spacing:-.025em;text-transform:none}
+<link rel="stylesheet" href="ortak.css"><style>.ug-name{display:inline-block;white-space:nowrap;color:#d9bd92;font:italic 400 24px/1.2 var(--serif);letter-spacing:-.025em;text-transform:none}
 header .mark,.note .bar a:first-child{text-decoration:none}
 @media(max-width:850px){.ug-name{font-size:20px}header.ugbar .modules{width:auto;flex:1;min-width:140px}header.ugbar .modules h1{font-size:18px}header.ugbar aside{left:auto;right:0;max-width:78vw}}
 @media(max-width:850px){header.ugbar .modules{position:static}header.ugbar .modules aside{left:3%;right:auto;top:100%;width:min(350px,94vw);max-width:none}}
-</style><body><style>#ugTop{position:relative;isolation:isolate;z-index:45;box-sizing:border-box;display:block;flex:none;width:100%;height:auto;min-height:0;max-width:none;margin:0;padding:0;background:#141614;color:#faf8f3;border:0;border-bottom:1px solid #ffffff1c;overflow:visible;letter-spacing:normal;text-transform:none;font:14px/1.3 system-ui,sans-serif}
+</style><body><style>#ugTop{position:relative;isolation:isolate;z-index:45;box-sizing:border-box;display:block;flex:none;width:100%;height:auto;min-height:0;max-width:none;margin:0;padding:0;background:#141614;color:#faf8f3;border:0;border-bottom:1px solid #ffffff1c;overflow:visible;letter-spacing:normal;text-transform:none;font:14px/1.3 var(--sans)}
 #ugTop *{box-sizing:border-box}
 #ugTop .ugHead{display:grid;grid-template-columns:1fr minmax(0,auto) 1fr;align-items:center;gap:15px;width:100%;max-width:1600px;min-height:72px;padding:11px clamp(16px,3vw,50px);margin:auto}
 #ugTop .ugHome,#ugTop .ugBack{margin:0;border:0;background:none;display:flex;align-items:center;padding:4px 0;text-decoration:none;white-space:nowrap;min-height:34px;width:auto}
 #ugTop .ugHome{justify-self:end}
-#ugTop .ug-name{color:#ddbf91;font:italic 400 clamp(20px,1.85vw,27px)/1.2 'Iowan Old Style',Baskerville,Georgia,serif;letter-spacing:-.02em}
-#ugTop .ugBack{justify-self:start;gap:10px;font:500 14px/1.3 system-ui,sans-serif;color:#cccac5}
+#ugTop .ug-name{color:#ddbf91;font:italic 400 clamp(20px,1.85vw,27px)/1.2 var(--serif);letter-spacing:-.02em}
+#ugTop .ugBack{justify-self:start;gap:10px;font:500 14px/1.3 var(--sans);color:#cccac5}
 #ugTop .ugBack svg{display:block;flex:none;width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.6}
 #ugTop .ugBack:hover,#ugTop .ugHome:hover .ug-name{color:#ffe1ac}
 #ugTop .modules{display:block;position:relative;min-width:0;max-width:50vw;width:fit-content;justify-self:center;text-align:center;padding:0;border:0;margin:0;background:none;overflow:visible}
@@ -96,14 +120,14 @@ header .mark,.note .bar a:first-child{text-decoration:none}
 #ugTop summary::-webkit-details-marker{display:none}
 #ugTop summary:after{content:'';display:block;width:9px;height:9px;border:solid #dbbb88;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);flex:none;margin:0}
 #ugTop details[open] summary:after{transform:translateY(3px) rotate(225deg)}
-#ugTop .ugTitle{display:inline;margin:0;padding:0;border:0;font:500 clamp(25px,2.65vw,39px)/1.13 'Iowan Old Style',Baskerville,Georgia,serif;letter-spacing:-.026em;text-transform:none;color:inherit;text-wrap:balance}
+#ugTop .ugTitle{display:inline;margin:0;padding:0;border:0;font:500 clamp(25px,2.65vw,39px)/1.13 var(--serif);letter-spacing:-.026em;text-transform:none;color:inherit;text-wrap:balance}
 #ugTop .ugTitle:after{content:none}
 #ugTop .ugTitle em{font:inherit;font-style:italic;color:#debf90}
 #ugTop .ugMenu{position:absolute;z-index:5;top:calc(100% + 7px);left:50%;transform:translateX(-50%);width:min(350px,92vw);max-height:65dvh;overflow:auto;padding:6px;background:#202320;border:1px solid #ffffff2b;box-shadow:0 16px 40px #0007;border-radius:10px}
-#ugTop .ugMenu a{display:block;text-align:left;font:14px/1.35 system-ui;color:#f2efe8;padding:10px 12px;text-decoration:none;border:0;border-radius:5px;margin:0;background:none;white-space:normal}
+#ugTop .ugMenu a{display:block;text-align:left;font:14px/1.35 var(--sans);color:#f2efe8;padding:10px 12px;text-decoration:none;border:0;border-radius:5px;margin:0;background:none;white-space:normal}
 #ugTop .ugMenu a:is(:hover,:focus,[aria-current]){color:#efcd98;background:#ffffff0e}
 #ugTop .ugTools{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;width:100%;margin:0;padding:6px 10px;background:#1a1c1a;border-top:1px solid #ffffff12}
-#ugTop .ugTools button{margin:0;width:auto;min-height:31px;padding:6px 12px;font:500 12px/1.3 system-ui;border-radius:6px}
+#ugTop .ugTools button{margin:0;width:auto;min-height:31px;padding:6px 12px;font:500 12px/1.3 var(--sans);border-radius:6px}
 #ugTop button:not(.primary):not(#multiSave:enabled){background:#ffffff06;color:#f2eee7;border:1px solid #ffffff30}
 #ugTop button:enabled:hover{background:#e1c291!important;color:#121412!important}
 #ugTop :focus-visible{outline:2px solid #edca93;outline-offset:2px}
@@ -136,225 +160,1182 @@ body.note #ugTop :is(summary,.ugTitle em){color:black}
 </style><header id="ugTop" class="ugbar"><div class="ugHead">
  <a class="ugBack" href="../egitim.html#akademi"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg>Simülatörler</a>
  <details class="modules"><summary><h1 class="ugTitle">Enstantane <em>ve Hareket</em></h1></summary><div class="ugMenu"><a href="../akademi/alan-derinligi.html">Diyafram ve Alan Derinliği</a><a href="../akademi/enstantane-ve-hareket.html" aria-current="page">Enstantane ve Hareket</a><a href="../akademi/iso.html">ISO ve Görüntü Gürültüsü</a><a href="../akademi/pozlama-ucgeni.html">Pozlama Üçgeni</a><a href="../akademi/portre-isigi.html">Portre ve Yapay Işık (Stüdyo)</a><a href="../akademi/odak-perspektif.html">Odak Uzaklığı ve Perspektif</a><a href="../akademi/saat-kelvin.html">Saat ve Kelvin (Beyaz Dengesi)</a><a href="../akademi/netleme-simulatoru.html">Netleme ve Konu Takibi</a><a href="../akademi/olcum-simulatoru.html">Ölçüm Modları</a><a href="../akademi/histogram-simulatoru.html">Histogram ve Detay Kaybı</a><a href="../akademi/cekim-modlari.html">Çekim Modları (P / A / S / M)</a><a href="../akademi/sensor-simulatoru.html">Sensör Boyutları ve Çarpan</a></div></details>
- <a class="ugHome" href="../index.html" aria-label="Uygar Güzel · Ana sayfa"><span class="ug-name">Uygar Güzel</span></a></div><div class="ugTools"><button id=theme>◐ Tema</button><button id=full>⛶ Sunum</button><button id=reset>Sıfırla</button></div></header>
- <script>(()=>{const m=document.querySelector('#ugTop details');document.addEventListener('click',e=>{if(!m.contains(e.target)||e.target.closest('.ugMenu a'))m.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}})})()</script><script>(()=>{const el=document.querySelector('.modules');document.addEventListener('click',e=>{if(!el.contains(e.target))el.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape')el.open=false})})()</script>
-<main><nav class="scenes" aria-label="Sahne seç"><small>SAHNE SEÇ</small><button id="tabbike" class="on">Bisiklet</button><button id="tabfall">Şelale</button><button id="tabwalk">Sokak</button><button id="tabnight">Gece trafiği</button><button id="tablight">Işıkla boyama</button><button id="tabbee">Arı</button></nav><nav id="bikeNav"><small>02　/　UYGULAMA</small><button id="direction">Hareket yönü</button><button id="freeze">Enstantane farkı</button><button id="pan">Pan tekniği</button><button class="push" id="play">▶ Hareketi başlat</button></nav>
-<div class="grid" id="bikeGrid"><aside><small>ÇEKİM AYARLARI</small><label>Bisiklet hızı<output id="speedVal"></output><input id="speed" type="range" min="0" max="60" value="24"><span id="ticks"><span>0</span><span>60</span></span></label><label id="common">Enstantane<output id="timeVal"></output><input id="time" type="range" min="0" max="14" value="6"><span style="display:flex;justify-content:space-between;font-size:11px"><span>1/2 sn</span><span>1/8000</span></span></label>
-<hr><p>Bir poz boyunca alınan yol</p><output id="pathVal"></output><p>APS-C　·　35 mm　·　8 m<br>Parlaklık sabit</p></aside>
-<div><div id="views"></div><p class="hint" id="hint"></p></div></div>
-<section id="extra" hidden><nav><small>02　/　ENSTANTANE FARKI</small><button id="swap">A ⇄ B değiştir</button><button id="animate" class="push">▶ Hareketi başlat</button></nav>
-<div class="grid"><aside><small>ÇEKİM AYARLARI</small><label><span id="label"></span><output id="amt"></output><input type="range" id="amount"></label><hr><p id="ratio"></p><p id="sideNote"></p></aside><div><div id="models"></div><p id="advice" class="hint"></p></div></div></section>
-<details class="help-box"><summary>Yardım · Simülatör Kılavuzu &amp; Terimler Sözlüğü</summary>
-<div class="help-grid">
- <div class="help-col">
-  <h3>Nasıl Kullanılır?</h3>
-  <ul>
-   <li><b>Sahne seç:</b> Üst çubuktan <em>Bisiklet, Şelale, Sokak, Gece trafiği, Işıkla boyama</em> veya <em>Arı</em> sahnelerinden birini seç.</li>
-   <li><b>Bisiklet modları:</b> <em>Hareket yönü</em> (yandan geçiş ile yaklaşma farkı), <em>Enstantane farkı</em> (A ve B karelerine ayrı süre ver) ve <em>Pan tekniği</em> (sabit kamera ile takip çekimi) arasında geç.</li>
-   <li><b>Hız ve süreyi değiştir:</b> Sol panelden konunun hızını ve enstantane süresini oynatarak hareket izinin nasıl büyüyüp küçüldüğünü canlı gör.</li>
-   <li><b>Hareketi canlandır:</b> Sağ üstteki <em>▶ Hareketi başlat</em> düğmesiyle konunun akışını izle; <em>A ⇄ B değiştir</em> ile iki süreyi yer değiştirip kıyasla.</li>
-   <li><b>Parlaklık sabit tutulur:</b> Simülatör yalnızca hareket etkisini görmen için pozlama parlaklığını sabit tutar; gerçekte süre kısaldıkça daha fazla ışık (açık diyafram veya yüksek ISO) gerekir.</li>
-  </ul>
- </div>
- <div class="help-col">
-  <h3>Temel Fotoğraf Terimleri</h3>
-  <dl>
-   <div><dt>Enstantane (Poz Süresi)</dt><dd>Perdenin sensöre ışık düşmesi için açık kaldığı süredir. 1/2000 sn gibi çok kısa süreler hareketi dondurur; 1/15 sn veya 2 sn gibi uzun süreler hareket izi bırakır.</dd></div>
-   <div><dt>Hareketi Dondurma</dt><dd>Hızlı hareket eden bir konuyu (bisikletli, yürüyen kişi, kanat çırpan arı) keskin yakalamak için yüksek enstantane (ör. 1/500 – 1/4000 sn) kullanmaktır.</dd></div>
-   <div><dt>Hareket Yönünün Etkisi</dt><dd>Kameraya paralel (yandan) geçen nesne sensörde en hızlı yer değiştirir ve daha hızlı enstantane ister; doğrudan kameraya yaklaşan nesne aynı hızda daha az iz bırakır.</dd></div>
-   <div><dt>Pan (Takip) Tekniği</dt><dd>Nispeten yavaş enstantanede (ör. 1/30 – 1/60 sn) kamerayı hareketli konuyla aynı hızda çevirerek çekmektir. Konu net kalırken arka plan hız çizgileri hâlinde akar.</dd></div>
-   <div><dt>Uzun Pozlama &amp; ND Filtre</dt><dd>Şelaleyi ipeksi yapmak veya gece trafik ışık çizgileri çizmek için saniyeler süren pozlama gerekir. Sabitlik için tripod, gündüz ışığını kısmak için ND filtre kullanılır.</dd></div>
-  </dl>
- </div>
-</div>
-</details></main>
+ <a class="ugHome" href="../index.html" aria-label="Uygar Güzel · Ana sayfa"><span class="ug-name">Uygar Güzel</span></a></div></header>
+<script>(()=>{const m=document.querySelector('#ugTop details');document.addEventListener('click',e=>{if(!m.contains(e.target)||e.target.closest('.ugMenu a'))m.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}})})()</script>
+
+<main>
+ <div class="top-tools" aria-label="Görünüm araçları"><button id=theme>◐ Tema</button><button id=full>⛶ Sunum</button><button id=reset>Sıfırla</button></div>
+ <nav class="scenes" aria-label="Sahne seç">
+  <small>SAHNE</small>
+  <button id="tabbike" class="on">Bisiklet</button>
+  <button id="tabwalk">Sokak</button>
+  <button id="tabtrain">Tren Garı</button>
+  <button id="tabmill">Yel Değirmeni</button>
+  <button id="tabtorch">Meşale · Işık İzi</button>
+ </nav>
+
+ <nav id="bikeNav">
+  <small>UYGULAMA</small>
+  <button id="direction">Hareket yönü</button>
+  <button id="freeze">Enstantane farkı</button>
+  <button id="pan">Pan tekniği</button>
+  <button class="push btn-play" id="play">▶ Hareketi başlat</button>
+ </nav>
+
+ <section id="bikeSection">
+  <div class="grid" id="bikeGrid">
+   <aside>
+    <div class="panel-head"><b>Çekim Ayarları</b><span id="modeBadge">Hareket yönü</span></div>
+
+    <div class="ctrl-card">
+     <div class="ctrl-top">
+      <span class="ctrl-lbl">Bisiklet Hızı</span>
+      <span class="ctrl-val-pill" id="speedVal">24 km/sa</span>
+     </div>
+     <input id="speed" type="range" min="0" max="60" value="24" aria-label="Bisiklet hızı">
+     <div class="ctrl-ends"><span>0 km/sa (Sabit)</span><span>60 km/sa</span></div>
+    </div>
+
+    <div class="ctrl-card is-shutter" id="common">
+     <div class="ctrl-top">
+      <span class="ctrl-lbl"><i class="shutter-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i>Enstantane</span>
+      <span class="ctrl-val-pill" id="timeVal">1/60 sn</span>
+     </div>
+     <input id="time" type="range" min="0" max="14" value="6" aria-label="Enstantane süresi">
+     <div class="ctrl-ends"><span>1/2 sn (Yavaş)</span><span>1/8000 (Hızlı)</span></div>
+    </div>
+
+    <div class="metric-hero">
+     <small>Poz Boyunca Alınan Yol</small>
+     <output id="pathVal">11,11 cm</output>
+     <div class="metric-bar" aria-hidden="true"><span id="pathBar" style="width:28%"></span></div>
+     <div class="spec-pills"><span>APS-C · 35 mm</span><span>Mesafe 8 m</span><span>Parlaklık sabit</span></div>
+    </div>
+   </aside>
+   <div id="views"></div>
+  </div>
+  <p class="hint" id="hint"></p>
+ </section>
+
+ <section id="extra" hidden>
+  <nav>
+   <small>ENSTANTANE FARKI</small>
+   <button id="swap">A ⇄ B değiştir</button>
+   <button id="animate" class="push btn-play">▶ Hareketi başlat</button>
+  </nav>
+  <div class="grid">
+   <aside>
+    <div class="panel-head"><b>Çekim Ayarları</b><span id="extraBadge">Sahne</span></div>
+    <div class="ctrl-card is-shutter">
+     <div class="ctrl-top">
+      <span class="ctrl-lbl" id="label">Hız</span>
+      <span class="ctrl-val-pill" id="amt"></span>
+     </div>
+     <input type="range" id="amount" aria-label="Sahne hızı">
+     <div class="ctrl-ends"><span id="amtMin"></span><span id="amtMax"></span></div>
+    </div>
+    <div class="metric-hero">
+     <small>A / B Süre Oranı</small>
+     <p id="ratio"></p>
+    </div>
+    <p class="side-note" id="sideNote"></p>
+   </aside>
+   <div id="models"></div>
+  </div>
+  <p id="advice" class="hint"></p>
+ </section>
+
+ <details class="help-box"><summary>Yardım · Simülatör Kılavuzu &amp; Terimler Sözlüğü</summary>
+  <div class="help-grid">
+   <div class="help-col">
+    <h3>Nasıl Kullanılır?</h3>
+    <ul>
+     <li><b>Sahne seç:</b> Üst çubuktan <em>Bisiklet, Sokak, Tren Garı, Yel Değirmeni</em> veya <em>Meşale · Işık İzi</em> sahnelerinden birini seç.</li>
+     <li><b>Bisiklet modları:</b> <em>Hareket yönü</em> (yandan geçiş ile kameraya yaklaşma farkı), <em>Enstantane farkı</em> (A ve B karelerine ayrı süre ver) ve <em>Pan tekniği</em> (sabit kamera ile takip çekimi) arasında geç.</li>
+     <li><b>Hız ve süreyi değiştir:</b> Sol paneldeki ayrı hız ve enstantane kartlarından değerleri değiştirerek hareket izinin nasıl uzayıp dondurulduğunu canlı gör.</li>
+     <li><b>Hareketi canlandır:</b> Sağ üstteki <em>▶ Hareketi başlat</em> düğmesiyle 5 sahnenin tamamında akışı 60 fps canlı izle.</li>
+     <li><b>Parlaklık sabit tutulur:</b> Simülatör yalnızca hareket etkisini görmen için pozlama parlaklığını sabit tutar; gerçekte süre kısaldıkça daha fazla ışık (açık diyafram veya yüksek ISO) gerekir.</li>
+    </ul>
+   </div>
+   <div class="help-col">
+    <h3>Temel Fotoğraf Terimleri</h3>
+    <dl>
+     <div><dt>Enstantane (Poz Süresi)</dt><dd>Perdenin sensöre ışık düşmesi için açık kaldığı süredir. 1/2000 sn gibi çok kısa süreler hareketi dondurur; 1/15 sn veya 1 sn gibi uzun süreler hareket izi bırakır.</dd></div>
+     <div><dt>Hareketi Dondurma &amp; Bilinçli Bulanıklık</dt><dd>Yüksek enstantane (1/500 – 1/4000 sn) hızlı hareketi dondurur; sabit bir konunun (ör. perondaki Selen) arkasından geçen treni yavaş enstantaneyle çekmek ise bilinçli hareket bulanıklığı yaratır.</dd></div>
+     <div><dt>Hareket Yönü &amp; Açısal Hız</dt><dd>Kameraya paralel geçen nesne daha yüksek enstantane ister; dönen bir yel değirmeninde ise dış uçlar merkezden çok daha hızlı yol aldığı için önce kanat uçları bulanıklaşır.</dd></div>
+     <div><dt>Pan (Takip) Tekniği</dt><dd>Yavaş enstantanede (1/30 – 1/60 sn) kamerayı hareketli konuyla aynı hızda çevirerek çekmektir. Konu net kalırken arka plan hız çizgileri hâlinde akar.</dd></div>
+     <div><dt>Gece Uzun Pozlama &amp; Işık İzi</dt><dd>Karanlık ortamda hareket eden gövde silikleşirken, meşale gibi parlak ışık kaynakları sensörde birikerek kesintisiz ışık şeritleri çizer. Sabitlik için tripod kullanılır.</dd></div>
+    </dl>
+   </div>
+  </div>
+ </details>
+</main>
+
 <script>
 const $=id=>document.getElementById(id),fmt=x=>x.toLocaleString('tr-TR',{maximumFractionDigits:2}),stops=[2,4,6,8,15,30,60,100,125,250,500,1000,2000,4000,8000]
-function illustration(i){
-let repeat=(n,fn)=>Array.from({length:n},(_,j)=>fn(j)).join('')
-let buildings=repeat(36,j=>{let y=195+Math.sin(j*12.32)*25;return '<g transform="translate('+(-980+j*91)+' '+y+')"><path fill="'+['#c17051','#e7b87e','#f5d798','#8eaba1'][j%4]+'" d="M0 0h92v123H0Z"/><path fill="#6e4942" d="M-5 1L40 -23 96 1Z"/>'+repeat(6,k=>'<rect x="'+(9+k%3*28)+'" y="'+(10+Math.floor(k/3)*32)+'" width="12" height="20" fill="#39555b"/>')+'</g>'})
-let wheel=x=>'<g transform="translate('+x+' 0)"><circle r="85" fill="none" stroke="#19232b" stroke-width="10"/><circle r="78" stroke="#fff2d4" stroke-width="3" fill="none"/><g class="spin">'+repeat(12,j=>'<path d="M0 -77V77" stroke="#253038" stroke-width="1.5" transform="rotate('+j*15+')"/>')+'<rect x="-5" y="-69" width="10" height="15" fill="#f3b02b"/></g><circle r="8" fill="#1a222a"/></g>'
-return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 480" role="img" aria-label="Sahil yolunda bisikletli"><defs>
-<linearGradient id="sky${i}" x2="0" y2="1"><stop stop-color="#71a9b9"/><stop offset="1" stop-color="#ffe5b9"/></linearGradient>
-${repeat(2,k=>'<filter id="blur'+i+k+'" x="-100%" width="300%" y="-60%" height="220%" color-interpolation-filters="sRGB"><feGaussianBlur id="g'+i+k+'" stdDeviation="0.001 0.001"/></filter>')}</defs>
-<path fill="url(#sky${i})" d="M0 0h1080v480H0Z"/><circle cx="820" cy="96" r="56" fill="#ffedbd"/>
-<g filter="url(#blur${i}0)"><g id="city${i}"><path fill="#789598" d="M-980 185L-210 70 20 140 185 80 370 166 524 111 830 176 1030 110 1600 180 2400 92V310H-980Z"/>${buildings}
-<path fill="#528c92" d="M-980 266H2300V370H-980Z"/>${repeat(80,j=>'<path stroke="#bbd9c8" stroke-width="3" d="M'+(j*41-980)+' '+(277+j*13%66)+'h25"/>')}
-<path fill="#d4ad83" d="M-980 351H2300V490H-980Z"/><path fill="#485255" d="M-980 375H2300V466H-980Z"/>
-<path stroke="#263e44" stroke-width="7" d="M-980 296H2300M-980 325H2300"/>${repeat(26,j=>'<path stroke="#263e44" stroke-width="9" d="M'+(j*128-980)+' 290v68"/><path stroke="#fae5ac" stroke-width="6" d="M'+(j*128-980)+' 452h67"/>')}
-${repeat(6,j=>'<g transform="translate('+(-920+j*552)+' 0)"><path stroke="#293b40" stroke-width="9" d="M0 354V96"/><path fill="#fff2c5" stroke="#293b40" stroke-width="6" d="M-17 67H17L10 101H-10Z"/><path d="M-26 66L0 42 26 66Z" fill="#293b40"/></g>')}</g></g>
-<g id="bike${i}" transform="translate(540 342) scale(.804)"><g filter="url(#blur${i}1)"><ellipse cx="0" cy="90" rx="229" ry="9" opacity=".2"/>
-${wheel(-133)}${wheel(133)}
-<g fill="none" stroke-linecap="round" stroke-linejoin="round">
-<path stroke="#a36950" stroke-width="27" d="M-55 -153L-50 -75 24 -46"/><path stroke="#242c38" stroke-width="18" d="M9 -46h40"/>
-<path stroke="#ffcd47" stroke-width="11" d="M-133 0L-60 -126 0 0 -133 0M0 0L87 -116 -60 -126M133 0L78 -142"/>
-<path stroke="#202834" stroke-width="10" d="M-68 -146L-57 -121M-96 -147H-45M82 -137L71 -163H126Q149 -163 127 -136"/>
-<path stroke="#25313b" stroke-width="8" d="M-22 34L22 -34"/><circle r="22" stroke="#202732" stroke-width="6"/>
-<path stroke="#edaf7e" stroke-width="31" d="M24 -99L-23 29"/><path stroke="#192635" stroke-width="22" d="M-30 32L9 36"/>
-<path stroke="#172639" stroke-width="56" d="M-67 -168L-40 -152 23 -108"/>
-<path stroke="#e7a479" stroke-width="32" d="M39 -245L62 -269"/><path stroke="#e34c29" stroke-width="72" d="M-61 -192Q-24 -243 22 -240"/>
-<path stroke="#ffca50" stroke-width="10" d="M-66 -209L-25 -173"/>
-<path stroke="#efa97a" stroke-width="23" d="M42 -223L67 -166 118 -160"/><path stroke="#b43320" stroke-width="37" d="M24 -240L49 -212"/>
-</g><path fill="#f2b281" d="M50 -287L99 -289 105 -266 112 -257 104 -255 98 -238 78 -244 53 -268Z"/>
-<path fill="#172b36" d="M45 -286L99 -293 107 -274 81 -271 66 -255 50 -263Z"/><path fill="#f8e9d0" d="M27 -276Q42 -335 95 -307L118 -286Z"/><path stroke="#de492a" stroke-width="8" d="M52 -292l12 -14M75 -295l9 -10"/></g></g></svg>`}
-function front(){
-return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 480" role="img" aria-label="Kameraya doğru gelen bisikletli">
-<defs><linearGradient id="skyF" x2="0" y2="1"><stop stop-color="#71a9b9"/><stop offset="1" stop-color="#ffe5b9"/></linearGradient>
-<g id="rider">
-<ellipse cx="0" cy="87" rx="112" ry="9" fill="#233334" opacity=".35"/>
-<path d="M-35 -158L-55 -60 -40 32M35 -158L56 -109 41 -29" stroke="#cb815f" stroke-width="31" stroke-linecap="round" fill="none"/>
-<path d="M-52 -52L-35 -148 35 -148 53 -104" stroke="#1e2b38" stroke-width="46" fill="none" stroke-linejoin="round"/>
-<path d="M-69 -222Q-72 -255 0 -254Q72 -255 69 -222L42 -140H-42Z" fill="#db4021"/>
-<path d="M-53 -182H53V-166H-53Z" fill="#ffc34f"/>
-<path d="M-62 -217L-90 -180 -71 -136M62 -217L90 -180 71 -136" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#ecad7d" stroke-width="23"/>
-<path d="M-52 -231L-78 -204M52 -231L78 -204" stroke="#b52f20" stroke-width="37" stroke-linecap="round"/>
-<circle cy="-269" r="34" fill="#f1ac7a"/><path d="M-39 -284Q0 -347 39 -284Z" fill="#fff4db"/><path d="M-39 -283H39" stroke="#e84120" stroke-width="7"/><path d="M-31 -276H31L25 -259H8L0 -267 -8 -259H-25Z" fill="#192d39"/>
-<path d="M-45 32H-12M45 -29H12M-81 -135H81" stroke="#142431" stroke-width="13" stroke-linecap="round"/>
-<path d="M0 -135V-88M-15 2L-12 -90H12L15 2" fill="none" stroke="#ffcd47" stroke-width="10"/>
-<rect x="-8" y="-84" width="16" height="174" rx="8" fill="#15232b"/><path d="M-2 -80V80" stroke="#576269" stroke-width="3"/>
-</g></defs>
-<path fill="url(#skyF)" d="M0 0H1080V480H0Z"/><circle cx="820" cy="96" r="56" fill="#ffedbd"/>
-<path fill="#789598" d="M0 151L185 80 370 166 524 111 830 176 1030 110 1080 130V277H0Z"/>
-<path fill="#528c92" d="M0 225H1080V480H0Z"/><path fill="#d4ad83" d="M515 225H565L1370 480H-290Z"/><path fill="#485255" d="M526 225H554L1090 480H-10Z"/>
-<path d="M0 339L515 221M1080 339L565 221M0 288L515 219M1080 288L565 219" stroke="#263e44" fill="none" stroke-width="6"/>
-${[1,-1].map(t=>Array.from({length:8},(_,k)=>{let u=1/(1+k*.7);return '<path stroke="#263e44" stroke-width="'+10*u+'" d="M'+(540+t*(25+460*u))+' '+(218+61*u)+'v'+(157*u)+'"/>'}).join('')).join('')}
-<path d="M24 480L528 225M1056 480L552 225" stroke="#fae5ac" stroke-width="6" stroke-dasharray="44 30"/>
-<g id="approach" transform="translate(540 240)"><use href="#rider" transform="scale(.804) translate(0 127)"/></g></svg>`}
+
+// =========================================================================
+// 3B SAHNE VARLIKLARI (Bisiklet · Nail, Sokak · Nagihan, Tren Garı · Selen, Yel Değirmeni, Meşale)
+// =========================================================================
+const BIKE_ASSETS={bgSide:null,bgFront:null,nailSide:null,nailFront:null}
+const WALK_ASSETS={bg:null,stand:null,stepA:null,stepB:null}
+const TRAIN_ASSETS={bg:null,car:null,ribbon:null,selen:null}
+const MILL_ASSETS={bg:null,blades:null,disc:null}
+const TORCH_ASSETS={bg:null,frames:[]}
+
+// 2x2 koşucu sheet'ini 4 bağımsız temiz şeffaf sprite karesine böler (beyaz ayakkabı şeridi & yüz korunur)
+function sliceTorchSheet(im){
+ try{
+  const W=im.naturalWidth||im.width,H=im.naturalHeight||im.height
+  if(!W||!H)return []
+  const cw=Math.floor(W/2),ch=Math.floor(H/2)
+  const out=[]
+  // Her karede ölçülmüş alev merkezi (600x600 normalize koordinatlar)
+  const flameNorm=[[0.751,0.055],[0.755,0.244],[0.737,0.320],[0.688,0.128]]
+  ;[[0,0],[1,0],[0,1],[1,1]].forEach(([gx,gy],idx)=>{
+   const cell=document.createElement('canvas');cell.width=cw;cell.height=ch
+   const cg=cell.getContext('2d')
+   cg.drawImage(im,gx*cw,gy*ch,cw,ch,0,0,cw,ch)
+   // Yüz/diş (0.36..0.52, 0.06..0.28) & kırmızı-beyaz spor ayakkabılar (0.04..0.68, 0.56..0.98) korunur
+   const sp=buildBikeSprite(cell,[[0.36,0.06,0.52,0.28],[0.04,0.56,0.68,0.98]])
+   if(sp){
+    sp.flameX=flameNorm[idx][0]*cw
+    sp.flameY=flameNorm[idx][1]*ch
+    out[idx]=sp
+   }
+  })
+  return out
+ }catch(_){return []}
+}
+
+// Uzun pozlamada (1/2 - 2 sn) yel değirmeni kanatlarının gerçek dairesel tül diskini (kırmızı dış halkayla) üretir
+function buildMillDisc(sp){
+ try{
+  const S=420,half=S/2
+  const tmp=document.createElement('canvas');tmp.width=S;tmp.height=S
+  const tg=tmp.getContext('2d')
+  tg.imageSmoothingEnabled=true;tg.imageSmoothingQuality='high'
+  tg.drawImage(sp.canvas,sp.sx,sp.sy,sp.sw,sp.sh,0,0,S,S)
+  const sd=tg.getImageData(0,0,S,S).data
+  const out=document.createElement('canvas');out.width=S;out.height=S
+  const og=out.getContext('2d'),oid=og.createImageData(S,S),od=oid.data
+  const maxR=Math.ceil(half)+2
+  const sumR=new Float32Array(maxR),sumG=new Float32Array(maxR),sumB=new Float32Array(maxR),sumA=new Float32Array(maxR),cntR=new Uint32Array(maxR)
+  for(let y=0;y<S;y++){
+   for(let x=0;x<S;x++){
+    const dx=x-half+0.5,dy=y-half+0.5
+    const r=Math.round(Math.hypot(dx,dy))
+    if(r>=maxR)continue
+    const o=(y*S+x)*4,a=sd[o+3]/255
+    cntR[r]++
+    if(a>0.03){sumR[r]+=sd[o]*a;sumG[r]+=sd[o+1]*a;sumB[r]+=sd[o+2]*a;sumA[r]+=a}
+   }
+  }
+  for(let y=0;y<S;y++){
+   for(let x=0;x<S;x++){
+    const dx=x-half+0.5,dy=y-half+0.5
+    const r=Math.round(Math.hypot(dx,dy))
+    if(r>=maxR||!cntR[r])continue
+    const sa=sumA[r]
+    if(sa<0.01)continue
+    const cov=sa/cntR[r]
+    // Kanat yoğunluğu gerçek dairesel kaplama oranına göre saydam tül verir (merkez tam opak, dış uç yarı saydam kırmızı halka!)
+    const aOut=Math.min(1,Math.pow(cov,0.78)*1.12)
+    const o=(y*S+x)*4
+    od[o]=Math.round(sumR[r]/sa);od[o+1]=Math.round(sumG[r]/sa);od[o+2]=Math.round(sumB[r]/sa);od[o+3]=Math.round(aOut*255)
+   }
+  }
+  og.putImageData(oid,0,0)
+  return out
+ }catch(_){return null}
+}
+
+// 1 sn gibi uzun pozlarda trenin ipeksi yatay renk şeritlerine dönüşmesi için satır-bazlı ortalama renk şeridi üretir
+function buildTrainRibbon(sp){
+ try{
+  const {canvas,sx,sy,sw,sh}=sp
+  const g=canvas.getContext('2d')
+  const id=g.getImageData(sx,sy,sw,sh),d=id.data
+  const rc=document.createElement('canvas');rc.width=64;rc.height=sh
+  const rg=rc.getContext('2d'),rid=rg.createImageData(64,sh),rd=rid.data
+  for(let y=0;y<sh;y++){
+   let sr=0,sg=0,sb=0,sa=0,cnt=0
+   for(let x=0;x<sw;x++){
+    const o=(y*sw+x)*4,a=d[o+3]/255
+    if(a>0.05){sr+=d[o]*a;sg+=d[o+1]*a;sb+=d[o+2]*a;sa+=a;cnt++}
+   }
+   const cov=sa/sw
+   const r=sa>0.01?Math.round(sr/sa):0
+   const gr=sa>0.01?Math.round(sg/sa):0
+   const b=sa>0.01?Math.round(sb/sa):0
+   const aOut=Math.round(Math.min(1,cov*1.08)*255)
+   for(let rx=0;rx<64;rx++){
+    const ro=(y*64+rx)*4
+    rd[ro]=r;rd[ro+1]=gr;rd[ro+2]=b;rd[ro+3]=aOut
+   }
+  }
+  rg.putImageData(rid,0,0)
+  return rc
+ }catch(_){return null}
+}
+
+// Saf beyaz dış fon + bisiklet jant/kadro iç boşlukları şeffaflaştırılır; beyaz kask, yüz ve çoraplar korunur!
+function buildBikeSprite(im,protectBoxes){
+ try{
+  const w=im.naturalWidth||im.width,h=im.naturalHeight||im.height
+  if(!w||!h)return null
+  const c=document.createElement('canvas');c.width=w;c.height=h
+  const g=c.getContext('2d');g.drawImage(im,0,0,w,h)
+  const id=g.getImageData(0,0,w,h),d=id.data,n=w*h
+  const bg=new Uint8Array(n),q=new Int32Array(n)
+  let head=0,tail=0
+  const inProtected=(x,y)=>{
+   const nx=x/w,ny=y/h
+   for(const [x0,y0,x1,y1] of protectBoxes){
+    if(nx>=x0&&nx<=x1&&ny>=y0&&ny<=y1)return true
+   }
+   return false
+  }
+  const isPureWhite=(idx,thr,chr)=>{
+   const o=idx*4,r=d[o],gr=d[o+1],b=d[o+2]
+   const mn=r<gr?(r<b?r:b):(gr<b?gr:b)
+   const mx=r>gr?(r>b?r:b):(gr>b?gr:b)
+   return mn>=thr&&(mx-mn)<=chr
+  }
+  const pushOuter=idx=>{
+   if(bg[idx])return
+   if(isPureWhite(idx,238,14)){bg[idx]=1;q[tail++]=idx}
+  }
+  for(let x=0;x<w;x++){pushOuter(x);pushOuter((h-1)*w+x)}
+  for(let y=1;y<h-1;y++){pushOuter(y*w);pushOuter(y*w+w-1)}
+  while(head<tail){
+   const cur=q[head++],x=cur%w,y=(cur-x)/w
+   if(x>0)pushOuter(cur-1)
+   if(x+1<w)pushOuter(cur+1)
+   if(y>0)pushOuter(cur-w)
+   if(y+1<h)pushOuter(cur+w)
+  }
+  // Jant telleri arası, kadro üçgeni ve kol/bacak arası saf beyaz iç boşlukları temizle (kask/yüz/çorap korunur!)
+  head=0;tail=0
+  const pushHole=idx=>{
+   if(bg[idx])return
+   const x=idx%w,y=(idx-x)/w
+   if(inProtected(x,y))return
+   if(isPureWhite(idx,240,12)){bg[idx]=1;q[tail++]=idx}
+  }
+  for(let y=2;y<h-2;y++){
+   for(let x=2;x<w-2;x++){
+    const idx=y*w+x
+    if(!bg[idx]&&!inProtected(x,y)&&isPureWhite(idx,247,8)){bg[idx]=1;q[tail++]=idx}
+   }
+  }
+  while(head<tail){
+   const cur=q[head++],x=cur%w,y=(cur-x)/w
+   if(x>0)pushHole(cur-1)
+   if(x+1<w)pushHole(cur+1)
+   if(y>0)pushHole(cur-w)
+   if(y+1<h)pushHole(cur+w)
+  }
+  for(let i=0;i<n;i++)if(bg[i])d[i*4+3]=0
+  // 1px yumuşak kenar temizliği + sıkı sınır kutusu
+  let minX=w,minY=h,maxX=0,maxY=0
+  for(let y=0;y<h;y++){
+   for(let x=0;x<w;x++){
+    const i=y*w+x
+    if(bg[i])continue
+    const o=i*4
+    const adj=(x>0&&bg[i-1])||(x+1<w&&bg[i+1])||(y>0&&bg[i-w])||(y+1<h&&bg[i+w])
+    if(adj){
+     const r=d[o],gr=d[o+1],b=d[o+2]
+     const mn=Math.min(r,gr,b),mx=Math.max(r,gr,b)
+     if(mn>196&&(mx-mn)<26){
+      const a=Math.max(0,Math.min(1,(246-mn)/52))
+      d[o+3]=Math.round(a*255)
+     }
+    }
+    if(d[o+3]>24){
+     if(x<minX)minX=x;if(x>maxX)maxX=x
+     if(y<minY)minY=y;if(y>maxY)maxY=y
+    }
+   }
+  }
+  g.putImageData(id,0,0)
+  const pad=2
+  const sx=Math.max(0,minX-pad),sy=Math.max(0,minY-pad)
+  const sw=Math.min(w-sx,maxX-sx+1+pad*2),sh=Math.min(h-sy,maxY-sy+1+pad*2)
+  return {canvas:c,sx,sy,sw,sh,origW:w,origH:h}
+ }catch(_){return null}
+}
+
+(()=>{
+ const loadImg=(src,cb)=>{const im=new Image();im.decoding='async';im.onload=()=>cb(im);im.src=src}
+ loadImg('sim-sahneler/bike-bg-side.jpg?v=1',im=>{BIKE_ASSETS.bgSide=im;if(active==='bike')draw()})
+ loadImg('sim-sahneler/bike-bg-front.jpg?v=1',im=>{BIKE_ASSETS.bgFront=im;if(active==='bike')draw()})
+ // Yandan Nail: kask + yüz (0.46..0.70, 0.00..0.33) & beyaz çoraplar (0.39..0.50, 0.60..0.90) korunur
+ loadImg('sim-sahneler/bike-nail-side.jpg?v=1',im=>{
+  const sp=buildBikeSprite(im,[[0.46,0.00,0.70,0.33],[0.39,0.60,0.50,0.90]])
+  if(sp){BIKE_ASSETS.nailSide=sp;if(active==='bike')draw()}
+ })
+ // Önden Nail: kask + yüz (0.33..0.67, 0.00..0.28) & beyaz çoraplar korunur
+ loadImg('sim-sahneler/bike-nail-front.jpg?v=1',im=>{
+  const sp=buildBikeSprite(im,[[0.33,0.00,0.67,0.28],[0.35,0.70,0.44,0.85],[0.54,0.52,0.63,0.65]])
+  if(sp){BIKE_ASSETS.nailFront=sp;if(active==='bike')draw()}
+ })
+ // Sokak · Nagihan (Akdeniz butik sokağı + 3 kare gerçek yürüyüş döngüsü: A -> geçiş -> B -> geçiş)
+ loadImg('sim-sahneler/walk-bg-street.jpg?v=1',im=>{WALK_ASSETS.bg=im;if(active==='walk')refresh()})
+ const nagProtect=[[0.44,0.03,0.66,0.26],[0.48,0.26,0.61,0.50],[0.10,0.80,0.90,0.99]]
+ ;[['stand','walk-nagihan-stand.jpg'],['stepA','walk-nagihan-a.jpg'],['stepB','walk-nagihan-b.jpg']].forEach(([k,file])=>{
+  loadImg('sim-sahneler/'+file+'?v=1',im=>{
+   const sp=buildBikeSprite(im,nagProtect)
+   if(sp){WALK_ASSETS[k]=sp;if(active==='walk')refresh()}
+  })
+ })
+ // Tren Garı · Selen (Alp tren istasyonu + kırmızı-krem-altın vagon + peronda valizli Selen)
+ loadImg('sim-sahneler/train-bg-station.jpg?v=1',im=>{TRAIN_ASSETS.bg=im;if(active==='train')refresh()})
+ loadImg('sim-sahneler/train-car.jpg?v=1',im=>{
+  // Vagon gövdesi ve pencerelerdeki beyaz bulutlar korunur; dış fon ve alt boji boşlukları temizlenir
+  const sp=buildBikeSprite(im,[[0.02,0.14,0.98,0.72]])
+  if(sp){TRAIN_ASSETS.car=sp;TRAIN_ASSETS.ribbon=buildTrainRibbon(sp);if(active==='train')refresh()}
+ })
+ loadImg('sim-sahneler/train-selen.jpg?v=1',im=>{
+  // Selen yüz + krem kazak korunur; bacak ve valiz sapı araları şeffaflaştırılır
+  const sp=buildBikeSprite(im,[[0.36,0.03,0.63,0.27],[0.47,0.27,0.58,0.52]])
+  if(sp){TRAIN_ASSETS.selen=sp;if(active==='train')refresh()}
+ })
+ // Yel Değirmeni (Lale tarlası & taş değirmen + 4 kanatlı döner pervane)
+ loadImg('sim-sahneler/mill-bg.jpg?v=1',im=>{MILL_ASSETS.bg=im;if(active==='mill')refresh()})
+ loadImg('sim-sahneler/mill-blades.jpg?v=1',im=>{
+  // Krem bez yelkenler sıcak tonda olduğu için korunur; dış fon ve ahşap çıta araları tamamen şeffaflaşır!
+  const sp=buildBikeSprite(im,[])
+  if(sp){MILL_ASSETS.blades=sp;MILL_ASSETS.disc=buildMillDisc(sp);if(active==='mill')refresh()}
+ })
+ // Meşale · Işık İzi (Ay ışığında göl rıhtımı + 4 kareli koşucu + dinamik alev ışık şeridi)
+ loadImg('sim-sahneler/torch-bg-night.jpg?v=1',im=>{TORCH_ASSETS.bg=im;if(active==='torch')refresh()})
+ loadImg('sim-sahneler/torch-runner-sheet.jpg?v=1',im=>{
+  const fr=sliceTorchSheet(im)
+  if(fr.length===4){TORCH_ASSETS.frames=fr;if(active==='torch')refresh()}
+ })
+})()
+
+// =========================================================================
+// FİZİKSEL HAREKET İZİ & 3B CANVAS ÇİZİM MOTORU
+// =========================================================================
 const scale=1080*35/(23.5*8*250)
 function exposure(speed,q,d=8){
-const path=speed/3.6/q,near=d-path/2,far=d+path/2
-return {path,side:1080*35/23.5*path/8,edge:81*scale*8*(1/near-1/far),near,far}}
-let times=[60,1000];let mode='direction',running=false,pos=0,last=0,raf
+ const path=speed/3.6/q,near=Math.max(1.2,d-path/2),far=d+path/2
+ return {path,side:1080*35/23.5*path/8,edge:81*scale*8*(1/near-1/far),near,far}
+}
+
+// Yatay tek yönlü gerçek enstantane hareket bulanıklığı (dikey netlik korunur, yatay hız çizgileri oluşur!)
+function drawSeamlessSideBg(ctx,scrollX){
+ const bg=BIKE_ASSETS.bgSide
+ if(!bg){
+  const g=ctx.createLinearGradient(0,0,0,480)
+  g.addColorStop(0,'#4aa5ec');g.addColorStop(0.55,'#7bc5dd');g.addColorStop(0.76,'#5e6469');g.addColorStop(1,'#494f54')
+  ctx.fillStyle=g;ctx.fillRect(0,0,1080,480);return
+ }
+ const W=1080,H=480,period=W*2
+ let off=((scrollX%period)+period)%period
+ // 3 aynalı karo ile dikişsiz sonsuz sahil yolu
+ for(let k=-1;k<=2;k++){
+  const x0=k*W-off
+  if(x0>W+20||x0+W<-20)continue
+  ctx.save()
+  if(Math.abs(k)%2===1){
+   ctx.translate(x0+W,0);ctx.scale(-1,1)
+   ctx.drawImage(bg,0,0,W,H)
+  }else{
+   ctx.drawImage(bg,x0,0,W,H)
+  }
+  ctx.restore()
+ }
+}
+
+function drawBlurredSideBg(ctx,scrollX,blurPx){
+ const span=Math.min(260,Math.max(0,blurPx))
+ if(span<1.2){drawSeamlessSideBg(ctx,scrollX);return}
+ // Gerçek pozlama entegrasyonu: span boyunca çoklu yatay örnek + büyük izde yumuşatıcı köprü
+ const samples=Math.min(31,Math.max(9,Math.ceil(span/5.5)|1))
+ ctx.save()
+ drawSeamlessSideBg(ctx,scrollX)
+ for(let s=0;s<samples;s++){
+  const u=(s/(samples-1))-0.5
+  ctx.globalAlpha=1/(s+1)
+  drawSeamlessSideBg(ctx,scrollX+u*span)
+ }
+ ctx.restore()
+ // Çok uzun izlerde pürüzsüz hız çizgisi hissi için ince yatay şerit parıltısı
+ if(span>16){
+  ctx.save()
+  const a=Math.min(0.22,(span-16)/260)
+  ctx.globalAlpha=a
+  ctx.fillStyle='#dcebf5'
+  for(let k=0;k<12;k++){
+   const y=110+((k*31)%345),x=((k*197-scrollX*1.3)%1280+1280)%1280-100
+   ctx.fillRect(x,y,Math.min(240,span*1.15),1.5)
+  }
+  ctx.restore()
+ }
+}
+
+function drawSideNail(ctx,cx,roadY,bikeH,blurPx,phase){
+ const sp=BIKE_ASSETS.nailSide
+ const aspect=sp?(sp.sw/sp.sh):1.33
+ const bikeW=bikeH*aspect
+ const span=Math.min(280,Math.max(0,blurPx))
+ const bob=running?Math.sin(phase*7.5)*2.4:0
+ const yTop=roadY-bikeH+bob
+
+ // Yumuşak asfalt temas gölgesi (hareket iziyle birlikte uzar)
+ ctx.save()
+ ctx.fillStyle='rgba(12,18,22,0.34)'
+ ctx.beginPath()
+ ctx.ellipse(cx,roadY-4,bikeW*0.39+span*0.42,8.5,0,0,Math.PI*2)
+ ctx.fill()
+ ctx.restore()
+
+ if(!sp){
+  ctx.save();ctx.fillStyle='#e0482b';ctx.fillRect(cx-40,yTop+30,80,bikeH-36);ctx.restore();return
+ }
+
+ if(span<1.2){
+  ctx.save()
+  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high'
+  ctx.drawImage(sp.canvas,sp.sx,sp.sy,sp.sw,sp.sh,cx-bikeW/2,yTop,bikeW,bikeH)
+  ctx.restore()
+  return
+ }
+
+ // Gerçek yönlü yatay hareket bulanıklığı (yüz/kask/jantlar poz süresi boyunca yatay akar)
+ const samples=Math.min(35,Math.max(11,Math.ceil(span/4.8)|1))
+ ctx.save()
+ ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high'
+ // Merkezdeki iz en dolgun, uçlar yumuşak geçişli
+ for(let s=0;s<samples;s++){
+  const u=(s/(samples-1))-0.5
+  const dx=u*span
+  const wEdge=1-Math.abs(u)*0.32
+  ctx.globalAlpha=(wEdge/samples)*2.35
+  ctx.drawImage(sp.canvas,sp.sx,sp.sy,sp.sw,sp.sh,cx-bikeW/2+dx,yTop,bikeW,bikeH)
+ }
+ ctx.restore()
+}
+
+function drawFrontScene(ctx,v,q,posVal){
+ const bg=BIKE_ASSETS.bgFront,sp=BIKE_ASSETS.nailFront
+ // 1. Göl köprüsü düz arka plan
+ if(bg){
+  ctx.drawImage(bg,0,0,1080,480)
+ }else{
+  const g=ctx.createLinearGradient(0,0,0,480)
+  g.addColorStop(0,'#4aa5ec');g.addColorStop(0.55,'#5e8b95');g.addColorStop(1,'#494f54')
+  ctx.fillStyle=g;ctx.fillRect(0,0,1080,480)
+ }
+
+ // 2. Nail köprü boyunca kameraya doğru yaklaşır (ufuk kaçış noktası: x=540, y=226)
+ const d=Math.max(2.6,8-posVal*8*23.5/35)
+ const r=exposure(v,q,d)
+ const vpY=226
+ const baseHAt8m=296
+ const drawOneAtDist=(distM,alpha)=>{
+  const sFactor=8/Math.max(1.8,distM)
+  const hPx=baseHAt8m*sFactor
+  const aspect=sp?(sp.sw/sp.sh):0.75
+  const wPx=hPx*aspect
+  // Ufuktan perspektif inişi (d=8m -> ön teker y=458; uzakta ufka yaklaşır)
+  const wheelY=vpY+(458-vpY)*sFactor
+  const sway=running?Math.sin(distM*2.6)*2.5*sFactor:0
+  const cx=540+sway
+  ctx.save()
+  ctx.globalAlpha=alpha
+  // Köprü asfaltı temas gölgesi
+  ctx.fillStyle='rgba(12,18,22,0.32)'
+  ctx.beginPath()
+  ctx.ellipse(cx,wheelY-3,wPx*0.26,Math.max(3,6.5*sFactor),0,0,Math.PI*2)
+  ctx.fill()
+  if(sp){
+   ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high'
+   ctx.drawImage(sp.canvas,sp.sx,sp.sy,sp.sw,sp.sh,cx-wPx/2,wheelY-hPx,wPx,hPx)
+  }
+  ctx.restore()
+ }
+
+ // Poz süresi boyunca uzak (r.far) -> yakın (r.near) perspektif genişlemesi!
+ const edgeSpan=Math.max(0,r.edge)
+ if(edgeSpan<0.8){
+  drawOneAtDist(d,1)
+ }else{
+  const count=Math.min(34,Math.max(6,Math.ceil(edgeSpan*1.8)))
+  for(let j=0;j<count;j++){
+   const distJ=r.far-r.path*((j+0.5)/count)
+   drawOneAtDist(distJ,Math.min(1,2.2/count))
+  }
+ }
+}
+
+let times=[60,1000],mode='direction',running=false,pos=0,last=0,raf,active='bike',timer=0,elapsed=0
+const MODE_NAMES={direction:'Hareket yönü',freeze:'Enstantane farkı',pan:'Pan tekniği'}
+
 function layout(name){
-mode=name;stop();$('common').hidden=mode==='freeze'
-for(let m of ['direction','freeze','pan'])$(m).classList.toggle('on',m===mode)
-$('views').innerHTML=[0,1].map(i=>'<article><div class="line"><h2>'+({direction:['Yandan geçiş','Kameraya yaklaşma'],freeze:['A · Enstantane','B · Enstantane'],pan:['Sabit kamera','Tam takip · Pan']})[mode][i]+'</h2>'+(mode==='freeze'?'<select aria-label="'+('AB'[i])+' enstantane" id="exp'+i+'">'+stops.map(k=>'<option value="'+k+'" '+(times[i]===k?'selected':'')+'>1/'+k+' sn</option>').join('')+'</select>':'<b id="exp'+i+'"></b>')+'</div><div class="visual">'+(i&&mode==='direction'?front():illustration(i))+'</div><div class="meta" id="data'+i+'"></div></article>').join('')
-if(mode==='freeze')for(let i of [0,1])$('exp'+i).onchange=()=>{times[i]=+$('exp'+i).value;update()}
-update()}
+ mode=name;stop()
+ $('common').hidden=mode==='freeze'
+ $('modeBadge').textContent=MODE_NAMES[mode]
+ for(let m of ['direction','freeze','pan'])$(m).classList.toggle('on',m===mode)
+ const titles={direction:['Yandan geçiş','Kameraya yaklaşma'],freeze:['Enstantane A','Enstantane B'],pan:['Sabit kamera','Tam takip · Pan']}[mode]
+ $('views').innerHTML=[0,1].map(i=>`
+  <article>
+   <div class="line">
+    <div class="line-title"><span class="cam-tag">${'AB'[i]}</span><h2>${titles[i]}</h2></div>
+    ${mode==='freeze'
+      ? `<select aria-label="${'AB'[i]} enstantane" id="exp${i}">${stops.map(k=>`<option value="${k}" ${times[i]===k?'selected':''}>1/${k} sn</option>`).join('')}</select>`
+      : `<b id="exp${i}"></b>`}
+   </div>
+   <div class="visual"><canvas id="bikeCv${i}" width="1080" height="480" aria-label="${titles[i]} · Nail bisiklet sahnesi"></canvas></div>
+   <div class="meta" id="data${i}"></div>
+  </article>`).join('')
+ if(mode==='freeze')for(let i of [0,1])$('exp'+i).onchange=()=>{times[i]=+$('exp'+i).value;update()}
+ update()
+}
+
 function update(){
-let v=+$('speed').value,q=stops[+$('time').value],r=exposure(v,q)
-$('speedVal').textContent=v+' km/sa';$('timeVal').textContent='1/'+q+' sn';$('pathVal').textContent=mode==='freeze'?times.map((k,i)=>'AB'[i]+' · '+fmt(exposure(v,k).path*100)+' cm').join('  /  '):fmt(r.path*100)+' cm'
-for(let i=0;i<2;i++){
-let k=mode==='freeze'?times[i]:q,a=exposure(v,k),pan=i&&mode==='pan',face=i&&mode==='direction'
-if(mode!=='freeze')$('exp'+i).textContent='1/'+k+' sn'
-$('data'+i).innerHTML='<span>'+(face?'Gidon ucu':pan?'Gövde':'Gövde')+' izi　<b>'+fmt(face?a.edge:pan?0:a.side)+' px</b></span><span>Fon izi　<b>'+fmt(pan?a.side:0)+' px</b></span>'
-if(!face){for(let j=0;j<2;j++){let radius=(pan?1-j:j)*a.side/Math.sqrt(12)/(j?scale:1)
-$('g'+i+j).setAttribute('stdDeviation',Math.max(.001,Math.min(130,radius))+' 0.001')}}}
-$('hint').textContent=v===0?'Bisiklet duruyor. Hızı artırarak hareket izini gözle.':mode==='freeze'?(times[0]===times[1]?'İki süre eşit. Görüntülerdeki hareket izi de aynı.':(times[0]<times[1]?'A':'B')+' karesinde poz süresi '+fmt(Math.max(...times)/Math.min(...times))+' katına çıkıyor. Bisikletin aldığı yol ve hareket izi de aynı oranda artıyor.'): 'Poz boyunca '+fmt(r.path*100)+' cm yol alınıyor. '+({direction:'Yandan geçerken bütün gövde kadraj boyunca kayar. Tam karşıdan yaklaşırken ortadaki noktalar yerinde kalır, kenarlar dışarı doğru açılır.',pan:'Pan yaparken kamerayı bisikletliyle birlikte çevirirsin. Takip kusursuzsa gövde yerinde kalır, arka plan ters yönde iz bırakır.'})[mode]
-draw()}
+ let v=+$('speed').value,q=stops[+$('time').value],r=exposure(v,q)
+ $('speedVal').textContent=v+' km/sa'
+ $('timeVal').textContent='1/'+q+' sn'
+ $('pathVal').textContent=mode==='freeze'?times.map((k,i)=>'AB'[i]+' · '+fmt(exposure(v,k).path*100)+' cm').join('  /  '):fmt(r.path*100)+' cm'
+ const maxPathRef=mode==='freeze'?Math.max(exposure(v,times[0]).path,exposure(v,times[1]).path):r.path
+ $('pathBar').style.width=Math.max(3,Math.min(100,Math.log10(1+maxPathRef*100)/Math.log10(1+600)*100)).toFixed(1)+'%'
+
+ for(let i=0;i<2;i++){
+  let k=mode==='freeze'?times[i]:q,a=exposure(v,k),pan=i&&mode==='pan',face=i&&mode==='direction'
+  if(mode!=='freeze')$('exp'+i).textContent='1/'+k+' sn'
+  const subjPx=face?a.edge:(pan?0:a.side)
+  const bgPx=pan?a.side:0
+  const clsS=subjPx<2?'is-sharp':'is-blur'
+  const clsB=bgPx<2?'is-sharp':'is-blur'
+  $('data'+i).innerHTML=`<span>${face?'Gidon ucu izi':'Gövde izi'} <b class="${clsS}">${fmt(subjPx)} px</b></span><span>Fon izi <b class="${clsB}">${fmt(bgPx)} px</b></span>`
+ }
+ $('hint').textContent=v===0
+  ? 'Bisiklet duruyor. Hızı artırarak hareket izini gözle.'
+  : mode==='freeze'
+   ? (times[0]===times[1]?'İki süre eşit. Görüntülerdeki hareket izi de aynı.':(times[0]<times[1]?'A':'B')+' karesinde poz süresi '+fmt(Math.max(...times)/Math.min(...times))+' katına çıkıyor. Nail’in aldığı yol ve hareket izi de aynı oranda artıyor.')
+   : 'Poz boyunca '+fmt(r.path*100)+' cm yol alınıyor. '+({
+      direction:'Yandan geçerken Nail’in bütün gövdesi kadraj boyunca kayar ve güçlü yatay iz bırakır. Köprüden tam karşıdan yaklaşırken ortadaki noktalar yerinde kalır, gidon ve omuzlar dışarı doğru açılır.',
+      pan:'Pan yaparken kamerayı Nail’le aynı hızda çevirirsin. Takip kusursuzsa Nail ve bisiklet keskin kalır; göl kenarı lambaları, korkuluklar ve dağlar hız çizgilerine dönüşür.'
+     })[mode]
+ draw()
+}
+
 function draw(){
-let x=pos*1080
-for(let i=0;i<2;i++){
-if(i&&mode==='direction'){
-let d=8-pos*8*23.5/35,r=exposure(+$('speed').value,stops[+$('time').value],d),count=Math.max(1,Math.min(48,Math.ceil(r.edge*2)))
-$('approach').innerHTML=Array.from({length:count},(_,j)=>'<use href="#rider" transform="scale('+(scale*8/(r.far-r.path*(j+.5)/count))+') translate(0 127)" opacity="'+(1/(j+1))+'"/>').join('')
-continue}
-let pan=i&&mode==='pan'
-$('bike'+i).setAttribute('transform','translate('+(540+(pan?0:x))+' 342) scale('+scale+')')
-$('city'+i).setAttribute('transform','translate('+(pan?-x:0)+' 0)')
-$('bike'+i).querySelectorAll('.spin').forEach(g=>g.setAttribute('transform','rotate('+x/scale/85*180/Math.PI+')'))}}
-function tick(t){if(!running)return
-if(last)pos+=Math.min(60,t-last)/1000*(+$('speed').value/3.6)/(8*23.5/35)*.22
-last=t;if(pos>.57)pos=-.57;draw();raf=requestAnimationFrame(tick)}
-function stop(){cancelAnimationFrame(raf);pos=last=0;running=false;$('play').textContent='▶ Hareketi başlat'}
-$('play').onclick=()=>{if(running){stop();draw()}else{running=true;$('play').textContent='■ Merkeze dön';raf=requestAnimationFrame(tick)}}
+ const v=+$('speed').value,qCommon=stops[+$('time').value]
+ const xShift=pos*1080
+ for(let i=0;i<2;i++){
+  const cv=$('bikeCv'+i);if(!cv)continue
+  const ctx=cv.getContext('2d')
+  ctx.clearRect(0,0,1080,480)
+  const k=mode==='freeze'?times[i]:qCommon
+  const a=exposure(v,k)
+  const pan=i&&mode==='pan'
+  const face=i&&mode==='direction'
+  if(face){
+   drawFrontScene(ctx,v,k,pos)
+   continue
+  }
+  const bgBlur=pan?a.side:0
+  const bikeBlur=pan?0:a.side
+  const bgScroll=pan?xShift*1.35:0
+  const bikeX=pan?540:(540+xShift)
+  drawBlurredSideBg(ctx,bgScroll,bgBlur)
+  drawSideNail(ctx,bikeX,444,242,bikeBlur,pos*10)
+ }
+}
+
+function tick(t){
+ if(!running)return
+ if(last)pos+=Math.min(60,t-last)/1000*(+$('speed').value/3.6)/(8*23.5/35)*.24
+ last=t
+ if(mode==='pan'){
+  if(pos>40)pos-=40
+ }else{
+  if(pos>.58)pos=-.58
+ }
+ draw();raf=requestAnimationFrame(tick)
+}
+function stop(){
+ cancelAnimationFrame(raf);pos=last=0;running=false
+ $('play').textContent='▶ Hareketi başlat';$('play').classList.remove('playing')
+}
+$('play').onclick=()=>{
+ if(running){stop();draw()}
+ else{running=true;$('play').textContent='■ Merkeze dön';$('play').classList.add('playing');raf=requestAnimationFrame(tick)}
+}
 for(let id of ['direction','freeze','pan'])$(id).onclick=()=>layout(id)
 for(let id of ['speed','time'])$(id).oninput=()=>{if(!+$('speed').value)stop();update()}
 $('reset').onclick=()=>{times=[60,1000];$('speed').value=24;$('time').value=6;layout('direction')}
 $('theme').onclick=()=>document.body.classList.toggle('light')
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
 layout('direction')
+
+// =========================================================================
+// DİĞER 4 ÖZGÜN 3B SAHNE (Sokak · Nagihan, Tren Garı · Selen, Yel Değirmeni, Meşale · Işık İzi)
+// =========================================================================
 const lessons={
-fall:['Şelale','Su hızı',1,10,5,'m/sn',500,.5,'Kayaların kenarlarını referans al. Kısa sürede damlalar seçilir, süre uzadıkça su akışı ipeksi bir görünüm kazanır.','Su hızı, görünen bölgedeki ortalama hızdır. 5 m yüksekliğindeki kesitte izler sınırlanır. Gündüz uzun pozlama için tripod ve gerekirse ND filtre kullanabilirsin.'],
-walk:['Sokak','Yürüme hızı',0,10,5,'km/sa',250,4,'Sabit vitrindeki çizgilere ve yürüyen kişinin ayaklarına bak. Bir adım sırasında ayakların hızı gövdeninkinden farklıdır.','Yaya kadrajı yandan geçer. Hesap gövdeye aittir. Poz boyunca farklı adım evreleri üst üste bindirilir. Kadraj genişliği 6 m.'],
-night:['Gece trafiği','Araç hızı',10,100,50,'km/sa',30,.25,'Beyaz ön farlar ve kırmızı arka lambalar zıt yönlerde ilerler. Süre uzadıkça her ışık bir çizgi oluşturur.','Yol boyunca 120 m gösterilir. Sayaç tek aracın aldığı yolu verir. Kadraj dışındaki bölüm görünmez. Sabit binalar için kamera tripod üzerinde kabul edilir.'],
-light:['Işıkla boyama','Bir tur süresi',1,10,4,'sn',2,.25,'Işık kaynağı bir sonsuzluk işareti çiziyor. Poz süresini bir turun süresine eşitle ve desenin tamamlanışını gözle.','Poz desenin başlangıcında açılır. Tekrar eden turlar aynı yolu çizer. Gerçekte ışığın parlaklığı, hareket hızı ve ortam ışığı sonucu değiştirir.'],
-bee:['Arı','Kanat frekansı',100,300,200,'Hz',8000,250,'Gövde aynı yerde dururken kanat hareket edebilir. Kısa pozda kanat damarlarını, uzun pozda süpürülen yayı incele.','Temsili bir arı havada asılı durur. Frekans saniyedeki tam çevrim sayısıdır. Kanat açısı sinüzoidal değişir. Görüntü merkez fazdan örneklenir.']
+ walk:['Sokak','Yürüme hızı',0,10,5,'km/sa',250,4,'Sabit vitrin çizgilerine ve yürüyen yayanın adımlarına bak. Uzun pozda farklı adım evreleri üst üste biner; ayaklar gövdeden daha hızlı iz bırakır.','Yaya kadrajı yandan geçer. Hesap gövdeye aittir. Poz boyunca farklı adım evreleri üst üste bindirilir. Kadraj genişliği 6 m.'],
+ train:['Tren Garı','Tren hızı',10,120,60,'km/sa',1000,4,'Peronda sabit duran kişiye ve arkasından geçen trene bak: 1/1000’de ikisi de net, 1/30’da tren hareketli, 1/4’te belirgin akar, 1 sn’de renk şeritlerine dönüşür.','Sokak fotoğrafçılığında bilinçli hareket bulanıklığı: Kamera ve ön plandaki konu sabit kalırken yalnızca arka plandaki hızlı tren akar.'],
+ mill:['Yel Değirmeni','Dönüş hızı',5,90,30,'devir/dk',500,4,'Dönme hareketinde uç kısım merkezden çok daha hızlı yol alır (v = ω · r). 1/500 sn’de tüm kanatlar donarken 1/15–1/4 sn’de kırmızı uçlar yay çizer, 1 sn’de tam ışık çemberine dönüşür.','Taş değirmen, köprü ve lale tarlası sabit kalır; enstantane uzadıkça kanatların taradığı açı büyür.'],
+ torch:['Meşale · Işık İzi','Koşu hızı',4,22,12,'km/sa',500,1,'Gece uzun pozlamada karanlık gövde hareket ettikçe silikleşirken parlak meşale alevi sensöre sürekli ışık düşürerek kesintisiz altın bir ateş şeridi ve gölde yansıması çizer.','Sabit kamera (tripod) üzerinde gece çekimi: 1/500 sn’de koşucu ve alev donar; 1/15–2 sn’de koşucu hayaletleşirken alev dalgalı ışık izi bırakır.']
 }
-const many=(n,fn)=>Array.from({length:n},(_,k)=>fn(k)).join(''),cl=(x,a,b)=>Math.max(a,Math.min(x,b)),turn=2*Math.PI
-function art(kind,v,q,i,t=0){
-const T=1/q,id='grad'+i,rand=k=>Math.abs(Math.sin(756*k+3)*4321)%1
-let top='#132040',bot='#ae6875',s='',metric='',value=''
-const line=(d,c,w=2,a=1)=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" opacity="'+a+'" stroke-linecap="round" stroke-linejoin="round"/>',dot=(x,y,r,c,a=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" opacity="'+a+'"/>',box=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>',fill=(d,c)=>'<path d="'+d+'" fill="'+c+'"/>'
-const glow=(d,c)=>line(d,c,23,.09)+line(d,c,11,.28)+line(d,c,4)+line(d,'#fff4d6',1.4,.9)
-if(kind==='fall'){
-top='#a9cbc2';bot='#f4dfaa';let length=v*T*62,soft=1-Math.exp(-length/32)
-metric='Suyun aldığı yol';value=fmt(v*T*100)+' cm'
-s+=fill('M0 0L240 63 330 0 650 120 1040 0H1080V410H0Z','#557765')
-s+=many(72,j=>dot(j*16,35+rand(j)*100,24+rand(j+52)*47,['#234841','#38634b','#77914e','#3c665c'][j%4]))
-s+=fill('M0 85L320 61 438 94 794 62 1080 101V430H0Z','#3b4940')+box(0,380,1080,110,'#438787')
-s+=many(48,j=>{let x=j%2?rand(j)*340:730+rand(j)*350,y=75+rand(j+18)*307;return fill('M'+x+' '+y+'l75 -8 33 44 -45 38 -97 -17Z',['#283b37','#53605a','#657162'][j%3])+line('M'+x+' '+y+'l66 -8','#849449',12)})
-s+=many(77,j=>{let x=355+j*4.9,y=88+5*Math.cos(j*.34),dx=(j-37)*1.1;return line('M'+x+' '+y+'q'+dx*.3+' 38 '+dx+' 304',j%3?'#e9fffa':'#87dcd7',6+rand(j)*7,.18+soft*.55)})
-s+=many(640,j=>{let y=(rand(j)*310+t*v*34)%310,x=537+(rand(j+88)-.5)*(375+y*.3),h=Math.min(305-y,length+rand(j)*6);return line('M'+x+' '+(86+y)+'l'+((x-537)*h*.00063)+' '+h,'#ffffff',1+rand(j+321)*3,(.42+rand(j)*.55)/(1+length/21))})
-s+=many(95,j=>dot(276+rand(j)*529,382+rand(j+9)*28,4+rand(j+48)*19,'#f5ffff',.32))+many(80,j=>line('M'+rand(j)*1080+' '+(399+rand(j+23)*80)+'h'+(9+rand(j+7)*88),'#b7e5db',2,.6))
-s+=fill('M0 380L152 356 231 401 307 428 254 480H0ZM775 480L833 411 944 364 1080 389V480Z','#223c38')
+// =========================================================================
+// 3B SOKAK · NAGİHAN ÇİZİM MOTORU (4 Evreli Yürüyüş + Gerçek Pozlama İzi)
+// =========================================================================
+function drawWalkScene(ctx,v,q,tSec){
+ const bg=WALK_ASSETS.bg
+ if(bg){
+  ctx.drawImage(bg,0,0,1080,480)
+ }else{
+  const g=ctx.createLinearGradient(0,0,0,480)
+  g.addColorStop(0,'#f3d5a5');g.addColorStop(0.76,'#d8b693');g.addColorStop(1,'#b8a58e')
+  ctx.fillStyle=g;ctx.fillRect(0,0,1080,480)
+ }
+ const T=1/q,speed=v/3.6,L=T*speed*180 // 6 m kadraj genişliği -> 180 px/m
+ const baseX=v>0?(((540+tSec*speed*180+150)%1380)-150):540
+ const roadY=448,hPx=286
+ // 4 vuruşlu doğal yürüyüş döngüsü: Sağ adım (stepA) -> Geçiş (stand) -> Sol adım (stepB) -> Geçiş (stand)
+ const frames=[WALK_ASSETS.stepA,WALK_ASSETS.stand,WALK_ASSETS.stepB,WALK_ASSETS.stand]
+ const pickSprite=stepPhase=>{
+  if(v<=0)return WALK_ASSETS.stand||WALK_ASSETS.stepA
+  const idx=((Math.floor(stepPhase)%4)+4)%4
+  return frames[idx]||WALK_ASSETS.stand||WALK_ASSETS.stepA
+ }
+ const drawOne=(x,stepPhase,alpha)=>{
+  const sp=pickSprite(stepPhase)
+  const bob=v>0?Math.abs(Math.sin(stepPhase*Math.PI*0.5))*-4.5:0
+  const fy=roadY+bob
+  ctx.save()
+  ctx.globalAlpha=alpha
+  const isStride=v>0&&((Math.floor(stepPhase)%2+2)%2===0)
+  ctx.fillStyle='rgba(36,24,14,0.28)'
+  ctx.beginPath()
+  ctx.ellipse(x,roadY-3,isStride?68:44,8,0,0,Math.PI*2)
+  ctx.fill()
+  if(sp){
+   const sc=hPx/sp.sh
+   const drawW=sp.sw*sc
+   const anchorOff=(sp.origW*0.50-sp.sx)*sc
+   ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high'
+   ctx.drawImage(sp.canvas,sp.sx,sp.sy,sp.sw,sp.sh,x-anchorOff,fy-hPx,drawW,hPx)
+  }
+  ctx.restore()
+ }
+
+ const strideRate=v>0?(2.35*(v/5)):0
+ const phaseNow=tSec*strideRate
+ if(L<1.2){
+  drawOne(baseX,v>0?phaseNow:1,1)
+ }else{
+  const count=Math.min(36,Math.max(8,Math.ceil(L/4.5)))
+  for(let j=0;j<count;j++){
+   const u=(j+0.5)/count-0.5
+   const dt=u*T
+   const xj=baseX+u*L
+   const ph=phaseNow+dt*strideRate
+   const wEdge=1-Math.abs(u)*0.25
+   drawOne(xj,ph,Math.min(1,(wEdge/count)*2.35))
+  }
+ }
+ return {metric:'Gövdenin aldığı yol',value:fmt(L/1.8)+' cm',blurPx:L}
 }
-if(kind==='walk'){
-top='#f3cf9a';bot='#bb8058';let speed=v/3.6,L=T*speed*180
-metric='Gövdenin aldığı yol';value=fmt(L/1.8)+' cm'
-s+=box(0,0,1080,398,'#d8b693')+many(4,j=>{let x=20+j*278;return box(x,49,238,324,'#314445')+box(x+10,61,218,258,'#597878')+fill('M'+(x+12)+' 65h142l-142 209Z','#83a3a1')+box(x+112,53,8,282,'#2e4243')+box(x,170,235,7,'#2e4243')})+box(0,378,1080,102,'#bdac97')+many(13,j=>line('M'+j*92+' 380l'+((j-6)*11)+' 100','#907d6c',2))
-s+=box(0,0,1080,48,'#702f23')+many(32,j=>box(j*34,0,34,39,j%2?'#ad432e':'#fae3bd'))+line('M130 412V0','#202d30',20)
-let count=Math.min(120,1+Math.ceil(L*.85))
-s+=many(count,j=>{let time=t*.37+T*((j+.5)/count-.5),x=540+((t*.37*speed*180+540)%1080-540)+L*((j+.5)/count-.5),u=Math.cos(time*speed*4.65)
-let limb=(k,c)=>line('M0 271L'+(k*u*36+6)+' 341 '+(k*u*74)+' 414',c,29)+line('M'+k*u*74+' 418h24','#25292b',16)
-return '<g transform="translate('+x+' 0)" opacity="'+Math.min(1,3/count)+'">'+limb(-1,'#465363')+limb(1,'#233240')+dot(8,126,32,'#d99564')+dot(-5,114,33,'#422c27')+box(1,131,16,38,'#da9065')+fill('M-18 157Q24 143 33 183L48 283H-52Z','#c24828')+line('M-3 179L'+(-u*34)+' 231 '+(-u*65+12)+' 257','#962f20',23)+line('M-17 160L15 223','#e8bd6e',7)+box(-7,209,51,47,'#674338')+line('M-41 109H51','#d69951',11)+fill('M-28 109L-20 80H20L31 109Z','#edb967')+'</g>'})
+
+// =========================================================================
+// 3B TREN GARI · SELEN ÇİZİM MOTORU (Sabit Konu + Bilinçli Hareket Bulanıklığı)
+// =========================================================================
+function drawTrainScene(ctx,v,q,tSec){
+ const bg=TRAIN_ASSETS.bg,car=TRAIN_ASSETS.car,ribbon=TRAIN_ASSETS.ribbon,selen=TRAIN_ASSETS.selen
+ // 1. Sabit istasyon arka planı (tripod / sabit çekim -> her enstantanede %100 keskin!)
+ if(bg){
+  ctx.drawImage(bg,0,0,1080,480)
+ }else{
+  const g=ctx.createLinearGradient(0,0,0,480)
+  g.addColorStop(0,'#4aa5ec');g.addColorStop(0.68,'#d7c5a8');g.addColorStop(1,'#c7b095')
+  ctx.fillStyle=g;ctx.fillRect(0,0,1080,480)
+ }
+
+ // 2. Raylar üzerinde geçen renkli tren (y_bottom = 368 px, vagon boyu ≈ 218 px)
+ const T=1/q,speedMs=v/3.6
+ const distM=speedMs*T // Trenin poz boyunca aldığı gerçek mesafe (m)
+ const pxPerM=75 // 1080 px kadraj ≈ 14,4 m ray hattı
+ const blurPx=distM*pxPerM
+ const railY=368,carH=218
+ const carAspect=car?(car.sw/car.sh):3.0
+ const carW=carH*carAspect
+ const gap=-6 // Tampon tampona bağlı vagonlar
+ const pitch=carW+gap
+ // Canlı animasyon ilerlemesi (A ve B kameraları aynı hızla geçen treni farklı enstantanelerle çeker)
+ const scrollPx=(tSec*speedMs*pxPerM*0.65)%pitch
+
+ const drawTrainCarsAt=(targetCtx,offsetX,alpha)=>{
+  if(!car||alpha<=0.004)return
+  targetCtx.save()
+  targetCtx.globalAlpha=alpha
+  targetCtx.imageSmoothingEnabled=true;targetCtx.imageSmoothingQuality='high'
+  const startK=Math.floor((-offsetX-carW)/pitch)-1
+  const endK=Math.ceil((1080-offsetX+carW)/pitch)+1
+  for(let k=startK;k<=endK;k++){
+   const x0=offsetX+k*pitch
+   if(x0>1080+40||x0+carW<-40)continue
+   targetCtx.drawImage(car.canvas,car.sx,car.sy,car.sw,car.sh,x0,railY-carH,carW,carH)
+  }
+  targetCtx.restore()
+ }
+
+ // Ray üstünde tren gölgesi
+ ctx.save()
+ ctx.fillStyle='rgba(16,18,22,0.34)'
+ ctx.fillRect(0,railY-8,1080,10)
+ ctx.restore()
+
+ if(car){
+  // 1/1000 sn (veya çok düşük hız + hızlı enstantane, blurPx < 1.3): tamamen net vagonlar!
+  if(blurPx<1.3){
+   drawTrainCarsAt(ctx,scrollPx,1)
+  }else if(blurPx<64){
+   // 1/250 .. 1/20 sn (1/30 sn dahil!): net pencereler seçilebilir ama belirgin yatay akış!
+   const off=drawTrainScene._off||(drawTrainScene._off=document.createElement('canvas'))
+   if(off.width!==1080||off.height!==480){off.width=1080;off.height=480}
+   const octx=off.getContext('2d');octx.clearRect(0,0,1080,480)
+   const samples=Math.min(29,Math.max(9,Math.ceil(blurPx/2.6)|1))
+   for(let s=0;s<samples;s++){
+    const u=(s/(samples-1))-0.5
+    drawTrainCarsAt(octx,scrollPx+u*blurPx,1/(s+1))
+   }
+   ctx.drawImage(off,0,0)
+  }else{
+   // 1/15 .. 1/4 .. 1 sn .. 2 sn: vagon izi pürüzsüz yatay renk şeritlerine (ribbon) erir!
+   // blurPx=64 -> %20 ribbon, blurPx=312 (1/4 sn) -> %72 ribbon, blurPx>=800 (1 sn) -> %97 saf ipeksi renk şeritleri!
+   const ribMix=Math.max(0.20,Math.min(0.97,(Math.log(blurPx/44)/Math.log(18))))
+   const carMix=1-ribMix
+   // Çok uzun pozlarda (1-2 sn) trenin arkasındaki gar saat kulesi hafifçe sızar (gerçek uzun pozlama şeffaflığı)
+   const ribbonAlpha=Math.max(0.80,0.96-Math.max(0,blurPx-700)/3500)
+   if(ribbon){
+    ctx.save()
+    ctx.globalAlpha=ribMix*ribbonAlpha
+    ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high'
+    ctx.drawImage(ribbon,0,0,ribbon.width,ribbon.height,0,railY-carH,1080,carH)
+    ctx.restore()
+   }
+   // Kalan vagon ritmini geniş yatay örneklemeyle harmanla (1/4 sn'de pencere ritmi hissedilir, 1 sn'de tamamen erir)
+   if(carMix>0.03){
+    const off=drawTrainScene._off||(drawTrainScene._off=document.createElement('canvas'))
+    if(off.width!==1080||off.height!==480){off.width=1080;off.height=480}
+    const octx=off.getContext('2d');octx.clearRect(0,0,1080,480)
+    const span=Math.min(360,blurPx),samples=25
+    for(let s=0;s<samples;s++){
+     const u=(s/(samples-1))-0.5
+     drawTrainCarsAt(octx,scrollPx+u*span,1/(s+1))
+    }
+    ctx.save();ctx.globalAlpha=carMix;ctx.drawImage(off,0,0);ctx.restore()
+   }
+   // İpeksi renk şeritleri üstüne ince yatay ışık/yansıma çizgileri (hız hissini güçlendirir)
+   ctx.save()
+   const streakA=Math.min(0.28,ribMix*0.30)
+   const bands=[
+    {y:railY-carH*0.85,h:3,c:'rgba(255,244,214,'+streakA+')'},
+    {y:railY-carH*0.60,h:7,c:'rgba(145,215,255,'+(streakA*0.85)+')'},
+    {y:railY-carH*0.43,h:3.5,c:'rgba(255,215,96,'+(streakA*1.15)+')'},
+    {y:railY-carH*0.28,h:6,c:'rgba(225,46,38,'+(streakA*0.95)+')'}
+   ]
+   bands.forEach((b,bi)=>{
+    ctx.fillStyle=b.c
+    for(let k=0;k<4;k++){
+     const sx=((scrollPx*(1.1+bi*0.18)+k*310+bi*95)%1340)-180
+     ctx.fillRect(sx,b.y,170+ribMix*260,b.h)
+    }
+   })
+   ctx.restore()
+  }
+ }
+
+ // 3. Ön plan peronda SABİT DURAN SELEN & VALİZİ — her enstantanede %100 jilet gibi net!
+ const selX=345,footY=462,selH=286
+ ctx.save()
+ ctx.fillStyle='rgba(28,20,12,0.30)'
+ ctx.beginPath()
+ ctx.ellipse(selX+8,footY-4,82,9.5,0,0,Math.PI*2)
+ ctx.fill()
+ ctx.restore()
+ if(selen){
+  const sc=selH/selen.sh,selW=selen.sw*sc
+  ctx.save()
+  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high'
+  ctx.drawImage(selen.canvas,selen.sx,selen.sy,selen.sw,selen.sh,selX-selW*0.5,footY-selH,selW,selH)
+  ctx.restore()
+ }
+
+ // Anlık görsel durum etiketi
+ let stateTxt='Selen & tren net'
+ if(blurPx>=620)stateTxt='Renk şeritleri (Selen net)'
+ else if(blurPx>=150)stateTxt='Belirgin akış (Selen net)'
+ else if(blurPx>=8)stateTxt='Tren hareketli (Selen net)'
+ else if(blurPx>=2.5)stateTxt='Hafif hareket izi'
+ return {
+  metric:'Trenin aldığı yol',
+  value:distM<1?(fmt(distM*100)+' cm'):(fmt(distM)+' m'),
+  stateTxt,
+  blurPx
+ }
 }
-if(kind==='night'||kind==='light'){
-s+=many(65,j=>dot(rand(j)*1080,rand(j+8)*160,rand(j+80)*1.6,'#fff5cb',.8))+dot(795,82,38,'#ffedc1')
-s+=many(28,j=>{let x=j*41,y=130+rand(j)*119;return box(x,y,41,180,j%2?'#1c2b47':'#283652')+many(10,k=>box(x+6+k%3*11,y+13+Math.floor(k/3)*19,5,9,rand(k+j*9)>.5?'#e6b479':'#405475'))})
-s+=box(0,283,1080,197,'#101724')
-if(kind==='night'){
-let L=v/3.6*T*9;metric='Araç başına yol';value=fmt(L/9)+' m'
-s+=many(9,j=>line('M'+(j*135)+' 303V165h35','#152238',7)+dot(j*135+35,165,6,'#f9dfa3')+dot(j*135+35,165,19,'#ffd396',.17))+many(15,j=>box(j*78,374,48,4,'#626783'))
-for(let k=0;k<2;k++)for(let j=0;j<3;j++){
-let dir=k?1:-1,x=(j*390+(k?80:240)+dir*t*v*2.5+11700)%1170-45,y=k?424:328,c=k?'#ffd9a1':'#ff3229'
-s+='<g opacity="'+(.72/(1+L/31))+'">'+fill('M'+(x-53)+' '+y+'l9 -19 21 -5 17 -19h32l22 22 14 7v25h-115Z','#50627c')+dot(x-32,y+7,11,'#050710')+dot(x+32,y+7,11,'#050710')+'</g>'
-for(let a of [0,8])s+=glow('M'+(x+49-L/2)+' '+(y+a)+'h'+Math.max(4,L),c)
-}}
-else{metric='Çizilen tur';value=fmt(T/v);let frac=Math.min(1,T/v),start=t*.12/v,n=Math.ceil(400*frac)
-let points=many(n+1,k=>{let a=turn*(start+frac*k/n);return (k?' L':'M')+(540+350*Math.sin(a))+' '+(246+141*Math.sin(2*a))})
-s+=glow(points,'#fca944')+dot(540+350*Math.sin(turn*(start+frac)),246+141*Math.sin(turn*2*(start+frac)),6,'white')}
+
+// =========================================================================
+// 3B YEL DEĞİRMENİ ÇİZİM MOTORU (Açısal Hız & Dairesel Hareket Bulanıklığı)
+// =========================================================================
+function drawMillScene(ctx,rpm,q,tSec){
+ const bg=MILL_ASSETS.bg,blades=MILL_ASSETS.blades,disc=MILL_ASSETS.disc
+ // 1. Sabit lale tarlası ve taş değirmen gövdesi (%100 net!)
+ if(bg){
+  ctx.drawImage(bg,0,0,1080,480)
+ }else{
+  const g=ctx.createLinearGradient(0,0,0,480)
+  g.addColorStop(0,'#2798f5');g.addColorStop(0.55,'#9cd5ff');g.addColorStop(1,'#4d8e2e')
+  ctx.fillStyle=g;ctx.fillRect(0,0,1080,480)
+ }
+
+ // Piksel ölçümüyle tam pirinç göbek merkezi: (532.2, 210.0), pervane çapı = 404 px (r = 202 px)
+ const hubX=532.2,hubY=210.0,diam=404,half=diam/2
+ const T=1/q
+ const degPerSec=(rpm/60)*360
+ const degSpan=degPerSec*T // Poz boyunca kanatların taradığı açı (derece)
+ const radSpan=degSpan*Math.PI/180
+ // Başlangıç açısı 22° (estetik X/çapraz duruş); hareketle saat yönünde yumuşak dönüş
+ const baseRad=(22+tSec*degPerSec)*Math.PI/180
+
+ // Değirmen taş duvarına düşen yumuşak pervane gölgesi (hafif sağ-alt ofsetli)
+ const drawRotorAt=(targetCtx,angRad,alpha,ox=0,oy=0)=>{
+  if(!blades||alpha<=0.004)return
+  targetCtx.save()
+  targetCtx.globalAlpha=alpha
+  targetCtx.translate(hubX+ox,hubY+oy)
+  targetCtx.rotate(angRad)
+  targetCtx.imageSmoothingEnabled=true;targetCtx.imageSmoothingQuality='high'
+  targetCtx.drawImage(blades.canvas,blades.sx,blades.sy,blades.sw,blades.sh,-half,-half,diam,diam)
+  targetCtx.restore()
+ }
+
+ if(blades){
+  // Yumuşak duvar gölgesi
+  ctx.save()
+  ctx.filter='brightness(0) blur(5px)'
+  drawRotorAt(ctx,baseRad,degSpan>40?0.10:0.18,7,9)
+  ctx.restore()
+
+  if(degSpan<0.7){
+   // Tam donma (1/500 – 1/1000 sn): her tahta çıta ve bez kıvrımı jilet gibi net!
+   drawRotorAt(ctx,baseRad,1)
+  }else if(degSpan<86){
+   // 1/250 .. 1/4 sn: açı boyunca gerçek dairesel yay süpürmesi (uçlar çok daha hızlı bulanır, merkez daha net!)
+   const off=drawMillScene._off||(drawMillScene._off=document.createElement('canvas'))
+   if(off.width!==1080||off.height!==480){off.width=1080;off.height=480}
+   const octx=off.getContext('2d');octx.clearRect(0,0,1080,480)
+   const samples=Math.min(48,Math.max(10,Math.ceil(degSpan*1.15)|1))
+   // Büyük yaylarda (45°–86°) hafif dairesel tül tabanı ekle ki tek tek bıçak izi kopmasın
+   const discMix=degSpan>38?Math.min(0.62,(degSpan-38)/55):0
+   for(let s=0;s<samples;s++){
+    const u=(s/(samples-1))-0.5
+    drawRotorAt(octx,baseRad+u*radSpan,1/(s+1))
+   }
+   if(discMix>0&&disc){
+    ctx.save();ctx.globalAlpha=discMix;ctx.drawImage(disc,hubX-half,hubY-half,diam,diam);ctx.restore()
+    ctx.save();ctx.globalAlpha=1-discMix*0.72;ctx.drawImage(off,0,0);ctx.restore()
+   }else{
+    ctx.drawImage(off,0,0)
+   }
+  }else{
+   // >= 90° (4 kanatlı pervane tam simetriyi kapattı -> 1/2 sn, 1 sn, 2 sn!): kusursuz saydam ışık çemberi + kırmızı dış halka!
+   if(disc){
+    ctx.save()
+    ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high'
+    ctx.drawImage(disc,hubX-half,hubY-half,diam,diam)
+    ctx.restore()
+   }
+   // 90°–150° arasında çok hafif dönen kanat nabzı; 180°+ tamamen pürüzsüz ipeksi çember
+   const pulseA=Math.max(0,Math.min(0.22,(180-degSpan)/420))
+   if(pulseA>0.01){
+    const off=drawMillScene._off||(drawMillScene._off=document.createElement('canvas'))
+    if(off.width!==1080||off.height!==480){off.width=1080;off.height=480}
+    const octx=off.getContext('2d');octx.clearRect(0,0,1080,480)
+    for(let s=0;s<24;s++){
+     const u=(s/23)-0.5
+     drawRotorAt(octx,baseRad+u*(Math.PI/2),1/(s+1))
+    }
+    ctx.save();ctx.globalAlpha=pulseA;ctx.drawImage(off,0,0);ctx.restore()
+   }
+  }
+ }
+
+ let stateTxt='Kanatlar donmuş'
+ if(degSpan>=86)stateTxt='Tam ışık çemberi'
+ else if(degSpan>=18)stateTxt='Dairesel akış yayı'
+ else if(degSpan>=3)stateTxt='Uçlarda hareket izi'
+ return {
+  metric:'Taranan açı',
+  value:degSpan>=360?(fmt(degSpan/360)+' tur ('+fmt(degSpan,0)+'°)'):(fmt(degSpan,1)+'°'),
+  stateTxt,
+  blurPx:degSpan*2.2
+ }
 }
-if(kind==='bee'){
-top='#21473e';bot='#c1b75d';metric='Kanat çevrimi';value=fmt(v*T)
-s+=many(38,j=>dot(rand(j)*1080,rand(j+11)*480,12+rand(j+32)*66,'#e6df94',.12))
-s+=line('M908 500Q884 406 895 298','#537549',23)+many(14,j=>'<ellipse transform="rotate('+j*360/14+' 893 287)" cx="893" cy="177" rx="45" ry="101" fill="'+(j%2?'#f7d9da':'#fff2ec')+'"/>')+dot(893,287,64,'#e69421')
-s+='<g transform="translate(471 '+(259+Math.sin(t*2)*13)+')">'+many(3,j=>line('M0 0l'+(-70+j*65)+' 94 44 29','#27232a',9))+'<ellipse cx="-100" cy="0" rx="126" ry="68" fill="#e9a132"/>'+many(3,j=>line('M'+(-181+j*56)+' '+(-48-(j?12:0))+'q-26 49 0 '+(j?120:96),'#35272a',25))+dot(22,-13,77,'#56341f')+dot(115,-20,61,'#30292b')+dot(135,-32,25,'#101821')+dot(144,-43,7,'white')+line('M120 -62q32 -65 70 -50M96 -63q7 -54 42 -69','#211e21',6)
-let n=Math.min(96,Math.ceil(240*v*T)+1)
-s+=many(n,j=>{let a=-8+43*Math.sin(turn*(t*.7+Math.min(1,v*T)*((j+.5)/n-.5)));return '<g transform="translate(20 -37) rotate('+a+')" opacity="'+(1-Math.pow(.18,1/n))+'"><path d="M0 0 Q-223 -12 -266 -79 Q-295 -183 -158 -137 Q-71 -103 0 0" fill="#e2faf4" stroke="#f9ffff" stroke-width="5"/>'+line('M0 0L-240 -105 M-83 -37L-150 -125 M-138 -61L-219 -43','#688b87',3)+'</g>'})+'</g>'
+
+// =========================================================================
+// 3B MEŞALE · GECE IŞIK İZİ ÇİZİM MOTORU (Koşucu + Sürekli Alev Şeridi & Göl Yansıması)
+// =========================================================================
+function drawTorchScene(ctx,v,q,tSec){
+ const bg=TORCH_ASSETS.bg,frames=TORCH_ASSETS.frames
+ // 1. Ay ışıklı göl rıhtımı ve yıldızlı gece dağı (%100 sabit, net!)
+ if(bg){
+  ctx.drawImage(bg,0,0,1080,480)
+ }else{
+  const g=ctx.createLinearGradient(0,0,0,480)
+  g.addColorStop(0,'#081533');g.addColorStop(0.75,'#0d234a');g.addColorStop(1,'#1c2e4d')
+  ctx.fillStyle=g;ctx.fillRect(0,0,1080,480)
+ }
+
+ const T=1/q,speedMs=v/3.6,pxPerM=105 // 1080 px rıhtım ≈ 10,3 m
+ const distM=speedMs*T,L=distM*pxPerM
+ const pierY=454,cellScale=0.495 // 600 px hücre -> ~272 px koşucu boyu
+ const strideRate=4.4*(v/12) // 12 km/sa hızda canlı koşu kadansı (4 kare = 1 tam döngü)
+
+ // Koşucu konumu (animasyonda sol -> sağ rıhtım boyunca akar; durduğunda uzun pozda başlangıcı sola kaydırıp tüm izi kadrajda göster)
+ const headX=tSec>0
+  ? (((340+tSec*speedMs*pxPerM*0.72+260)%1460)-140)
+  : Math.min(920,Math.max(540,520+Math.min(380,L*0.46)))
+ const phaseHead=tSec*strideRate
+
+ // 4 karedeki ölçülmüş meşale alevi ofsetlerinden (dx, dy) yumuşak kosinüs dalgası üretir
+ const flameOffsets=[[161,-268],[163,-212],[152,-190],[123,-246]]
+ const sampleFlame=(x,ph)=>{
+  const n=((ph%4)+4)%4
+  const i0=Math.floor(n)%4,i1=(i0+1)%4,f=n-Math.floor(n)
+  const sm=f*f*(3-2*f)
+  const dx=flameOffsets[i0][0]*(1-sm)+flameOffsets[i1][0]*sm
+  const dy=flameOffsets[i0][1]*(1-sm)+flameOffsets[i1][1]*sm
+  const flicker=Math.sin(ph*11.3)*3.2
+  return [x+dx,pierY+dy+flicker]
+ }
+
+ const drawRunnerAt=(x,ph,alpha)=>{
+  if(frames.length<4||alpha<=0.005)return
+  const idx=((Math.floor(ph)%4)+4)%4
+  const sp=frames[idx]
+  if(!sp)return
+  const drawW=sp.sw*cellScale,drawH=sp.sh*cellScale
+  // 600x600 karedeki sabit gövde merkezi (x=290) ve zemin çizgisi (y=576) hizalanır
+  const ax=(290-sp.sx)*cellScale
+  const ay=(576-sp.sy)*cellScale
+  ctx.save()
+  ctx.globalAlpha=alpha
+  // Rıhtım taşında hafif temas gölgesi
+  ctx.fillStyle='rgba(4,9,22,0.42)'
+  ctx.beginPath()
+  ctx.ellipse(x,pierY-4,48,7,0,0,Math.PI*2)
+  ctx.fill()
+  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high'
+  ctx.drawImage(sp.canvas,sp.sx,sp.sy,sp.sw,sp.sh,x-ax,pierY-ay,drawW,drawH)
+  ctx.restore()
+ }
+
+ // 2. KOŞUCU GÖVDESİ (Gece fiziği: hızlı enstantanede keskin; uzun pozlamada hareket edip hayaletleşir!)
+ if(L<1.8){
+  drawRunnerAt(headX,phaseHead,1)
+ }else{
+  const bodySpan=Math.min(920,L)
+  const count=Math.min(34,Math.max(7,Math.ceil(bodySpan/16)))
+  // Uzun pozda karanlık gövde sensörde yayılıp silikleşir (gerçek gece ışık boyama etkisi!)
+  const ghostFactor=Math.max(0.18,1/(1+L/180))
+  for(let j=0;j<count;j++){
+   const u=j/(count-1) // 0 = poz başı (eski), 1 = poz sonu (ön uç)
+   const xj=headX-(1-u)*bodySpan
+   const phj=phaseHead-(1-u)*T*strideRate
+   // En son an hafifçe daha belirgin (ikinci perde / hareket yönü hissi)
+   const a=((0.45+0.55*u)/count)*2.1*ghostFactor
+   drawRunnerAt(xj,phj,Math.min(0.95,a))
+  }
+ }
+
+ // 3. MEŞALE ALEVİ IŞIK İZİ & GÖLDEKİ YANSIMASI (Additive 'lighter' ışık birikimi!)
+ const trailSpan=Math.min(1180,L)
+ const [fxNow,fyNow]=sampleFlame(headX,phaseHead)
+
+ // Tek anlık parlak alev halesi + taş rıhtımda sıcak ışık havuzu
+ ctx.save()
+ ctx.globalCompositeOperation='lighter'
+ if(trailSpan<3){
+  // Donmuş alev: noktasal sıcak hale + gölde tek parlak yansıma
+  const gFlame=ctx.createRadialGradient(fxNow,fyNow,2,fxNow,fyNow,68)
+  gFlame.addColorStop(0,'rgba(255,244,185,0.62)')
+  gFlame.addColorStop(0.32,'rgba(255,154,42,0.34)')
+  gFlame.addColorStop(1,'rgba(255,80,10,0)')
+  ctx.fillStyle=gFlame;ctx.beginPath();ctx.arc(fxNow,fyNow,68,0,Math.PI*2);ctx.fill()
+
+  const gPier=ctx.createRadialGradient(fxNow-25,pierY-6,8,fxNow-25,pierY-6,150)
+  gPier.addColorStop(0,'rgba(255,168,68,0.22)');gPier.addColorStop(1,'rgba(255,120,24,0)')
+  ctx.fillStyle=gPier;ctx.fillRect(fxNow-180,368,360,112)
+
+  // Göl suyunda tek nokta yansıma (y=275..366)
+  const gRef=ctx.createRadialGradient(fxNow,324,4,fxNow,324,62)
+  gRef.addColorStop(0,'rgba(255,176,64,0.28)');gRef.addColorStop(1,'rgba(255,110,20,0)')
+  ctx.fillStyle=gRef;ctx.fillRect(fxNow-70,260,140,108)
+ }else{
+  // Uzun pozlama: poz süresi boyunca alevin çizdiği dalgalı ateş şeridi!
+  const steps=Math.min(140,Math.max(18,Math.ceil(trailSpan/6)))
+  const pts=[]
+  for(let k=0;k<=steps;k++){
+   const u=k/steps // 0 = poz başı, 1 = poz sonu
+   const xk=headX-(1-u)*trailSpan
+   const phk=phaseHead-(1-u)*T*strideRate
+   pts.push(sampleFlame(xk,phk))
+  }
+  const tracePath=(yTransform)=>{
+   ctx.beginPath()
+   pts.forEach(([px,py],idx)=>{
+    const yy=yTransform?yTransform(py):py
+    if(idx===0)ctx.moveTo(px,yy);else ctx.lineTo(px,yy)
+   })
+  }
+  ctx.lineCap='round';ctx.lineJoin='round'
+  // 3A. Göl suyunda dalgalı altın ateş yansıması (y=268..366 bandına kırpılmış)
+  ctx.save()
+  ctx.beginPath();ctx.rect(0,256,1080,114);ctx.clip()
+  const mirrorY=py=>358-(py-165)*0.42
+  tracePath(mirrorY);ctx.strokeStyle='rgba(255,116,24,0.16)';ctx.lineWidth=34;ctx.stroke()
+  tracePath(mirrorY);ctx.strokeStyle='rgba(255,186,74,0.22)';ctx.lineWidth=14;ctx.stroke()
+  ctx.restore()
+
+  // 3B. Rıhtım taşlarına düşen her yöne yumuşak eliptik ateş ışıltısı (keskin dikdörtgen kenar yok!)
+  const xStart=pts[0][0],xEnd=pts[pts.length-1][0]
+  const stoneCx=(xStart+xEnd)*0.5,stoneRx=Math.max(110,(xEnd-xStart)*0.55+95)
+  ctx.save()
+  ctx.beginPath();ctx.rect(0,368,1080,112);ctx.clip()
+  ctx.translate(stoneCx,414);ctx.scale(stoneRx,58)
+  const gStone=ctx.createRadialGradient(0,0,0,0,0,1)
+  gStone.addColorStop(0,'rgba(255,156,52,0.20)')
+  gStone.addColorStop(0.55,'rgba(255,126,28,0.10)')
+  gStone.addColorStop(1,'rgba(255,110,20,0)')
+  ctx.fillStyle=gStone;ctx.beginPath();ctx.arc(0,0,1,0,Math.PI*2);ctx.fill()
+  ctx.restore()
+
+  // 3C. Ana 4 katmanlı parlayan meşale ateş şeridi (kızıl hale -> turuncu alev -> altın -> beyaz-sıcak çekirdek!)
+  const intensity=Math.min(1,0.55+Math.log10(1+trailSpan/12)*0.32)
+  tracePath();ctx.strokeStyle='rgba(255,78,14,'+(0.22*intensity)+')';ctx.lineWidth=42;ctx.stroke()
+  tracePath();ctx.strokeStyle='rgba(255,134,26,'+(0.44*intensity)+')';ctx.lineWidth=22;ctx.stroke()
+  tracePath();ctx.strokeStyle='rgba(255,198,68,'+(0.76*intensity)+')';ctx.lineWidth=10;ctx.stroke()
+  tracePath();ctx.strokeStyle='rgba(255,250,214,'+(0.92*intensity)+')';ctx.lineWidth=4.2;ctx.stroke()
+
+  // 3D. Ateş şeridi boyunca uçuşan ince kıvılcım çizgileri
+  const sparkN=Math.min(28,Math.floor(trailSpan/24))
+  ctx.lineWidth=1.8
+  for(let s=0;s<sparkN;s++){
+   const pi=Math.floor((s+0.5)/sparkN*(pts.length-1))
+   const [sx,sy]=pts[pi]
+   const oy=Math.sin(s*7.3+phaseHead)*16-8
+   ctx.strokeStyle='rgba(255,222,126,0.58)'
+   ctx.beginPath();ctx.moveTo(sx-12,sy+oy);ctx.lineTo(sx+4,sy+oy-3);ctx.stroke()
+  }
+
+  // Poz sonundaki güncel alev başı parlaması
+  const gTip=ctx.createRadialGradient(fxNow,fyNow,2,fxNow,fyNow,54)
+  gTip.addColorStop(0,'rgba(255,252,220,0.85)');gTip.addColorStop(0.35,'rgba(255,164,46,0.40)');gTip.addColorStop(1,'rgba(255,90,10,0)')
+  ctx.fillStyle=gTip;ctx.beginPath();ctx.arc(fxNow,fyNow,54,0,Math.PI*2);ctx.fill()
+ }
+ ctx.restore()
+
+ let stateTxt='Koşucu & alev donmuş'
+ if(L>=260)stateTxt='Kesintisiz ışık şeridi'
+ else if(L>=55)stateTxt='Uzayan ateş izi'
+ else if(L>=6)stateTxt='Kısa alev kuyruğu'
+ return {
+  metric:'Işık izi uzunluğu',
+  value:distM<1?(fmt(distM*100)+' cm'):(fmt(distM)+' m'),
+  stateTxt,
+  blurPx:L
+ }
 }
-return {svg:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 480" role="img" aria-label="'+lessons[kind][0]+'"><defs><linearGradient id="'+id+'" x2="0" y2="1"><stop stop-color="'+top+'"/><stop offset="1" stop-color="'+bot+'"/></linearGradient></defs>'+box(0,0,1080,480,'url(#'+id+')')+s+'</svg>',metric,value}}
-const ranges={fall:[.25,.5,1,2,4,8,15,30,60,125,250,500,1000],walk:[1,2,4,8,15,30,60,125,250,500,1000],night:[1/30,1/15,.1,.125,.25,.5,1,2,4,8,15,30,60,125,250],light:[1/30,1/15,.1,.125,.2,.25,1/3,.5,1,2,4,8,15,30],bee:[30,60,125,250,500,1000,2000,4000,8000,16000,32000]}
-let active='bike',timer=0,elapsed=0
+
+const ranges={walk:[1,2,4,8,15,30,60,125,250,500,1000],train:[.5,1,2,4,8,15,30,60,125,250,500,1000],mill:[.5,1,2,4,8,15,30,60,125,250,500,1000],torch:[.25,.5,1,2,4,8,15,30,60,125,250,500,1000]}
 const data=Object.fromEntries(Object.entries(lessons).map(([k,a])=>[k,{speed:a[4],q:a.slice(6,8)}]))
+let extraRaf=0,extraLast=0
 function changeScene(kind){
-stop();halt();active=kind
-for(let x of ['bikeNav','bikeGrid'])$(x).hidden=kind!=='bike'
-$('extra').hidden=kind==='bike'
-for(let x of ['bike',...Object.keys(lessons)])$('tab'+x).classList.toggle('on',x===kind)
-if(kind==='bike'){draw();return}
-let a=lessons[kind],p=data[kind]
-$('label').textContent=a[1];$('amount').min=a[2];$('amount').max=a[3];$('amount').value=p.speed
-$('advice').textContent=a[8]
-$('sideNote').textContent=({fall:'Kamera sabit. Suyun akışı değişirken kayaların netliğine bak.',walk:'Kamera sabit. Yaya soldan sağa ilerliyor.',night:'Beyaz ışıklar ön farları, kırmızı ışıklar arka lambaları gösteriyor.',light:'Kamera sabit. Işık kaynağı tek bir deseni tekrar çiziyor.',bee:'Gövde sabit. 1 Hz, saniyede bir tam kanat çevrimidir.'})[kind]
-$('models').innerHTML=[0,1].map(i=>'<article><div class="line"><h2>'+('AB'[i])+' · Enstantane</h2><select aria-label="'+('AB'[i])+' poz süresi" id="pick'+i+'">'+ranges[kind].map(k=>'<option value="'+k+'" '+(p.q[i]===k?'selected':'')+'>'+(k>1?'1/'+k:fmt(1/k))+' sn</option>').join('')+'</select></div><div class="visual" id="img'+i+'"></div><div class="meta" id="result'+i+'"></div></article>').join('')
-for(let i of [0,1])$('pick'+i).onchange=()=>{p.q[i]=+$('pick'+i).value;refresh()}
-refresh()}
+ stop();halt();active=kind
+ for(let x of ['bikeNav','bikeSection'])$(x).hidden=kind!=='bike'
+ $('extra').hidden=kind==='bike'
+ for(let x of ['bike',...Object.keys(lessons)])$('tab'+x).classList.toggle('on',x===kind)
+ if(kind==='bike'){draw();return}
+ let a=lessons[kind],p=data[kind]
+ $('extraBadge').textContent=a[0]
+ $('label').textContent=a[1]
+ $('amount').min=a[2];$('amount').max=a[3];$('amount').value=p.speed
+ $('amtMin').textContent=a[2]+' '+a[5];$('amtMax').textContent=a[3]+' '+a[5]
+ $('advice').textContent=a[8]
+ $('sideNote').textContent=({walk:'Kamera sabit. Nagihan butik vitrinlerin önünden soldan sağa ilerliyor.',train:'Kamera ve Selen tamamen sabit. Yalnızca peronun arkasından geçen tren enstantaneye göre netleşir ya da renk şeritlerine dönüşür.',mill:'Değirmen gövdesi ve laleler sabit. Dönme hareketinde kanat uçları merkezden çok daha hızlı yol aldığı için önce dış uçlar bulanıklaşır.',torch:'Tripod üzerinde gece çekimi: karanlık ortamda koşucunun gövdesi hızla silikleşirken parlak meşale alevi kesintisiz bir ışık şeridi bırakır.'})[kind]
+ $('models').innerHTML=[0,1].map(i=>`
+  <article>
+   <div class="line">
+    <div class="line-title"><span class="cam-tag">${'AB'[i]}</span><h2>Enstantane ${'AB'[i]}</h2></div>
+    <select aria-label="${'AB'[i]} poz süresi" id="pick${i}">${ranges[kind].map(k=>`<option value="${k}" ${p.q[i]===k?'selected':''}>${k>1?'1/'+k:fmt(1/k)} sn</option>`).join('')}</select>
+   </div>
+   <div class="visual" id="img${i}"><canvas id="extraCv${i}" width="1080" height="480" aria-label="${a[0]} ${'AB'[i]}"></canvas></div>
+   <div class="meta" id="result${i}"></div>
+  </article>`).join('')
+ for(let i of [0,1])$('pick'+i).onchange=()=>{p.q[i]=+$('pick'+i).value;refresh()}
+ refresh()
+}
 function refresh(){
-let p=data[active],a=lessons[active]
-$('amt').textContent=p.speed+' '+a[5]
-for(let i=0;i<2;i++){
-let r=art(active,p.speed,p.q[i],i,elapsed)
-$('img'+i).innerHTML=r.svg
-$('result'+i).innerHTML='<span>'+r.metric+'</span><b>'+r.value+'</b>'}
-let [A,B]=p.q
-$('ratio').textContent=A===B?'Süreler eşit.':(A<B?'A':'B')+' karesinin poz süresi '+fmt(Math.max(A,B)/Math.min(A,B))+' kat daha uzun.'}
-function halt(){clearInterval(timer);elapsed=timer=0;$('animate').textContent='▶ Hareketi başlat'}
-$('animate').onclick=()=>{if(timer){halt();refresh();return}
-$('animate').textContent='■ Başlangıca dön';timer=setInterval(()=>{elapsed+=.06667;refresh()},67)}
+ let p=data[active],a=lessons[active]
+ $('amt').textContent=p.speed+' '+a[5]
+ const res=[]
+ for(let i=0;i<2;i++){
+  const cv=$('extraCv'+i);if(!cv)continue
+  const ctx=cv.getContext('2d')
+  const r=active==='train'?drawTrainScene(ctx,p.speed,p.q[i],elapsed):(active==='mill'?drawMillScene(ctx,p.speed,p.q[i],elapsed):(active==='torch'?drawTorchScene(ctx,p.speed,p.q[i],elapsed):drawWalkScene(ctx,p.speed,p.q[i],elapsed)))
+  res[i]=r
+  const cls=r.blurPx<3?'is-sharp':'is-blur'
+  $('result'+i).innerHTML=`<span>${r.metric} <b class="${cls}">${r.value}</b></span>${r.stateTxt?`<span><b class="${cls}">${r.stateTxt}</b></span>`:''}`
+ }
+ let [A,B]=p.q
+ $('ratio').textContent=A===B?'Süreler eşit.':(A<B?'A':'B')+' karesinin poz süresi '+fmt(Math.max(A,B)/Math.min(A,B))+' kat daha uzun.'
+ const fmtQ=q=>q>1?('1/'+q+' sn'):(fmt(1/q)+' sn')
+ if(active==='train'&&res[0]&&res[1]){
+  if(res[0].blurPx<3&&res[1].blurPx<3){
+   $('advice').textContent='İki karede de tren aynı hızla ('+p.speed+' km/sa) geçiyor — enstantane trenin hızını değil, poz süresince oluşan hareket izini değiştirir. '+p.speed+' km/sa düşük bir hız olduğu için hem '+fmtQ(A)+' hem '+fmtQ(B)+' treni dondurmaya yetiyor ('+res[0].value+' / '+res[1].value+'). Bilinçli hareket bulanıklığı için süreyi 1/15–1 sn’ye yavaşlat veya tren hızını artır.'
+  }else{
+   $('advice').textContent='İki kamera da aynı '+p.speed+' km/sa hızla geçen treni çekiyor: A ('+fmtQ(A)+') karesinde tren '+res[0].value+' yol alırken, B ('+fmtQ(B)+') karesinde '+res[1].value+' yol alıyor — Selen peronda hep net kalıyor!'
+  }
+ }
+ if(active==='mill'&&res[0]&&res[1]){
+  $('advice').textContent='Değirmen '+p.speed+' devir/dk hızla dönüyor: A ('+fmtQ(A)+') karesinde kanatlar '+res[0].value+', B ('+fmtQ(B)+') karesinde '+res[1].value+' tarıyor. Merkez göbek yavaş hareket ederken kırmızı uçlar en yüksek hızla dairesel yay çizer.'
+ }
+ if(active==='torch'&&res[0]&&res[1]){
+  $('advice').textContent='Gece '+p.speed+' km/sa hızla koşan meşale: A ('+fmtQ(A)+') karesinde ışık izi '+res[0].value+', B ('+fmtQ(B)+') karesinde '+res[1].value+'. Süre uzadıkça karanlık gövde hayaletleşirken meşale alevi parlak bir ateş şeridine dönüşüp gölde yansıyor.'
+ }
+}
+function halt(){
+ cancelAnimationFrame(extraRaf);elapsed=extraRaf=extraLast=0
+ $('animate').textContent='▶ Hareketi başlat';$('animate').classList.remove('playing')
+}
+function extraTick(t){
+ if(!extraRaf)return
+ if(extraLast)elapsed+=Math.min(60,t-extraLast)/1000
+ extraLast=t
+ refresh()
+ extraRaf=requestAnimationFrame(extraTick)
+}
+$('animate').onclick=()=>{
+ if(extraRaf){halt();refresh();return}
+ $('animate').textContent='■ Başlangıca dön';$('animate').classList.add('playing')
+ extraLast=0;extraRaf=requestAnimationFrame(extraTick)
+}
 $('amount').oninput=()=>{data[active].speed=+$('amount').value;refresh()}
 $('swap').onclick=()=>{data[active].q.reverse();changeScene(active)}
 for(let k of ['bike',...Object.keys(lessons)])$('tab'+k).onclick=()=>changeScene(k)
 let resetBike=$('reset').onclick
-$('reset').onclick=()=>{if(active==='bike')return resetBike();let a=lessons[active];data[active]={speed:a[4],q:a.slice(6,8)};changeScene(active)}
+$('reset').onclick=()=>{
+ if(active==='bike')return resetBike()
+ let a=lessons[active];data[active]={speed:a[4],q:a.slice(6,8)};changeScene(active)
+}
 </script></html>

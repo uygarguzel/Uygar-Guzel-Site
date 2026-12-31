@@ -3,118 +3,153 @@
 
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <style>*{box-sizing:border-box;font-size:inherit}
-body{margin:auto;max-width:1800px;background:var(--bg);color:var(--fg);font:clamp(12px,1.54vh,14px)/1.28 system-ui;--bg:#101112;--fg:#faf4e8;--gold:#efc584;--panel:#1c1e21;--line:#8885;--green:#8ce5a4;color-scheme:dark;--gap:clamp(5px,1vh,12px)}
-.light{--bg:#f7f3ec;--fg:#231d14;--panel:white;--gold:#895012;--green:#006658;color-scheme:light}
-header,nav,section,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{background:black;color:white;padding:0 1.4%}img{height:clamp(48px,7vh,76px);width:auto}small,b,.eq,summary{color:var(--gold)}header small{color:#eac181;letter-spacing:2px}h1{font:clamp(18px,2.6vh,25px) Georgia;margin:2px 0}
-nav,footer,body>details{margin:var(--gap) 1.2%}button,input,select{font:inherit;background:var(--panel);color:var(--fg);border:1px solid var(--line);padding:clamp(3px,.56vh,7px) 7px;border-radius:6px;max-width:100%;min-width:0}button,select,summary{cursor:pointer}button:hover,button.active{background:var(--gold);color:var(--bg)}
-main{display:flex;gap:12px;margin:0 1.2%}article{flex:1;min-width:0;display:grid;grid-template-columns:clamp(212px,18vw,265px) minmax(0,1fr) clamp(200px,17vw,254px);gap:12px}
-aside,figure{margin:0;border-radius:12px;background:var(--panel);padding:clamp(8px,1.4vh,15px);min-width:0}
-aside:first-child{display:flex;flex-direction:column;gap:var(--gap)}
-section{justify-content:space-between;flex-wrap:nowrap}input{width:70px}
-input[type=range]{width:100%;accent-color:var(--gold);padding:0;display:block;height:16px;margin:0}
-label{display:flex;align-items:center;justify-content:space-between;gap:5px}label select{flex:1;width:0}
-aside label select{max-width:72%}details section{margin-top:5px}strong{display:block;color:var(--green);font-weight:700;padding:6px 0}
-aside:last-child section{border-bottom:1px solid var(--line);padding:clamp(4px,.84vh,10px) 0}
-figure{padding:0;align-self:start;overflow:hidden;background:transparent}
+:root{--sans:'DM Sans',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--serif:'Iowan Old Style','Baskerville','Palatino Linotype',Georgia,serif}
+html{background:#121413}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--fg);font:13.5px/1.35 var(--sans);-webkit-font-smoothing:antialiased;--bg:#121413;--panel:#1b1e1c;--card:#232724;--fg:#f6f3eb;--muted:#a4a8a2;--gold:#e3c18c;--green:#6ee09a;--line:rgba(255,255,255,.11);--line2:rgba(255,255,255,.18);color-scheme:dark;--gap:10px}
+body.light{--bg:#eeede7;--panel:#f8f7f2;--card:#efede6;--fg:#181a17;--muted:#5e625b;--gold:#8b5d22;--green:#197a54;--line:rgba(24,26,23,.12);--line2:rgba(24,26,23,.22);color-scheme:light}
+a{color:inherit;text-decoration:none}
+nav,section,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+small,b,.eq,summary{color:var(--gold)}
+
+/* Üst Araç Çubukları (Enstantane & ISO ile Birebir Uyumlu) */
+.top-tools,nav,main,body>details{width:min(1440px,96%);margin-inline:auto}
+.top-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-top:10px;padding:8px 12px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.top-tools button{min-height:31px;padding:6px 13px;font-size:12px;font-weight:500}
+nav{margin-block:10px;padding:8px 12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;gap:8px}
+button,input,select{font:inherit;background:var(--card);color:var(--fg);border:1px solid var(--line2);padding:7px 10px;border-radius:8px;max-width:100%;min-width:0;transition:background .15s,border-color .15s,color .15s}
+button,select,summary{cursor:pointer}
+button:hover,button.active{background:var(--gold);border-color:var(--gold);color:#141614;font-weight:600}
+select:hover,input:focus,select:focus{border-color:var(--gold);outline:none}
+nav button,nav select{font-size:12.5px;font-weight:500;padding:6px 11px}
+#saved{max-width:165px}
+nav button:last-child{margin-left:auto}
+
+/* Ana 3 Sütun Yerleşim — Sol Ayarlar, Görsel+Kroki ve Sağ Hesaplar Birebir Aynı Yükseklikte! */
+main{display:flex;gap:14px}
+article{flex:1;min-width:0;display:grid;grid-template-columns:clamp(256px,20.5vw,292px) minmax(0,1fr) clamp(232px,18.5vw,268px);gap:12px 14px;align-items:stretch}
+aside{margin:0;border-radius:14px;background:var(--panel);border:1px solid var(--line);min-width:0;padding:10px 11px;height:100%}
+.ctrl-col{grid-column:1;grid-row:1;display:flex;flex-direction:column;gap:7px}
+.ctrl-col .ctrl-card:last-child{margin-top:auto}
+.metrics-col{grid-column:3;grid-row:1;display:flex;flex-direction:column}
+.panel-head{display:flex;align-items:center;justify-content:space-between;padding:0 2px 5px;border-bottom:1px solid var(--line);margin-bottom:1px}
+.panel-head b{font:700 10.5px/1.2 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
+.panel-head span{font:600 10.5px/1.2 var(--sans);color:var(--muted)}
+
+/* Sol Panel Gruplu Kontrol Kartları (Odak / Diyafram / Netleme Asla Karışmaz!) */
+.ctrl-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:5px}
+.ctrl-card.is-aperture{border-color:rgba(227,193,140,.28)}
+.ctrl-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:nowrap}
+.ctrl-lbl{font:700 10.5px/1.2 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
+.ctrl-val-pill{font:700 13px/1.1 var(--sans);color:var(--gold);background:rgba(227,193,140,.13);border:1px solid rgba(227,193,140,.35);padding:3px 9px;border-radius:999px;white-space:nowrap}
+.ctrl-sub{font:500 11px/1.25 var(--sans);color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:6px}
+.ctrl-ends{display:flex;justify-content:space-between;font:600 10px/1.1 var(--sans);color:var(--muted);margin-top:-2px}
+.ctrl-card input[type=text],.ctrl-card input:not([type=range]){width:72px;padding:4px 7px;text-align:right;font:700 13px/1.1 var(--sans);color:var(--gold);background:var(--panel);border-radius:7px}
+.ctrl-card select{width:100%;padding:6px 8px;font-size:12.5px;background:var(--panel)}
+.ctrl-inline{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px}
+.ctrl-inline input{width:64px}
+.lens-badge{display:inline-flex;align-items:center;gap:5px;font:600 11px/1.2 var(--sans);color:var(--green);background:rgba(110,224,154,.10);border:1px solid rgba(110,224,154,.28);padding:3px 8px;border-radius:6px;align-self:flex-start}
+body.light .lens-badge{background:rgba(25,122,84,.08);border-color:rgba(25,122,84,.25)}
+
+/* Modern Sürgü */
+input[type=range]{width:100%;accent-color:var(--gold);padding:0;display:block;height:18px;margin:2px 0;background:transparent;border:0}
+i.iris-ico{display:inline-block;width:24px;height:24px;background:repeating-conic-gradient(#7d807b 0deg,#2e312e 38deg,#b0b3ad 40deg);border-radius:50%;position:relative;flex:none;border:1px solid var(--line2)}
+i.iris-ico:after{content:'';position:absolute;inset:var(--iris);border-radius:50%;background:var(--fg)}
+.diff{box-shadow:inset 3px 0 0 var(--gold);padding-left:8px}
+.special{display:grid;grid-template-columns:1fr 1fr;gap:6px;text-align:center}
+.special button{width:100%;padding:6px 5px;font-size:11.5px;font-weight:600;border-radius:7px;background:var(--panel)}
+.special output{display:block;color:var(--gold);font-size:11px;font-weight:600;margin-top:3px;min-height:14px}
+
+/* Orta Sahne & Alt Tam-Genişlik Kamera Çubuğu */
+figure{grid-column:2;grid-row:1;margin:0;padding:0;min-width:0;display:flex;flex-direction:column;justify-content:flex-start;background:transparent;border:0;border-radius:0}
 canvas{display:block;width:100%;touch-action:none;cursor:crosshair}
-.view,.ruler{width:min(100%,calc((100dvh - 259px)*1.4545));margin:auto}
-.view{position:relative;border-radius:10px 10px 0 0;overflow:hidden}
-.ruler{border-radius:0 0 10px 10px}
-.hud{position:absolute;top:3%;left:2%;background:#0a1017cc;color:white;padding:6px 10px;border-radius:6px;pointer-events:none}.hud b{color:#ffd697}
-i{display:inline-block;width:30px;height:30px;background:repeating-conic-gradient(#777 0deg,#353535 38deg,#aaa 40deg);border-radius:50%;position:relative}i:after{content:'';position:absolute;inset:var(--iris);border-radius:50%;background:white}
-.diff{border-left:3px solid var(--gold);padding-left:4px}
-.special{display:grid;grid-template-columns:1fr 1fr;gap:6px;text-align:center}.special button{width:100%}output{display:block;color:var(--gold);margin-top:3px}
-.tools{margin-top:var(--gap);background:var(--panel);border-radius:9px;padding:8px;display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:12px}.tools label{display:block}.tools input{margin-top:6px}.tools select{width:65%}.tools b{font-weight:500}.tools .pos{display:inline}
-aside:last-child section{position:relative;cursor:help;transition:background .15s}
-aside:last-child section:hover,aside:last-child section:focus-visible{background:rgba(214,184,139,.1);outline:none}
-.row-lbl{display:inline-flex;align-items:center;gap:5px}
-.row-q{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;border:1px solid var(--line);font:700 10px/1 var(--sans);color:var(--gold);opacity:.78;flex:none}
-aside:last-child section:hover .row-q{opacity:1;border-color:var(--gold)}
-#metricTip{position:fixed;z-index:90;max-width:290px;padding:10px 13px;border-radius:8px;background:#141614f5;color:#f7f4ec;border:1px solid #d6b88b88;box-shadow:0 14px 36px rgba(0,0,0,.55);font:12.5px/1.48 var(--sans);pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .14s ease,transform .14s ease}
+.view,.ruler{width:100%;margin:0}
+.view{position:relative;border-radius:14px 14px 0 0;overflow:hidden;border:1px solid var(--line);border-bottom:0}
+.ruler{border-radius:0 0 14px 14px;border:1px solid var(--line);border-top:0}
+.hud{position:absolute;top:12px;left:12px;background:rgba(14,17,15,.82);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.16);color:#fff;padding:7px 12px;border-radius:9px;pointer-events:none;font-size:12px;line-height:1.35}
+.hud b{color:#f0ca8b;font-weight:700}
+
+/* Alt 3'lü Kamera Konum Çubuğu: Dış kart Yardım genişliğinde, 3 ayar çubuğu ortada hizalı! */
+.tools{grid-column:1/-1;grid-row:2;width:100%;margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 16px}
+.tools-inner{width:min(840px,100%);margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.tools label{display:flex;flex-direction:column;gap:4px}
+.tools .t-head{display:flex;align-items:center;justify-content:space-between;gap:6px;font:700 10.5px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tools .t-head b{font:700 12px/1.1 var(--sans);letter-spacing:0;text-transform:none;color:var(--gold)}
+
+/* Sağ Panel · Modern Alan Derinliği & Optik Hesaplar */
+.dof-hero{background:var(--card);border:1px solid rgba(227,193,140,.30);border-radius:10px;padding:10px 12px;margin-bottom:7px}
+.dof-hero small{display:block;font:700 10px/1.2 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
+.dof-hero strong{display:block;font:500 clamp(24px,2.7vw,31px)/1.06 var(--serif);letter-spacing:-.025em;color:var(--fg);padding:3px 0 5px}
+.dof-split{height:6px;border-radius:999px;background:var(--line);overflow:hidden;display:flex;margin-top:3px}
+.dof-split .sp-front{background:var(--gold);height:100%}
+.dof-split .sp-back{background:var(--green);height:100%}
+.dof-split-lbl{display:flex;justify-content:space-between;font:600 10.5px/1.2 var(--sans);color:var(--muted);margin-top:4px}
+.metric-grp{font:700 9.5px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:8px 0 3px;padding:0 4px}
+.metrics-col section{position:relative;cursor:help;display:flex;justify-content:space-between;align-items:center;flex-wrap:nowrap;border-bottom:1px solid var(--line);padding:5.5px 6px;border-radius:6px;font-size:12.5px;transition:background .15s}
+.metrics-col section:last-of-type{border-bottom:0}
+.metrics-col section:hover,.metrics-col section:focus-visible{background:rgba(227,193,140,.11);outline:none}
+.metrics-col section b{color:var(--fg);font-weight:600;white-space:nowrap}
+.row-lbl{display:inline-flex;align-items:center;gap:5px;color:var(--muted)}
+.row-q{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;border:1px solid var(--line2);font:700 9.5px/1 var(--sans);color:var(--gold);opacity:.78;flex:none}
+.metrics-col section:hover .row-q{opacity:1;border-color:var(--gold)}
+
+#metricTip{position:fixed;z-index:90;max-width:290px;padding:10px 13px;border-radius:10px;background:#141614f7;color:#f7f4ec;border:1px solid #d6b88b88;box-shadow:0 14px 36px rgba(0,0,0,.55);font:12.5px/1.48 var(--sans);pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .14s ease,transform .14s ease}
 #metricTip.is-show{opacity:1;transform:translateY(0)}
-#metricTip strong{display:block;padding:0 0 4px;font:600 13px/1.25 var(--sans);color:#efc584}
+#metricTip strong{display:block;padding:0 0 4px;font:700 13px/1.25 var(--sans);color:#efc584}
 body.light #metricTip{background:#1b1d1af5;color:#faf6ee}
-.help-box{background:var(--panel);padding:10px 14px;border-radius:7px}
-.help-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:18px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+
+/* Yardım Kutusu */
+.help-box{background:var(--panel);border:1px solid var(--line);padding:11px 16px;border-radius:12px;margin-block:14px}
+.help-box summary{font-weight:600;font-size:13.5px}
+.help-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:18px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
 .help-col h3{margin:0 0 8px;font:500 16px/1.25 var(--serif);color:var(--gold)}
 .help-col ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;line-height:1.48}
 .help-col dl{margin:0;display:grid;gap:7px}
 .help-col dt{font-weight:700;color:var(--gold);font-size:13px}
 .help-col dd{margin:1px 0 0;opacity:.92;line-height:1.45;font-size:13px}
-@media(max-width:780px){.help-grid{grid-template-columns:1fr}}
-body>details{background:var(--panel);padding:7px 12px;border-radius:7px}footer{display:none}
-main.dual article{grid-template-columns:1fr 1fr;align-content:start;gap:8px}main.dual figure{grid-row:1;grid-column:1/-1}main.dual .view,main.dual .ruler{width:min(100%,max(340px,calc((100dvh - 655px)*1.45)))}
-main.dual aside:first-child{gap:4px}main.dual aside:last-child section{padding:4px 0}
-@media(max-height:760px){body{--gap:4px}aside:first-child{gap:4px}.view,.ruler{width:min(100%,calc((100dvh - 210px)*1.4545))}aside:last-child section{padding:4px 0}i{width:24px;height:24px}}
-@media(max-width:990px){article{grid-template-columns:210px 1fr}aside:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:4px 15px}main.dual article{display:flex;flex-direction:column}main.dual figure{order:-1;width:100%}main.dual aside:last-child{display:block}.tools{grid-template-columns:1fr 1fr}}
-@media(max-width:720px){header{justify-content:center;padding:5px}header small{letter-spacing:.5px}img{height:40px}main,article{display:block}aside,figure{margin:6px 0}nav>*{flex:auto}.view,.ruler,main.dual .view,main.dual .ruler{width:100%}.hud{padding:2px 5px}aside:last-child{display:block}figure{position:relative}.tools{grid-template-columns:1fr 1fr}}
-@media(min-width:991px){
-main.dual article{position:relative;display:flex;flex-direction:column;gap:5px}
-main.dual figure{order:-1;width:100%}
-main.dual .view,main.dual .ruler{width:min(100%,calc((100dvh - 307px)*1.4545))}
-main.dual aside:first-child{position:absolute;z-index:4;top:34px;left:0;width:240px;box-shadow:0 6px 24px #0009;max-height:calc(100dvh - 170px);overflow:auto}
-main.dual article:not(.edit) aside:first-child{display:none}
+footer{display:none}
+
+/* A / B Çift Mod — Kamera Çubuğu (.tools) ve Alan Derinliği Kutusu (.metrics-col) %100 Aynı Genişlikte! */
+main.dual article{display:flex;flex-direction:column;gap:10px;position:relative}
 main.dual .editbtn{order:-2;align-self:flex-start}
-main.dual aside:last-child{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;padding:6px}
-main.dual aside:last-child section{gap:4px;border:0}main.dual aside:last-child section:nth-of-type(n+4),main.dual aside:last-child br{display:none}
+main.dual figure{order:-1;width:100%}
+main.dual .tools{order:0;width:100%;margin:0;padding:10px 14px;border-radius:12px}
+main.dual .tools-inner{width:100%;max-width:none;gap:12px}
+main.dual .metrics-col{order:1;width:100%;height:auto;border-radius:12px}
+@media(min-width:991px){
+main.dual .ctrl-col{position:absolute;z-index:8;top:40px;left:0;width:286px;height:auto;box-shadow:0 14px 36px rgba(0,0,0,.62);max-height:calc(100dvh - 170px);overflow:auto}
+main.dual article:not(.edit) .ctrl-col{display:none}
+main.dual .metrics-col{display:flex;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 10px;padding:9px 14px}
+main.dual .metrics-col .dof-hero{margin:0;padding:6px 12px;display:flex;align-items:baseline;gap:10px}
+main.dual .metrics-col .dof-hero strong{font-size:20px;padding:0}
+main.dual .metrics-col .dof-split,main.dual .metrics-col .dof-split-lbl,main.dual .metrics-col .metric-grp{display:none}
+main.dual .metrics-col section{gap:6px;border:0;padding:4px 8px}
+main.dual .metrics-col section:nth-of-type(n+4){display:none}
 }
-@media(max-width:990px){.editbtn{display:none}}
-:root{--sans:'DM Sans',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--serif:'Iowan Old Style','Baskerville','Palatino Linotype',Georgia,serif}
-html{background:#151715}
-body{max-width:none;min-height:100dvh;font-family:var(--sans);--bg:#151715;--panel:#212420;--fg:#f7f6f1;--gold:#d6b88b;--green:#d6b88b;--line:#ffffff30}
-body.light{--bg:#efeee9;--panel:#f7f6f1;--fg:#151715;--gold:#835d2e;--green:#835d2e;--line:#181a172b}
-header{background:#151715;color:#f7f6f1;padding:0 max(2%,calc((100% - 1400px)/2));gap:clamp(16px,2.4vw,44px);min-height:clamp(76px,11vh,116px)}
-a{color:inherit;text-decoration:none}
-.logo{display:flex;align-items:center;justify-content:center;padding-right:clamp(12px,2vw,34px);border-right:1px solid #d6b88b55}
-.logo img{width:auto;height:clamp(54px,8.4vh,92px)}
-.identity{margin-right:auto;padding:8px 0}
-.identity>a{font:700 10px/1.45 var(--sans);text-transform:uppercase;letter-spacing:.18em;color:#d6b88b}
-.identity>a em{font-style:normal}
-.modules{position:relative;z-index:12}
-.modules summary{color:#f7f6f1;display:flex;align-items:center;gap:20px;list-style:none}
-.modules summary::-webkit-details-marker{display:none}
-.modules summary:after{content:'';width:9px;height:9px;border:solid #d6b88b;border-width:0 1px 1px 0;transform:rotate(45deg)}
-.modules[open] summary:after{transform:rotate(225deg)}
-.modules h1{font:400 clamp(31px,min(3.25vw,5.4vh),52px)/1.06 var(--serif);letter-spacing:-.045em;margin:3px 0}
-h1 em{color:#d6b88b}
-.catalog{position:absolute;top:calc(100% + 8px);left:0;background:#151715;color:#f7f6f1;width:min(360px,88vw);box-shadow:0 16px 35px #0003;padding:5px 18px 12px;border-top:1px solid #d6b88b}
-.catalog>*{display:block;padding:13px 0;border-bottom:1px solid #ffffff25}
-.catalog a,.catalog small{color:#d6b88b}.catalog small{float:right}
-.actions{display:flex;gap:8px;align-items:center}
-.actions button,.back{background:transparent;color:#f7f6f1;border:1px solid #ffffff50;padding:8px 11px;font-weight:500}
-.actions button:hover,.back:hover{background:#d6b88b;color:#151715}
-button,select,input,aside,.tools,body>details,.view,.ruler,.hud{border-radius:2px}
-nav,main,body>details{width:min(1400px,96%);margin-inline:auto}
-nav{margin-block:clamp(6px,1.2vh,14px)}
-nav button,nav select{font-weight:500}
-#saved{max-width:170px}
-nav button:last-child{margin-left:auto}
-aside,.tools,body>details{border:1px solid var(--line)}
-aside:first-child>b,aside:last-child>small{font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
-aside:last-child>strong{font-family:var(--serif);font-size:clamp(22px,3.5vh,34px);letter-spacing:-.03em;font-weight:400;color:var(--fg)}
-aside:last-child section b{color:var(--fg);font-weight:600}
-.hud{background:#151715d9}.hud b{color:#d6b88b}
-.view,.ruler{width:min(100%,calc((100dvh - 294px)*1.4545))}
-@media(max-height:760px){.view,.ruler{width:min(100%,calc((100dvh - 245px)*1.4545))}header{min-height:70px}.identity{padding:5px 0}.logo img{height:53px}aside:last-child>strong{padding:3px 0}}
-@media(min-width:991px){main.dual .view,main.dual .ruler{width:min(100%,calc((100dvh - 349px)*1.4545))}}
-@media(max-width:990px){header{gap:14px}.actions{gap:4px}.actions button,.back{padding:6px}.logo img{height:48px}.identity>a{font-size:9px;letter-spacing:.12em}.modules h1{font-size:28px}.view,.ruler{width:100%}}
-@media(max-width:810px){header{padding:10px 3%;gap:8px 14px}.actions{width:100%;justify-content:space-between}.logo img{height:40px}.identity{padding:0}.modules h1{font-size:clamp(21px,5vw,30px)}.identity>a{letter-spacing:.08em;font-size:8px}.modules summary{gap:9px}.catalog{left:auto;right:0;width:min(310px,75vw)}.actions button,.back{border:0}nav button:last-child{margin:0}}
-@media(max-width:460px){.logo img{height:30px}.logo{padding-right:8px}.identity{flex:1}.modules h1{font-size:20px}.identity>a{font-size:7px}.catalog{width:70vw}.catalog small{float:none;display:block}.modules summary:after{width:6px;height:6px}}
- .special button{padding-inline:2px}
+@media(max-width:1120px){
+article{grid-template-columns:256px minmax(0,1fr)}
+.ctrl-col{grid-column:1;grid-row:1}
+figure{grid-column:2;grid-row:1}
+.tools{grid-column:1/-1;grid-row:2}
+.metrics-col{grid-column:1/-1;grid-row:3;height:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px}
+.metrics-col .dof-hero,.metrics-col .metric-grp{grid-column:1/-1}
+}
+@media(max-width:990px){.editbtn{display:none}main.dual .ctrl-col{order:2;width:100%;height:auto}main.dual .metrics-col{display:block}}
+@media(max-width:780px){.help-grid{grid-template-columns:1fr}.tools-inner{grid-template-columns:1fr}}
+@media(max-width:720px){main,article{display:block}aside,figure,.tools{margin:8px 0;height:auto}nav>*{flex:auto}nav button:last-child{margin:0}.metrics-col{display:block}}
 </style>
-<body><link rel="stylesheet" href="ortak.css"><style>.ug-name{display:inline-block;white-space:nowrap;color:#d9bd92;font:italic 400 24px/1.2 'Iowan Old Style','Baskerville','Palatino Linotype',Georgia,serif;letter-spacing:-.025em;text-transform:none}
+<body><link rel="stylesheet" href="ortak.css"><style>.ug-name{display:inline-block;white-space:nowrap;color:#d9bd92;font:italic 400 24px/1.2 var(--serif);letter-spacing:-.025em;text-transform:none}
 header .mark,.note .bar a:first-child{text-decoration:none}
 @media(max-width:850px){.ug-name{font-size:20px}header.ugbar .modules{width:auto;flex:1;min-width:140px}header.ugbar .modules h1{font-size:18px}header.ugbar aside{left:auto;right:0;max-width:78vw}}
 @media(max-width:850px){header.ugbar .modules{position:static}header.ugbar .modules aside{left:3%;right:auto;top:100%;width:min(350px,94vw);max-width:none}}
-</style><style>#ugTop{position:relative;isolation:isolate;z-index:45;box-sizing:border-box;display:block;flex:none;width:100%;height:auto;min-height:0;max-width:none;margin:0;padding:0;background:#141614;color:#faf8f3;border:0;border-bottom:1px solid #ffffff1c;overflow:visible;letter-spacing:normal;text-transform:none;font:14px/1.3 system-ui,sans-serif}
+</style><style>#ugTop{position:relative;isolation:isolate;z-index:45;box-sizing:border-box;display:block;flex:none;width:100%;height:auto;min-height:0;max-width:none;margin:0;padding:0;background:#141614;color:#faf8f3;border:0;border-bottom:1px solid #ffffff1c;overflow:visible;letter-spacing:normal;text-transform:none;font:14px/1.3 var(--sans)}
 #ugTop *{box-sizing:border-box}
 #ugTop .ugHead{display:grid;grid-template-columns:1fr minmax(0,auto) 1fr;align-items:center;gap:15px;width:100%;max-width:1600px;min-height:72px;padding:11px clamp(16px,3vw,50px);margin:auto}
 #ugTop .ugHome,#ugTop .ugBack{margin:0;border:0;background:none;display:flex;align-items:center;padding:4px 0;text-decoration:none;white-space:nowrap;min-height:34px;width:auto}
 #ugTop .ugHome{justify-self:end}
-#ugTop .ug-name{color:#ddbf91;font:italic 400 clamp(20px,1.85vw,27px)/1.2 'Iowan Old Style',Baskerville,Georgia,serif;letter-spacing:-.02em}
-#ugTop .ugBack{justify-self:start;gap:10px;font:500 14px/1.3 system-ui,sans-serif;color:#cccac5}
+#ugTop .ug-name{color:#ddbf91;font:italic 400 clamp(20px,1.85vw,27px)/1.2 var(--serif);letter-spacing:-.02em}
+#ugTop .ugBack{justify-self:start;gap:10px;font:500 14px/1.3 var(--sans);color:#cccac5}
 #ugTop .ugBack svg{display:block;flex:none;width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.6}
 #ugTop .ugBack:hover,#ugTop .ugHome:hover .ug-name{color:#ffe1ac}
 #ugTop .modules{display:block;position:relative;min-width:0;max-width:50vw;width:fit-content;justify-self:center;text-align:center;padding:0;border:0;margin:0;background:none;overflow:visible}
@@ -122,14 +157,14 @@ header .mark,.note .bar a:first-child{text-decoration:none}
 #ugTop summary::-webkit-details-marker{display:none}
 #ugTop summary:after{content:'';display:block;width:9px;height:9px;border:solid #dbbb88;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);flex:none;margin:0}
 #ugTop details[open] summary:after{transform:translateY(3px) rotate(225deg)}
-#ugTop .ugTitle{display:inline;margin:0;padding:0;border:0;font:500 clamp(25px,2.65vw,39px)/1.13 'Iowan Old Style',Baskerville,Georgia,serif;letter-spacing:-.026em;text-transform:none;color:inherit;text-wrap:balance}
+#ugTop .ugTitle{display:inline;margin:0;padding:0;border:0;font:500 clamp(25px,2.65vw,39px)/1.13 var(--serif);letter-spacing:-.026em;text-transform:none;color:inherit;text-wrap:balance}
 #ugTop .ugTitle:after{content:none}
 #ugTop .ugTitle em{font:inherit;font-style:italic;color:#debf90}
 #ugTop .ugMenu{position:absolute;z-index:5;top:calc(100% + 7px);left:50%;transform:translateX(-50%);width:min(350px,92vw);max-height:65dvh;overflow:auto;padding:6px;background:#202320;border:1px solid #ffffff2b;box-shadow:0 16px 40px #0007;border-radius:10px}
-#ugTop .ugMenu a{display:block;text-align:left;font:14px/1.35 system-ui;color:#f2efe8;padding:10px 12px;text-decoration:none;border:0;border-radius:5px;margin:0;background:none;white-space:normal}
+#ugTop .ugMenu a{display:block;text-align:left;font:14px/1.35 var(--sans);color:#f2efe8;padding:10px 12px;text-decoration:none;border:0;border-radius:5px;margin:0;background:none;white-space:normal}
 #ugTop .ugMenu a:is(:hover,:focus,[aria-current]){color:#efcd98;background:#ffffff0e}
 #ugTop .ugTools{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;width:100%;margin:0;padding:6px 10px;background:#1a1c1a;border-top:1px solid #ffffff12}
-#ugTop .ugTools button{margin:0;width:auto;min-height:31px;padding:6px 12px;font:500 12px/1.3 system-ui;border-radius:6px}
+#ugTop .ugTools button{margin:0;width:auto;min-height:31px;padding:6px 12px;font:500 12px/1.3 var(--sans);border-radius:6px}
 #ugTop button:not(.primary):not(#multiSave:enabled){background:#ffffff06;color:#f2eee7;border:1px solid #ffffff30}
 #ugTop button:enabled:hover{background:#e1c291!important;color:#121412!important}
 #ugTop :focus-visible{outline:2px solid #edca93;outline-offset:2px}
@@ -162,17 +197,18 @@ body.note #ugTop :is(summary,.ugTitle em){color:black}
 </style><header id="ugTop" class="ugbar"><div class="ugHead">
  <a class="ugBack" href="../egitim.html#akademi"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg>Simülatörler</a>
  <details class="modules"><summary><h1 class="ugTitle">Diyafram ve <em>Alan Derinliği</em></h1></summary><div class="ugMenu"><a href="../akademi/alan-derinligi.html" aria-current="page">Diyafram ve Alan Derinliği</a><a href="../akademi/enstantane-ve-hareket.html">Enstantane ve Hareket</a><a href="../akademi/iso.html">ISO ve Görüntü Gürültüsü</a><a href="../akademi/pozlama-ucgeni.html">Pozlama Üçgeni</a><a href="../akademi/portre-isigi.html">Portre ve Yapay Işık (Stüdyo)</a><a href="../akademi/odak-perspektif.html">Odak Uzaklığı ve Perspektif</a><a href="../akademi/saat-kelvin.html">Saat ve Kelvin (Beyaz Dengesi)</a><a href="../akademi/netleme-simulatoru.html">Netleme ve Konu Takibi</a><a href="../akademi/olcum-simulatoru.html">Ölçüm Modları</a><a href="../akademi/histogram-simulatoru.html">Histogram ve Detay Kaybı</a><a href="../akademi/cekim-modlari.html">Çekim Modları (P / A / S / M)</a><a href="../akademi/sensor-simulatoru.html">Sensör Boyutları ve Çarpan</a></div></details>
- <a class="ugHome" href="../index.html" aria-label="Uygar Güzel · Ana sayfa"><span class="ug-name">Uygar Güzel</span></a></div><div class="ugTools"><button onclick="document.body.classList.toggle('light')">◐ Tema</button><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">⛶ Sunum</button><button onclick="resetAll()">Sıfırla</button></div></header>
+ <a class="ugHome" href="../index.html" aria-label="Uygar Güzel · Ana sayfa"><span class="ug-name">Uygar Güzel</span></a></div></header>
  <script>(()=>{const m=document.querySelector('#ugTop details');document.addEventListener('click',e=>{if(!m.contains(e.target)||e.target.closest('.ugMenu a'))m.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}})})()</script>
-<nav><button id=compare onclick="dual=!dual;build()">A / B karşılaştır</button><button id=copyB onclick="states[1]=structuredClone(states[0]);build()">A → B kopyala</button><select aria-label=Karşılaştırma onchange="pair(this.selectedIndex);this.selectedIndex=0"><option>Hazır karşılaştırmalar</option><option>f/2.8 • f/11</option><option>16 • 55 mm</option><option>2 • 10 m</option><option>APS-C • FF / aynı odak</option><option>APS-C • FF / aynı görüş</option><option>Geniş açı • tele</option><option>Aynı kadraj / farklı mesafe</option></select><button onclick="save()">Kaydet</button><select id=saved aria-label=Kayıtlar onchange="restore(this.value)"></select><button onclick="png()">PNG indir</button></nav>
+<div class="top-tools" aria-label="Görünüm araçları"><button onclick="document.body.classList.toggle('light')">◐ Tema</button><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">⛶ Sunum</button><button onclick="resetAll()">Sıfırla</button></div>
+<nav><button id=compare onclick="dual=!dual;build()">A / B karşılaştır</button><button id=copyB onclick="states[1]=structuredClone(states[0]);build()">A → B kopyala</button><select aria-label=Karşılaştırma onchange="pair(this.selectedIndex);this.selectedIndex=0"><option>Hazır karşılaştırmalar</option><option>f/2.8 • f/11</option><option>16 • 55 mm</option><option>3 • 10 m</option><option>APS-C • FF / aynı odak</option><option>APS-C • FF / aynı görüş</option><option>Geniş açı • tele</option><option>Aynı kadraj / farklı mesafe</option></select><button onclick="save()">Kaydet</button><select id=saved aria-label=Kayıtlar onchange="restore(this.value)"></select><button onclick="png()">PNG indir</button></nav>
 <main></main><div id="metricTip" role="tooltip" hidden></div><details class="help-box"><summary>Yardım · Simülatör Kılavuzu &amp; Terimler Sözlüğü</summary>
 <div class="help-grid">
  <div class="help-col">
   <h3>Nasıl Kullanılır?</h3>
   <ul>
-   <li><b>Ayarları değiştir:</b> Sol panelden sensör boyutunu (büyükten küçüğe), odak uzaklığını, diyaframı ve netleme mesafesini ayarla.</li>
-   <li><b>Konu seç:</b> Üstteki çizimde <em>Çiçek, Deniz, Ece, Ağaç, Ev</em> veya <em>Dağ</em> üzerine tıklayarak doğrudan o nesneye netle (yeşil kare aktif netlik noktasını gösterir).</li>
-   <li><b>Alt ölçekte sürükle:</b> Mesafe şeridindeki nesne noktalarını ileri-geri taşıyabilir; <b>altın kamera simgesini</b> de ileri-geri ve yukarı-aşağı (sola-sağa) sürükleyerek sahneye yaklaşabilir veya yana kayabilirsin — alttaki sürgülerle çift yönlü eşzamanlı çalışır.</li>
+   <li><b>Ayarları değiştir:</b> Sol panelde sensörü seçtiğinde her sensör için standart 24–70 mm eşdeğeri zoom objektif (ör. Full Frame 24–70 mm, APS-C 16–55 mm) ve f/2.8–f/22 diyafram aralığı otomatik ayarlanır.</li>
+   <li><b>Konu seç:</b> Üstteki sahnede <em>Çiçek, Selen, Nagihan, Nail, Ağaç, Ev</em> veya <em>Dağ</em> üzerine tıklayarak doğrudan o nesneye netle (yeşil kare aktif netlik noktasını gösterir).</li>
+   <li><b>Alt krokide sürükle:</b> <b>Selen, Nagihan ve Nail</b>’in renkli noktalarını toprak yol boyunca ileri-geri sürükle (Çiçek, Ağaç, Ev ve Dağ sabit kalır, tıklayınca netlenir); soldaki <b>kamera simgesini</b> ileri-geri / sol-sağ ve en soldaki <b>yükseklik çubuğunu</b> 40–200 cm arası (çömel / göz hizası / yukarı kaldır) sürükle.</li>
    <li><b>A / B karşılaştır:</b> Üst çubuktan iki farklı kurulumu (ör. f/2.8 ile f/11 ya da APS-C ile Full Frame) yan yana kıyasla.</li>
    <li><b>Hesapları oku:</b> Sağ sütundaki her terimin üzerine fareyle gel (mobilde dokun); o değerin pratikte ne işe yaradığını hemen gör.</li>
   </ul>
@@ -192,18 +228,123 @@ body.note #ugTop :is(summary,.ugTitle em){color:black}
 </details>
 <footer>Uygar Güzel · Fotoğraf Eğitimi</footer>
 <script>
-// Sensörler büyükten küçüğe sıralı (her sensörün standart CoC değeri arka planda otomatik uygulanır)
+// Sensörler büyükten küçüğe sıralı — her sensörde standart 24-70 mm eşdeğeri f/2.8-22 zoom aralığı!
+// [Ad, En mm, Boy mm, CoC mm, Min Odak mm, Max Odak mm]
 const sensors=[
- ['Orta format · 0,79×',44,33,.037],
- ['Full Frame · 1×',36,24,.03],
- ['APS-C · 1,5×',23.5,15.6,.02],
- ['APS-C · 1,6× (Canon)',22.3,14.9,.019],
- ['Micro Four Thirds · 2×',17.3,13,.015],
- ['1 inç · 2,7×',13.2,8.8,.011],
- ['Özel sensör',36,24,.03]
+ ['Orta format · 0,79×',44,33,.037,30,90],
+ ['Full Frame · 1×',36,24,.03,24,70],
+ ['APS-C · 1,5×',23.5,15.6,.02,16,55],
+ ['APS-C · 1,6× (Canon)',22.3,14.9,.019,16,55],
+ ['Micro Four Thirds · 2×',17.3,13,.015,12,35],
+ ['1 inç · 2,7×',13.2,8.8,.011,9,26],
+ ['Özel sensör',36,24,.03,24,70]
 ]
-const stops=[1,1.1,1.2,1.4,1.6,1.8,2,2.2,2.5,2.8,3.2,3.5,4,4.5,5,5.6,6.3,7.1,8,9,10,11,13,14,16,18,20,22,25,29,32]
-const names=['Çiçek','Deniz','Ece','Ağaç','Ev','Dağ'], lessons=['Portre','Manzara','Sokak','Grup','Yakın çekim','Hiperfokal','Arka planı erit'], sets=[[55,2.8,3],[16,11,12],[23,8,4],[35,8,6],[55,4,.55],[16,8,2],[140,2.8,5]]
+function getLensRange(p){
+ const s=sensors[p.sensor]||sensors[2]
+ if(p.sensor===sensors.length-1){
+  const r=Math.hypot(36,24)/Math.max(2,Math.hypot(p.w,p.h))
+  return [Math.max(6,Math.round(24/r)),Math.max(12,Math.round(70/r))]
+ }
+ return [s[4],s[5]]
+}
+const stops=[2.8,3.2,3.5,4,4.5,5,5.6,6.3,7.1,8,9,10,11,13,14,16,18,20,22]
+const names=['Çiçek','Selen','Nagihan','Nail','Ağaç','Ev','Dağ'], MOVABLE=[1,2,3], FIXED_Z={0:1.4,4:10,5:28,6:260}, PATH_MIN=1.8, PATH_MAX=28
+const ELEV_MIN=40, ELEV_MAX=200, ELEV_EYE=155 // cm: 40 cm çömel -> 155 cm kişilerin göz hizası -> 200 cm yukarı kaldır!
+const lessons=['Portre','Manzara','Sokak','Grup','Yakın çekim','Hiperfokal','Arka planı erit']
+// Her ders seçimi aktif sensörün standart zoom aralığına otomatik uyarlanır (FF 24-70 / APS-C 16-55 vb.)
+const setsEq=[[70,2.8,3],[24,11,10],[35,8,4],[50,8,6],[70,4,1.4],[24,8,2],[70,2.8,2.5]]
+
+// 3B Sahne Arka Planı & Kişi Görselleri (beyaz fon kenardan flood-fill ile şeffaflaştırılır; krem giysi/ayakkabı korunur!)
+const DOF_ASSETS={bg:null,people:{}}
+function buildDofSprite(im,protectFaceY){
+ try{
+  const w=im.naturalWidth||im.width,h=im.naturalHeight||im.height
+  if(!w||!h)return null
+  const c=document.createElement('canvas');c.width=w;c.height=h
+  const g=c.getContext('2d');g.drawImage(im,0,0,w,h)
+  const id=g.getImageData(0,0,w,h),d=id.data,n=w*h
+  const bg=new Uint8Array(n),q=new Int32Array(n)
+  let head=0,tail=0
+  const isPureWhite=(idx,thr,chr)=>{
+   const o=idx*4,r=d[o],gr=d[o+1],b=d[o+2]
+   const mn=r<gr?(r<b?r:b):(gr<b?gr:b)
+   const mx=r>gr?(r>b?r:b):(gr>b?gr:b)
+   return mn>=thr&&(mx-mn)<=chr
+  }
+  const pushOuter=idx=>{
+   if(bg[idx])return
+   if(isPureWhite(idx,238,14)){bg[idx]=1;q[tail++]=idx}
+  }
+  for(let x=0;x<w;x++){pushOuter(x);pushOuter((h-1)*w+x)}
+  for(let y=1;y<h-1;y++){pushOuter(y*w);pushOuter(y*w+w-1)}
+  while(head<tail){
+   const cur=q[head++],x=cur%w,y=(cur-x)/w
+   if(x>0)pushOuter(cur-1)
+   if(x+1<w)pushOuter(cur+1)
+   if(y>0)pushOuter(cur-w)
+   if(y+1<h)pushOuter(cur+w)
+  }
+  // Kol/bacak arasındaki saf beyaz iç boşlukları da temizle (yüz/göz/diş bölgesi korunur!)
+  head=0;tail=0
+  const pushHole=idx=>{
+   if(bg[idx])return
+   const y=Math.floor(idx/w)
+   if(y<h*(protectFaceY||0.30))return
+   if(isPureWhite(idx,244,10)){bg[idx]=1;q[tail++]=idx}
+  }
+  for(let y=Math.floor(h*(protectFaceY||0.30));y<h-2;y++){
+   for(let x=2;x<w-2;x++){
+    const idx=y*w+x
+    if(!bg[idx]&&isPureWhite(idx,247,8)){bg[idx]=1;q[tail++]=idx}
+   }
+  }
+  while(head<tail){
+   const cur=q[head++],x=cur%w,y=(cur-x)/w
+   if(x>0)pushHole(cur-1)
+   if(x+1<w)pushHole(cur+1)
+   if(y>0)pushHole(cur-w)
+   if(y+1<h)pushHole(cur+w)
+  }
+  for(let i=0;i<n;i++)if(bg[i])d[i*4+3]=0
+  // 1px kenar halelerini yumuşat + sıkı sınır kutusu çıkar
+  let minX=w,minY=h,maxX=0,maxY=0
+  for(let y=0;y<h;y++){
+   for(let x=0;x<w;x++){
+    const i=y*w+x
+    if(bg[i])continue
+    const o=i*4
+    const adj=(x>0&&bg[i-1])||(x+1<w&&bg[i+1])||(y>0&&bg[i-w])||(y+1<h&&bg[i+w])
+    if(adj){
+     const r=d[o],gr=d[o+1],b=d[o+2]
+     const mn=Math.min(r,gr,b),mx=Math.max(r,gr,b)
+     if(mn>195&&(mx-mn)<26){
+      const a=Math.max(0,Math.min(1,(246-mn)/54))
+      d[o+3]=Math.round(a*255)
+     }
+    }
+    if(d[o+3]>24){
+     if(x<minX)minX=x;if(x>maxX)maxX=x
+     if(y<minY)minY=y;if(y>maxY)maxY=y
+    }
+   }
+  }
+  g.putImageData(id,0,0)
+  const pad=2
+  const sx=Math.max(0,minX-pad),sy=Math.max(0,minY-pad)
+  const sw=Math.min(w-sx,maxX-sx+1+pad*2),sh=Math.min(h-sy,maxY-sy+1+pad*2)
+  return {canvas:c,sx,sy,sw,sh}
+ }catch(_){return null}
+}
+(()=>{
+ const bgIm=new Image();bgIm.decoding='async'
+ bgIm.onload=()=>{DOF_ASSETS.bg=bgIm;if(typeof draw==='function')draw()}
+ bgIm.src='sim-sahneler/dof-bg.jpg?v=2'
+ ;[[1,'sim-sahneler/dof-selen.jpg?v=2',0.32],[2,'sim-sahneler/dof-nagihan.jpg?v=2',0.29],[3,'sim-sahneler/dof-nail.jpg?v=2',0.29]].forEach(([idx,src,pf])=>{
+  const im=new Image();im.decoding='async'
+  im.onload=()=>{const sp=buildDofSprite(im,pf);if(sp){DOF_ASSETS.people[idx]=sp;if(typeof draw==='function')draw()}}
+  im.src=src
+ })
+})()
 const ROW_TIPS={
  'Yakın sınır':'Netliğin başladığı en yakın mesafe. Kameraya bundan daha yakın duran nesneler bulanıklaşmaya başlar.',
  'Uzak sınır':'Netliğin bittiği en uzak mesafe. Bu sınırın arkasındaki arka plan yumuşakça bulanıklaşır (∞ ise ufka kadar nettir).',
@@ -218,13 +359,37 @@ const ROW_TIPS={
  'Kadraj eni ≈':'Netlediğin mesafede fotoğrafın sol kenarından sağ kenarına gerçek dünyada kaç metrelik alanın sığdığını gösterir (ör. 1,5 m ise göğüs/bel portre, 6 m ise geniş grup).',
  'Giriş pupili':'Objektifin önünden bakıldığında diyafram açıklığının gerçek fiziksel çapı (odak / f). Arka plandaki bokeh toplarının büyüklüğünü ve erime gücünü bu çap belirler.'
 }
-const fresh=()=>({sensor:2,side:0,travel:0,title:"Serbest çekim",w:23.5,h:15.6,c:.02,f:55,n:2.8,s:3,z:[1.4,3,6,12,35,260],note:'Diyaframı f/11’e kıs. Netlik sınırları nasıl değişiyor?'})
+const fresh=()=>({sensor:2,side:0,travel:0,elevCm:ELEV_EYE,title:"Serbest çekim",w:23.5,h:15.6,c:.02,f:35,n:2.8,s:3,z:[1.4,3,6,11,10,28,260],note:'Diyaframı f/11’e kıs. Netlik sınırları nasıl değişiyor?'})
+function clampStop(v){let best=stops[0];for(const st of stops)if(Math.abs(st-v)<Math.abs(best-v))best=st;return best}
+function normalizeState(st){
+ if(!st||!Array.isArray(st.z))return fresh()
+ if(st.z.length===6)st.z=[1.4,st.z[1],st.z[2],11,10,28,260]
+ if(st.z.length!==names.length)st.z=fresh().z
+ for(const k in FIXED_Z)st.z[k]=FIXED_Z[k]
+ MOVABLE.forEach(k=>{st.z[k]=Math.max(PATH_MIN,Math.min(PATH_MAX,Number(st.z[k])||fresh().z[k]))})
+ const [lo,hi]=getLensRange(st)
+ st.f=Math.max(lo,Math.min(hi,Math.round(Number(st.f)||35)))
+ st.n=clampStop(Number(st.n)||2.8)
+ st.elevCm=Math.max(ELEV_MIN,Math.min(ELEV_MAX,Math.round(Number(st.elevCm)||ELEV_EYE)))
+ return st
+}
 let states=[fresh(),fresh()],dual=false,records={},main=document.querySelector('main')
-try{records=JSON.parse(localStorage.ug3Save||'{}');if(localStorage.ug5Now)[states,dual]=JSON.parse(localStorage.ug5Now)}catch{}
+try{
+ records=JSON.parse(localStorage.ug3Save||'{}')
+ if(localStorage.ug8Now){
+  const [stArr,d]=JSON.parse(localStorage.ug8Now)
+  states=[normalizeState(stArr[0]),normalizeState(stArr[1])]
+  dual=Boolean(d)
+ }
+}catch{}
 const fmt=(v,d=2)=>isFinite(v)?v.toLocaleString('tr-TR',{maximumFractionDigits:d}):'∞',m=v=>isFinite(v)?(v>0&&v<.01?fmt(v*1000)+' mm':v>0&&v<1?fmt(v*100)+' cm':fmt(v)+' m'):'∞'
 function calc({w,h,c,f,n,s}){
 let k=f*f/n/c,H=(k+f)/1000,S=s*1000,a=s?k*s/(k+S-f):k/1000,b=!s||s>=H-1e-12?Infinity:k*s/(k-S+f),D=b-a,r=Math.hypot(36,24)/Math.hypot(w,h),ang=x=>fmt(360/Math.PI*Math.atan(x/2/f),1)+'°'
 return {a,b,D,H,rows:{'Yakın sınır':m(a),'Uzak sınır':m(b),'Hiperfokal':m(H),'Ön alan':s?m(s-a):'—','Arka alan':s?m(b-s):'—','Ön / arka':isFinite(D)?fmt(100*(s-a)/D,1)+'% / '+fmt(100*(b-s)/D,1)+'%':'—','Sensör (mm)':fmt(w)+' × '+fmt(h),'Çarpan':fmt(r)+'×','35 mm eşdeğer':fmt(f*r,1)+' mm','Yatay / dikey':ang(w)+' / '+ang(h),'Kadraj eni ≈':m(s?s*w/f:Infinity),'Giriş pupili':fmt(f/n)+' mm'}}}
+function calcEff(p){
+ const effS=p.s?Math.max(p.f/1000+0.05,p.s-(p.travel||0)):0
+ return calc(Object.assign({},p,{s:effS}))
+}
 const tipEl=document.getElementById('metricTip')
 function showTip(title,text,anchorEl){
  if(!tipEl||!text)return
@@ -241,90 +406,163 @@ function showTip(title,text,anchorEl){
  tipEl.classList.add('is-show')
 }
 function hideTip(){if(!tipEl)return;tipEl.classList.remove('is-show');tipEl.hidden=true}
-document.addEventListener('click',e=>{if(!e.target.closest('aside:last-child section'))hideTip()})
+document.addEventListener('click',e=>{if(!e.target.closest('.metrics-col section'))hideTip()})
 window.addEventListener('scroll',hideTip,{passive:true})
 function resetAll(){states=[fresh(),fresh()];dual=false;build()}
 function pair(i){if(!i)return;let A=fresh(),B=fresh();B.note=A.note='Altın şerit değişen ayarı gösterir.'
-if(i==1)B.n=11;if(i==2)A.f=16;if(i==3){A.s=2;B.s=10}
-if(i==4||i==5){Object.assign(B,{sensor:1,w:36,h:24,c:.03});if(i==5)B.f=55*36/23.5;B.note='Aynı yatay görüş için büyük sensörde daha uzun odak gerekir.'}
-if(i==6){A.f=16;B.f=140}
-if(i==7){A.f=35;B.f=105;B.s=9;B.travel=-6;B.z=B.z.map(x=>x+6);B.note='Kamera 6 m geriye taşındı. Deniz aynı boyda, arka planın göreli boyutu değişti.'}
-let titles=[[],['Açık diyafram','Kısık diyafram'],['Kısa odak','Uzun odak'],['Yakına netleme','Uzağa netleme'],['APS-C · aynı odak','Full Frame · aynı odak'],['APS-C · aynı yatay görüş','Full Frame · aynı yatay görüş'],['Geniş açı','Tele'],['Yakın kamera','6 m geriden']][i];A.title=titles[0];B.title=titles[1];states=[A,B];dual=true;build()}
+if(i==1){A.f=55;B.f=55;B.n=11}
+if(i==2){A.f=16;B.f=55}
+if(i==3){A.f=35;B.f=35;A.s=3;B.s=10}
+if(i==4||i==5){A.f=35;Object.assign(B,{sensor:1,w:36,h:24,c:.03,f:i==5?52:35});B.note='Aynı yatay görüş için büyük sensörde daha uzun odak gerekir.'}
+if(i==6){A.f=16;B.f=55}
+if(i==7){A.f=24;B.f=55;B.s=3;B.travel=-4;B.note='Kamera 4 m geriye çekildi (−4 m) ve odak 55 mm’ye çıkarıldı. Çeken uzaklaşıp zoom yapınca sahne perspektifi değişti.'}
+let titles=[[],['Açık diyafram (f/2.8)','Kısık diyafram (f/11)'],['Geniş açı (16 mm)','Kısa tele (55 mm)'],['Yakına netleme (3 m)','Uzağa netleme (10 m)'],['APS-C · aynı odak','Full Frame · aynı odak'],['APS-C · aynı yatay görüş','Full Frame · aynı yatay görüş'],['Geniş açı (16 mm)','Tele ucu (55 mm)'],['Yakın kamera (24 mm)','4 m geriden (55 mm)']][i];A.title=titles[0];B.title=titles[1];states=[A,B];dual=true;build()}
 function opts(arr,i){return arr.map((x,j)=>'<option '+(i==j?'selected':'')+'>'+x+'</option>').join('')}
 function applyTravel(p,targetTravel){
+ // Kamera ileri-geri hareket ettiğinde kişiler veya arka plan yerinden kaymaz — yalnızca kameranın konumu (p.travel) değişir!
  const clamped=Math.max(-6,Math.min(1,targetTravel))
- const delta=Math.min(clamped-p.travel,Math.min(...p.z)-Math.max(.2,p.f/1000+.03))
- const j=p.z.indexOf(p.s)
- p.z=p.z.map(z=>z-delta)
- p.travel+=delta
- if(j>=0)p.s=p.z[j]
+ p.travel=+clamped.toFixed(2)
 }
 function build(){
 compare.textContent=dual?'← A çekim ayarları':'A / B karşılaştır';main.innerHTML='';main.className=dual?'dual':'';copyB.hidden=!dual;compare.className=dual?'active':''
 saved.replaceChildren(new Option('Kayıtlar',''),...Object.keys(records).map(k=>new Option(k,k)))
 states.slice(0,dual?2:1).forEach((p,i)=>{
 let el=document.createElement('article');main.append(el)
-let lo=8,hi=800,F=stops,field=(k,t,l,h)=>'<section>'+t+'<input aria-label="'+t+'" data-k="'+k+'" data-min="'+l+'" data-max="'+h+'" value="'+String(p[k]).replace('.',',')+'"></section>'
-el.innerHTML='<aside><b>'+('AB'[i])+'　/　Çekim ayarları</b><label>Sensör<select>'+opts(sensors.map(x=>x[0]),p.sensor)+'</select></label>'+(p.sensor==sensors.length-1?field('w','En mm',1,200)+field('h','Boy mm',1,200):'')+field('f','Odak uzaklığı (mm)',lo,hi)+'<div class=eq></div>' +'<input aria-label="Zoom" type=range min='+lo+' max='+hi+' step=1 value='+p.f+' '+(lo==hi?'disabled':'')+'><section><i></i>Diyafram <b></b></section><input type=range aria-label=Diyafram min=0 max='+(F.length-1)+' value='+F.indexOf(p.n)+'>'+ '<label>Netlik noktası<select aria-label="Netlik noktası" class=target></select></label>'+field('s' ,'Netleme (m)',.2,1000)+'<input aria-label=Mesafe type=range min=0 max=10000><div class=special><div><button>Sonsuza netle</button><output></output></div><div><button>Hiperfokale netle</button><output></output></div></div><label>Ders seç<select>'+opts(['Örnek çekimler',...lessons],lessons.indexOf(p.title)+1)+'</select></label></aside><figure><div class=view><canvas width=960 height=470></canvas><div class=hud></div></div><canvas class=ruler width=960 height=190></canvas><div class=tools><label>Geri ↔ İleri　<b class=travel></b><input aria-label=İleri type=range min=-6 max=1 step=.01 value='+p.travel+'></label><label>Sol ↔ Sağ　<b class=side></b><input aria-label=Yanal type=range min=-1 max=1 step=.01 value='+p.side+'></label><div><select aria-label="Taşınacak nesne">'+opts(names,1)+'</select> <div class=pos></div><input aria-label=Nesne type=range min=0 max=1000></div></div></figure><aside></aside>'
-let [sensor,target,lesson,item]=el.querySelectorAll('select'),[zoom,iris,dist,travel,side,move]=el.querySelectorAll('[type=range]'),[inf,hyp]=el.querySelectorAll('button'),cv=el.querySelector('.ruler'),view=el.querySelector('canvas')
-sensor.onchange=()=>{p.sensor=sensor.selectedIndex;[,p.w,p.h,p.c]=sensors[p.sensor];build()}
-if(dual){let edit=document.createElement('button');edit.className='editbtn';edit.textContent='AB'[i]+' ayarlarını aç';edit.onclick=()=>{let on=el.classList.toggle('edit');edit.textContent='AB'[i]+(on?' ayarlarını kapat':' ayarlarını aç')};el.insertBefore(edit,el.lastChild)}
+let [lo,hi]=getLensRange(p),F=stops
+p.f=Math.max(lo,Math.min(hi,Math.round(p.f)));p.n=clampStop(p.n)
+let numInp=(k,t,l,h)=>'<input aria-label="'+t+'" data-k="'+k+'" data-min="'+l+'" data-max="'+h+'" value="'+String(p[k]).replace('.',',')+'">'
+el.innerHTML=`<aside class="ctrl-col">
+ <div class="panel-head"><b>${'AB'[i]} · Çekim Ayarları</b><span>Standart Zoom</span></div>
+ <div class="ctrl-card">
+  <div class="ctrl-top"><span class="ctrl-lbl">Sensör Boyutu</span><span class="lens-badge">${lo}–${hi} mm · f/2.8–22</span></div>
+  <select aria-label="Sensör">${opts(sensors.map(x=>x[0]),p.sensor)}</select>
+  ${p.sensor==sensors.length-1?`<div class="ctrl-inline"><span>En (mm)</span>${numInp('w','En mm',5,120)}<span>Boy (mm)</span>${numInp('h','Boy mm',4,90)}</div>`:''}
+ </div>
+ <div class="ctrl-card">
+  <div class="ctrl-top"><span class="ctrl-lbl">Odak Uzaklığı (Zoom)</span>${numInp('f','Odak uzaklığı (mm)',lo,hi)}</div>
+  <div class="ctrl-sub"><span class="eq"></span><span>mm</span></div>
+  <input aria-label="Odak uzaklığı" type="range" min="${lo}" max="${hi}" step="1" value="${p.f}">
+  <div class="ctrl-ends"><span>${lo} mm (Geniş)</span><span>${hi} mm (Dar)</span></div>
+ </div>
+ <div class="ctrl-card is-aperture">
+  <div class="ctrl-top"><span class="ctrl-lbl"><i class="iris-ico"></i>Diyafram (f)</span><span class="ctrl-val-pill ap-val">f/${p.n}</span></div>
+  <input type="range" aria-label="Diyafram" min="0" max="${F.length-1}" value="${F.indexOf(p.n)}">
+  <div class="ctrl-ends"><span>f/2.8 (Açık · Sığ)</span><span>f/22 (Kısık · Geniş)</span></div>
+ </div>
+ <div class="ctrl-card">
+  <div class="ctrl-top"><span class="ctrl-lbl">Netleme Noktası &amp; Mesafe</span>${numInp('s','Netleme (m)',.2,1000)}</div>
+  <select aria-label="Netlik noktası" class="target"></select>
+  <input aria-label="Netleme mesafesi" type="range" min="0" max="10000">
+  <div class="special"><div><button type="button">∞ Sonsuz</button><output></output></div><div><button type="button">H Hiperfokal</button><output></output></div></div>
+ </div>
+ <div class="ctrl-card">
+  <div class="ctrl-top"><span class="ctrl-lbl">Hazır Senaryo</span></div>
+  <select aria-label="Ders seç">${opts(['Örnek çekimler',...lessons],lessons.indexOf(p.title)+1)}</select>
+ </div>
+</aside><figure><div class="view"><canvas width="960" height="540"></canvas><div class="hud"></div></div><canvas class="ruler" width="960" height="210"></canvas></figure><aside class="metrics-col"></aside><div class="tools"><div class="tools-inner"><label><span class="t-head"><span>Geri ↔ İleri</span><b class="travel"></b></span><input aria-label="Geri İleri" type="range" min="-6" max="1" step=".01" value="${p.travel}"></label><label><span class="t-head"><span>Sol ↔ Sağ</span><b class="side"></b></span><input aria-label="Sol Sağ" type="range" min="-1" max="1" step=".01" value="${p.side}"></label><label><span class="t-head"><span>Aşağı ↔ Yukarı</span><b class="elev"></b></span><input aria-label="Kamera Yüksekliği" type="range" min="${ELEV_MIN}" max="${ELEV_MAX}" step="1" value="${p.elevCm||ELEV_EYE}"></label></div></div>`
+const metricsEl=el.querySelector('.metrics-col')
+let [sensor,target,lesson]=el.querySelectorAll('select'),[zoom,iris,dist,travel,side,elev]=el.querySelectorAll('[type=range]'),[inf,hyp]=el.querySelectorAll('button'),cv=el.querySelector('.ruler'),view=el.querySelector('canvas')
+sensor.onchange=()=>{
+ const oldCrop=Math.hypot(36,24)/Math.hypot(p.w,p.h),oldEq=p.f*oldCrop
+ p.sensor=sensor.selectedIndex;[,p.w,p.h,p.c]=sensors[p.sensor]
+ const newCrop=Math.hypot(36,24)/Math.hypot(p.w,p.h),[nLo,nHi]=getLensRange(p)
+ p.f=Math.max(nLo,Math.min(nHi,Math.round(oldEq/newCrop)))
+ build()
+}
+if(dual){let edit=document.createElement('button');edit.className='editbtn';edit.textContent='AB'[i]+' ayarlarını aç';edit.onclick=()=>{let on=el.classList.toggle('edit');edit.textContent='AB'[i]+(on?' ayarlarını kapat':' ayarlarını aç')};el.prepend(edit)}
 inf.title='En uzak konuyu en net görmek için'
 hyp.title='Ön plandan sonsuza kadar kabul edilebilir netlik için'
 let special='',stamp='',key=()=>[p.sensor,p.c,p.w,p.h,p.f,p.n,p.s].join('/')
 function mark(mode){special=mode;stamp=key();draw()}
 target.onchange=()=>{if(!target.selectedIndex){dist.focus();return}if(target.selectedIndex){p.s=p.z[target.selectedIndex-1];p.note='Netlik düzlemi · '+names[target.selectedIndex-1]+' · '+m(p.s);draw()}}
-view.onclick=e=>{if(!view.hits)return;let r=view.getBoundingClientRect(),x=(e.clientX-r.left)*960/r.width,y=(e.clientY-r.top)*470/r.height;let j=near(view.hits,x,y,65);if(j>=0){p.s=p.z[j];p.note='Seçili nesne · '+names[j];draw()}}
+view.onclick=e=>{if(!view.hits)return;let r=view.getBoundingClientRect(),x=(e.clientX-r.left)*960/r.width,y=(e.clientY-r.top)*540/r.height;let j=near(view.hits,x,y,65);if(j>=0){p.s=p.z[j];p.note='Seçili nesne · '+names[j];draw()}}
 function near(hits,x,y,max){let j=-1;hits.forEach(([a,b],k)=>{let d=Math.hypot(x-a,y-b);if(d<max){max=d;j=k}});return j}
-function position(){let j=item.selectedIndex;move.value=1000*Math.log(p.z[j]/.2)/Math.log(5000);el.querySelector('.pos').textContent=names[j]+' · '+m(p.z[j])}
-item.onchange=position
-move.oninput=()=>{let j=item.selectedIndex;p.note='Nesne taşındı.';p.s=p.z[j]=Math.max(p.f/1000+.02,.2*5000**(move.value/1000));draw()}
 side.oninput=()=>{p.side=+side.value;draw()}
+elev.oninput=()=>{p.elevCm=Math.round(+elev.value);draw()}
 travel.oninput=()=>{applyTravel(p,+travel.value);travel.value=p.travel;draw()}
-lesson.onchange=()=>{let j=lesson.selectedIndex-1;if(j<0)return;[p.f,p.n,p.s]=sets[j];if(j==5)p.s=calc(p).H;p.title=lessons[j];p.side=p.travel=0;p.z=fresh().z;if(j==1)p.z[3]=16;if(j!=5){p.z[1]=p.s;if(j==4){p.z[0]=p.s;p.z[1]=3;p.side=-.21;}if(j==3)p.z[2]=6.3;}p.note=lessons[j]+' · '+['Açık diyafram konuyu çevresinden ayırır.','Kısa odak ve kısık diyafram geniş bir alanı kapsar.','Önceden netleme hızlı çekimi kolaylaştırır.','İki kişinin de netlik bandında olup olmadığını kontrol et.','Yaklaştıkça net alan daralır.','Yaklaşık H/2’den sonsuza kadar kabul edilebilir netlik.','Arka plan uzaklaştıkça bulanıklık artar.'][j];build()}
+lesson.onchange=()=>{
+ let j=lesson.selectedIndex-1;if(j<0)return
+ const [eqF,apV,distV]=setsEq[j]
+ const crop=Math.hypot(36,24)/Math.hypot(p.w,p.h),[nLo,nHi]=getLensRange(p)
+ p.f=Math.max(nLo,Math.min(nHi,Math.round(eqF/crop)))
+ p.n=clampStop(apV);p.s=distV
+ if(j==5)p.s=calc(p).H
+ p.title=lessons[j];p.side=p.travel=0;p.elevCm=ELEV_EYE;p.z=fresh().z
+ if(j!=5&&j!=4){p.z[1]=Math.max(PATH_MIN,Math.min(PATH_MAX,p.s));if(j==3){p.z[2]=6.5;p.z[3]=7.2}}
+ if(j==4){p.s=FIXED_Z[0];p.side=-.26;p.elevCm=60}
+ p.note=lessons[j]+' · '+['Açık diyafram Selen’i arka plandan ayırır.','Kısa odak ve kısık diyafram geniş bir alanı kapsar.','Önceden netleme hızlı çekimi kolaylaştırır.','Selen, Nagihan ve Nail’in netlik bandında olup olmadığını kontrol et.','Yaklaştıkça net alan daralır (Çiçek · 1,4 m · alçak açı).','Yaklaşık H/2’den sonsuza kadar kabul edilebilir netlik.','Arka plan uzaklaştıkça bulanıklık artar.'][j]
+ build()
+}
 inf.onclick=()=>{p.s=0;mark('inf')};hyp.onclick=()=>{p.s=calc(p).H;mark('hyp')}
-zoom.oninput=()=>{p.f=Math.round(+zoom.value);draw()};iris.oninput=()=>{let old=calc(p).D,n=p.n;p.n=F[iris.value];p.note='f/'+n+' → f/'+p.n+' · '+(p.n>n?'Açıklık küçüldü.':'Açıklık büyüdü.')+' Net alan '+m(old)+' → '+m(calc(p).D);draw()}
+zoom.oninput=()=>{p.f=Math.round(+zoom.value);draw()};iris.oninput=()=>{let old=calcEff(p).D,n=p.n;p.n=F[iris.value];p.note='f/'+n+' → f/'+p.n+' · '+(p.n>n?'Açıklık küçüldü.':'Açıklık büyüdü.')+' Net alan '+m(old)+' → '+m(calcEff(p).D);draw()}
 dist.oninput=()=>{p.note='Netleme mesafesi değişti.';p.s=.2*5000**(dist.value/10000);draw()}
-el.querySelectorAll('[data-k]').forEach(x=>{x.onkeydown=e=>{if(e.key=='Enter')x.blur()};x.onchange=()=>{let v=Number(x.value.replace(',','.'));if(v>=+x.dataset.min&&v<=+x.dataset.max&&(x.dataset.k!='s'||v*1000>p.f)&&(x.dataset.k!='f'||!p.s||v<p.s*1000))p[x.dataset.k]=v;else alert('Aralık '+x.dataset.min+' – '+x.dataset.max+'. Netleme mesafesi odak uzaklığından büyük olmalı.');draw()}})
-// Alt ölçekte hem nesneleri hem de altın kamerayı (ileri-geri & sol-sağ) doğrudan sürükleme
-let drag=-1,dragCam=false,xy=e=>[(e.clientX-cv.getBoundingClientRect().left)*960/cv.clientWidth,(e.clientY-cv.getBoundingClientRect().top)*190/cv.clientHeight]
+el.querySelectorAll('[data-k]').forEach(x=>{x.onkeydown=e=>{if(e.key=='Enter')x.blur()};x.onchange=()=>{let v=Number(x.value.replace(',','.'));if(v>=+x.dataset.min&&v<=+x.dataset.max&&(x.dataset.k!='s'||v*1000>p.f)&&(x.dataset.k!='f'||!p.s||v<p.s*1000)){p[x.dataset.k]=v;if(x.dataset.k==='w'||x.dataset.k==='h'){build();return}}else alert('Aralık '+x.dataset.min+' – '+x.dataset.max+'. Netleme mesafesi odak uzaklığından büyük olmalı.');draw()}})
+// Alt krokide: 1) En soldaki yükseklik çubuğu (40 cm ↔ 200 cm), 2) Altın kamera (Geri↔İleri & Sol↔Sağ), 3) Selen/Nagihan/Nail (yol boyunca)!
+let drag=-1,dragCam=false,dragElev=false,xy=e=>[(e.clientX-cv.getBoundingClientRect().left)*960/cv.clientWidth,(e.clientY-cv.getBoundingClientRect().top)*210/cv.clientHeight]
 cv.onpointerdown=e=>{
  let [x,y]=xy(e)
- if(cv.camHit&&Math.hypot(x-cv.camHit[0],y-cv.camHit[1])<34){
+ if(cv.elevBox&&x>=cv.elevBox[0]&&x<=cv.elevBox[2]&&y>=cv.elevBox[1]&&y<=cv.elevBox[3]){
+  dragElev=true;cv.setPointerCapture(e.pointerId);cv.style.cursor='ns-resize'
+  const frac=1-Math.max(0,Math.min(1,(y-62)/96))
+  p.elevCm=Math.round(ELEV_MIN+frac*(ELEV_MAX-ELEV_MIN))
+  draw();return
+ }
+ if(cv.camHit&&Math.hypot(x-cv.camHit[0],y-cv.camHit[1])<32){
   dragCam=true;cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing';return
  }
- drag=near(cv.hit,x,y,45)
- if(drag>=0){cv.setPointerCapture(e.pointerId);p.s=p.z[drag];p.note='Seçili nesne · '+names[drag];draw()}
+ const hitIdx=near(cv.hit,x,y,42)
+ if(hitIdx>=0){
+  p.s=p.z[hitIdx];p.note='Seçili nesne · '+names[hitIdx]
+  if(MOVABLE.includes(hitIdx)){
+   drag=hitIdx;cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'
+  }
+  draw()
+ }
 }
 cv.onpointermove=e=>{
  let [x,y]=xy(e)
+ if(dragElev){
+  // Yukarı (y=62) -> 200 cm, Göz hizası (155 cm), Aşağı (y=158) -> 40 cm
+  const frac=1-Math.max(0,Math.min(1,(y-62)/96))
+  p.elevCm=Math.round(ELEV_MIN+frac*(ELEV_MAX-ELEV_MIN))
+  draw();return
+ }
  if(dragCam){
-  // Yatay sürükleme (24..78 px -> travel -6..+1 m), dikey sürükleme (64..136 px -> side -1..+1 m)
-  const targetT=-6+Math.max(0,Math.min(1,(x-24)/54))*7
-  const targetS=-1+Math.max(0,Math.min(1,(y-64)/72))*2
+  const targetT=-6+Math.max(0,Math.min(1,(x-56)/62))*7
+  const targetS=-1+Math.max(0,Math.min(1,(y-70)/80))*2
   applyTravel(p,targetT)
   p.side=+targetS.toFixed(2)
   draw();return
  }
  if(drag>=0){
-  p.s=p.z[drag]=Math.max(.2,p.f/1000+.01,Math.min(1000,.2*5000**((x-105)/815)));draw();return
+  const rawD=.2*5000**((x-145)/785)
+  p.s=p.z[drag]=Math.max(PATH_MIN,Math.min(PATH_MAX,rawD));draw();return
  }
- const overCam=cv.camHit&&Math.hypot(x-cv.camHit[0],y-cv.camHit[1])<34
- const overObj=cv.hit&&near(cv.hit,x,y,45)>=0
- cv.style.cursor=(overCam||overObj)?'grab':'crosshair'
+ const overElev=cv.elevBox&&x>=cv.elevBox[0]&&x<=cv.elevBox[2]&&y>=cv.elevBox[1]&&y<=cv.elevBox[3]
+ const overCam=cv.camHit&&Math.hypot(x-cv.camHit[0],y-cv.camHit[1])<32
+ const hitIdx=cv.hit?near(cv.hit,x,y,42):-1
+ cv.style.cursor=overElev?'ns-resize':((overCam||(hitIdx>=0&&MOVABLE.includes(hitIdx)))?'grab':(hitIdx>=0?'pointer':'crosshair'))
 }
-cv.onpointerup=cv.onpointercancel=()=>{drag=-1;dragCam=false;cv.style.cursor='crosshair'}
+cv.onpointerup=cv.onpointercancel=()=>{drag=-1;dragCam=false;dragElev=false;cv.style.cursor='crosshair'}
 let originalKey=key()
 el.redraw=()=>{
 if(originalKey!==key()&&['Hiperfokal','Sonsuza netleme','Bölgesel netleme'].includes(p.title)){p.title='Serbest çekim';lesson.selectedIndex=0}
 if(p.s&&p.s*1000<=p.f)p.s=p.f/1000+.01
-let {a,b,D,H,rows}=calc(p)
-el.querySelectorAll('[data-k]').forEach(x=>{let k=x.dataset.k;x.value=k=='s'&&!p.s?'∞':String(+p[k].toFixed(k=='c'?4:2)).replace('.',',');x.parentElement.classList.toggle('diff',dual&&p[k]!=states[1-i][k])})
+let {a,b,D,H,rows}=calcEff(p)
+el.querySelectorAll('[data-k]').forEach(x=>{let k=x.dataset.k;x.value=k=='s'&&!p.s?'∞':String(+p[k].toFixed(k=='c'?4:2)).replace('.',',');x.closest('.ctrl-card')?.classList.toggle('diff',dual&&p[k]!=states[1-i][k])})
 ;[sensor,target,iris].forEach((x,j)=>{let k=['sensor','s','n'][j];x.classList.toggle('diff',dual&&p[k]!=states[1-i][k])})
 zoom.value=p.f;dist.value=p.s?10000*Math.log(p.s/.2)/Math.log(5000):10000
-iris.previousSibling.querySelector('b').textContent='f/'+p.n;el.querySelector('i').style.setProperty('--iris',Math.min(45,50-44/p.n)+'%')
-el.lastChild.innerHTML='<small>'+('AB'[i])+'　/　ALAN DERİNLİĞİ</small><br><strong>'+m(D)+'</strong>'+Object.entries(rows).map(([k,v])=>'<section tabindex="0" data-tip-key="'+k+'"><span class="row-lbl">'+k+'<span class="row-q" aria-hidden="true">?</span></span><b>'+v+'</b></section>').join('')
-el.lastChild.querySelectorAll('section[data-tip-key]').forEach(sec=>{
+el.querySelector('.ap-val').textContent='f/'+String(p.n).replace('.',',')
+el.querySelector('i.iris-ico').style.setProperty('--iris',Math.min(44,48-42/p.n)+'%')
+// Sağ Sütun · Modern DoF Özet Kartı + Ön/Arka Görsel Oran Çubuğu + 2 Gruplu Metrikler
+const effS=p.s?Math.max(p.f/1000+0.05,p.s-(p.travel||0)):0
+const frontPct=isFinite(D)&&effS?Math.max(4,Math.min(96,(effS-a)/D*100)):(isFinite(D)?50:22)
+const backPct=100-frontPct
+const grp1=['Yakın sınır','Uzak sınır','Hiperfokal','Ön alan','Arka alan','Ön / arka']
+const grp2=['Sensör (mm)','Çarpan','35 mm eşdeğer','Yatay / dikey','Kadraj eni ≈','Giriş pupili']
+const renderRows=keys=>keys.map(k=>'<section tabindex="0" data-tip-key="'+k+'"><span class="row-lbl">'+k+'<span class="row-q" aria-hidden="true">?</span></span><b>'+rows[k]+'</b></section>').join('')
+metricsEl.innerHTML=`<div class="dof-hero"><small>${'AB'[i]} · ALAN DERİNLİĞİ</small><strong>${m(D)}</strong><div class="dof-split" aria-hidden="true"><span class="sp-front" style="width:${frontPct.toFixed(1)}%"></span><span class="sp-back" style="width:${backPct.toFixed(1)}%"></span></div><div class="dof-split-lbl"><span>Ön ${isFinite(D)?fmt(frontPct,0)+'%':'—'}</span><span>Arka ${isFinite(D)?fmt(backPct,0)+'%':'∞'}</span></div></div><div class="metric-grp">Netlik Sınırları</div>${renderRows(grp1)}<div class="metric-grp">Optik &amp; Kadraj</div>${renderRows(grp2)}`
+metricsEl.querySelectorAll('section[data-tip-key]').forEach(sec=>{
  const k=sec.dataset.tipKey,txt=ROW_TIPS[k]
  sec.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')showTip(k,txt,sec)})
  sec.addEventListener('pointerleave',hideTip)
@@ -337,75 +575,430 @@ let [o1,o2]=el.querySelectorAll('output')
 o1.textContent=special=='inf'?'Yakın '+m(a):''
 o2.textContent=special=='hyp'?'H = '+m(H):''
 inf.classList.toggle('active',special=='inf');hyp.classList.toggle('active',special=='hyp')
-travel.value=p.travel;side.value=p.side
+travel.value=p.travel;side.value=p.side;elev.value=p.elevCm||ELEV_EYE
 el.querySelector('.travel').textContent=fmt(p.travel)+' m'
 el.querySelector('.side').textContent=fmt(p.side)+' m'
-el.querySelector('.eq').textContent=p.sensor==1?'': '('+fmt(p.f*Math.hypot(36,24)/Math.hypot(p.w,p.h),1)+' mm Full Frame eşdeğeri)'
+const cmVal=p.elevCm||ELEV_EYE
+const elevTag=cmVal<115?' (Çömel)':(cmVal>175?' (Yukarı)':' (Göz hizası)')
+el.querySelector('.elev').textContent=cmVal+' cm'+elevTag
+el.querySelector('.eq').textContent=p.sensor==1?'Full Frame gerçek odak':'FF eşdeğeri: '+fmt(p.f*Math.hypot(36,24)/Math.hypot(p.w,p.h),1)+' mm'
 target.innerHTML=opts(['Elle netleme',...names.map((x,k)=>x+' · '+m(p.z[k]))],p.z.indexOf(p.s)+1)
-position()
-el.querySelector('.hud').innerHTML='<b>'+('AB'[i])+'　'+p.title+'</b><br>'+sensors[p.sensor][0]+'　'+fmt(p.f)+' mm　f/'+fmt(p.n)+'　'+m(p.s||Infinity)
+el.querySelector('.hud').innerHTML='<b>'+('AB'[i])+' · '+p.title+'</b><br>'+sensors[p.sensor][0]+' · '+fmt(p.f)+' mm · f/'+fmt(p.n)+' · '+m(p.s||Infinity)
 scene(cv,p,a,b,view)}
 });draw()}
-function draw(){for(let el of main.children)el.redraw();try{localStorage.ug5Now=JSON.stringify([states,dual])}catch{}}
+function draw(){for(let el of main.children)el.redraw();try{localStorage.ug8Now=JSON.stringify([states,dual])}catch{}}
 function scene(cv,p,a,b,v){
-let g=cv.getContext('2d'),green='#9caab3',gold='#ffce84'
-let X=d=>Math.min(925,Math.max(105,105+815*Math.log(d/.2)/Math.log(5000)))
-g.fillStyle='#141a1e';g.fillRect(0,0,960,190)
-function text(t,x,y,c='#faf6ef',sz=20){g.font='500 '+sz+'px system-ui';g.fillStyle=c;g.textAlign='center';g.fillText(t,x,y)}
-text('Net alan   '+m(a)+' – '+m(b),256,28,green,22);text('Kamerayı veya nesneleri sürükle · m (log)',735,28,'#cfd4cf',16)
-// Kamera hareket alanı (sol-sağ ve geri-ileri kılavuz kutusu)
-g.strokeStyle='rgba(255,206,132,0.24)';g.setLineDash([4,4]);g.lineWidth=1.5
-g.strokeRect(8,50,90,100)
-g.setLineDash([])
-text('Sol',53,45,'#b5afa3',12);text('Sağ',53,164,'#b5afa3',12)
-// Kamera konumu (merkez: travel -6..+1 -> x: 24..78, side -1..+1 -> y: 64..136)
-const camX=24+((p.travel+6)/7)*54
-const camY=64+((p.side+1)/2)*72
+const H=210,g=cv.getContext('2d'),gold='#efc584',emr='#6ee09a'
+const X=d=>Math.min(930,Math.max(145,145+785*Math.log(Math.max(0.2,d)/.2)/Math.log(5000)))
+const rr=(x,y,w,h,r)=>{g.beginPath();g.roundRect?g.roundRect(x,y,w,h,r):g.rect(x,y,w,h)}
+const text=(t,x,y,c='#faf6ef',sz=14,wt='500',al='center')=>{g.font=wt+' '+sz+'px "DM Sans",system-ui,sans-serif';g.fillStyle=c;g.textAlign=al;g.fillText(t,x,y)}
+
+// 1. Zengin Koyu Optik Stüdyo Zemini
+const bgG=g.createLinearGradient(0,0,0,H)
+bgG.addColorStop(0,'#111518');bgG.addColorStop(0.84,'#161c20');bgG.addColorStop(1,'#0e1215')
+g.fillStyle=bgG;g.fillRect(0,0,960,H)
+
+// Üst başlık şeridi (Net alan rozeti + kullanım ipucu)
+g.fillStyle='rgba(255,255,255,0.03)';g.fillRect(0,0,960,36)
+g.strokeStyle='rgba(255,255,255,0.08)';g.lineWidth=1;g.beginPath();g.moveTo(0,36.5);g.lineTo(960,36.5);g.stroke()
+// Net alan yeşil rozeti
+g.fillStyle='rgba(110,224,154,0.14)';rr(14,7,258,23,11);g.fill()
+g.strokeStyle='rgba(110,224,154,0.42)';g.lineWidth=1;g.stroke()
+g.fillStyle=emr;g.beginPath();g.arc(27,18.5,4,0,7);g.fill()
+text('Net alan:  '+m(a)+' – '+m(b),38,23,emr,13,'700','left')
+text('Kamerayı (Geri/İleri · Sol/Sağ · Aşağı/Yukarı) veya Selen · Nagihan · Nail’i sürükle',944,23,'#b6bec2',12.5,'500','right')
+
+// 2. Logaritmik Mesafe Izgarası & Alt Cetvel Bandı
+const ticks=[.2,.5,1,2,5,10,20,50,100,250,1000]
+g.fillStyle='rgba(0,0,0,0.28)';g.fillRect(0,180,960,30)
+g.strokeStyle='rgba(255,255,255,0.09)';g.beginPath();g.moveTo(0,180.5);g.lineTo(960,180.5);g.stroke()
+ticks.forEach(d=>{
+ const tx=X(d)
+ g.strokeStyle='rgba(255,255,255,0.055)';g.lineWidth=1
+ g.beginPath();g.moveTo(tx,38);g.lineTo(tx,180);g.stroke()
+ g.strokeStyle='rgba(255,255,255,0.26)'
+ g.beginPath();g.moveTo(tx,180);g.lineTo(tx,185);g.stroke()
+ text(fmt(d),tx,199,'#aeb6ba',12,'600')
+})
+text('m',946,199,'#808a90',11,'600')
+
+// 3. Yürünebilir Toprak Yol Bölgesi Bandı (1,8 m – 28 m)
+const xPathL=X(PATH_MIN),xPathR=X(PATH_MAX)
+const pathG=g.createLinearGradient(xPathL,0,xPathR,0)
+pathG.addColorStop(0,'rgba(235,192,125,0.12)');pathG.addColorStop(1,'rgba(235,192,125,0.04)')
+g.fillStyle=pathG;rr(xPathL,46,xPathR-xPathL,126,6);g.fill()
+g.strokeStyle='rgba(235,192,125,0.22)';g.setLineDash([4,4]);g.lineWidth=1;g.stroke();g.setLineDash([])
+text('TOPRAK YOL (1,8 – 28 m)',(xPathL+xPathR)/2,170,'rgba(235,198,132,0.52)',9.5,'700')
+
+// 4. EN SOL: DİKEY KAMERA YÜKSEKLİK ÇUBUĞU (40 cm Çömel ↔ 155 cm Göz Hizası ↔ 200 cm Yukarı Kaldır)
+cv.elevBox=[8,46,38,174]
+g.fillStyle='rgba(255,255,255,0.035)';rr(10,48,26,124,8);g.fill()
+g.strokeStyle='rgba(239,197,132,0.26)';g.lineWidth=1;g.stroke()
+g.strokeStyle='rgba(255,255,255,0.18)';g.lineWidth=3;g.lineCap='round'
+g.beginPath();g.moveTo(23,62);g.lineTo(23,158);g.stroke()
+// Kişilerin göz hizası (155 cm) referans çentiği
+const eyeFrac=(ELEV_EYE-ELEV_MIN)/(ELEV_MAX-ELEV_MIN)
+const eyeY=158-eyeFrac*96
+g.strokeStyle='rgba(239,197,132,0.62)';g.lineWidth=1.6
+g.beginPath();g.moveTo(16,eyeY);g.lineTo(30,eyeY);g.stroke()
+const elevCm=p.elevCm||ELEV_EYE
+const elevFrac=(elevCm-ELEV_MIN)/(ELEV_MAX-ELEV_MIN)
+const elevY=158-elevFrac*96
+g.strokeStyle=gold;g.lineWidth=3.5
+g.beginPath();g.moveTo(23,eyeY);g.lineTo(23,elevY);g.stroke()
+g.fillStyle=gold;g.beginPath();g.arc(23,elevY,6.5,0,7);g.fill()
+g.strokeStyle='#141a1e';g.lineWidth=1.6;g.stroke()
+text('↑',23,57,'#c4beb2',10,'700')
+text('↓',23,169,'#c4beb2',10,'700')
+text(elevCm+'cm',23,198,gold,10,'700')
+
+// 5. SOL KUTU: KAMERA KONUM ALANI (Geri ↔ İleri & Sol ↔ Sağ) + GERÇEK GÖRÜŞ AÇISI KONİSİ!
+g.fillStyle='rgba(255,206,132,0.03)';rr(42,48,92,124,8);g.fill()
+g.strokeStyle='rgba(239,197,132,0.28)';g.setLineDash([3,3]);g.lineWidth=1.2;g.stroke();g.setLineDash([])
+// İnce merkez kılavuz artısı
+g.strokeStyle='rgba(255,255,255,0.08)';g.lineWidth=1
+g.beginPath();g.moveTo(88,52);g.lineTo(88,168);g.moveTo(46,110);g.lineTo(130,110);g.stroke()
+text('SOL',88,59,'#8f999e',9.5,'700')
+text('SAĞ',88,168,'#8f999e',9.5,'700')
+const camX=56+((p.travel+6)/7)*62
+const camY=70+((p.side+1)/2)*80
 cv.camHit=[camX,camY]
-// Kamera görüş konisi (kameradan sahneye uzanan yumuşak altın ışık açısı)
-g.fillStyle='rgba(255,206,132,0.08)'
-g.beginPath();g.moveTo(camX+17,camY);g.lineTo(935,Math.max(36,camY-54));g.lineTo(935,Math.min(158,camY+54));g.closePath();g.fill()
-// Net alan çizgileri (Yakın, Netlik, Uzak)
-for(let x of [a,b,p.s||Infinity]){g.fillStyle=x==p.s||!p.s&&x===Infinity?gold:green;g.fillRect(X(x),42,2,110)}
-// Sürüklenebilir altın kamera simgesi (merkezli)
-g.fillStyle='rgba(255,206,132,0.22)';g.beginPath();g.arc(camX,camY,20,0,7);g.fill()
-g.fillStyle=gold;g.fillRect(camX-14,camY-10,24,20);g.fillRect(camX+10,camY-6,7,12)
-g.fillStyle='#141a1e';g.fillRect(camX-8,camY-13,10,3.5)
-for(let d of [.2,.5,1,2,5,10,20,50,100,250,1000])text(fmt(d),X(d),178,'#ddd',17)
-cv.hit=p.z.map((d,j)=>{let x=X(d),y=j%2?118:65,c=d==p.s?gold:'#fff';g.fillStyle=c;g.beginPath();g.arc(x,y-8,6,0,7);g.fill();text(names[j],x,y+17,c,17);return [x,y]})
+
+// Gerçek objektif yatay görüş açısı konisi (odak kısaldıkça genişler, telede daralır!)
+const halfFov=Math.atan(p.w/(2*p.f))
+const coneSpread=Math.min(72,Math.max(16,Math.tan(halfFov)*135))
+const coneG=g.createLinearGradient(camX+16,0,930,0)
+coneG.addColorStop(0,'rgba(239,197,132,0.22)');coneG.addColorStop(0.55,'rgba(239,197,132,0.07)');coneG.addColorStop(1,'rgba(239,197,132,0.02)')
+g.fillStyle=coneG
+g.beginPath()
+g.moveTo(camX+15,camY)
+g.lineTo(932,Math.max(38,camY-coneSpread))
+g.lineTo(932,Math.min(179,camY+coneSpread))
+g.closePath();g.fill()
+g.strokeStyle='rgba(239,197,132,0.22)';g.setLineDash([5,5]);g.lineWidth=1
+g.beginPath()
+g.moveTo(camX+15,camY);g.lineTo(932,Math.max(38,camY-coneSpread))
+g.moveTo(camX+15,camY);g.lineTo(932,Math.min(179,camY+coneSpread))
+g.stroke();g.setLineDash([])
+
+// 6. AYDINLATILMIŞ NET ALAN BANDI [mapA .. mapB] & ALTIN NETLİK DÜZLEMI
+const mapA=Math.max(0.2,a+(p.travel||0))
+const mapB=isFinite(b)?Math.max(0.2,b+(p.travel||0)):1000
+const mapS=p.s?Math.max(0.2,p.s):1000
+const xA=X(mapA),xB=X(mapB),xS=X(mapS)
+
+const dofG=g.createLinearGradient(xA,0,xB,0)
+dofG.addColorStop(0,'rgba(110,224,154,0.18)')
+dofG.addColorStop(0.5,'rgba(110,224,154,0.11)')
+dofG.addColorStop(1,'rgba(110,224,154,0.18)')
+g.fillStyle=dofG;g.fillRect(xA,42,Math.max(3,xB-xA),137)
+// Yakın & Uzak sınır çizgileri
+g.fillStyle=emr;g.fillRect(xA-1,42,2,137)
+if(isFinite(b))g.fillRect(xB-1,42,2,137)
+// Altın netlik düzlemi lazer çizgisi + üst etiket
+g.fillStyle=gold;g.fillRect(xS-1.2,39,2.4,141)
+g.fillStyle='rgba(239,197,132,0.18)';rr(xS-24,38,48,14,4);g.fill()
+text('NETLİK',xS,48,gold,8.5,'700')
+
+// 7. ÜSTTEN GÖRÜNÜMLÜ ŞIK 2B AYNASIZ KAMERA SİMGESİ
+g.save();g.translate(camX,camY)
+// Yumuşak hale
+const chG=g.createRadialGradient(0,0,4,0,0,22)
+chG.addColorStop(0,'rgba(239,197,132,0.34)');chG.addColorStop(1,'rgba(239,197,132,0)')
+g.fillStyle=chG;g.beginPath();g.arc(0,0,22,0,7);g.fill()
+// Kamera gövdesi (altın-bronz metalik üst görünüm)
+g.fillStyle='#2a3034';rr(-14,-11,22,22,4);g.fill()
+g.strokeStyle=gold;g.lineWidth=1.6;g.stroke()
+// Vizör çıkıntısı & deklanşör düğmesi
+g.fillStyle=gold;rr(-11,-8,14,16,3);g.fill()
+g.fillStyle='#161a1d';g.beginPath();g.arc(2,-6,2.2,0,7);g.fill()
+// Objektif namlusu + mavi cam yansıması
+g.fillStyle='#3a4248';rr(8,-7,10,14,2.5);g.fill()
+g.strokeStyle='#aeb8be';g.lineWidth=1;g.stroke()
+g.fillStyle='#68c4ff';g.fillRect(17,-5,2,10)
+g.restore()
+
+// 8. 2B KONU İKONLARI & SÜRÜKLENEBİLİR RENKLİ KİŞİ PİMLERİ (3 satır — sıfır etiket çakışması!)
+const rowY=[68,144,106,68,144,106,68]
+const personCol={1:'#e54b3c',2:'#eab126',3:'#36a374'} // Selen=kırmızı, Nagihan=hardal, Nail=yeşil!
+const drawFixedIcon=(j,x,y,col)=>{
+ g.save();g.translate(x,y)
+ if(j===0){ // Mini sarı çiçek
+  g.fillStyle=col
+  for(let k=0;k<6;k++){const a=k*Math.PI/3;g.beginPath();g.arc(Math.cos(a)*5,Math.sin(a)*5,2.6,0,7);g.fill()}
+  g.fillStyle='#5c3114';g.beginPath();g.arc(0,0,2.8,0,7);g.fill()
+ }else if(j===4){ // Mini elma ağacı
+  g.fillStyle='#8c623d';g.fillRect(-1.8,1,3.6,6)
+  g.fillStyle=col;g.beginPath();g.arc(0,-3.5,6.5,0,7);g.fill()
+  g.fillStyle='#e54b3c';g.beginPath();g.arc(-2.5,-4.5,1.5,0,7);g.arc(2.8,-2.5,1.5,0,7);g.fill()
+ }else if(j===5){ // Mini kır evi
+  g.fillStyle='#e6d5b8';g.fillRect(-6,-2,12,8)
+  g.fillStyle=col;g.beginPath();g.moveTo(-8,-1);g.lineTo(0,-8.5);g.lineTo(8,-1);g.closePath();g.fill()
+  g.fillStyle='#63422b';g.fillRect(-2,1,4,5)
+ }else if(j===6){ // Mini karlı dağ
+  g.fillStyle=col;g.beginPath();g.moveTo(-9,6);g.lineTo(0,-8);g.lineTo(9,6);g.closePath();g.fill()
+  g.fillStyle='#ffffff';g.beginPath();g.moveTo(-3.2,-3);g.lineTo(0,-8);g.lineTo(3.2,-3);g.lineTo(0,-1.5);g.closePath();g.fill()
+ }
+ g.restore()
+}
+
+cv.hit=p.z.map((d,j)=>{
+ const x=X(d),y=rowY[j],isSel=Math.abs(d-(p.s||-1))<1e-6,isMob=MOVABLE.includes(j)
+ // Eksen hizalaması için ince dikey rehber çizgisi
+ g.strokeStyle=isSel?'rgba(239,197,132,0.45)':'rgba(255,255,255,0.12)'
+ g.setLineDash([2,3]);g.lineWidth=1
+ g.beginPath();g.moveTo(x,y+14);g.lineTo(x,180);g.stroke();g.setLineDash([])
+
+ if(isMob){
+  const col=personCol[j]
+  if(isSel){
+   g.fillStyle='rgba(239,197,132,0.28)';g.beginPath();g.arc(x,y-8,14,0,7);g.fill()
+  }
+  g.fillStyle=col;g.beginPath();g.arc(x,y-8,8.5,0,7);g.fill()
+  g.strokeStyle=isSel?gold:'#ffffff';g.lineWidth=isSel?2.4:1.6;g.stroke()
+  // İç mini kişi başı silüeti
+  g.fillStyle='#fff';g.beginPath();g.arc(x,y-9.5,2.6,0,7);g.fill()
+  g.beginPath();g.arc(x,y-3.5,4.2,Math.PI,0);g.fill()
+  // Şık kapsül isim etiketi
+  g.font='700 12px "DM Sans",system-ui,sans-serif'
+  const tw=g.measureText(names[j]).width+12
+  g.fillStyle=isSel?'rgba(239,197,132,0.95)':'rgba(20,26,30,0.88)'
+  rr(x-tw/2,y+3,tw,17,8);g.fill()
+  g.strokeStyle=isSel?gold:col;g.lineWidth=1.2;g.stroke()
+  text(names[j],x,y+15.5,isSel?'#141614':'#faf6ef',11.5,'700')
+ }else{
+  const fCol=j===0?'#f2c94c':(j===4?'#5eb868':(j===5?'#d66a47':'#9cb8cc'))
+  if(isSel){
+   g.fillStyle='rgba(239,197,132,0.22)';g.beginPath();g.arc(x,y-8,13,0,7);g.fill()
+  }
+  drawFixedIcon(j,x,y-8,fCol)
+  g.font='600 11px "DM Sans",system-ui,sans-serif'
+  const tw=g.measureText(names[j]).width+10
+  g.fillStyle=isSel?'rgba(239,197,132,0.92)':'rgba(18,24,28,0.78)'
+  rr(x-tw/2,y+3,tw,16,5);g.fill()
+  g.strokeStyle=isSel?gold:'rgba(255,255,255,0.16)';g.lineWidth=1;g.stroke()
+  text(names[j],x,y+14.5,isSel?'#141614':'#b8c2c7',11,'600')
+ }
+ return [x,y]
+})
 paint(v,p)
 }
-function paint(cv,p){
-let g=cv.getContext('2d'),{s,f,w,n,z}=p
-function box(x,y,W,H,c){g.fillStyle=c;g.fillRect(x,y,W,H)}
-function circle(x,y,r,c){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
-function poly(c,...v){g.beginPath();for(let j=0;j<v.length;j+=2)g.lineTo(v[j],v[j+1]);g.closePath();g.fillStyle=c;g.fill()}
-function txt(t,x,y,c='#fff',size=20){g.fillStyle=c;g.font='500 '+size+'px system-ui';g.textAlign='center';g.fillText(t,x,y)}
-function obj(j){
-if(j==5){poly('#786e76',-660,0,-250,-188,-165,-148,35,-264,280,-90,395,-142,640,0);poly('#ffe5cf',-85,-194,35,-264,142,-188,63,-216,18,-198,0,-222);poly('#535965',-600,0,-342,-130,-48,-50,154,-125,460,0)}
-if(j==4){box(-65,-70,130,70,'#ffe6c2');box(34,-106,13,52,'#815449');poly('#954d35',-78,-68,0,-116,78,-68);box(-14,-45,28,45,'#503c38');for(let x of [-54,30]){box(x,-46,24,26,'#415861');box(x+10,-46,3,26,'#fff')}}
-if(j==3){poly('#543c30',-8,0,-3,-90,4,-100,9,0);for(let t=0;t<75;t++)circle(Math.sin(t*2.4)*Math.sqrt(t)*6,-96+Math.cos(t*2.4)*Math.sqrt(t)*5,17+t%5,['#374e3c','#556638','#87934b','#bba049'][t%4])}
-if(j==1||j==2){let coat=j==1?'#b34927':'#254753';poly('#202632',-19,-85,16,-87,23,0,9,0,-3,-61,-14,0,-26,0);circle(0,-146,19,'#432e28');circle(3,-144,15,'#e8ab81');box(-6,-136,13,16,'#dc966b');poly(coat,-21,-120,16,-124,30,-70,20,-67,13,-96,20,-50,-24,-50,-17,-94,-30,-64,-39,-70);poly('#ffcb74',-17,-124,11,-128,17,-116,-12,-107,-4,-76,-16,-86);circle(0,-162,19,'#513522');box(-31,-160,65,6,'#76472e');circle(9,-145,1.7,'#322')}
-if(!j){box(-2,-108,4,108,'#425333');poly('#60753e',0,-33,-38,-65,-15,-60);for(let t=0;t<10;t++)circle(17*Math.cos(t*.628),-109+17*Math.sin(t*.628),10,'#ffe294');circle(0,-109,11,'#803916')}
+function drawMaskedBgLayer(targetCtx,blurPx,maskFn,drawBgFn){
+ const off=drawMaskedBgLayer._o||(drawMaskedBgLayer._o=document.createElement('canvas'))
+ const msk=drawMaskedBgLayer._m||(drawMaskedBgLayer._m=document.createElement('canvas'))
+ if(off.width!==960||off.height!==540){off.width=960;off.height=540}
+ if(msk.width!==960||msk.height!==540){msk.width=960;msk.height=540}
+ const octx=off.getContext('2d'),mctx=msk.getContext('2d')
+ octx.clearRect(0,0,960,540)
+ octx.save()
+ if(blurPx>0.35)octx.filter='blur('+blurPx.toFixed(1)+'px)'
+ drawBgFn(octx)
+ octx.restore()
+ mctx.clearRect(0,0,960,540)
+ mctx.save();maskFn(mctx);mctx.restore()
+ octx.save();octx.globalCompositeOperation='destination-in';octx.drawImage(msk,0,0);octx.restore()
+ targetCtx.drawImage(off,0,0)
 }
-cv.hits=[];g.save();g.beginPath();g.rect(0,0,960,470);g.clip()
-let sky=g.createLinearGradient(0,0,0,470);['#7396a4','#f6c8a0','#ffe399','#938555','#354d3a'].forEach((x,i)=>sky.addColorStop([0,.4,.52,.6,1][i],x));box(0,0,960,470,sky);circle(700,138,51,'#fff2c0')
-for(let j=0;j<650;j++)circle((j*311)%960,278+j*67%195,1+j%4,'#fedd8030')
-for(let j of [5,4,3,2,1,0].sort((i,j)=>z[j]-z[i])){
-let R=f*960/w/z[j],x=480+([-.21,0,.54,-1.65,5,0][j]-p.side)*R,y=245+Math.min(720,(p.title=="Yakın çekim" ? .116 : .26)*R),scale=Math.min(12,R*[.17,.51,.54,2.2,6,14][j]/160)
-cv.hits[j]=[x,y-scale*[109,146,146,95,43,182][j]]
-if(Math.abs(x-480)>500+scale*700)continue
-let blur=f*f/n*(s?Math.abs(z[j]-s)/z[j]/(1000*s-f):1/(1000*z[j]))*960/w
-g.save();g.filter='blur('+Math.min(28,blur*.4)+'px)';g.translate(x,y);g.scale(scale,scale);obj(j);g.restore()}
+function paint(cv,p){
+const VH=540
+let g=cv.getContext('2d'),{s,f,w,h,n,c:cocLim,z}=p
+const travel=p.travel||0
+const dofRes=calcEff(p)
+const effS=s?Math.max(f/1000+0.05,s-travel):0
+// Gerçek optik DoF [a .. b] sınırlarıyla %100 birebir uyumlu bulanıklık hesabı (kamera travel mesafesi dahil!):
+const blurFor=worldDist=>{
+ const d=Math.max(0.2,worldDist-travel)
+ if(d>=dofRes.a&&d<=dofRes.b)return 0
+ const S=effS?effS*1000:Infinity
+ const D=d*1000
+ const cocMm=isFinite(S)
+  ?((f*f)/n)*Math.abs(D-S)/(D*Math.max(10,S-f))
+  :((f*f)/n)/Math.max(10,D)
+ const excess=Math.max(0,(cocMm-cocLim)/Math.max(0.008,cocLim))
+ return Math.min(24,Math.pow(excess,0.78)*3.8)
+}
+cv.hits=[]
+g.save();g.beginPath();g.rect(0,0,960,VH);g.clip()
+
+// 1. KAMERA KONUMU (Geri ↔ İleri, Sol ↔ Sağ, 40–200 cm Yükseklik) + STANDART 24–70 mm EŞDEĞERİ ZOOM!
+// Varsayılan 155 cm = kişilerin göz hizası!
+// - 40 cm'ye indiğinde (Çömel / Aşağı): kadraj yere, çiçeklere ve botlara iner (zemin yükselir, gökyüzü daralır — doğal yön!)
+// - 200 cm'ye çıktığında (Yukarı kaldır): kadraj yukarı ağaç tepelerine ve gökyüzüne yükselir (yol aşağı iner!)
+const bg=DOF_ASSETS.bg
+const elevCm=p.elevCm||ELEV_EYE
+// Parçalı normalizasyon: 40 cm (Çömel) -> -1.0, 155 cm (Kişilerin göz hizası) -> 0.0, 200 cm (Yukarı kaldır) -> +0.88
+const elevNorm=elevCm<ELEV_EYE?(elevCm-ELEV_EYE)/(ELEV_EYE-ELEV_MIN):((elevCm-ELEV_EYE)/(ELEV_MAX-ELEV_EYE))*0.88
+const eqMm=f*(Math.hypot(36,24)/Math.hypot(w,h))
+// Standart 24–70 mm eşdeğeri doğal zoom eğrisi: 24 mm -> 0.86x geniş, 50 mm -> 1.24x normal, 70 mm -> 1.52x portre!
+const focalZoom=Math.max(0.84,Math.min(2.4,0.86+((eqMm-24)/46)*0.66))
+const travelZoom=1.0+(travel<0?travel*0.024:travel*0.08) // -6m -> 0.856x (geniş), 0m -> 1.00x, +1m -> 1.08x (dar)
+const totalZoom=Math.max(0.78,Math.min(3.2,focalZoom*travelZoom))
+const bgDrawW=1660,bgDrawH=830,bgDrawX=(960-bgDrawW)/2,bgDrawY=(VH-bgDrawH)/2-56
+// Bakış ekseni tam kişilerin göz hizasına (y = 270) kilitlenir
+const bgPivotX=480,bgPivotY=270
+// Sol ↔ Sağ kamera kaydırması (kenar boşluğu bırakmayacak kesin sınırlar)
+const bgLeft=bgPivotX+(bgDrawX-bgPivotX)*totalZoom,bgRight=bgPivotX+(bgDrawX+bgDrawW-bgPivotX)*totalZoom
+const maxPanX=Math.max(0,Math.min(-bgLeft,bgRight-960))
+const bgPanX=Math.max(-maxPanX,Math.min(maxPanX,-(p.side||0)*Math.max(48,maxPanX*0.92)))
+// Aşağı ↔ Yukarı (DOĞRU YÖN: 40 cm çömelince bgPanY < 0 -> zemin/çiçekler/botlar yükselir; 200 cm yukarı kaldırınca bgPanY > 0 -> gökyüzü/tepeler açılır!)
+const bgTop=bgPivotY+(bgDrawY-bgPivotY)*totalZoom,bgBot=bgPivotY+(bgDrawY+bgDrawH-bgPivotY)*totalZoom
+const maxPanUp=Math.max(0,bgBot-VH),maxPanDown=Math.max(0,-bgTop)
+const desiredPanY=elevNorm<0?elevNorm*Math.min(maxPanUp,Math.max(44,maxPanUp*0.92)):elevNorm*Math.min(maxPanDown,Math.max(44,maxPanDown*0.92))
+const bgPanY=Math.max(-maxPanUp,Math.min(maxPanDown,desiredPanY))
+const toBgScreen=(nx,ny)=>{
+ const bx=bgDrawX+nx*bgDrawW,by=bgDrawY+ny*bgDrawH
+ return [bgPivotX+(bx-bgPivotX)*totalZoom+bgPanX,bgPivotY+(by-bgPivotY)*totalZoom+bgPanY]
+}
+const drawBgAt=ctx=>{
+ const sky=ctx.createLinearGradient(0,0,0,VH)
+ sky.addColorStop(0,'#42a3f5');sky.addColorStop(0.50,'#bfe4ff');sky.addColorStop(0.52,'#78b83a');sky.addColorStop(1,'#4c8a22')
+ ctx.fillStyle=sky;ctx.fillRect(0,0,960,VH)
+ if(!bg)return
+ ctx.save()
+ ctx.translate(bgPivotX+bgPanX,bgPivotY+bgPanY)
+ ctx.scale(totalZoom,totalZoom)
+ ctx.translate(-bgPivotX,-bgPivotY)
+ ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high'
+ ctx.drawImage(bg,bgDrawX,bgDrawY,bgDrawW,bgDrawH)
+ ctx.restore()
+}
+
+// Zemin (toprak yol + çimen + ahşap çit + çiçekler) için gerçek sürekli mesafe fonksiyonu zGround(ny):
+// ny = 0.518 (yol tepesi) -> 28 m, ny = 0.985 (en alt kenar) -> 1,8 m, ny = 1.00 -> 1,6 m!
+const zGround=ny=>{
+ const u=Math.max(0,Math.min(1.08,(ny-0.518)/0.467))
+ const tDepth=Math.pow(u,1/0.78)
+ const invD=(1/PATH_MAX)+tDepth*((1/PATH_MIN)-(1/PATH_MAX))
+ return Math.max(1.3,1/invD)
+}
+
+const bMtn=blurFor(z[6])   // 260 m (Dağ & gökyüzü)
+const bHouse=blurFor(z[5]) // 28 m  (Kır evi)
+const bTree=blurFor(z[4])  // 10 m  (Elma ağacı)
+const bFg=blurFor(z[0])    // 1,4 m (Ön çiçek)
+
+// A) Taban: Gökyüzü & Uzak Dağlar (260 m)
+g.save()
+if(bMtn>0.25)g.filter='blur('+bMtn.toFixed(1)+'px)'
+drawBgAt(g)
+g.restore()
+
+if(bg){
+ // B) Ufuk üstüne yükselen 2 büyük sabit yapı: Sağ Kır Evi (28 m) & Sol Elma Ağacı (10 m)
+ const drawVerticalMask=(nx,ny,nrx,nry,inner=0.50)=>(m=>{
+  const [cx,cy]=toBgScreen(nx,ny)
+  const rx=nrx*bgDrawW*totalZoom,ry=nry*bgDrawH*totalZoom
+  m.save();m.translate(cx,cy);m.scale(rx,ry)
+  const gr=m.createRadialGradient(0,0,inner,0,0,1)
+  gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(0.76,'rgba(0,0,0,0.96)');gr.addColorStop(1,'rgba(0,0,0,0)')
+  m.fillStyle=gr;m.beginPath();m.arc(0,0,1,0,Math.PI*2);m.fill();m.restore()
+ })
+ if(Math.abs(bHouse-bMtn)>0.22){
+  drawMaskedBgLayer(g,bHouse,drawVerticalMask(0.76,0.36,0.18,0.24,0.55),drawBgAt)
+ }
+ if(Math.abs(bTree-bMtn)>0.22){
+  drawMaskedBgLayer(g,bTree,drawVerticalMask(0.26,0.33,0.21,0.33,0.54),drawBgAt)
+ }
+
+ // C) TÜM ZEMİN BOYUNCA SÜREKLİ TAM-GENİŞLİK OPTİK ALAN DERİNLİĞİ SÜPÜRMESİ (12 yumuşak yatay şerit: ny=0.51..1.00)!
+ // Oval/yuvarlak kesme izi YOKTUR — toprak yol, çimen, çiçekler ve sağdaki ahşap çit soldan sağa tek bir düzlem gibi netleşip bulanıklaşır!
+ const STRIPS=12
+ const nyStart=0.505,nyEnd=1.01
+ const step=(nyEnd-nyStart)/STRIPS
+ for(let i=0;i<STRIPS;i++){
+  const nyMid=nyStart+(i+0.5)*step
+  const ny0=nyStart+i*step-step*0.45
+  const ny1=nyStart+(i+1)*step+step*0.45
+  const bStrip=blurFor(zGround(nyMid))
+  if(Math.abs(bStrip-bMtn)<0.20&&i===0)continue
+  drawMaskedBgLayer(g,bStrip,m=>{
+   const y0=toBgScreen(0.5,ny0)[1]
+   const yA=toBgScreen(0.5,nyStart+i*step)[1]
+   const yB=toBgScreen(0.5,nyStart+(i+1)*step)[1]
+   const y1=toBgScreen(0.5,ny1)[1]
+   const hSpan=Math.max(2,y1-y0)
+   const gr=m.createLinearGradient(0,y0,0,y1)
+   gr.addColorStop(0,'rgba(0,0,0,0)')
+   gr.addColorStop(Math.max(0.02,Math.min(0.48,(yA-y0)/hSpan)),'rgba(0,0,0,1)')
+   gr.addColorStop(Math.max(0.52,Math.min(0.98,(yB-y0)/hSpan)),'rgba(0,0,0,1)')
+   gr.addColorStop(1,'rgba(0,0,0,0)')
+   m.fillStyle=gr
+   m.fillRect(0,y0,960,hSpan)
+   if(i===STRIPS-1&&yB<VH){m.fillStyle='#000';m.fillRect(0,yB,960,VH-yB+4)}
+  },drawBgAt)
+ }
+}
+
+// Sabit sahne nesnelerinin tıklama & yeşil netlik kutusu konumları (Dağ, Ev, Ağaç, Çiçek)
+cv.hits[6]=toBgScreen(0.525,0.30) // Dağ zirvesi (260 m)
+cv.hits[5]=toBgScreen(0.76,0.37)  // Ev (28 m)
+cv.hits[4]=toBgScreen(0.265,0.33) // Ağaç (10 m)
+cv.hits[0]=toBgScreen(0.135,0.74) // Çiçek (1,4 m)
+
+// 2. ÜÇ SÜRÜKLENEBİLİR 3B KİŞİ (Selen=1, Nagihan=2, Nail=3) — YOLDA SABİT KONUMLARINDA DURURLAR, KAMERA ZOOM'UYLA BİRLİKTE BÜYÜYÜP KÜÇÜLÜRLER!
+const evalRoad=distM=>{
+ const d=Math.max(PATH_MIN,Math.min(PATH_MAX,distM))
+ const tDepth=Math.max(0,Math.min(1,((1/d)-(1/PATH_MAX))/((1/PATH_MIN)-(1/PATH_MAX))))
+ const u=Math.pow(tDepth,0.78)
+ const mu=1-u
+ const cx=mu*mu*mu*0.576+3*mu*mu*u*0.602+3*mu*u*u*0.512+u*u*u*0.472
+ const cy=mu*mu*mu*0.518+3*mu*mu*u*0.575+3*mu*u*u*0.770+u*u*u*0.985
+ return {cx,cy,u,tDepth}
+}
+const personCfg={
+ 1:{roadSide:-0.052,baseH:190,headFrac:0.80,name:'Selen'},
+ 2:{roadSide: 0.044,baseH:194,headFrac:0.81,name:'Nagihan'},
+ 3:{roadSide:-0.022,baseH:202,headFrac:0.82,name:'Nail'}
+}
+;[3,2,1].sort((a,b)=>z[b]-z[a]).forEach(j=>{
+ const cfg=personCfg[j]
+ const rp=evalRoad(z[j])
+ const nx=rp.cx+cfg.roadSide*(0.16+0.84*rp.u)
+ const ny=rp.cy
+ const [x,y]=toBgScreen(nx,ny)
+ const perspMul=Math.max(0.14,Math.min(1.65,Math.pow(3.0/Math.max(PATH_MIN,z[j]),0.78)))
+ // 40 cm'de çömelince ön kişiler hafifçe daha büyük/yakın, 200 cm'de yukarıdan hafifçe daha alçak görünür
+ const elevScale=1+(-elevNorm)*0.06*(0.3+0.7*rp.u)
+ const hPx=Math.min(920,Math.max(22,cfg.baseH*perspMul*totalZoom*elevScale))
+ const sp=DOF_ASSETS.people[j]
+ const wPx=sp?(hPx*(sp.sw/sp.sh)):(hPx*0.44)
+ cv.hits[j]=[x,y-hPx*cfg.headFrac]
+ if(x<-wPx||x>960+wPx)return
+ const blurPx=blurFor(z[j])
+ g.save()
+ if(blurPx>0.25)g.filter='blur('+blurPx.toFixed(1)+'px)'
+ g.fillStyle='rgba(42,26,12,0.34)'
+ g.beginPath();g.ellipse(x,y-2,wPx*0.36,Math.max(2,hPx*0.032),0,0,Math.PI*2);g.fill()
+ if(sp){
+  g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high'
+  g.drawImage(sp.canvas,sp.sx,sp.sy,sp.sw,sp.sh,x-wPx*0.5,y-hPx,wPx,hPx)
+ }else{
+  g.fillStyle=j==1?'#d93a32':(j==2?'#d69b24':'#2d7356')
+  g.beginPath();g.ellipse(x,y-hPx*0.5,wPx*0.38,hPx*0.46,0,0,Math.PI*2);g.fill()
+ }
+ g.restore()
+})
+
+// 3. Sol-alt Sarı Çiçek (1,4 m): yalnızca gerçekten ön planda duran çiçek taç yaprakları için yumuşak ön örtüşme
+if(bg&&Math.abs(bFg-blurFor(zGround(0.77)))>0.25){
+ drawMaskedBgLayer(g,bFg,m=>{
+  const [cx,cy]=toBgScreen(0.13,0.77)
+  const rx=0.13*bgDrawW*totalZoom,ry=0.21*bgDrawH*totalZoom
+  m.save();m.translate(cx,cy);m.scale(rx,ry)
+  const gr=m.createRadialGradient(0,0,0.42,0,0,1)
+  gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(0.70,'rgba(0,0,0,0.92)');gr.addColorStop(1,'rgba(0,0,0,0)')
+  m.fillStyle=gr;m.beginPath();m.arc(0,0,1,0,Math.PI*2);m.fill();m.restore()
+ },drawBgAt)
+}
 
 g.restore()
 let hit=cv.hits[z.indexOf(s)]
-if(hit){let [x,y]=hit;if(x>=0&&x<=960&&y>=0&&y<=470){
+if(hit){let [x,y]=hit;if(x>=0&&x<=960&&y>=0&&y<=VH){
 g.lineWidth=6;g.strokeStyle='#12301c';g.strokeRect(x-21,y-21,42,42);g.strokeStyle='#4cff72';g.lineWidth=3.5;g.strokeRect(x-21,y-21,42,42)}}
 }
 function save(){let k=prompt('Senaryo adı');if(!k)return;records[k]=structuredClone([states,dual]);try{localStorage.ug3Save=JSON.stringify(records)}catch{alert('Tarayıcı kalıcı kayda izin vermedi.')}build()}
-function restore(k){if(k){[states,dual]=structuredClone(records[k]);build()}}
-function png(){let c=document.createElement('canvas'),g=c.getContext('2d');c.width=dual?1920:960;c.height=1480;g.fillStyle='#161719';g.fillRect(0,0,c.width,c.height);main.querySelectorAll('.view canvas').forEach((v,i)=>{g.drawImage(v,960*i,0,960,470);g.drawImage(v.parentElement.nextElementSibling,960*i,470);let p=states[i],r=calc(p);g.fillStyle='#efc584';g.font='27px system-ui';[p.title+'   '+fmt(p.f)+' mm  f/'+fmt(p.n)+'   '+m(p.s||Infinity), 'Uygar Güzel Fotoğraf Akademisi    /    '+('AB'[i])+'    ·    '+sensors[p.sensor][0],'Alan derinliği   '+m(r.D),...Object.entries(r.rows).map(x=>x.join('    '))].forEach((t,j)=>g.fillText(t,i*960+42,770+42*j))});let a=document.createElement('a');a.download='UG-Alan-Derinligi.png';a.href=c.toDataURL();a.click()}
+function restore(k){if(k){const [stArr,d]=structuredClone(records[k]);states=[normalizeState(stArr[0]),normalizeState(stArr[1])];dual=Boolean(d);build()}}
+function png(){let c=document.createElement('canvas'),g=c.getContext('2d');c.width=dual?1920:960;c.height=1580;g.fillStyle='#161719';g.fillRect(0,0,c.width,c.height);main.querySelectorAll('.view canvas').forEach((v,i)=>{g.drawImage(v,960*i,0,960,540);g.drawImage(v.parentElement.nextElementSibling,960*i,540,960,210);let p=states[i],r=calcEff(p);g.fillStyle='#efc584';g.font='27px "DM Sans",system-ui,sans-serif';[p.title+'   '+fmt(p.f)+' mm  f/'+fmt(p.n)+'   '+m(p.s||Infinity), 'Uygar Güzel Fotoğraf Akademisi    /    '+('AB'[i])+'    ·    '+sensors[p.sensor][0],'Alan derinliği   '+m(r.D),...Object.entries(r.rows).map(x=>x.join('    '))].forEach((t,j)=>g.fillText(t,i*960+42,860+42*j))});let a=document.createElement('a');a.download='UG-Alan-Derinligi.png';a.href=c.toDataURL();a.click()}
 build()
 const menu=document.querySelector('.modules')
 document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.open=false})

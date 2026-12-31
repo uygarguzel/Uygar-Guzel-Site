@@ -1,213 +1,182 @@
-<!doctype html>
-<html lang="tr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ölçüm Modları Simülatörü · Uygar Güzel</title>
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ölçüm Modları Simülatörü · Uygar Güzel Fotoğraf Akademisi</title>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<meta name="description" content="Çoklu, Merkez Ağırlıklı, Noktasal ve Parlaklık Ağırlıklı ışık ölçüm modlarını, %18 gri mantığını, EV telafisini, AE-L kilidini ve canlı histogramı gerçek fotoğraflarda deneyimle.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<meta name="description" content="Çoklu (Matris), Merkez Ağırlıklı, Noktasal (Spot) ve Parlaklık Ağırlıklı ışık ölçüm modlarını 3B stüdyo mantar figürleri, canlı histogram, gömülü pozometre, AE-L ve 5 görevle deneyimle.">
 <style>
-*{box-sizing:border-box}
-:root{
- --bg:#101211;--card:#171a18;--card2:#1d211e;--line:#2d312e;
- --ink:#f5f2eb;--muted:#b2b6ae;--gold:#e8c288;--ok:#6fd195;--warn:#f0a85b;--err:#ef7c6d;--sky:#6fb8ff;
-}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,sans-serif;color-scheme:dark;min-height:100dvh}
+:root{--sans:'DM Sans',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--serif:'Iowan Old Style','Baskerville','Palatino Linotype',Georgia,serif}
+*{box-sizing:border-box;font-size:inherit}
+html{background:#121413}
+body{margin:0;min-height:100dvh;--bg:#121413;--panel:#1b1e1c;--card:#232724;--fg:#f6f3eb;--muted:#a4a8a2;--gold:#e3c18c;--green:#6ee09a;--sky:#7ec4ff;--warn:#f5a957;--err:#f07b6e;--line:rgba(255,255,255,.11);--line2:rgba(255,255,255,.18);background:var(--bg);color:var(--fg);font:13px/1.35 var(--sans);-webkit-font-smoothing:antialiased;color-scheme:dark}
+body.light{--bg:#eeede7;--panel:#f8f7f2;--card:#efede6;--fg:#181a17;--muted:#5e625b;--gold:#8b5d22;--green:#197a54;--sky:#1d67a8;--warn:#b36413;--err:#b8382c;--line:rgba(24,26,23,.12);--line2:rgba(24,26,23,.22);color-scheme:light}
+main{width:min(1440px,96%);margin:8px auto 22px}
+small,em,summary{color:var(--gold)}
+p{margin:0}
 a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 [hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
-/* Sticky Üst Bar (#ugTop) */
-#ugTop{position:sticky;top:0;isolation:isolate;z-index:65;box-sizing:border-box;display:block;width:100%;margin:0;padding:0;background:#141614;color:#faf8f3;border-bottom:1px solid #ffffff1c;box-shadow:0 6px 20px rgba(0,0,0,.22);font:14px/1.3 system-ui,sans-serif}
-#ugTop *{box-sizing:border-box}
-#ugTop .ugHead{display:grid;grid-template-columns:1fr minmax(0,auto) 1fr;align-items:center;gap:15px;width:100%;max-width:1520px;min-height:68px;padding:10px clamp(16px,3vw,44px);margin:auto}
-#ugTop .ugHome,#ugTop .ugBack{margin:0;border:0;background:none;display:flex;align-items:center;padding:4px 0;white-space:nowrap;min-height:34px}
-#ugTop .ugHome{justify-self:end}
-#ugTop .ug-name{color:#ddbf91;font:italic 400 clamp(20px,1.8vw,26px)/1.2 'Iowan Old Style',Baskerville,Georgia,serif;letter-spacing:-.02em}
-#ugTop .ugBack{justify-self:start;gap:9px;font:500 14px/1.3 system-ui,sans-serif;color:#cccac5}
-#ugTop .ugBack svg{display:block;flex:none;width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6}
-#ugTop .ugBack:hover,#ugTop .ugHome:hover .ug-name{color:#ffe1ac}
-#ugTop .modules{display:block;position:relative;min-width:0;max-width:52vw;width:fit-content;justify-self:center;text-align:center}
-#ugTop summary{display:flex;align-items:center;justify-content:center;padding:3px 0;gap:10px;list-style:none;cursor:pointer;color:#faf8f3}
-#ugTop summary::-webkit-details-marker{display:none}
-#ugTop summary:after{content:'';display:block;width:8px;height:8px;border:solid #dbbb88;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);flex:none}
-#ugTop details[open] summary:after{transform:translateY(3px) rotate(225deg)}
-#ugTop .ugTitle{display:inline;margin:0;font:500 clamp(22px,2.3vw,34px)/1.14 'Iowan Old Style',Baskerville,Georgia,serif;letter-spacing:-.024em;color:inherit}
-#ugTop .ugTitle em{font:inherit;font-style:italic;color:#debf90}
-#ugTop .ugMenu{position:absolute;z-index:5;top:calc(100% + 7px);left:50%;transform:translateX(-50%);width:min(330px,92vw);max-height:65dvh;overflow:auto;padding:6px;background:#202320;border:1px solid #ffffff2b;box-shadow:0 16px 40px #0007;border-radius:10px}
-#ugTop .ugMenu a{display:block;text-align:left;font:14px/1.35 system-ui;color:#f2efe8;padding:10px 12px;border-radius:5px}
-#ugTop .ugMenu a:is(:hover,:focus,[aria-current]){color:#efcd98;background:#ffffff0e}
-#ugTop .ugTools{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;width:100%;padding:6px 10px;background:#1a1c1a;border-top:1px solid #ffffff12}
-#ugTop .ugTools button{min-height:30px;padding:5px 12px;font:500 12px/1.3 system-ui;border-radius:6px;background:#ffffff08;color:#f2eee7;border:1px solid #ffffff2e}
-#ugTop .ugTools button[aria-pressed=true]{background:var(--gold);color:#141614;border-color:var(--gold);font-weight:650}
-#ugTop .ugTools button:hover{border-color:var(--gold);color:#ffe4b5}
-#ugTop .ugTools button[aria-pressed=true]:hover{color:#141614}
+/* Kompakt Üst Araç Çubuğu & Sahne Şeridi */
+.top-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;padding:6px 10px;background:var(--panel);border:1px solid var(--line);border-radius:11px;margin:0 0 8px}
+.top-tools button{min-height:29px;padding:4.5px 10.5px;font-size:11.8px;font-weight:500}
+.tool-sep{width:1px;height:16px;background:var(--line2);margin:0 2px}
+nav{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:6px 10px;background:var(--panel);border:1px solid var(--line);border-radius:11px;margin:0 0 8px}
+nav small{font:700 10px/1.2 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-right:3px}
+button{font:inherit;font-size:12px;font-weight:500;color:var(--fg);background:var(--card);border:1px solid var(--line2);padding:5px 10.5px;border-radius:8px;cursor:pointer;max-width:100%;transition:background .15s,color .15s,border-color .15s}
+button:hover,button.on,button[aria-pressed=true]{background:var(--gold);color:#141614;border-color:var(--gold);font-weight:600}
+.push{margin-left:auto}
+.btn-accent{background:rgba(110,224,154,.12);border-color:rgba(110,224,154,.38);color:var(--green);font-weight:600}
+.btn-accent:hover,.btn-accent[aria-pressed=true],.btn-accent.is-on{background:var(--green);border-color:var(--green);color:#101713}
+body.light .btn-accent{background:rgba(25,122,84,.09);border-color:rgba(25,122,84,.34);color:var(--green)}
+body.light .btn-accent:hover,body.light .btn-accent[aria-pressed=true]{background:var(--green);color:#fff}
+.btn-warn{background:rgba(245,169,87,.12);border-color:rgba(245,169,87,.38);color:var(--warn);font-weight:600}
+.btn-warn:hover,.btn-warn.is-on,.btn-warn[aria-pressed=true]{background:var(--warn);border-color:var(--warn);color:#141614}
 
-main{max-width:1380px;margin:0 auto;padding:18px clamp(14px,2.8vw,34px) 52px}
+.studio-controls{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-left:auto}
+.studio-controls span{font:600 11px/1.2 var(--sans);color:var(--muted);margin-right:2px}
+.studio-controls button{padding:4px 9px;font-size:11.2px;border-radius:7px}
 
 /* Görev Barı */
-.mission-bar{background:var(--card);border:1px solid #524733;border-radius:14px;padding:14px 18px;margin-bottom:16px}
-.mission-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px}
-.mission-pills{display:flex;gap:6px;flex-wrap:wrap}
-.mission-pills button{padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:#1f2320;color:#d6d2c9;font:600 12px/1.2 system-ui}
-.mission-pills button.is-on{background:var(--gold);color:#141614;border-color:var(--gold)}
-.mission-pills button.is-done{border-color:rgba(111,209,149,.65);color:var(--ok)}
-.mission-pills button.is-on.is-done{background:var(--ok);color:#101a13;border-color:var(--ok)}
-.mission-body{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
-.mission-body h2{margin:0 0 4px;font:500 18px/1.25 Georgia,serif;color:#faf6ee}
-.mission-body p{margin:0;font-size:13.5px;color:#d4d0c7}
-.mission-status{padding:7px 12px;border-radius:8px;font:600 12.5px/1.35 system-ui;background:#232724;border:1px solid var(--line);color:#ddd9cf;max-width:350px}
-.mission-status.ok{background:rgba(111,209,149,.13);border-color:rgba(111,209,149,.5);color:#bdf3d0}
-.mission-status.warn{background:rgba(240,168,91,.13);border-color:rgba(240,168,91,.5);color:#fae0bc}
+.mission-bar{background:var(--panel);border:1px solid rgba(227,193,140,.42);border-radius:11px;padding:9px 13px;margin:0 0 8px}
+.mission-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.mission-pills{display:flex;gap:5px;flex-wrap:wrap}
+.mission-pills button{padding:3.5px 9px;border-radius:999px;font-size:11px;background:var(--card);border:1px solid var(--line2)}
+.mission-pills button.is-on{background:var(--gold);color:#141614;border-color:var(--gold);font-weight:700}
+.mission-pills button.is-done{border-color:var(--green);color:var(--green)}
+.mission-pills button.is-on.is-done{background:var(--green);color:#101713;border-color:var(--green)}
+.mission-body{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding-top:6px;border-top:1px solid var(--line)}
+.mission-body h2{margin:0 0 2px;font:500 15.5px/1.22 var(--serif);color:var(--fg)}
+.mission-body p{margin:0;font-size:12.2px;color:var(--muted)}
+.mission-right{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.mission-status{padding:6px 10px;border-radius:8px;font:600 11.4px/1.3 var(--sans);background:var(--card);border:1px solid var(--line2);max-width:300px}
+.mission-status.ok{background:rgba(110,224,154,.14);border-color:rgba(110,224,154,.48);color:var(--green)}
+.mission-status.warn{background:rgba(245,169,87,.14);border-color:rgba(245,169,87,.48);color:var(--warn)}
 
-/* Sahne Seçim Şeridi */
-.scene-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:14px}
-.sbtn{display:flex;flex-direction:column;gap:2px;text-align:left;padding:8px 9px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:#dad6cd;transition:border-color .15s,background .15s}
-.sbtn.is-draw{border-color:#4d4332;background:#1a1b17}
-.sbtn strong{font:600 12px/1.25 system-ui;color:#f5f1e8}
-.sbtn small{font:500 10.5px/1.25 system-ui;color:#9ea39b}
-.studio-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 14px;background:#121513;border-bottom:1px solid var(--line);font-size:12px;color:#c3c7bf}
-.studio-btns{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
-.studio-btns button{padding:4px 10px;border-radius:6px;border:1px solid #353936;background:#1b1f1c;color:#dad6cd;font:600 11.5px/1.25 system-ui}
-.studio-btns button:hover{border-color:var(--gold);color:#fff}
-.studio-btns button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#141614}
-.sbtn:hover{border-color:#7d6b4e;background:#1d201e}
-.sbtn[aria-pressed=true]{border-color:var(--gold);background:rgba(232,194,136,.12)}
-.sbtn[aria-pressed=true] strong{color:var(--gold)}
+/* Kompakt 3 Sütun Yerleşim: Sol Çekim Ayarları | Orta 3B Vizör | Sağ Histogram + Hoca Notu */
+.desk{display:grid;grid-template-columns:clamp(282px,23vw,324px) minmax(0,1fr) clamp(238px,19.5vw,286px);gap:11px;align-items:stretch}
 
-/* Ana 2 Sütun */
-.stage{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(355px,.98fr);gap:16px;align-items:start}
-.evf-panel,.ctrl-panel{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.panel-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 14px;background:#141715;border-bottom:1px solid var(--line)}
-.panel-bar-title{font:600 11.5px/1.2 system-ui;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
-.evf-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.mini-btn{padding:5px 10px;border-radius:6px;border:1px solid #353936;background:#1f2320;color:#dedad1;font:600 11.5px/1.2 system-ui}
-.mini-btn:hover{border-color:var(--gold);color:#fff}
-.mini-btn.is-on{background:var(--gold);color:#141614;border-color:var(--gold)}
+aside{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:9px;display:flex;flex-direction:column;gap:7px;height:100%}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 2px 5px;border-bottom:1px solid var(--line)}
+.panel-head b{font:700 10px/1.2 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
+.val-pill{font:700 10.8px/1.1 var(--sans);font-variant-numeric:tabular-nums;padding:2.5px 7px;border-radius:999px;border:1px solid rgba(227,193,140,.35);color:var(--gold);background:rgba(227,193,140,.13);white-space:nowrap}
 
-/* Vizör */
-.evf-wrap{position:relative;background:#080a09;aspect-ratio:16/10;width:100%;overflow:hidden;cursor:crosshair;user-select:none;touch-action:none}
-#viewCanvas{display:block;width:100%;height:100%}
-.evf-hud-top{position:absolute;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;pointer-events:none;font:600 11px/1 ui-monospace,monospace}
-.hud-chip{padding:4px 8px;border-radius:5px;background:rgba(12,14,13,.8);border:1px solid rgba(255,255,255,.16);color:#ece9e0;backdrop-filter:blur(4px)}
-.hud-chip.ael{border-color:rgba(232,194,136,.8);color:var(--gold);background:rgba(46,35,18,.88)}
-.hud-chip.warn{border-color:rgba(239,124,109,.75);color:#ffb3a8}
-.hud-chip.ok{border-color:rgba(111,209,149,.7);color:#a0f2c0}
-.evf-hint{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);padding:4px 11px;border-radius:999px;background:rgba(12,14,13,.8);border:1px solid rgba(255,255,255,.15);font:500 11.5px/1.3 system-ui;color:#dedad1;pointer-events:none;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}
+.ctrl-card{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:8px 9px;display:flex;flex-direction:column;gap:6px}
+.ctrl-card.is-meter{border-left:3px solid var(--gold)}
+.ctrl-card.is-ev{border-left:3px solid var(--sky)}
+.ctrl-card.is-tip{border-left:3px solid var(--green);margin-top:auto}
+.ctrl-top{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.ctrl-lbl{font:700 10px/1.2 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 
-/* Alt Canlı Histogram & Pozometre Şeridi */
-.hist-bar{padding:12px 14px;border-top:1px solid var(--line);background:#121513;display:grid;grid-template-columns:1.15fr 1fr;gap:14px;align-items:center}
-.hist-box{display:flex;flex-direction:column;gap:5px}
-.hist-head{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:#b8bcb4}
-.hist-head strong{color:var(--gold)}
-#histCanvas{display:block;width:100%;height:74px;background:#0b0d0c;border:1px solid #292d2a;border-radius:7px}
-.clip-row{display:flex;justify-content:space-between;gap:8px;font:600 11px/1.2 ui-monospace,monospace}
-.clip-sh{color:#7db7ff}.clip-hi{color:#ff8a75}
+.mode-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.mbtn{display:flex;align-items:center;gap:6px;padding:6.5px 7px;border-radius:8px;background:var(--panel);border:1px solid var(--line2);text-align:left}
+.mbtn:hover,.mbtn[aria-pressed=true]{background:var(--gold);color:#141614;border-color:var(--gold);font-weight:600}
+body.light .mbtn:hover,body.light .mbtn[aria-pressed=true],body.light .ev-quick button:hover,body.light .ev-quick button.is-on{color:#fff}
+body.light .mbtn[aria-pressed=true] small,body.light .mbtn:hover small{color:rgba(255,255,255,.85)}
+.mbtn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7;flex:none}
+.mbtn strong{display:block;font:600 11.2px/1.15 var(--sans)}
+.mbtn small{display:block;font:500 9.6px/1.15 var(--sans);color:var(--muted);margin-top:1px}
+.mbtn[aria-pressed=true] small,.mbtn:hover small{color:#26231b}
 
-/* %18 Gri Ölçüm Denklem Kutusu */
-.meter-read{display:flex;flex-direction:column;gap:7px}
-.meter-scale{position:relative;height:22px;border-radius:6px;background:linear-gradient(90deg,#1a1d1b 0%,#262a27 50%,#1a1d1b 100%);border:1px solid #2f3430}
-.meter-ticks{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;padding:0 8px;font:600 10px/1 ui-monospace,monospace;color:#9da29b}
-.meter-needle{position:absolute;top:1px;bottom:1px;width:4px;border-radius:2px;background:var(--gold);transform:translateX(-50%);box-shadow:0 0 8px rgba(232,194,136,.75);transition:left .12s ease-out}
-.meter-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.mstat{background:#171a18;border:1px solid #2a2e2b;border-radius:7px;padding:6px 7px;text-align:center}
-.mstat small{display:block;font:600 9.5px/1.2 system-ui;letter-spacing:.07em;text-transform:uppercase;color:#9aa098}
-.mstat strong{display:block;font:700 13px/1.25 ui-monospace,monospace;color:#f5f1e8;margin-top:2px}
-.mstat strong.gold{color:var(--gold)}
+.link-box{padding:7px 8px;border-radius:8px;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;gap:5px}
+.link-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.link-seg button{padding:4.5px 5px;font-size:10.6px;border-radius:6px}
+.link-note{font-size:10.6px;color:var(--muted);line-height:1.34}
 
-/* Sağ Kontrol Paneli */
-.ctrl-body{padding:13px 15px 15px;display:flex;flex-direction:column;gap:11px}
-.ctrl-group{background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:11px 12px}
-.ctrl-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
-.ctrl-head h3{margin:0;font:600 11.5px/1.2 system-ui;letter-spacing:.11em;text-transform:uppercase;color:#d9d5cc}
-.val-pill{font:600 11.5px/1.2 ui-monospace,monospace;padding:3px 8px;border-radius:999px;background:#121513;border:1px solid #353936;color:var(--gold)}
+.slider-lbl{display:flex;justify-content:space-between;font:600 10.4px/1.15 var(--sans);color:var(--muted)}
+input[type=range]{width:100%;appearance:none;height:6px;border-radius:999px;background:var(--line2);cursor:pointer;margin:2px 0}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:14px;height:14px;border-radius:50%;background:#faf6ee;border:2px solid #141614;box-shadow:0 0 0 1.5px var(--gold);cursor:ew-resize}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#faf6ee;border:2px solid #141614}
+.ev-quick{display:grid;grid-template-columns:repeat(5,1fr);gap:3.5px}
+.ev-quick button{padding:4px 2px;font-size:10.8px;border-radius:6px;background:var(--panel);font-variant-numeric:tabular-nums}
+.ev-quick button:hover,.ev-quick button.is-on{background:var(--gold);color:#141614;border-color:var(--gold);font-weight:700}
 
-.mode-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-.mbtn{display:flex;align-items:center;gap:8px;padding:8px 9px;border-radius:8px;border:1px solid #343835;background:#141715;color:#dcd8cf;text-align:left;transition:border-color .15s,background .15s}
-.mbtn svg{flex:none;width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.6}
-.mbtn strong{display:block;font:600 12.5px/1.2 system-ui}
-.mbtn small{display:block;font:500 10.5px/1.25 system-ui;color:#9ea39b;margin-top:1px}
-.mbtn:hover{border-color:var(--gold)}
-.mbtn[aria-pressed=true]{background:rgba(232,194,136,.15);border-color:var(--gold);color:#fff}
-.mbtn[aria-pressed=true] svg,.mbtn[aria-pressed=true] strong{color:var(--gold)}
+.mini-guide{font-size:11.2px;color:var(--muted);line-height:1.38}
+.mini-guide b{color:var(--fg)}
 
-/* Noktasal <-> AF Noktası Bağlantı Kutusu */
-.link-box{margin-top:9px;padding-top:9px;border-top:1px solid #303431}
-.link-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.link-btn{padding:7px 8px;border-radius:7px;border:1px solid #353936;background:#141715;color:#d6d2c9;font:500 12px/1.25 system-ui;text-align:center}
-.link-btn[aria-pressed=true]{background:rgba(111,184,255,.16);border-color:var(--sky);color:#d8ecff;font-weight:600}
-.link-note{margin:6px 0 0;font-size:11.5px;color:#aeb3ab;line-height:1.4}
+/* Orta 3B Vizör (Makine Pozometresi Görselin İçine Gömülü!) */
+figure{margin:0;min-width:0;background:#0d100f;border:1px solid var(--line);border-radius:13px;overflow:hidden;display:flex;flex-direction:column;height:100%}
+.evf-wrap{position:relative;flex:1;background:#0a0c0b;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:crosshair;min-height:360px}
+#viewCanvas{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:16/10}
+.evf-hud-top{position:absolute;top:10px;left:10px;right:10px;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;pointer-events:none}
+.hud-chip{padding:4px 9px;border-radius:7px;font:700 10.8px/1.2 var(--sans);background:rgba(12,15,14,.84);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.16);color:#f6f3eb}
+.hud-chip.ok{border-color:rgba(110,224,154,.55);color:#9bf2be}
+.hud-chip.warn{border-color:rgba(245,169,87,.65);color:#ffd299}
+.hud-chip.ael{background:rgba(245,169,87,.92);border-color:#f5a957;color:#141614}
 
-/* EV Telafisi Sürgüsü */
-.slider-lbl{display:flex;justify-content:space-between;font-size:12px;color:#c3c7bf;margin-bottom:5px}
-input[type=range]{width:100%;appearance:none;height:7px;border-radius:999px;background:linear-gradient(90deg,#1a1f24 0%,#4f544e 50%,#efe8d8 100%);cursor:pointer}
-input[type=range]::-webkit-slider-thumb{appearance:none;width:18px;height:18px;border-radius:50%;background:#faf6ee;border:2px solid #141614;box-shadow:0 0 0 1.5px var(--gold)}
-input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#faf6ee;border:2px solid #141614}
-.ev-quick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:8px}
-.ev-quick button{padding:5px 4px;border-radius:6px;border:1px solid #343835;background:#141715;color:#d6d2c9;font:600 11.5px/1.2 ui-monospace,monospace}
-.ev-quick button:hover,.ev-quick button.is-on{border-color:var(--gold);color:var(--gold);background:rgba(232,194,136,.12)}
+/* Görselin Altına Gömülü Şeffaf Cam Pozometre Çubuğu */
+.evf-meter-hud{position:absolute;left:10px;right:10px;bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:7px 11px;border-radius:10px;background:rgba(12,15,14,.84);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.16);color:#f5f2eb;pointer-events:none}
+.em-scale-wrap{flex:1;min-width:170px}
+.em-head{display:flex;justify-content:space-between;align-items:center;font:700 9.6px/1.1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#b8bcb4;margin-bottom:4px}
+.em-head strong{color:#f0ca8b;font-variant-numeric:tabular-nums}
+.meter-scale{position:relative;padding:2px 0 9px}
+.meter-ticks{display:flex;justify-content:space-between;font:700 9.6px/1 var(--sans);color:#b9bdb5;padding-bottom:4px;border-bottom:2px solid rgba(255,255,255,.22)}
+.meter-needle{position:absolute;bottom:2px;width:8px;height:13px;border-radius:3px;background:#f0ca8b;transform:translateX(-50%);transition:left .12s;box-shadow:0 0 8px rgba(240,202,139,.65)}
+.em-stats{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.em-pill{padding:4px 8px;border-radius:7px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);text-align:center}
+.em-pill small{display:block;font:600 8.5px/1.1 var(--sans);color:#a9aea6;text-transform:uppercase;letter-spacing:.06em}
+.em-pill strong{display:block;font:700 11.8px/1.15 var(--sans);font-variant-numeric:tabular-nums;color:#f6f3eb;margin-top:1px}
+.em-pill strong.gold{color:#f0ca8b}
 
-/* AE-L & Sıfırla */
-.ael-row{display:grid;grid-template-columns:1.3fr 1fr;gap:8px}
-.btn-ael{padding:10px 12px;border-radius:9px;border:1px solid #4c524d;background:#222723;color:#f5f2ea;font:600 13px/1.2 system-ui}
-.btn-ael:hover{border-color:var(--gold)}
-.btn-ael[aria-pressed=true]{background:var(--gold);color:#141614;border-color:var(--gold);font-weight:700}
-.btn-check{padding:10px 12px;border-radius:9px;border:0;background:rgba(111,209,149,.18);border:1px solid rgba(111,209,149,.55);color:#bcf4d0;font:600 13px/1.2 system-ui}
-.btn-check:hover{background:var(--ok);color:#101a13}
+/* Sağ Sütun: Canlı Histogram + Hoca Notu (Görselle aynı yükseklikte!) */
+.right-col{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:9px;display:flex;flex-direction:column;gap:8px;height:100%}
+.hist-box{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:8px 9px;display:flex;flex-direction:column;gap:6px}
+.hist-head{display:flex;align-items:center;justify-content:space-between;gap:6px;font:700 10px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.hist-head strong{color:var(--gold);font-weight:700;text-transform:none;letter-spacing:0;font-size:11px}
+#histCanvas{width:100%;height:112px;background:#101312;border-radius:7px;border:1px solid rgba(255,255,255,.08);display:block}
+.clip-row{display:flex;justify-content:space-between;gap:6px;font:600 10.5px/1.2 var(--sans);font-variant-numeric:tabular-nums}
+.clip-sh{color:var(--sky)}.clip-hi{color:var(--err)}
 
-.coach-box{padding:11px 13px;border-radius:10px;background:rgba(232,194,136,.08);border:1px solid rgba(232,194,136,.32);font-size:13px;color:#ebd9bc;line-height:1.5}
-.coach-box strong{color:var(--gold)}
+.coach-card{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:9px;padding:9px 10px;display:flex;flex-direction:column;gap:5px;flex:1}
+.coach-card small{font:700 9.8px/1.15 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+#coachBox{font-size:12px;line-height:1.46;color:var(--muted)}
+#coachBox strong,#coachBox b{color:var(--fg)}
 
-/* Alt Rehber Kartları */
-.ref-section{margin-top:22px;display:grid;grid-template-columns:1.15fr 1fr;gap:16px}
-.ref-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.ref-card h3{margin:0 0 6px;font:400 20px/1.2 Georgia,serif;color:#faf6ee}
-.ref-card>p{margin:0 0 12px;font-size:13px;color:var(--muted)}
-table{width:100%;border-collapse:collapse;font-size:12.8px;line-height:1.45}
-th,td{padding:8px;text-align:left;border-bottom:1px solid #272b28;vertical-align:top}
-th{color:var(--gold);font:600 11px/1.2 system-ui;letter-spacing:.08em;text-transform:uppercase;background:#141715}
-td strong{color:#f5f1e8}
-
-footer{max-width:1380px;margin:0 auto;padding:18px clamp(14px,2.8vw,34px) 32px;border-top:1px solid #252926;color:#939790;font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.topbtn{position:fixed;right:20px;bottom:20px;z-index:70;padding:10px 15px;border-radius:999px;background:rgba(20,22,20,.92);border:1px solid rgba(232,194,136,.55);color:#f5efe4;font:600 12px/1 system-ui;letter-spacing:.1em;box-shadow:0 10px 24px rgba(0,0,0,.35);backdrop-filter:blur(8px)}
-.topbtn:hover{background:var(--gold);color:#141614}
+.help-box{margin-top:10px;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:10px 14px;width:100%}
+.help-box summary{cursor:pointer;font-weight:600;font-size:13px}
+.help-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:16px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.help-col h3{margin:0 0 7px;font:500 15.5px/1.25 var(--serif);color:var(--gold)}
+.help-col ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;line-height:1.45;font-size:12.5px}
+.help-col dl{margin:0;display:grid;gap:6px}
+.help-col dt{font-weight:700;color:var(--gold);font-size:12.5px}
+.help-col dd{margin:1px 0 0;opacity:.92;line-height:1.42;font-size:12.5px}
+.help-col a{color:var(--gold);text-decoration:underline;text-underline-offset:2px}
 
 @media(max-width:1180px){
- .scene-strip{grid-template-columns:repeat(4,minmax(0,1fr))}
- .stage{grid-template-columns:1fr}
- .ref-section{grid-template-columns:1fr}
+ .desk{grid-template-columns:clamp(270px,30vw,320px) minmax(0,1fr)}
+ .right-col{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;height:auto}
 }
-@media(max-width:760px){
- #ugTop .ugHead{grid-template-columns:1fr 1fr;gap:0 6px;padding:6px 14px 9px}
- #ugTop .ugHome{grid-area:1/2}
- #ugTop .ug-name{font-size:18px}
- #ugTop .modules{grid-area:2/1/3/3;max-width:100%}
- #ugTop .ugTitle{font-size:21px}
- .scene-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
- .hist-bar{grid-template-columns:1fr}
- .mission-body{grid-template-columns:1fr}
+@media(max-width:860px){
+ .desk{grid-template-columns:1fr}
+ figure{order:-1}
+ aside,.right-col{height:auto;grid-template-columns:1fr}
+ .help-grid,.mission-body{grid-template-columns:1fr}
+ nav small{display:none}
+ .studio-controls{margin-left:0}
 }
-
-/* === MOBIL SABIT ONIZLEME === */
-@media(max-width:1180px){
-  #ugTop{position:static}
-  .stage>.evf-panel{position:sticky;top:0;z-index:25;box-shadow:0 12px 26px rgba(0,0,0,.62)}
-}
-@media(max-width:760px){
-  .wrap{padding:10px 10px 36px}
-  .stage>.evf-panel{margin-inline:-10px;border-radius:0 0 12px 12px;border-left:0;border-right:0}
-  #evfWrap,.evf-wrap{max-height:36dvh}
-  #evfWrap canvas,.evf-wrap canvas{max-height:36dvh;object-fit:contain}
-}
-
 </style>
-<link rel="stylesheet" href="sim-ortak.css">
-</head>
+<style>#ugTop{position:relative;isolation:isolate;z-index:45;box-sizing:border-box;display:block;flex:none;width:100%;margin:0;padding:0;background:#141614;color:#faf8f3;border:0;border-bottom:1px solid #ffffff1c;overflow:visible;font:14px/1.3 var(--sans)}
+#ugTop *{box-sizing:border-box}
+#ugTop .ugHead{display:grid;grid-template-columns:1fr minmax(0,auto) 1fr;align-items:center;gap:14px;width:100%;max-width:1600px;min-height:60px;padding:8px clamp(16px,3vw,44px);margin:auto}
+#ugTop .ugHome,#ugTop .ugBack{margin:0;border:0;background:none;display:flex;align-items:center;padding:4px 0;text-decoration:none;white-space:nowrap;min-height:32px;width:auto}
+#ugTop .ugHome{justify-self:end}
+#ugTop .ug-name{color:#ddbf91;font:italic 400 clamp(19px,1.8vw,25px)/1.2 var(--serif);letter-spacing:-.02em}
+#ugTop .ugBack{justify-self:start;gap:9px;font:500 13.5px/1.3 var(--sans);color:#cccac5}
+#ugTop .ugBack svg{display:block;flex:none;width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6}
+#ugTop .ugBack:hover,#ugTop .ugHome:hover .ug-name{color:#ffe1ac}
+#ugTop .modules{display:block;position:relative;min-width:0;max-width:50vw;width:fit-content;justify-self:center;text-align:center;padding:0;border:0;margin:0;background:none;overflow:visible}
+#ugTop summary{display:flex;align-items:center;justify-content:center;padding:2px 0;gap:10px;list-style:none;cursor:pointer;border:0;background:none;color:#faf8f3}
+#ugTop summary::-webkit-details-marker{display:none}
+#ugTop summary:after{content:'';display:block;width:8px;height:8px;border:solid #dbbb88;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);flex:none;margin:0}
+#ugTop details[open] summary:after{transform:translateY(3px) rotate(225deg)}
+#ugTop .ugTitle{margin:0;font:500 clamp(21px,2.2vw,32px)/1.1 var(--serif);letter-spacing:-.025em;color:#faf8f3}
+#ugTop .ugTitle em{font-style:italic;color:#debf90}
+#ugTop .ugMenu{position:absolute;z-index:20;top:calc(100% + 8px);left:50%;transform:translateX(-50%);width:min(330px,90vw);padding:6px;background:#202320;border:1px solid #ffffff2b;box-shadow:0 16px 40px #0008;border-radius:10px}
+#ugTop .ugMenu a{display:block;text-align:left;font:14px/1.35 var(--sans);color:#f2efe8;padding:9px 12px;border-radius:5px;text-decoration:none}
+#ugTop .ugMenu a:is(:hover,:focus,[aria-current]){color:#efcd98;background:#ffffff10}
+@media(max-width:760px){#ugTop .ugHead{grid-template-columns:1fr 1fr;gap:4px 8px;padding:6px 14px 9px}#ugTop .ugHome{grid-area:1/2}#ugTop .modules{grid-area:2/1/3/3;max-width:96vw}#ugTop .ugTitle{font-size:21px}#ugTop .ug-name{font-size:18px}}
+</style>
 <body>
 <header id="ugTop">
  <div class="ugHead">
@@ -215,234 +184,197 @@ footer{max-width:1380px;margin:0 auto;padding:18px clamp(14px,2.8vw,34px) 32px;b
   <details class="modules">
    <summary><h1 class="ugTitle">Ölçüm <em>Modları</em></h1></summary>
    <div class="ugMenu">
-    <a href="../akademi/alan-derinligi.html">Diyafram ve Alan Derinliği</a>
-    <a href="../akademi/enstantane-ve-hareket.html">Enstantane ve Hareket</a>
-    <a href="../akademi/iso.html">ISO ve Görüntü Gürültüsü</a>
-    <a href="../akademi/pozlama-ucgeni.html">Pozlama Üçgeni</a>
-    <a href="../akademi/portre-isigi.html">Portre ve Yapay Işık (Stüdyo)</a>
-    <a href="../akademi/odak-perspektif.html">Odak Uzaklığı ve Perspektif</a>
-    <a href="../akademi/saat-kelvin.html">Saat ve Kelvin (Beyaz Dengesi)</a>
-    <a href="../akademi/netleme-simulatoru.html">Netleme ve Konu Takibi</a>
-    <a href="../akademi/olcum-simulatoru.html" aria-current="page">Ölçüm Modları</a>
-    <a href="../akademi/histogram-simulatoru.html">Histogram ve Detay Kaybı</a><a href="../akademi/cekim-modlari.html">Çekim Modları (P / A / S / M)</a><a href="../akademi/sensor-simulatoru.html">Sensör Boyutları ve Çarpan</a>
+    <a href="alan-derinligi.html">Diyafram ve Alan Derinliği</a>
+    <a href="enstantane-ve-hareket.html">Enstantane ve Hareket</a>
+    <a href="iso.html">ISO ve Görüntü Gürültüsü</a>
+    <a href="pozlama-ucgeni.html">Pozlama Üçgeni</a>
+    <a href="portre-isigi.html">Portre ve Yapay Işık (Stüdyo)</a>
+    <a href="odak-perspektif.html">Odak Uzaklığı ve Perspektif</a>
+    <a href="saat-kelvin.html">Saat ve Kelvin (Beyaz Dengesi)</a>
+    <a href="netleme-simulatoru.html">Netleme ve Konu Takibi</a>
+    <a href="olcum-simulatoru.html" aria-current="page">Ölçüm Modları</a>
+    <a href="histogram-simulatoru.html">Histogram ve Detay Kaybı</a>
+    <a href="cekim-modlari.html">Çekim Modları (P / A / S / M)</a>
+    <a href="sensor-simulatoru.html">Sensör Boyutları ve Çarpan</a>
    </div>
   </details>
   <a class="ugHome" href="../index.html" aria-label="Uygar Güzel · Ana sayfa"><span class="ug-name">Uygar Güzel</span></a>
  </div>
- <div class="ugTools">
-  <button type="button" id="modeFree" aria-pressed="true">Serbest Deneme</button>
-  <button type="button" id="modeMission" aria-pressed="false">7 Pratik Görev</button>
-  <button type="button" id="btnReset">Sıfırla</button>
-  <button type="button" onclick="document.body.classList.toggle('light')">◐ Tema</button>
-  <button type="button" id="btnFull">⛶ Sunum</button>
- </div>
 </header>
-<script>(()=>{const m=document.querySelector('#ugTop details');document.addEventListener('click',e=>{if(!m.contains(e.target)||e.target.closest('.ugMenu a'))m.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}})})()</script>
 
 <main>
- <!-- 7 Pratik Görev -->
+ <div class="top-tools">
+  <button type="button" id="themeBtn">◐ Tema</button>
+  <button type="button" id="btnFull">⛶ Sunum</button>
+  <button type="button" id="btnReset">↺ Sıfırla</button>
+  <span class="tool-sep" aria-hidden="true"></span>
+  <button type="button" id="modeFree" aria-pressed="true">Serbest Deneme</button>
+  <button type="button" id="modeMission" aria-pressed="false">5 Pratik Görev</button>
+  <span class="tool-sep" aria-hidden="true"></span>
+  <button type="button" class="btn-warn" id="btnHeatmap">Ölçüm Ağırlık Haritası</button>
+  <button type="button" id="btnClip" aria-pressed="false">Parlama / Gölge Uyarısı</button>
+  <button type="button" id="btnAel" aria-pressed="false">AE-L · Pozlamayı Kilitle</button>
+ </div>
+
+ <nav aria-label="Sahne ve fon seçimi" id="sceneStrip">
+  <small>Sahne</small>
+  <button type="button" class="on" data-si="0">Stüdyo Masası</button>
+  <div class="studio-controls" id="studioBar">
+   <span>Fon:</span>
+   <button type="button" data-bg="dark" aria-pressed="true">Siyah Fon</button>
+   <button type="button" data-bg="gray" aria-pressed="false">%18 Gri Fon</button>
+   <button type="button" data-bg="light" aria-pressed="false">Beyaz Fon</button>
+   <button type="button" id="btnObjLabels" aria-pressed="true">Etiketler</button>
+  </div>
+ </nav>
+
  <section class="mission-bar" id="missionBar" hidden>
   <div class="mission-top">
    <div class="mission-pills" id="missionPills"></div>
-   <span style="font-size:12px;color:#b8bcb4" id="missionScore">Tamamlanan: 0 / 7</span>
+   <span style="font:700 11.5px/1 var(--sans);color:var(--gold)" id="missionScore">Tamamlanan: 0 / 5</span>
   </div>
   <div class="mission-body">
-   <div>
-    <h2 id="missionTitle"></h2>
-    <p id="missionDesc"></p>
+   <div><h2 id="missionTitle"></h2><p id="missionDesc"></p></div>
+   <div class="mission-right">
+    <div class="mission-status" id="missionStatus" role="status"></div>
+    <button type="button" class="btn-accent" id="btnCheck">✓ Görevi Kontrol Et</button>
    </div>
-   <div class="mission-status" id="missionStatus" role="status"></div>
   </div>
  </section>
 
- <!-- 1 Çizim Stüdyo Sahnesi + 6 Gerçek Fotoğraf Sahnesi -->
- <div class="scene-strip" id="sceneStrip" role="group" aria-label="Sahne seç"></div>
-
- <section class="stage">
-  <!-- Sol: Gerçek Fotoğraf Vizörü + Canlı Histogram -->
-  <div class="evf-panel">
-   <div class="panel-bar">
-    <span class="panel-bar-title" id="sceneLabel">CANLI VİZÖR · GERÇEK FOTOĞRAF</span>
-    <div class="evf-actions">
-     <button type="button" class="mini-btn" id="btnHeatmap">Ölçüm Ağırlık Haritası</button>
-     <button type="button" class="mini-btn" id="btnClip">Parlama / Gölge Uyarısı</button>
-    </div>
-   </div>
-
-   <!-- Yalnızca Çizim: Stüdyo Bibloları Sahnesinde Görünen Fon Kontrolü -->
-   <div class="studio-bar" id="studioBar" hidden>
-    <span>🎨 Çizim Sahnesi · Arka Fonu Değiştirip Çoklu vs Noktasal Tepkisini İzle:</span>
-    <div class="studio-btns" role="group" aria-label="Stüdyo arka fon rengi">
-     <button type="button" data-bg="dark" aria-pressed="true">Siyah Fon</button>
-     <button type="button" data-bg="gray" aria-pressed="false">%18 Gri Fon</button>
-     <button type="button" data-bg="light" aria-pressed="false">Beyaz Fon</button>
-     <button type="button" id="btnObjLabels" aria-pressed="true">Etiketler</button>
-    </div>
-   </div>
-
-   <div class="evf-wrap" id="evfWrap">
-    <canvas id="viewCanvas" width="960" height="600"></canvas>
-    <div class="evf-hud-top">
-     <span class="hud-chip" id="hudMode">ÇOKLU (MATRİS)</span>
-     <span class="hud-chip" id="hudAel" hidden>★ AE-L KİLİTLİ</span>
-     <span class="hud-chip" id="hudEv">Oto: 0,0 EV · Telafi: 0,0 EV</span>
-    </div>
-    <div class="evf-hint" id="evfHint">Noktasal ölçümde vizöre tıklayarak ışığın ölçüldüğü noktayı taşıyabilirsin</div>
-   </div>
-
-   <!-- Canlı Histogram & %18 Gri Göstergesi -->
-   <div class="hist-bar">
-    <div class="hist-box">
-     <div class="hist-head">
-      <span>Canlı Parlaklık Histogramı</span>
-      <strong id="histNote">Dengeli dağılım</strong>
-     </div>
-     <canvas id="histCanvas" width="380" height="90"></canvas>
-     <div class="clip-row">
-      <span class="clip-sh" id="clipShadow">Kapanan gölge: %0,0</span>
-      <span class="clip-hi" id="clipHigh">Patlayan parlak: %0,0</span>
-     </div>
-    </div>
-
-    <div class="meter-read">
-     <div class="hist-head">
-      <span>Makinenin Pozometresi (%18 Gri Hedefi)</span>
-      <strong id="totalEvTxt">Toplam: 0,0 EV</strong>
-     </div>
-     <div class="meter-scale">
-      <div class="meter-ticks"><span>−3</span><span>−2</span><span>−1</span><span>0</span><span>+1</span><span>+2</span><span>+3</span></div>
-      <div class="meter-needle" id="meterNeedle" style="left:50%"></div>
-     </div>
-     <div class="meter-stats">
-      <div class="mstat"><small>Ölçülen Alan</small><strong id="statLum">%18</strong></div>
-      <div class="mstat"><small>Makine Kararı</small><strong class="gold" id="statAuto">0,0 EV</strong></div>
-      <div class="mstat"><small>Öneri Enst.</small><strong id="statShutter">1/250</strong></div>
-     </div>
-    </div>
-   </div>
-  </div>
-
-  <!-- Sağ: Ölçüm Modları + AF Bağlantısı + EV Telafisi + AE-L -->
-  <aside class="ctrl-panel">
-   <div class="panel-bar">
-    <span class="panel-bar-title">IŞIK ÖLÇÜM KONTROLLERİ</span>
+ <!-- Kompakt 3 Sütun: Sol Çekim Ayarları | Orta 3B Vizör (Pozometre gömülü) | Sağ Histogram + Hoca Notu -->
+ <div class="desk">
+  <aside>
+   <div class="panel-head">
+    <b>Çekim Ayarları</b>
     <span class="val-pill" id="ctrlSummary">Çoklu · 0,0 EV</span>
    </div>
-   <div class="ctrl-body">
-    <!-- 1. Ölçüm Modu -->
-    <div class="ctrl-group">
-     <div class="ctrl-head"><h3>1. Ölçüm Modu (Işığı Nereden Ölçsün?)</h3><span class="val-pill" id="modePill">Çoklu</span></div>
-     <div class="mode-grid" role="group" aria-label="Işık ölçüm modu">
-      <button type="button" class="mbtn" data-meter="multi" aria-pressed="true">
-       <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.2"/><path d="M8 5v3M16 5v3M8 16v3M16 16v3M3 12h3M18 12h3" opacity=".6"/></svg>
-       <span><strong>Çoklu (Matris)</strong><small>Tüm kareyi dengeler</small></span>
-      </button>
-      <button type="button" class="mbtn" data-meter="center" aria-pressed="false">
-       <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="4.8"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>
-       <span><strong>Merkez Ağırlıklı</strong><small>Ortaya %75 öncelik</small></span>
-      </button>
-      <button type="button" class="mbtn" data-meter="spot" aria-pressed="false">
-       <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/></svg>
-       <span><strong>Noktasal (Spot)</strong><small>Yalnız %3 küçük alan</small></span>
-      </button>
-      <button type="button" class="mbtn" data-meter="highlight" aria-pressed="false">
-       <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="11" r="2.5"/><path d="M12 6.5v1M12 14.5v1M7.5 11h1M15.5 11h1M17.5 16.5l1.5-1.5"/></svg>
-       <span><strong>Parlaklık Ağırlıklı</strong><small>Patlamaları korur</small></span>
-      </button>
-     </div>
 
-     <!-- Noktasal Ölçüm <-> Tek Nokta AF Bağlantı Ayarı -->
-     <div class="link-box" id="spotLinkBox" hidden>
-      <div class="ctrl-head" style="margin-bottom:6px"><h3>Noktasal Ölçüm Konumu</h3><span class="val-pill" id="linkPill">AF’ye Bağlı</span></div>
-      <div class="link-seg" role="group" aria-label="Noktasal ölçüm AF bağlantısı">
-       <button type="button" class="link-btn" id="btnLinkAf" aria-pressed="true">AF Noktasına Bağlı</button>
-       <button type="button" class="link-btn" id="btnLinkCenter" aria-pressed="false">Merkezde Sabit</button>
-      </div>
-      <p class="link-note" id="linkNote">Yeşil kare <b>Tek Nokta AF</b>, sarı daire <b>Noktasal Işık Ölçümü</b>dür. Bağlıyken ikisi birlikte taşınır; Merkezde Sabit’te AF köşeye gitse de ışık hep ortadan ölçülür!</p>
-     </div>
+   <div class="ctrl-card is-meter">
+    <div class="ctrl-top">
+     <span class="ctrl-lbl">1 · Ölçüm Modu</span>
+     <span class="val-pill" id="modePill">Çoklu</span>
+    </div>
+    <div class="mode-grid" role="group" aria-label="Işık ölçüm modu">
+     <button type="button" class="mbtn" data-meter="multi" aria-pressed="true">
+      <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.2"/><path d="M8 5v3M16 5v3M8 16v3M16 16v3" opacity=".6"/></svg>
+      <span><strong>Çoklu</strong><small>Tüm kare</small></span>
+     </button>
+     <button type="button" class="mbtn" data-meter="center" aria-pressed="false">
+      <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="4.8"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>
+      <span><strong>Merkez</strong><small>Ortaya %75</small></span>
+     </button>
+     <button type="button" class="mbtn" data-meter="spot" aria-pressed="false">
+      <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/></svg>
+      <span><strong>Noktasal</strong><small>Yalnız %3</small></span>
+     </button>
+     <button type="button" class="mbtn" data-meter="highlight" aria-pressed="false">
+      <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="11" r="2.5"/><path d="M12 6.5v1M12 14.5v1M7.5 11h1M15.5 11h1"/></svg>
+      <span><strong>Parlaklık</strong><small>Patlama koru</small></span>
+     </button>
     </div>
 
-    <!-- 2. Pozlama Telafisi (+ / - EV) -->
-    <div class="ctrl-group">
-     <div class="ctrl-head"><h3>2. Pozlama Telafisi (+/− EV)</h3><span class="val-pill" id="compPill">0,0 EV</span></div>
-     <div class="slider-lbl"><span>← Koyu (−3 EV)</span><span>Aydınlık (+3 EV) →</span></div>
-     <input type="range" id="compRange" min="-3" max="3" step="0.3333" value="0" aria-label="Pozlama telafisi">
-     <div class="ev-quick" id="evQuick">
-      <button type="button" data-ev="-2">−2</button>
-      <button type="button" data-ev="-1">−1</button>
-      <button type="button" data-ev="0" class="is-on">0</button>
-      <button type="button" data-ev="1">+1</button>
-      <button type="button" data-ev="2">+2</button>
+    <div class="link-box" id="spotLinkBox" hidden>
+     <div class="ctrl-top"><span class="ctrl-lbl">Noktasal Konum</span><span class="val-pill" id="linkPill">AF’ye Bağlı</span></div>
+     <div class="link-seg">
+      <button type="button" id="btnLinkAf" aria-pressed="true">AF’ye Bağlı</button>
+      <button type="button" id="btnLinkCenter" aria-pressed="false">Merkezde Sabit</button>
      </div>
+     <p class="link-note">Yeşil kare <b>AF</b>, sarı daire <b>Noktasal Ölçüm</b>dür. Merkezde Sabit’te AF kenara gitse de ışık merkezden okunur.</p>
     </div>
+   </div>
 
-    <!-- 3. AE-L Pozlama Kilidi & Görev Kontrol -->
-    <div class="ael-row">
-     <button type="button" class="btn-ael" id="btnAel" aria-pressed="false">🔓 AE-L · Pozlamayı Kilitle</button>
-     <button type="button" class="btn-check" id="btnCheck" hidden>✓ Görevi Kontrol Et</button>
+   <div class="ctrl-card is-ev">
+    <div class="ctrl-top">
+     <span class="ctrl-lbl">2 · Pozlama Telafisi (±EV)</span>
+     <span class="val-pill" id="compPill">0,0 EV</span>
     </div>
+    <div class="slider-lbl"><span>← Koyu (−3 EV)</span><span>Aydınlık (+3 EV) →</span></div>
+    <input type="range" id="compRange" min="-3" max="3" step="0.3333" value="0" aria-label="Pozlama telafisi">
+    <div class="ev-quick" id="evQuick">
+     <button type="button" data-ev="-2">−2</button>
+     <button type="button" data-ev="-1">−1</button>
+     <button type="button" data-ev="0" class="is-on">0</button>
+     <button type="button" data-ev="1">+1</button>
+     <button type="button" data-ev="2">+2</button>
+    </div>
+   </div>
 
-    <!-- Canlı Hoca Açıklaması -->
-    <div class="coach-box" id="coachBox"></div>
+   <div class="ctrl-card is-tip">
+    <div class="ctrl-top"><span class="ctrl-lbl">Vizör İpucu</span></div>
+    <p class="mini-guide" id="evfHint">Vizöre tıklayıp sürükleyerek <b>Noktasal Ölçüm</b>ü Beyaz, %18 Gri veya Siyah Mantar’ın şapkasına taşı ve makinenin refleksini izle.</p>
    </div>
   </aside>
- </section>
 
- <!-- Alt Rehber Tabloları -->
- <section class="ref-section" aria-label="Ölçüm modları rehberi">
-  <div class="ref-card">
-   <h3>Neden Kar Gri, Karanlık Oda İse Aşırı Aydınlık Çıkar?</h3>
-   <p>Makinenin pozometresi konunun kar mı yoksa siyah kadife mi olduğunu bilmez; baktığı alanı <strong>%18 orta gri</strong> parlaklığına getirmeye çalışır.</p>
-   <table>
-    <thead><tr><th>Mod</th><th>Nereyi Ölçer?</th><th>En İdeal Sahne &amp; Dikkat</th></tr></thead>
-    <tbody>
-     <tr><td><strong>Çoklu (Matris)</strong></td><td>Tüm kadrajı çok bölgeli analiz eder.</td><td>Dengeli gündüz çekimlerinin %80’inde harikadır; ama bembeyaz karı griye, karanlık odadaki parlak konuyu aşırı aydınlığa çekebilir.</td></tr>
-     <tr><td><strong>Merkez Ağırlıklı</strong></td><td>Merkez bölgeye ~%75, kenarlara %25 ağırlık verir.</td><td>Konu ortadayken arka plan aşırı karanlık/aydınlıksa tutarlı ve öngörülebilir çalışır.</td></tr>
-     <tr><td><strong>Noktasal (Spot)</strong></td><td>Yalnızca %2–5’lik çok küçük bir daireyi ölçer.</td><td>Ters ışık, sahne spotu veya karanlıkta tek aydınlık yüz için keskin çözümdür. Yanlışlıkla çok koyu/beyaz bir noktaya gelirse tüm kare sert değişir.</td></tr>
-     <tr><td><strong>Parlaklık Ağırlıklı</strong></td><td>Kadrajdaki en parlak pikselleri referans alır.</td><td>Sahne ışığı, gün batımı gökyüzü ve yüksek kontrastta parlak patlamaları engeller; gölgeleri koyu bırakır.</td></tr>
-    </tbody>
-   </table>
-  </div>
+  <figure>
+   <div class="evf-wrap" id="evfWrap">
+    <canvas id="viewCanvas" width="960" height="600" aria-label="Işık ölçüm modları canlı vizör"></canvas>
+    <div class="evf-hud-top">
+     <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <span class="hud-chip" id="hudMode">ÇOKLU (MATRİS)</span>
+      <span class="hud-chip ael" id="hudAel" hidden>AE-L KİLİTLİ</span>
+     </div>
+     <span class="hud-chip" id="hudEv">Oto: 0,0 EV · Telafi: 0,0 EV</span>
+    </div>
 
-  <div class="ref-card">
-   <h3>Tek Nokta AF Seçince Işık da Oradan mı Ölçülür?</h3>
-   <p><strong>Hayır — iki ayrı ayardır!</strong> Tek Nokta AF yalnızca <em>netliği</em> belirler. Işığın nereden ölçüleceğini <strong>Ölçüm Modu</strong> belirler; Noktasal ölçümün AF noktasını takip etmesi markaya göre değişir:</p>
-   <table>
-    <thead><tr><th>Marka</th><th>Noktasal Ölçüm &amp; AF Noktası İlişkisi</th></tr></thead>
-    <tbody>
-     <tr><td><strong>Fujifilm</strong><br><small>X-H2 / X-T5</small></td><td><code>AF/MF → İnterlock Nokta AE &amp; Odak Alanı = AÇIK</code> yapıldığında Tek Nokta AF’yi takip eder.</td></tr>
-     <tr><td><strong>Sony</strong><br><small>A7 IV / A6700</small></td><td>Yeni gövdelerde <code>Noktasal: Odak Noktası Bağlantılı</code> seçeneği vardır. (A6000 gibi eski gövdelerde merkezde sabittir.)</td></tr>
-     <tr><td><strong>Nikon</strong><br><small>Z6 / Z8</small></td><td>Noktasal ölçüm varsayılan olarak aktif tek AF noktasını otomatik takip eder.</td></tr>
-     <tr><td><strong>Canon</strong><br><small>R6 Mark II</small></td><td>Noktasal ölçüm kadrajın tam merkezinde sabittir; bu yüzden <strong>AE-L (*)</strong> tuşuyla kilitleyip kadrajlamak çok işe yarar.</td></tr>
-    </tbody>
-   </table>
+    <!-- Görselin Altına Gömülü Makine Pozometresi -->
+    <div class="evf-meter-hud" aria-label="Makine pozometresi">
+     <div class="em-scale-wrap">
+      <div class="em-head"><span>POZOMETRE (%18 GRİ HEDEFİ)</span><strong id="totalEvTxt">Toplam: 0,0 EV</strong></div>
+      <div class="meter-scale">
+       <div class="meter-ticks"><span>−3</span><span>−2</span><span>−1</span><span>0</span><span>+1</span><span>+2</span><span>+3</span></div>
+       <div class="meter-needle" id="meterNeedle" style="left:50%"></div>
+      </div>
+     </div>
+     <div class="em-stats">
+      <div class="em-pill"><small>Ölçülen</small><strong id="statLum">%18</strong></div>
+      <div class="em-pill"><small>Makine</small><strong class="gold" id="statAuto">0,0 EV</strong></div>
+      <div class="em-pill"><small>Enst.</small><strong id="statShutter">1/250</strong></div>
+     </div>
+    </div>
+   </div>
+  </figure>
+
+  <section class="right-col" aria-label="Canlı histogram ve hoca notu">
+   <div class="hist-box">
+    <div class="hist-head"><span>Parlaklık Histogramı</span><strong id="histNote">Dengeli</strong></div>
+    <canvas id="histCanvas" width="320" height="112"></canvas>
+    <div class="clip-row">
+     <span class="clip-sh" id="clipShadow">Gölge: %0,0</span>
+     <span class="clip-hi" id="clipHigh">Patlama: %0,0</span>
+    </div>
+   </div>
+
+   <div class="coach-card">
+    <small>Hoca Notu</small>
+    <div id="coachBox"></div>
+   </div>
+  </section>
+ </div>
+
+ <details class="help-box"><summary>Yardım · Simülatör Kılavuzu &amp; Terimler Sözlüğü</summary>
+  <div class="help-grid">
+   <div class="help-col">
+    <h3>Nasıl Kullanılır?</h3>
+    <ul>
+     <li><b>Fonu değiştir:</b> Sağ üstteki <em>Siyah / %18 Gri / Beyaz Fon</em> düğmeleriyle arka planı değiştir; Çoklu ölçümün fondan nasıl etkilendiğini canlı izle.</li>
+     <li><b>3 Mantar Kalibrasyonu:</b> Solda <b>Beyaz</b>, ortada <b>%18 Gri</b>, sağda <b>Siyah</b> mantar durur. Noktasal ölçümle her birinin şapkasına tıkla ve makinenin her rengi orta griye çekme refleksini gör.</li>
+     <li><b>Ağırlık Haritası &amp; AE-L:</b> Üst çubuktan <em>Ölçüm Ağırlık Haritası</em>nı açarak kameranın hangi alanı okuduğunu gör; %18 Gri Mantar’dan ölçüp <em>AE-L</em> ile kilitle.</li>
+     <li><b>5 Pratik Görev:</b> Üst araç çubuğundan görev moduna geçerek tüm tuzakları uygulamalı çöz.</li>
+    </ul>
+   </div>
+   <div class="help-col">
+    <h3>Temel Işık Ölçümü Terimleri</h3>
+    <dl>
+     <div><dt>%18 Orta Gri Kuralı</dt><dd>Pozometre baktığı alanı orta gri varsayar. Bu yüzden beyaz bir yüzeyi griye (+EV gerekir), siyah bir yüzeyi ise fazla açık griye (−EV gerekir) çekmeye çalışır.</dd></div>
+     <div><dt>Noktasal (Spot) &amp; AF Bağlantısı</dt><dd>Noktasal ölçüm yalnızca %3’lük küçük bir daireyi okur. Bazı makinelerde aktif AF noktasını takip eder, bazılarında merkezde sabittir.</dd></div>
+     <div><dt>Parlaklık Ağırlıklı Ölçüm</dt><dd>En parlak pikselleri referans alarak parlak patlamaları engeller; sahne ışığı ve yüksek kontrastlı sahnelerde güvenlidir.</dd></div>
+     <div><dt>İlgili Ders Notu</dt><dd><a href="olcum-ders-notu.html">Işık Ölçüm Modları Ders Notu</a></dd></div>
+    </dl>
+   </div>
   </div>
- </section>
+ </details>
 </main>
-
-<button type="button" id="topBtn" class="topbtn" hidden aria-label="Yukarı çık">↑ YUKARI</button>
-<details class="help-box"><summary>Yardım · Simülatör Kılavuzu &amp; Terimler Sözlüğü</summary>
-<div class="help-grid">
- <div class="help-col">
-  <h3>Nasıl Kullanılır?</h3>
-  <ul>
-   <li><b>Sahne seç:</b> Açıklı-koyulu <em>Stüdyo Bibloları</em> çizim sahnesini veya 6 gerçek fotoğraf sahnesinden (kar, ters ışık, sahne spotu vb.) birini seç.</li>
-   <li><b>Ölçüm modunu değiştir:</b> <b>Çoklu (Matris), Merkez Ağırlıklı, Noktasal (Spot)</b> ve <b>Parlaklık Ağırlıklı</b> modları arasında geçip pozlamanın nasıl değiştiğini gör.</li>
-   <li><b>Spot noktasını taşı:</b> Görsel üzerine tıklayarak ölçüm noktasını koyu veya parlak bölgelere götür; kameranın o noktayı %18 orta griye çekme refleksini izle.</li>
-   <li><b>Pozlama telafisi (±EV) &amp; AE-L:</b> Telafi sürgüsüyle karı beyaz, geceyi siyah tutmayı dene; <em>7 Pratik Görev</em> ile bilgini sına.</li>
-  </ul>
- </div>
- <div class="help-col">
-  <h3>Temel Işık Ölçümü Terimleri</h3>
-  <dl>
-   <div><dt>%18 Orta Gri Kuralı</dt><dd>Makinenin pozometresi baktığı alanı orta gri tonunda varsayar. Bu yüzden bembeyaz karı griye (+EV gerekir), simsiyah fonda konuyu ise griye (−EV gerekir) çekmeye çalışır.</dd></div>
-   <div><dt>Çoklu (Değerlendirmeli / Matris) Ölçüm</dt><dd>Tüm kadrajı onlarca bölgeye ayırıp genel denge kurar; günlük çekimlerin çoğunda en güvenli başlangıçtır.</dd></div>
-   <div><dt>Noktasal (Spot) Ölçüm</dt><dd>Sadece kadrajın %2–4’lük küçücük bir alanından ışık okur. Ters ışık portrelerde yüze veya karanlık sahnede tek bir konuya pozlamak için mükemmeldir.</dd></div>
-   <div><dt>AE-L (Pozlama Kilidi)</dt><dd>Ölçtüğün pozlamayı kilitleyip kadrajı yeniden kurmanı sağlar; spot ölçümle birlikte çok etkilidir.</dd></div>
-  </dl>
- </div>
-</div>
-</details>
 
 <script>
 (() => {
@@ -451,203 +383,105 @@ footer{max-width:1380px;margin:0 auto;padding:18px clamp(14px,2.8vw,34px) 32px;b
  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
  const fmtEV = v => (v > 0.05 ? '+' : v < -0.05 ? '−' : '') + Math.abs(v).toFixed(1).replace('.', ',') + ' EV';
 
- /* 1 Çizim Stüdyo Sahnesi + 6 Gerçek Portföy Fotoğrafı */
+ const topD = document.querySelector('#ugTop details');
+ if (topD) {
+  document.addEventListener('click', e => { if (!topD.contains(e.target) || e.target.closest('.ugMenu a')) topD.open = false; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && topD.open) topD.open = false; });
+ }
+
  const SCENES = [
   {
-   id: 'studio', short: 'Çizim: Biblolar', sub: 'Açık/Koyu objeler', isDraw: true,
-   title: 'Çizim Stüdyo Masası · Açıklı Koyulu Biblolar',
-   src: null,
-   baseShift: 0.0,
-   idealRange: [-0.35, 0.35],
-   spotTarget: { x: 0.51, y: 0.54 },
-   teach: 'Masada <b>beyaz, turuncu, %18 orta gri, koyu şişe ve siyah biblo</b> var! Üstten <b>Siyah / Gri / Beyaz Fon</b> değiştir: Çoklu ölçüm fona göre sürekli şaşarken, <b>Noktasal ölçüm</b>ü ortadaki <b>%18 Gri Biblo</b>ya koyduğunda fon ne olursa olsun pozlama hep kusursuz kalır!'
-  },
-  {
-   id: 'hand', short: 'Avuçtaki Işık', sub: 'Karanlık oda · Spot',
-   title: 'Karanlık Odada Pencere Işığı (Avuçtaki Işık)',
-   src: '../assets/photos/isik-kavramsal-13.jpg',
-   baseShift: 0.0, // Orijinal fotoğraf zaten el için ideal pozlanmış!
-   idealRange: [-0.45, 0.45],
-   spotTarget: { x: 0.56, y: 0.55 },
-   teach: 'Sahnenin büyük bölümü karanlık! <b>Çoklu ölçüm</b> karanlığı %18 griye açmaya çalışıp aydınlık eli patlatır. <b>Noktasal ölçüm</b>ü doğrudan aydınlık ele koy (veya <b>Parlaklık Ağırlıklı</b> seç) ve farkı izle.'
-  },
-  {
-   id: 'snow', short: 'Beyazda Bir Adım', sub: 'Bembeyaz kar tuzağı',
-   title: 'Bembeyaz Kar Zemini (Beyazda Bir Adım)',
-   src: '../assets/photos/beyazda-bir-adim.jpg',
-   baseShift: 0.0,
-   idealRange: [-0.35, 0.45],
-   spotTarget: { x: 0.50, y: 0.56 },
-   teach: 'Kare neredeyse tamamen beyaz! <b>Çoklu ölçüm</b> karı “fazla parlak” sanıp <b>kirli griye</b> indirir. Karı gerçek beyazına döndürmek için <b>+1,0 ile +1,7 EV telafi</b> ver — histogram sağa yaklaşsın ama patlamasın!'
-  },
-  {
-   id: 'portrait', short: 'Göz Göze', sub: 'Koyu fonda portre',
-   title: 'Karanlık Fonda Yarım Işıklı Portre (Göz Göze)',
-   src: '../assets/photos/isik-kavramsal-01.jpg',
-   baseShift: 0.0,
-   idealRange: [-0.45, 0.45],
-   spotTarget: { x: 0.46, y: 0.48 },
-   teach: 'Arka plan koyu olduğunda <b>Çoklu ölçüm</b> yüzün aydınlık tarafını aşırı parlatabilir. <b>Noktasal ölçüm</b>ü yüzün aydınlık yanağına koy veya <b>Merkez Ağırlıklı</b> ile karşılaştır.'
-  },
-  {
-   id: 'siluet', short: 'Gün Batımı Silueti', sub: 'Ters ışık dengesi',
-   title: 'Ters Işıkta Gün Batımı (İnsan ve At)',
-   src: 'kareler/373-0.webp',
-   baseShift: 0.0,
-   idealRange: [-0.55, 0.35],
-   spotTarget: { x: 0.50, y: 0.25 },
-   teach: 'Aynı ters ışıkta <b>Noktasal ölçüm</b>ü parlak gökyüzüne koyarsan dramatik siluet, koyu figüre koyarsan figür aydınlanır ama gökyüzü bembeyaz patlar! Vizörde ikisine de tıklayıp dene.'
-  },
-  {
-   id: 'lake', short: 'Son Işıkta Göl', sub: 'Gökyüzü & gölge HDR',
-   title: 'Yüksek Kontrastlı Manzara (Son Işıkta Göl)',
-   src: '../assets/photos/son-isikta-gol.jpg',
-   baseShift: 0.0,
-   idealRange: [-0.45, 0.45],
-   spotTarget: { x: 0.50, y: 0.26 },
-   teach: 'Üst yarı parlak gökyüzü, alt yarı koyu kıyı. <b>Parlaklık Ağırlıklı</b> mod bulutlardaki parlak dokuyu patlamadan korur; <b>Parlama / Gölge Uyarısı</b>nı açıp kırmızı patlama noktalarını kontrol et.'
-  },
-  {
-   id: 'oven', short: 'Ocak Başında', sub: 'Ateş + yüz · AE-L',
-   title: 'Yüksek Kontrastlı İç Mekân (Ocak Başında)',
-   src: '../assets/photos/ocak-basinda.jpg',
-   baseShift: 0.0,
-   idealRange: [-0.45, 0.45],
-   spotTarget: { x: 0.52, y: 0.42 },
-   teach: 'Noktasal ölçümü doğrudan alevlere tutarsan her yer kararır; karanlık duvara tutarsan alev ve yüz patlar! Işığı yüz/orta tondan ölç, <b>AE-L</b> ile kilitle ve sonra kadrajda dolaş.'
+   id: 'studio', short: 'Stüdyo Masası', isDraw: true, baseShift: 0.0,
+   spotTarget: { x: 0.50, y: 0.38 },
+   teach: 'Masada soldan sağa <b>Beyaz</b>, <b>%18 Gri</b> ve <b>Siyah</b> mantar figürleri duruyor. Üstten <b>Siyah / Gri / Beyaz Fon</b> değiştir: Çoklu ölçüm fona göre sürekli şaşarken, <b>Noktasal ölçüm</b>ü ortadaki <b>%18 Gri Mantar</b>ın şapkasına koyduğunda fon ne olursa olsun pozlama tam dengede kalır!'
   }
  ];
 
  const MISSIONS = [
   {
-   scene: 'studio', title: 'Görev 1 · Stüdyo Bibloları: Siyah Fonda Doğru Pozlama',
-   desc: 'Siyah fon yüzünden Çoklu ölçüm tüm masayı aşırı parlatıp Beyaz Biblo’yu patlatıyor! Noktasal ölçümü ortadaki %18 Orta Gri Biblo’ya getir ve tüm bibloları temiz pozla.',
-   check(st, info) { return st.meter === 'spot' && Math.abs(info.totalEV) <= 0.4 && info.clipHi <= 1.5; },
-   okMsg: 'Mükemmel! Siyah fona aldanmadan %18 orta gri biblodan noktasal ölçüm aldın; beyaz biblo patlamadı, siyah biblo grileşmedi.',
-   hintMsg: 'İpucu: 1. bölümden Noktasal (Spot) ölçümü seç ve vizörde ortadaki “%18 Gri Biblo”nun üzerine tıkla!'
+   bg: 'dark', title: 'Görev 1 · Siyah Fon Tuzağını %18 Gri Mantar’la Çöz',
+   desc: 'Siyah fon yüzünden Çoklu ölçüm sahneyi aşırı parlatıp Beyaz Mantar’ı patlatıyor! Noktasal ölçümü ortadaki %18 Gri Mantar’ın şapkasına getir.',
+   check(st, info) { return st.meter === 'spot' && Math.abs(info.totalEV) <= 0.45 && info.clipHi <= 2.5; },
+   okMsg: 'Mükemmel! Siyah fona aldanmadan %18 gri şapkadan noktasal ölçüm aldın; beyaz mantar patlamadı.',
+   hintMsg: 'İpucu: 1. karttan Noktasal (Spot) seç ve ortadaki %18 Gri Mantar’ın şapkasına tıkla!'
   },
   {
-   scene: 'hand', title: 'Görev 2 · Karanlık Odada Eli Patlatmadan Pozla',
-   desc: 'Çoklu ölçüm karanlık odayı açmaya çalışıp eli patlatıyor! Noktasal ölçümü aydınlık ele getir (veya Parlaklık Ağırlıklı kullan) — patlama ≤ %2 ve toplam pozlama dengede olsun.',
-   check(st, info) { return Math.abs(info.totalEV) <= 0.55 && info.clipHi <= 2.5 && (st.meter === 'spot' || st.meter === 'highlight' || st.compEV <= -0.6); },
-   okMsg: 'Harika! Karanlık odanın tuzağına düşmeden aydınlık eli patlatmadan, dramatik atmosferi koruyarak pozladın.',
-   hintMsg: 'İpucu: Noktasal (Spot) ölçümü seçip vizörde aydınlık ele tıkla veya Parlaklık Ağırlıklı moda geç!'
+   bg: 'light', title: 'Görev 2 · Beyaz Fon Tuzağını +EV Telafisiyle Kurtar',
+   desc: 'Beyaz fon yüzünden Çoklu ölçüm tüm kareyi kirli griye düşürdü! Çoklu modda kalarak Pozlama Telafisini (+EV) artır ve beyaz fonu patlatmadan gerçek beyazına döndür.',
+   check(st, info) { return st.meter === 'multi' && st.compEV >= 0.65 && info.totalEV >= -0.35 && info.totalEV <= 0.75; },
+   okMsg: 'Harika! Kar ve beyaz fonlarda makinenin karartma refleksini +EV pozlama telafisiyle dengeledin.',
+   hintMsg: 'İpucu: Çoklu modda 2. karttan Pozlama Telafisini +1,0 ile +1,7 EV aralığına çıkar!'
   },
   {
-   scene: 'snow', title: 'Görev 3 · Bembeyaz Karı Gri Olmaktan Kurtar',
-   desc: 'Çoklu ölçüm karı koyu griye indiriyor. Pozlama telafisini (+EV) artırarak karı patlatmadan (%5 altı) gerçek parlak beyazına getir!',
-   check(st, info) { return info.totalEV >= -0.35 && info.totalEV <= 0.55 && st.compEV >= 0.65 && info.clipHi <= 8; },
-   okMsg: 'Süper! Beyaz sahnelerde makinenin −EV çekme eğilimini +EV pozlama telafisiyle doğru dengeledin.',
-   hintMsg: 'İpucu: Çoklu ölçümde kar gri kalır; 2. bölümden Pozlama Telafisini +1,0 ile +1,7 EV aralığına çıkar!'
+   bg: 'gray', title: 'Görev 3 · Beyaz Mantar’dan Ölç + Telafiyle Beyaz Bırak',
+   desc: 'Noktasal ölçümü soldaki Beyaz Mantar’ın şapkasına koy (makine onu griye çeker!), sonra +EV telafisiyle gerçek beyazına (+1,3..+2,0 EV) yükselt.',
+   check(st, info) { return st.meter === 'spot' && st.afPt.x < 0.36 && st.compEV >= 1.0 && Math.abs(info.totalEV) <= 0.65; },
+   okMsg: 'Tam isabet! Beyaz bir yüzeyden Spot ölçüm aldığında +1,5 / +2 EV telafi eklemek beyazı gerçek tonunda tutar.',
+   hintMsg: 'İpucu: Noktasal ölçümü soldaki Beyaz Mantar’ın şapkasına tıkla ve +1,3 / +1,7 EV telafi ekle!'
   },
   {
-   scene: 'portrait', title: 'Görev 4 · Koyu Fonda Aydınlık Yanağa Doğru Pozlama',
-   desc: 'Koyu arka plan yüzü aşırı parlatıyor. Noktasal ölçümle ışığı doğrudan yüzün aydınlık bölümünden ölç (veya −EV ile dengele).',
-   check(st, info) { return Math.abs(info.totalEV) <= 0.55 && info.clipHi <= 3.0; },
-   okMsg: 'Mükemmel! Yüz dokusu patlamadı, arka planın derin karanlığı bozulmadan korundu.',
-   hintMsg: 'İpucu: Noktasal ölçümü seçip portrenin aydınlık yanağına tıkla (veya Parlama Uyarısını açıp patlamayı sıfırla).'
+   bg: 'gray', title: 'Görev 4 · Siyah Mantar’dan Ölç + Telafiyle Siyah Bırak',
+   desc: 'Noktasal ölçümü sağdaki Siyah Mantar’ın şapkasına koy (makine siyahı açıp grileştirir!), sonra −EV telafisiyle tekrar derin siyahına döndür.',
+   check(st, info) { return st.meter === 'spot' && st.afPt.x > 0.64 && st.compEV <= -1.0 && Math.abs(info.totalEV) <= 0.65; },
+   okMsg: 'Süper! Siyah bir objeden Spot ölçüm aldığında −1,5 / −2 EV telafi vermek siyahı gerçek derinliğinde korur.',
+   hintMsg: 'İpucu: Noktasal ölçümü sağdaki Siyah Mantar’ın şapkasına tıkla ve −1,3 / −2,0 EV telafi ver!'
   },
   {
-   scene: 'siluet', title: 'Görev 5 · Ters Işıkta Güçlü Gün Batımı Silueti',
-   desc: 'Gökyüzünün sıcak rengini koruyup figürleri temiz siluet yapmak için Noktasal ölçümü parlak gökyüzüne yerleştir (veya Parlaklık Ağırlıklı seç).',
-   check(st, info) { return info.totalEV >= -0.75 && info.totalEV <= 0.35 && info.clipHi <= 3.5 && (st.meter === 'spot' || st.meter === 'highlight'); },
-   okMsg: 'Tam isabet! Parlak gökyüzünden ölçüm alınca gün batımı tonları zenginleşti, figürler net siluete dönüştü.',
-   hintMsg: 'İpucu: Noktasal ölçümle üstteki parlak gökyüzüne tıkla veya Parlaklık Ağırlıklı moda geç!'
-  },
-  {
-   scene: 'lake', title: 'Görev 6 · Parlak Gökyüzünü Patlamadan Koru',
-   desc: 'Bulutlardaki parlak dokuyu korumak için Parlaklık Ağırlıklı ölçümü kullan (Parlama ≤ %2,5 ve görüntü dengeli).',
-   check(st, info) { return st.meter === 'highlight' && info.clipHi <= 2.5 && info.totalEV >= -0.8 && info.totalEV <= 0.5; },
-   okMsg: 'Harika! Parlaklık Ağırlıklı ölçüm yüksek kontrastlı gökyüzünde bulut dokularını güvenle korudu.',
-   hintMsg: 'İpucu: 1. bölümden Parlaklık Ağırlıklı ölçüm modunu seç (gerekirse EV telafisiyle ince ayar yap)!'
-  },
-  {
-   scene: 'oven', title: 'Görev 7 · Işığı Yüzden Ölçüp AE-L ile Kilitle',
-   desc: 'Noktasal ölçümle ışığı aydınlık yüz/orta tondan al, ardından AE-L (Pozlama Kilidi) düğmesine basıp pozlamayı kilitle!',
-   check(st, info) { return st.aelLocked && Math.abs(info.totalEV) <= 0.65; },
-   okMsg: 'Tebrikler! AE-L ile doğru pozlamayı kilitledin; artık kadrajı nereye çevirirsen çevir pozlama bozulmaz.',
-   hintMsg: 'İpucu: Noktasal ölçümle yüz/orta tona tıkla, parlaklık dengelenince “AE-L · Pozlamayı Kilitle” düğmesine bas!'
+   bg: 'dark', title: 'Görev 5 · %18 Gri Mantar’dan Ölç & AE-L ile Kilitle',
+   desc: 'Noktasal ölçümle ortadaki %18 Gri Mantar’dan ölçüm al, ardından üst araç çubuğundan “AE-L · Pozlamayı Kilitle”ye bas!',
+   check(st, info) { return st.aelLocked && Math.abs(info.totalEV) <= 0.55; },
+   okMsg: 'Tebrikler! AE-L ile doğru pozlamayı kilitledin; artık kadrajı nereye kaydırırsan kaydır pozlama sabit kalır.',
+   hintMsg: 'İpucu: Ortadaki %18 Gri Mantar’ın şapkasına tıkla, sonra üstten “AE-L · Pozlamayı Kilitle” düğmesine bas!'
   }
  ];
 
  const state = {
-  appMode: 'free',
-  missionIdx: 0,
-  missionsDone: new Set(),
-  sceneIdx: 0,
-  meter: 'multi',     // multi | center | spot | highlight
-  spotLinked: true,   // true = AF noktasına bağlı, false = merkezde sabit
-  afPt: { x: 0.56, y: 0.55 },
-  compEV: 0,
-  aelLocked: false,
-  aelAutoEV: 0,
-  showHeatmap: false,
-  showClip: false,
-  studioBg: 'dark',   // dark | gray | light
-  showObjLabels: true,
-  dragging: false,
-  img: null,
-  analW: 240,
-  analH: 150,
-  srcPixels: null,    // Uint8ClampedArray (view canvas size)
-  photoRect: { x: 0, y: 0, w: 960, h: 600 },
-  lumMap: null,       // Float32Array (analW * analH) linear luminance 0..1
+  appMode: 'free', missionIdx: 0, missionsDone: new Set(), sceneIdx: 0,
+  meter: 'multi', spotLinked: true, afPt: { x: 0.50, y: 0.38 },
+  compEV: 0, aelLocked: false, aelAutoEV: 0,
+  showHeatmap: false, showClip: false, studioBg: 'dark', showObjLabels: true,
+  dragging: false, analW: 240, analH: 150, srcPixels: null,
+  photoRect: { x: 0, y: 0, w: 960, h: 600 }, lumMap: null,
   lastInfo: { lum: 0.18, autoEV: 0, totalEV: 0, clipHi: 0, clipSh: 0 }
  };
 
  const viewCanvas = $('viewCanvas'), vctx = viewCanvas.getContext('2d');
  const histCanvas = $('histCanvas'), hctx = histCanvas.getContext('2d');
- const workCanvas = document.createElement('canvas');
- workCanvas.width = viewCanvas.width;
- workCanvas.height = viewCanvas.height;
+ const workCanvas = document.createElement('canvas'); workCanvas.width = 960; workCanvas.height = 600;
  const wctx = workCanvas.getContext('2d');
- const analCanvas = document.createElement('canvas');
- analCanvas.width = state.analW;
- analCanvas.height = state.analH;
+ const analCanvas = document.createElement('canvas'); analCanvas.width = state.analW; analCanvas.height = state.analH;
  const actx = analCanvas.getContext('2d');
-
  const curScene = () => SCENES[state.sceneIdx];
 
- /* Hızlı sRGB <-> Linear LUT */
+ let mushImg = null;
+ const mIm = new Image();
+ mIm.onload = () => { mushImg = mIm; buildStudioPixels(); };
+ mIm.src = 'sim-sahneler/meter-mushrooms.png?v=1';
+
  const s2l = new Float32Array(256);
- for (let i = 0; i < 256; i++) {
-  const c = i / 255;
-  s2l[i] = c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.2);
- }
+ for (let i = 0; i < 256; i++) { const c = i / 255; s2l[i] = c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.2); }
  function makeGainLUT(ev) {
-  const lut = new Uint8ClampedArray(256);
-  const mult = Math.pow(2, ev);
+  const lut = new Uint8ClampedArray(256), mult = Math.pow(2, ev);
   for (let i = 0; i < 256; i++) {
    const lin = s2l[i] * mult;
-   // Yumuşak parlak omuz sıkıştırması yerine gerçek dijital sensör kırpması (eğitimde patlamayı net görmek için!)
    const c = lin <= 0.0031308 ? 12.92 * lin : 1.055 * Math.pow(Math.min(1, lin), 1 / 2.2) - 0.055;
    lut[i] = Math.round(clamp(c, 0, 1) * 255);
   }
   return lut;
  }
+ const spotCoords = () => state.spotLinked ? state.afPt : { x: 0.5, y: 0.5 };
 
- /* Aktif ölçüm noktası: Merkezde Sabit ise (0.5, 0.5), AF’ye Bağlı ise afPt */
- function spotCoords() {
-  return state.spotLinked ? state.afPt : { x: 0.5, y: 0.5 };
- }
-
- /* Gerçek Piksel Parlaklığından Ölçüm Hesabı (%18 Orta Gri Hedefi) */
  function computeMetering() {
   if (!state.lumMap) return { lum: 0.18, autoEV: 0 };
-  const lum = state.lumMap, aw = state.analW, ah = state.analH;
-  const n = aw * ah;
+  const lum = state.lumMap, aw = state.analW, ah = state.analH, n = aw * ah;
   let measured = 0.18;
-
   if (state.meter === 'multi') {
    let sum = 0, wsum = 0;
    for (let y = 0; y < ah; y++) {
     const ny = (y / ah - 0.5) * 2;
     for (let x = 0; x < aw; x++) {
-     const nx = (x / aw - 0.5) * 2;
-     const d2 = nx * nx + ny * ny;
-     const w = 1.0 + 0.35 * Math.exp(-d2 * 1.4);
-     sum += lum[y * aw + x] * w;
-     wsum += w;
+     const nx = (x / aw - 0.5) * 2, w = 1.0 + 0.35 * Math.exp(-(nx * nx + ny * ny) * 1.4);
+     sum += lum[y * aw + x] * w; wsum += w;
     }
    }
    measured = sum / wsum;
@@ -656,167 +490,115 @@ footer{max-width:1380px;margin:0 auto;padding:18px clamp(14px,2.8vw,34px) 32px;b
    for (let y = 0; y < ah; y++) {
     const ny = (y / ah - 0.5) / 0.28;
     for (let x = 0; x < aw; x++) {
-     const nx = (x / aw - 0.5) / 0.28;
-     const inside = (nx * nx + ny * ny) <= 1.0;
-     const w = inside ? 4.2 : 0.35; // Merkez daireye ~%75 ağırlık
-     sum += lum[y * aw + x] * w;
-     wsum += w;
+     const nx = (x / aw - 0.5) / 0.28, w = (nx * nx + ny * ny) <= 1 ? 4.2 : 0.35;
+     sum += lum[y * aw + x] * w; wsum += w;
     }
    }
    measured = sum / wsum;
   } else if (state.meter === 'spot') {
-   const pt = spotCoords();
-   const cx = pt.x * aw, cy = pt.y * ah, rad = aw * 0.042;
-   const r2 = rad * rad;
+   const pt = spotCoords(), cx = pt.x * aw, cy = pt.y * ah, rad = aw * 0.042, r2 = rad * rad;
    let sum = 0, cnt = 0;
-   const x0 = Math.max(0, Math.floor(cx - rad)), x1 = Math.min(aw - 1, Math.ceil(cx + rad));
-   const y0 = Math.max(0, Math.floor(cy - rad)), y1 = Math.min(ah - 1, Math.ceil(cy + rad));
-   for (let y = y0; y <= y1; y++) {
-    for (let x = x0; x <= x1; x++) {
-     const dx = x - cx, dy = y - cy;
-     if (dx * dx + dy * dy <= r2) { sum += lum[y * aw + x]; cnt++; }
+   for (let y = Math.max(0, Math.floor(cy - rad)); y <= Math.min(ah - 1, Math.ceil(cy + rad)); y++) {
+    for (let x = Math.max(0, Math.floor(cx - rad)); x <= Math.min(aw - 1, Math.ceil(cx + rad)); x++) {
+     if ((x - cx) * (x - cx) + (y - cy) * (y - cy) <= r2) { sum += lum[y * aw + x]; cnt++; }
     }
    }
    measured = cnt ? sum / cnt : 0.18;
   } else if (state.meter === 'highlight') {
-   // Parlaklık ağırlıklı: en parlak %5 dilimi (96. yüzdelik) ~%68 sRGB (linear ~0.42) sınırında korur
    const bins = new Uint32Array(256);
    for (let i = 0; i < n; i++) bins[Math.min(255, Math.floor(lum[i] * 255))]++;
    let acc = 0, target = Math.floor(n * 0.96), p96 = 0.5;
-   for (let i = 0; i < 256; i++) {
-    acc += bins[i];
-    if (acc >= target) { p96 = (i + 0.5) / 255; break; }
-   }
-   // Highlight koruma hedefi: 96. yüzdelik pikselleri ~0.58 linear civarında tut
-   const autoEV = clamp(Math.log2(0.58 / Math.max(p96, 0.04)), -2.7, 1.8);
-   return { lum: p96, autoEV };
+   for (let i = 0; i < 256; i++) { acc += bins[i]; if (acc >= target) { p96 = (i + 0.5) / 255; break; } }
+   return { lum: p96, autoEV: clamp(Math.log2(0.58 / Math.max(p96, 0.04)), -2.7, 1.8) };
   }
-
-  // %18 orta gri hedefi: Y_hedef = 0.18
-  const rawEV = Math.log2(0.18 / Math.max(measured, 0.015));
-  const autoEV = clamp(rawEV, -2.7, 2.7);
-  return { lum: measured, autoEV };
+  return { lum: measured, autoEV: clamp(Math.log2(0.18 / Math.max(measured, 0.015)), -2.7, 2.7) };
  }
 
  function renderFrame() {
   if (!state.srcPixels) return;
-  const sc = curScene();
-  const m = computeMetering();
+  const sc = curScene(), m = computeMetering();
   const activeAutoEV = state.aelLocked ? state.aelAutoEV : m.autoEV;
   const totalEV = clamp(activeAutoEV + state.compEV + sc.baseShift, -3.5, 3.5);
   const lut = makeGainLUT(totalEV);
-
-  const W = viewCanvas.width, H = viewCanvas.height;
-  const pr = state.photoRect;
-  const x0 = pr.x, y0 = pr.y, x1 = pr.x + pr.w, y1 = pr.y + pr.h;
-  const src = state.srcPixels;
-  const out = vctx.createImageData(W, H);
-  const dst = out.data;
+  const W = viewCanvas.width, H = viewCanvas.height, pr = state.photoRect;
+  const src = state.srcPixels, out = vctx.createImageData(W, H), dst = out.data;
   const hist = new Uint32Array(256);
   let clipHi = 0, clipSh = 0;
-  const totalPx = Math.max(1, pr.w * pr.h);
+  const totalPx = W * H;
 
-  for (let py = 0; py < H; py++) {
-   const inY = py >= y0 && py < y1;
-   for (let px = 0; px < W; px++) {
-    const i = (py * W + px) * 4;
-    if (!inY || px < x0 || px >= x1) {
-     dst[i] = 10; dst[i + 1] = 12; dst[i + 2] = 11; dst[i + 3] = 255;
-     continue;
-    }
-    const r = lut[src[i]], g = lut[src[i + 1]], b = lut[src[i + 2]];
-    const yVal = (r * 54 + g * 183 + b * 19) >> 8;
-    hist[yVal]++;
-    const isHi = r >= 253 && g >= 253 && b >= 253;
-    const isSh = r <= 4 && g <= 4 && b <= 4;
-    if (isHi) clipHi++;
-    if (isSh) clipSh++;
-    if (state.showClip && isHi) {
-     dst[i] = 245; dst[i + 1] = 68; dst[i + 2] = 56; dst[i + 3] = 255;
-    } else if (state.showClip && isSh) {
-     dst[i] = 56; dst[i + 1] = 132; dst[i + 2] = 248; dst[i + 3] = 255;
-    } else {
-     dst[i] = r; dst[i + 1] = g; dst[i + 2] = b; dst[i + 3] = 255;
-    }
-   }
+  for (let i = 0; i < src.length; i += 4) {
+   const r = lut[src[i]], g = lut[src[i + 1]], b = lut[src[i + 2]];
+   hist[(r * 54 + g * 183 + b * 19) >> 8]++;
+   const isHi = r >= 253 && g >= 253 && b >= 253, isSh = r <= 4 && g <= 4 && b <= 4;
+   if (isHi) clipHi++; if (isSh) clipSh++;
+   if (state.showClip && isHi) { dst[i] = 245; dst[i + 1] = 68; dst[i + 2] = 56; dst[i + 3] = 255; }
+   else if (state.showClip && isSh) { dst[i] = 56; dst[i + 1] = 132; dst[i + 2] = 248; dst[i + 3] = 255; }
+   else { dst[i] = r; dst[i + 1] = g; dst[i + 2] = b; dst[i + 3] = 255; }
   }
   vctx.putImageData(out, 0, 0);
-  vctx.strokeStyle = 'rgba(255,255,255,0.12)'; vctx.lineWidth = 1;
-  vctx.strokeRect(pr.x + 0.5, pr.y + 0.5, pr.w - 1, pr.h - 1);
 
-  /* Ölçüm Ağırlık Haritası (Öğretmen anlatım katmanı) */
   if (state.showHeatmap) drawHeatmap(pr);
-
-  /* Vizör Ölçüm & AF İşaretçileri */
   drawMeterOverlay(pr);
-  if (curScene().isDraw && state.showObjLabels) drawStudioLabels(pr);
-
-  /* Canlı Histogram */
+  if (sc.isDraw && state.showObjLabels) drawStudioLabels(pr);
   drawHistogram(hist);
 
-  const hiPct = (clipHi / totalPx) * 100;
-  const shPct = (clipSh / totalPx) * 100;
+  const hiPct = (clipHi / totalPx) * 100, shPct = (clipSh / totalPx) * 100;
   state.lastInfo = { lum: m.lum, autoEV: activeAutoEV, totalEV, clipHi: hiPct, clipSh: shPct };
 
-  /* Göstergeleri Güncelle */
-  $('clipShadow').textContent = 'Kapanan gölge: %' + shPct.toFixed(1).replace('.', ',');
-  $('clipHigh').textContent = 'Patlayan parlak: %' + hiPct.toFixed(1).replace('.', ',');
-  $('histNote').textContent = hiPct > 6 ? '⚠ Parlak alanlar patlıyor' : shPct > 28 ? 'Gölge ağırlıklı / koyu' : 'Dengeli ton dağılımı';
-
+  $('clipShadow').textContent = 'Gölge: %' + shPct.toFixed(1).replace('.', ',');
+  $('clipHigh').textContent = 'Patlama: %' + hiPct.toFixed(1).replace('.', ',');
+  $('histNote').textContent = hiPct > 6 ? '⚠ Parlaklar patlıyor' : shPct > 28 ? 'Gölge ağırlıklı' : 'Dengeli';
   $('statLum').textContent = '%' + Math.round(clamp(m.lum * 100, 1, 99));
   $('statAuto').textContent = fmtEV(activeAutoEV);
   $('totalEvTxt').textContent = 'Toplam: ' + fmtEV(totalEV);
-  const needlePct = clamp(((totalEV + 3) / 6) * 100, 3, 97);
-  $('meterNeedle').style.left = needlePct.toFixed(1) + '%';
-
-  // Örnek enstantane (A modu f/4 ISO 200 bazında 1/250 referansla)
-  const baseT = 1 / 250;
-  const newT = baseT * Math.pow(2, totalEV);
+  $('meterNeedle').style.left = clamp(((totalEV + 3) / 6) * 100, 3, 97).toFixed(1) + '%';
+  const newT = (1 / 250) * Math.pow(2, totalEV);
   $('statShutter').textContent = newT < 0.5 ? '1/' + Math.max(2, Math.round(1 / newT)) : newT.toFixed(1).replace('.', ',') + ' sn';
 
   const modeLbl = { multi: 'ÇOKLU (MATRİS)', center: 'MERKEZ AĞIRLIKLI', spot: 'NOKTASAL (SPOT)', highlight: 'PARLAKLIK AĞIRLIKLI' }[state.meter];
   $('hudMode').textContent = modeLbl;
   $('hudAel').hidden = !state.aelLocked;
-  $('hudAel').className = 'hud-chip ael';
   $('hudEv').textContent = 'Oto: ' + fmtEV(activeAutoEV) + ' · Telafi: ' + fmtEV(state.compEV);
   $('hudEv').className = 'hud-chip ' + (hiPct > 6 ? 'warn' : Math.abs(totalEV) <= 0.5 ? 'ok' : '');
   $('ctrlSummary').textContent = { multi: 'Çoklu', center: 'Merkez', spot: 'Noktasal', highlight: 'Parlaklık' }[state.meter] + ' · ' + fmtEV(state.compEV);
-  updateCoach(m, activeAutoEV, totalEV, hiPct, shPct);
+
+  let extra = '';
+  if (state.aelLocked) extra = '<br><br><b>AE-L aktif:</b> Pozlama <b>' + fmtEV(activeAutoEV) + '</b> değerinde kilitli; kadrajda dolaşsan da parlaklık değişmez!';
+  else if (state.meter === 'spot' && !state.spotLinked) extra = '<br><br><b>Önemli fark:</b> Yeşil AF noktasını kaydırsan bile sarı <b>Noktasal Ölçüm</b> merkezde sabit kalır.';
+  else if (hiPct > 6) extra = '<br><br><b>Uyarı:</b> Parlak alanların %' + hiPct.toFixed(1).replace('.', ',') + '’i patladı. Noktasal ölçümü <b>%18 Gri Mantar</b>a al, Parlaklık Ağırlıklı seç veya <b>−EV</b> ver.';
+  else if (state.studioBg === 'light' && totalEV < -0.5) extra = '<br><br><b>Beyaz Fon Tuzağı!</b> Makine beyaz fonu %18 gri yapmak için pozlamayı <b>' + fmtEV(activeAutoEV) + '</b> kıstı. Fonu beyazlatmak için <b>+EV</b> ver veya <b>%18 Gri Mantar</b>dan Spot ölç!';
+  $('coachBox').innerHTML = sc.teach + extra;
  }
 
+ /* Ağırlık Haritası — Merkez ve Noktasal'da ASLA destination-out kullanılmaz (siyah gölge hatası sıfır!) */
  function drawHeatmap(pr) {
   const { x: ox, y: oy, w: W, h: H } = pr;
   vctx.save();
-  vctx.beginPath(); vctx.rect(ox, oy, W, H); vctx.clip();
   if (state.meter === 'multi') {
-   vctx.fillStyle = 'rgba(232,194,136,0.16)';
-   vctx.fillRect(ox, oy, W, H);
-   vctx.strokeStyle = 'rgba(232,194,136,0.45)'; vctx.lineWidth = 1.2;
+   vctx.fillStyle = 'rgba(227,193,140,0.14)'; vctx.fillRect(ox, oy, W, H);
+   vctx.strokeStyle = 'rgba(227,193,140,0.45)'; vctx.lineWidth = 1.2;
    for (let c = 1; c < 6; c++) { vctx.beginPath(); vctx.moveTo(ox + W * c / 6, oy); vctx.lineTo(ox + W * c / 6, oy + H); vctx.stroke(); }
    for (let r = 1; r < 4; r++) { vctx.beginPath(); vctx.moveTo(ox, oy + H * r / 4); vctx.lineTo(ox + W, oy + H * r / 4); vctx.stroke(); }
   } else if (state.meter === 'center') {
    const cx = ox + W / 2, cy = oy + H / 2, rad = Math.min(W, H) * 0.28;
-   vctx.fillStyle = 'rgba(0,0,0,0.42)';
+   const g = vctx.createRadialGradient(cx, cy, rad * 0.65, cx, cy, Math.max(W, H) * 0.62);
+   g.addColorStop(0, 'rgba(227,193,140,0.06)');
+   g.addColorStop(0.28, 'rgba(0,0,0,0.02)');
+   g.addColorStop(0.55, 'rgba(0,0,0,0.38)');
+   g.addColorStop(1, 'rgba(0,0,0,0.52)');
+   vctx.fillStyle = g;
    vctx.fillRect(ox, oy, W, H);
-   vctx.globalCompositeOperation = 'destination-out';
-   const g = vctx.createRadialGradient(cx, cy, rad * 0.28, cx, cy, rad * 1.2);
-   g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
-   vctx.fillStyle = g; vctx.beginPath(); vctx.arc(cx, cy, rad * 1.25, 0, Math.PI * 2); vctx.fill();
-   vctx.globalCompositeOperation = 'source-over';
-   vctx.strokeStyle = '#e8c288'; vctx.lineWidth = 2; vctx.setLineDash([6, 4]);
-   vctx.beginPath(); vctx.arc(cx, cy, rad, 0, Math.PI * 2); vctx.stroke();
   } else if (state.meter === 'spot') {
-   const pt = spotCoords();
-   vctx.fillStyle = 'rgba(0,0,0,0.52)';
-   vctx.fillRect(ox, oy, W, H);
-   vctx.globalCompositeOperation = 'destination-out';
-   vctx.beginPath(); vctx.arc(ox + pt.x * W, oy + pt.y * H, Math.min(W, H) * 0.068, 0, Math.PI * 2); vctx.fill();
+   const pt = spotCoords(), sx = ox + pt.x * W, sy = oy + pt.y * H, srad = Math.min(W, H) * 0.068;
+   vctx.fillStyle = 'rgba(0,0,0,0.48)';
+   vctx.beginPath();
+   vctx.rect(ox, oy, W, H);
+   vctx.arc(sx, sy, srad, 0, Math.PI * 2, true);
+   vctx.fill('evenodd');
   } else if (state.meter === 'highlight') {
-   vctx.fillStyle = 'rgba(232,194,136,0.10)';
-   vctx.fillRect(ox, oy, W, H);
-   vctx.fillStyle = 'rgba(255,212,128,0.9)';
-   vctx.font = '700 13px system-ui'; vctx.textAlign = 'center';
-   vctx.fillText('En parlak %5 pikseller referans alınıyor (Patlama Koruması)', ox + W / 2, oy + 46);
+   vctx.fillStyle = 'rgba(227,193,140,0.10)'; vctx.fillRect(ox, oy, W, H);
+   vctx.fillStyle = '#ffe0a3'; vctx.font = '700 13px "DM Sans",system-ui,sans-serif'; vctx.textAlign = 'center';
+   vctx.fillText('En parlak %5 pikseller referans alınıyor (Patlama Koruması)', ox + W / 2, oy + 54);
   }
   vctx.restore();
  }
@@ -826,28 +608,21 @@ footer{max-width:1380px;margin:0 auto;padding:18px clamp(14px,2.8vw,34px) 32px;b
   vctx.save();
   const ax = ox + state.afPt.x * W, ay = oy + state.afPt.y * H;
   if (state.meter === 'spot') {
-   const sp = spotCoords();
-   const sx = ox + sp.x * W, sy = oy + sp.y * H, srad = Math.min(W, H) * 0.064;
-   vctx.strokeStyle = '#6fd195'; vctx.lineWidth = 2;
-   vctx.strokeRect(ax - 20, ay - 20, 40, 40);
-   vctx.fillStyle = '#6fd195'; vctx.font = '700 10.5px monospace'; vctx.textAlign = 'center';
-   vctx.fillText('AF', ax, ay - 24);
-
-   vctx.strokeStyle = state.aelLocked ? '#f0a85b' : '#e8c288';
-   vctx.lineWidth = 2.4;
+   const sp = spotCoords(), sx = ox + sp.x * W, sy = oy + sp.y * H, srad = Math.min(W, H) * 0.062;
+   vctx.strokeStyle = '#6ee09a'; vctx.lineWidth = 2; vctx.strokeRect(ax - 18, ay - 18, 36, 36);
+   vctx.fillStyle = '#6ee09a'; vctx.font = '700 10px DM Sans,monospace'; vctx.textAlign = 'center';
+   vctx.fillText('AF', ax, ay - 22);
+   vctx.strokeStyle = state.aelLocked ? '#f5a957' : '#e3c18c'; vctx.lineWidth = 2.4;
    vctx.beginPath(); vctx.arc(sx, sy, srad, 0, Math.PI * 2); vctx.stroke();
-   vctx.fillStyle = '#e8c288';
-   vctx.beginPath(); vctx.arc(sx, sy, 3, 0, Math.PI * 2); vctx.fill();
-   if (!state.spotLinked) {
-    vctx.fillStyle = '#e8c288'; vctx.font = '700 10.5px monospace'; vctx.textAlign = 'center';
-    vctx.fillText('SPOT (MERKEZ)', sx, sy + srad + 14);
-   }
+   vctx.fillStyle = '#e3c18c'; vctx.beginPath(); vctx.arc(sx, sy, 3, 0, Math.PI * 2); vctx.fill();
+   if (!state.spotLinked) { vctx.fillText('SPOT (MERKEZ)', sx, sy + srad + 14); }
   } else if (state.meter === 'center') {
    const cx = ox + W / 2, cy = oy + H / 2, rad = Math.min(W, H) * 0.28;
-   vctx.strokeStyle = 'rgba(232,194,136,0.75)'; vctx.lineWidth = 2; vctx.setLineDash([6, 5]);
+   vctx.strokeStyle = 'rgba(227,193,140,0.82)'; vctx.lineWidth = 2; vctx.setLineDash([7, 5]);
    vctx.beginPath(); vctx.arc(cx, cy, rad, 0, Math.PI * 2); vctx.stroke();
    vctx.setLineDash([]);
-   vctx.beginPath(); vctx.arc(cx, cy, 4, 0, Math.PI * 2); vctx.stroke();
+   vctx.strokeStyle = 'rgba(227,193,140,0.92)'; vctx.lineWidth = 1.6;
+   vctx.beginPath(); vctx.arc(cx, cy, 4.5, 0, Math.PI * 2); vctx.stroke();
   }
   vctx.restore();
  }
@@ -855,217 +630,90 @@ footer{max-width:1380px;margin:0 auto;padding:18px clamp(14px,2.8vw,34px) 32px;b
  function drawHistogram(hist) {
   const cw = histCanvas.width, ch = histCanvas.height;
   hctx.clearRect(0, 0, cw, ch);
-  // 5 bölge kılavuzu (Siyahlar, Gölgeler, Orta Ton, Parlaklar, Beyazlar)
   hctx.strokeStyle = 'rgba(255,255,255,0.08)'; hctx.lineWidth = 1;
-  for (let i = 1; i < 5; i++) {
-   const x = (cw * i) / 5;
-   hctx.beginPath(); hctx.moveTo(x, 0); hctx.lineTo(x, ch); hctx.stroke();
-  }
-  let maxV = 1;
-  for (let i = 3; i < 253; i++) if (hist[i] > maxV) maxV = hist[i];
-  const cap = maxV * 1.15;
-  const barW = cw / 256;
+  for (let i = 1; i < 5; i++) { const x = (cw * i) / 5; hctx.beginPath(); hctx.moveTo(x, 0); hctx.lineTo(x, ch); hctx.stroke(); }
+  let maxV = 1; for (let i = 3; i < 253; i++) if (hist[i] > maxV) maxV = hist[i];
+  const cap = maxV * 1.15, barW = cw / 256;
   for (let i = 0; i < 256; i++) {
-   const h = Math.min(ch - 3, (hist[i] / cap) * (ch - 4));
-   hctx.fillStyle = i >= 252 ? '#ef7c6d' : i <= 4 ? '#6fb8ff' : '#d8d4ca';
+   const h = Math.min(ch - 2, (hist[i] / cap) * (ch - 4));
+   hctx.fillStyle = i >= 252 ? '#f07b6e' : i <= 4 ? '#7ec4ff' : '#dfdacf';
    hctx.fillRect(i * barW, ch - h, Math.ceil(barW), h);
   }
  }
 
- function updateCoach(m, autoEV, totalEV, hiPct, shPct) {
-  const sc = curScene();
-  let extra = '';
-  if (state.aelLocked) {
-   extra = ' <b>AE-L aktif:</b> Pozlama <b>' + fmtEV(autoEV) + '</b> değerinde kilitli; vizörde noktayı taşısan bile parlaklık değişmez!';
-  } else if (state.meter === 'spot' && !state.spotLinked) {
-   extra = ' <b>Önemli fark:</b> Yeşil AF noktasını kaydırsan bile sarı <b>Noktasal Ölçüm</b> merkezde sabit kalır (Canon R6 II / eski Sony gövdeleri gibi).';
-  } else if (hiPct > 6) {
-   extra = ' <b>Uyarı:</b> Parlak alanların %' + hiPct.toFixed(1).replace('.', ',') + '’i patladı (beyazda doku kayboldu). Noktasal ölçümü aydınlık bölgeye al, Parlaklık Ağırlıklı moda geç veya <b>−EV</b> ver.';
-  } else if (sc.id === 'snow' && totalEV < -0.45) {
-   extra = ' <b>Kar tuzağı devrede!</b> Makine beyaz karı %18 gri yapmak için pozlamayı <b>' + fmtEV(autoEV) + '</b> kıstı. Karı beyazlatmak için <b>+1,0 / +1,7 EV</b> telafi ekle.';
-  }
-  $('coachBox').innerHTML = '<strong>Hoca Notu (' + sc.short + '):</strong> ' + sc.teach + extra;
- }
-
- /* Çizim Sahnesi: Stüdyo Masası ve Açıklı-Koyulu Biblolar */
+ /* 3B Stüdyo Masası + Beyaz / %18 Gri / Siyah Mario Mantar Figürleri */
  function drawStudioScene(c, W, H, bgMode) {
   const pal = {
-   dark:  { wall1: '#141517', wall2: '#1f2023', tbl1: '#232427', tbl2: '#151618', line: '#303236', sh: 'rgba(0,0,0,0.52)' },
+   dark:  { wall1: '#141517', wall2: '#202226', tbl1: '#24262a', tbl2: '#15171a', line: '#32353a', sh: 'rgba(0,0,0,0.58)' },
    gray:  { wall1: '#707173', wall2: '#808184', tbl1: '#6e6f71', tbl2: '#5a5b5d', line: '#4d4e50', sh: 'rgba(0,0,0,0.34)' },
-   light: { wall1: '#e6e4de', wall2: '#f1efe9', tbl1: '#dedcd5', tbl2: '#ccc9c0', line: '#bab7ae', sh: 'rgba(0,0,0,0.22)' }
+   light: { wall1: '#e6e4de', wall2: '#f2f0ea', tbl1: '#dedcd5', tbl2: '#ccc9c0', line: '#bab7ae', sh: 'rgba(0,0,0,0.22)' }
   }[bgMode] || { wall1: '#707173', wall2: '#808184', tbl1: '#6e6f71', tbl2: '#5a5b5d', line: '#4d4e50', sh: 'rgba(0,0,0,0.34)' };
 
-  const horizon = Math.round(H * 0.65);
-  // Arka duvar (yumuşak stüdyo ışığı geçişi)
-  const wg = c.createRadialGradient(W * 0.44, H * 0.28, 40, W * 0.5, H * 0.35, W * 0.72);
+  const horizon = Math.round(H * 0.62);
+  const wg = c.createRadialGradient(W * 0.5, H * 0.28, 40, W * 0.5, H * 0.36, W * 0.72);
   wg.addColorStop(0, pal.wall2); wg.addColorStop(1, pal.wall1);
   c.fillStyle = wg; c.fillRect(0, 0, W, horizon);
 
-  // Masa yüzeyi
   const tg = c.createLinearGradient(0, horizon, 0, H);
   tg.addColorStop(0, pal.tbl1); tg.addColorStop(1, pal.tbl2);
   c.fillStyle = tg; c.fillRect(0, horizon, W, H - horizon);
+
   c.strokeStyle = pal.line; c.lineWidth = 2;
   c.beginPath(); c.moveTo(0, horizon); c.lineTo(W, horizon); c.stroke();
 
-  const shadow = (cx, cy, rx, ry) => {
+  // 3 Mantar figürü için masa temas gölgeleri
+  const baseY = H * 0.742;
+  [0.205, 0.50, 0.795].forEach(rx => {
    c.fillStyle = pal.sh;
-   c.beginPath(); c.ellipse(cx + 12, cy, rx, ry, 0, 0, Math.PI * 2); c.fill();
-  };
+   c.beginPath(); c.ellipse(W * rx, baseY, W * 0.115, 16, 0, 0, Math.PI * 2); c.fill();
+  });
 
-  // 1) SOL: Beyaz Porselen Kedi Biblosu (~%78 yansıtma — çok parlak beyaz!)
-  {
-   const x = W * 0.17, base = H * 0.78;
-   shadow(x, base, 56, 14);
-   const g = c.createLinearGradient(x - 45, base - 190, x + 50, base);
-   g.addColorStop(0, '#f5f4ef'); g.addColorStop(0.55, '#e8e6df'); g.addColorStop(1, '#c7c4bc');
-   c.fillStyle = g;
-   // Gövde
-   c.beginPath(); c.ellipse(x, base - 68, 46, 72, 0, 0, Math.PI * 2); c.fill();
-   // Baş
-   c.beginPath(); c.arc(x, base - 156, 36, 0, Math.PI * 2); c.fill();
-   // Kulaklar
-   c.beginPath();
-   c.moveTo(x - 30, base - 178); c.lineTo(x - 24, base - 216); c.lineTo(x - 4, base - 188);
-   c.moveTo(x + 30, base - 178); c.lineTo(x + 24, base - 216); c.lineTo(x + 4, base - 188);
-   c.fill();
-   // Porselen parlaklığı ve minimal yüz çizgileri
-   c.fillStyle = 'rgba(255,255,255,0.65)';
-   c.beginPath(); c.ellipse(x - 16, base - 164, 9, 14, -0.35, 0, Math.PI * 2); c.fill();
-   c.beginPath(); c.ellipse(x - 20, base - 82, 10, 32, -0.15, 0, Math.PI * 2); c.fill();
-   c.fillStyle = '#3a3b3e';
-   c.beginPath(); c.arc(x - 12, base - 156, 3.2, 0, Math.PI * 2); c.arc(x + 12, base - 156, 3.2, 0, Math.PI * 2); c.fill();
-   c.strokeStyle = '#99958c'; c.lineWidth = 1.6;
-   c.beginPath(); c.moveTo(x - 6, base - 144); c.quadraticCurveTo(x, base - 139, x + 6, base - 144); c.stroke();
-  }
-
-  // 2) SOL-ORTA: Sıcak Turuncu / Terracotta Seramik Vazo (~%32 yansıtma — renkli!)
-  {
-   const x = W * 0.35, base = H * 0.81;
-   shadow(x, base, 52, 13);
-   const g = c.createLinearGradient(x - 46, base - 160, x + 48, base);
-   g.addColorStop(0, '#ea8c49'); g.addColorStop(0.55, '#c9622d'); g.addColorStop(1, '#7a3315');
-   c.fillStyle = g;
-   c.beginPath();
-   c.moveTo(x - 24, base - 154);
-   c.bezierCurveTo(x - 22, base - 120, x - 54, base - 102, x - 48, base - 46);
-   c.quadraticCurveTo(x - 44, base, x - 24, base);
-   c.lineTo(x + 24, base);
-   c.quadraticCurveTo(x + 44, base, x + 48, base - 46);
-   c.bezierCurveTo(x + 54, base - 102, x + 22, base - 120, x + 24, base - 154);
-   c.closePath(); c.fill();
-   // Ağız kenarı ve dekoratif bant
-   c.fillStyle = '#f2a96e';
-   c.beginPath(); c.ellipse(x, base - 154, 24, 7, 0, 0, Math.PI * 2); c.fill();
-   c.strokeStyle = 'rgba(255,228,196,0.45)'; c.lineWidth = 4;
-   c.beginPath(); c.moveTo(x - 44, base - 76); c.quadraticCurveTo(x, base - 64, x + 44, base - 76); c.stroke();
-  }
-
-  // 3) MERKEZ: %18 Orta Gri Seramik Heykel / Bilye & Kaide (Tam %18 Gri Referans!)
-  {
-   const x = W * 0.52, base = H * 0.80;
-   shadow(x, base, 62, 15);
-   // Kaide (tam sRGB #767676 = %18 doğrusal yansıtma)
-   const pg = c.createLinearGradient(x - 52, base - 95, x + 52, base);
-   pg.addColorStop(0, '#828282'); pg.addColorStop(0.5, '#767676'); pg.addColorStop(1, '#616161');
-   c.fillStyle = pg;
-   c.beginPath(); c.roundRect(x - 48, base - 98, 96, 98, [8, 8, 4, 4]); c.fill();
-   // Üst küre / biblo (%18 orta gri gövde)
-   const sg = c.createRadialGradient(x - 18, base - 166, 10, x, base - 148, 56);
-   sg.addColorStop(0, '#8d8d8d'); sg.addColorStop(0.45, '#767676'); sg.addColorStop(1, '#555555');
-   c.fillStyle = sg;
-   c.beginPath(); c.arc(x, base - 148, 50, 0, Math.PI * 2); c.fill();
-   // Ön yüzde ince %18 kalibrasyon işareti
-   c.strokeStyle = 'rgba(255,255,255,0.22)'; c.lineWidth = 1.5;
-   c.strokeRect(x - 32, base - 74, 64, 46);
-   c.fillStyle = 'rgba(240,240,240,0.48)'; c.font = '700 15px monospace'; c.textAlign = 'center';
-   c.fillText('%18', x, base - 45);
-  }
-
-  // 4) SAĞ-ORTA: Zümrüt / Lacivert Cam Şişe (~%12 yansıtma — koyu renkli!)
-  {
-   const x = W * 0.69, base = H * 0.81;
-   shadow(x, base, 42, 12);
-   const g = c.createLinearGradient(x - 36, base - 210, x + 38, base);
-   g.addColorStop(0, '#3e7a6d'); g.addColorStop(0.5, '#224f49'); g.addColorStop(1, '#122929');
-   c.fillStyle = g;
-   c.beginPath();
-   c.moveTo(x - 13, base - 218); c.lineTo(x + 13, base - 218);
-   c.lineTo(x + 15, base - 156);
-   c.quadraticCurveTo(x + 38, base - 134, x + 38, base - 98);
-   c.lineTo(x + 38, base - 8);
-   c.quadraticCurveTo(x + 38, base, x + 28, base);
-   c.lineTo(x - 28, base);
-   c.quadraticCurveTo(x - 38, base, x - 38, base - 8);
-   c.lineTo(x - 38, base - 98);
-   c.quadraticCurveTo(x - 38, base - 134, x - 15, base - 156);
-   c.closePath(); c.fill();
-   // Cam yansıma çizgisi
-   c.fillStyle = 'rgba(210,245,235,0.24)';
-   c.fillRect(x - 24, base - 116, 8, 96);
-   c.fillStyle = '#8b6848';
-   c.fillRect(x - 11, base - 230, 22, 14);
-  }
-
-  // 5) SAĞ: Mat Siyah Baykuş / Kuş Biblosu (~%3,5 yansıtma — çok koyu siyah!)
-  {
-   const x = W * 0.84, base = H * 0.78;
-   shadow(x, base, 52, 13);
-   const g = c.createLinearGradient(x - 42, base - 185, x + 46, base);
-   g.addColorStop(0, '#323438'); g.addColorStop(0.45, '#1d1e21'); g.addColorStop(1, '#0e0f11');
-   c.fillStyle = g;
-   // Gövde + baş (stilize baykuş biblo)
-   c.beginPath(); c.ellipse(x, base - 76, 44, 78, 0, 0, Math.PI * 2); c.fill();
-   c.beginPath(); c.arc(x, base - 154, 34, 0, Math.PI * 2); c.fill();
-   c.beginPath();
-   c.moveTo(x - 32, base - 168); c.lineTo(x - 28, base - 198); c.lineTo(x - 10, base - 180);
-   c.moveTo(x + 32, base - 168); c.lineTo(x + 28, base - 198); c.lineTo(x + 10, base - 180);
-   c.fill();
-   // İnce mat kenar ışığı ve altın gaga
-   c.strokeStyle = 'rgba(255,255,255,0.14)'; c.lineWidth = 2;
-   c.beginPath(); c.arc(x - 12, base - 154, 10, 0, Math.PI * 2); c.arc(x + 12, base - 154, 10, 0, Math.PI * 2); c.stroke();
-   c.fillStyle = '#d4a353';
-   c.beginPath(); c.moveTo(x - 5, base - 148); c.lineTo(x + 5, base - 148); c.lineTo(x, base - 137); c.closePath(); c.fill();
+  // 3B Mantar Üçlüsünü (Beyaz · %18 Gri · Siyah) masanın tam ortasına yerleştir
+  if (mushImg && mushImg.naturalWidth) {
+   const targetW = W * 0.86;
+   const targetH = targetW * (mushImg.naturalHeight / mushImg.naturalWidth);
+   const dx = (W - targetW) * 0.5;
+   const dy = baseY - targetH + 10;
+   c.drawImage(mushImg, dx, dy, targetW, targetH);
   }
  }
 
  function drawStudioLabels(pr) {
   const { x: ox, y: oy, w: W, h: H } = pr;
   const items = [
-   { rx: 0.17, ry: 0.34, txt: 'Beyaz Biblo (~%78)', col: '#f5f2eb' },
-   { rx: 0.35, ry: 0.44, txt: 'Turuncu Vazo', col: '#f5b47c' },
-   { rx: 0.52, ry: 0.36, txt: '%18 Gri Biblo', col: '#e8c288' },
-   { rx: 0.69, ry: 0.32, txt: 'Koyu Şişe', col: '#9cd6c8' },
-   { rx: 0.84, ry: 0.36, txt: 'Siyah Biblo (~%4)', col: '#c7cbd1' }
+   { x: 0.205, y: 0.79, txt: 'BEYAZ MANTAR · ~%78', gold: false },
+   { x: 0.500, y: 0.79, txt: '%18 GRİ MANTAR · REFERANS', gold: true },
+   { x: 0.795, y: 0.79, txt: 'SİYAH MANTAR · ~%8', gold: false }
   ];
   vctx.save();
-  vctx.font = '600 11.5px system-ui';
+  vctx.font = '700 10.5px "DM Sans",system-ui,sans-serif';
   vctx.textAlign = 'center'; vctx.textBaseline = 'middle';
   for (const it of items) {
-   const tx = ox + it.rx * W, ty = oy + it.ry * H;
-   const tw = vctx.measureText(it.txt).width + 14;
-   vctx.fillStyle = 'rgba(12,14,13,0.82)';
-   vctx.strokeStyle = it.col; vctx.lineWidth = 1;
-   vctx.beginPath(); vctx.roundRect(tx - tw / 2, ty - 11, tw, 22, 5); vctx.fill(); vctx.stroke();
-   vctx.fillStyle = it.col;
-   vctx.fillText(it.txt, tx, ty);
+   const cx = ox + it.x * W, cy = oy + it.y * H;
+   const tw = vctx.measureText(it.txt).width + 16;
+   vctx.fillStyle = 'rgba(12,15,14,0.82)';
+   vctx.beginPath();
+   if (vctx.roundRect) vctx.roundRect(cx - tw / 2, cy - 11, tw, 22, 6); else vctx.rect(cx - tw / 2, cy - 11, tw, 22);
+   vctx.fill();
+   vctx.strokeStyle = it.gold ? 'rgba(227,193,140,0.72)' : 'rgba(255,255,255,0.18)';
+   vctx.lineWidth = 1; vctx.stroke();
+   vctx.fillStyle = it.gold ? '#f0ca8b' : '#ece9e0';
+   vctx.fillText(it.txt, cx, cy + 0.5);
   }
   vctx.restore();
  }
 
  function buildStudioPixels() {
   const W = workCanvas.width, H = workCanvas.height;
-  state.photoRect = { x: 0, y: 0, w: W, h: H };
+  wctx.clearRect(0, 0, W, H);
   drawStudioScene(wctx, W, H, state.studioBg);
+  state.photoRect = { x: 0, y: 0, w: W, h: H };
   state.srcPixels = wctx.getImageData(0, 0, W, H).data;
-
   actx.clearRect(0, 0, state.analW, state.analH);
   actx.drawImage(workCanvas, 0, 0, state.analW, state.analH);
   const apx = actx.getImageData(0, 0, state.analW, state.analH).data;
   const lum = new Float32Array(state.analW * state.analH);
-  for (let i = 0, j = 0; i < apx.length; i += 4, j++) {
-   lum[j] = 0.2126 * s2l[apx[i]] + 0.7152 * s2l[apx[i + 1]] + 0.0722 * s2l[apx[i + 2]];
-  }
+  for (let i = 0, j = 0; i < apx.length; i += 4, j++) lum[j] = 0.2126 * s2l[apx[i]] + 0.7152 * s2l[apx[i + 1]] + 0.0722 * s2l[apx[i + 2]];
   state.lumMap = lum;
   renderFrame();
  }
@@ -1074,46 +722,13 @@ footer{max-width:1380px;margin:0 auto;padding:18px clamp(14px,2.8vw,34px) 32px;b
   state.sceneIdx = clamp(idx, 0, SCENES.length - 1);
   const sc = curScene();
   state.afPt = { ...sc.spotTarget };
-  state.compEV = 0;
   state.aelLocked = false;
-  $('compRange').value = 0;
-  $('sceneLabel').textContent = (sc.isDraw ? 'ÇİZİM STÜDYOSU · ' : 'CANLI VİZÖR · ') + sc.title.toUpperCase();
   updateUI();
-
-  if (sc.isDraw) {
-   buildStudioPixels();
-   return;
-  }
-
-  const img = new Image();
-  img.onload = () => {
-   state.img = img;
-   // Aspect-fit (contain): dikey ve yatay fotoğrafların tamamı kırpılmadan görünür; kenar boşlukları ölçüme ve histograma dahil edilmez
-   const W = workCanvas.width, H = workCanvas.height;
-   const scale = Math.min(W / img.naturalWidth, H / img.naturalHeight);
-   const dw = Math.round(img.naturalWidth * scale), dh = Math.round(img.naturalHeight * scale);
-   const dx = Math.round((W - dw) / 2), dy = Math.round((H - dh) / 2);
-   state.photoRect = { x: dx, y: dy, w: dw, h: dh };
-   wctx.fillStyle = '#0a0c0b';
-   wctx.fillRect(0, 0, W, H);
-   wctx.drawImage(img, dx, dy, dw, dh);
-   state.srcPixels = wctx.getImageData(0, 0, W, H).data;
-
-   actx.clearRect(0, 0, state.analW, state.analH);
-   actx.drawImage(img, 0, 0, state.analW, state.analH);
-   const apx = actx.getImageData(0, 0, state.analW, state.analH).data;
-   const lum = new Float32Array(state.analW * state.analH);
-   for (let i = 0, j = 0; i < apx.length; i += 4, j++) {
-    lum[j] = 0.2126 * s2l[apx[i]] + 0.7152 * s2l[apx[i + 1]] + 0.0722 * s2l[apx[i + 2]];
-   }
-   state.lumMap = lum;
-   renderFrame();
-  };
-  img.src = sc.src;
+  buildStudioPixels();
  }
 
  function updateUI() {
-  const modeNames = { multi: 'Çoklu', center: 'Merkez Ağırlıklı', spot: 'Noktasal', highlight: 'Parlaklık' };
+  const modeNames = { multi: 'Çoklu', center: 'Merkez', spot: 'Noktasal', highlight: 'Parlaklık' };
   $('modePill').textContent = modeNames[state.meter];
   $('compPill').textContent = fmtEV(state.compEV);
   $('spotLinkBox').hidden = state.meter !== 'spot';
@@ -1121,162 +736,92 @@ footer{max-width:1380px;margin:0 auto;padding:18px clamp(14px,2.8vw,34px) 32px;b
   $('btnLinkAf').setAttribute('aria-pressed', String(state.spotLinked));
   $('btnLinkCenter').setAttribute('aria-pressed', String(!state.spotLinked));
   $('btnAel').setAttribute('aria-pressed', String(state.aelLocked));
-  $('btnAel').textContent = state.aelLocked ? '🔒 AE-L Kilitli (Çöz)' : '🔓 AE-L · Pozlamayı Kilitle';
+  $('btnAel').textContent = state.aelLocked ? 'AE-L Kilitli (Çöz)' : 'AE-L · Pozlamayı Kilitle';
   $('btnHeatmap').classList.toggle('is-on', state.showHeatmap);
-  $('btnClip').classList.toggle('is-on', state.showClip);
-  $('btnCheck').hidden = state.appMode !== 'mission';
-  $('studioBar').hidden = !curScene().isDraw;
+  $('btnClip').setAttribute('aria-pressed', String(state.showClip));
   document.querySelectorAll('#studioBar [data-bg]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.bg === state.studioBg)));
   $('btnObjLabels').setAttribute('aria-pressed', String(state.showObjLabels));
-
   document.querySelectorAll('[data-meter]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.meter === state.meter)));
-  document.querySelectorAll('#sceneStrip .sbtn').forEach((b, i) => b.setAttribute('aria-pressed', String(i === state.sceneIdx)));
   document.querySelectorAll('#evQuick button').forEach(b => b.classList.toggle('is-on', Math.abs(Number(b.dataset.ev) - state.compEV) < 0.18));
-
-  $('evfHint').textContent = state.meter === 'spot'
-   ? (state.spotLinked ? 'Vizöre tıkla/sürükle: Noktasal ölçüm + AF noktası birlikte taşınır' : 'Merkezde Sabit: Tıklamak yalnızca yeşil AF noktasını taşır; sarı ölçüm merkezde kalır!')
-   : (state.meter === 'center' ? 'Merkez Ağırlıklı: Işık öncelikle orta daireden (~%75) ölçülür' : 'Ölçüm Ağırlık Haritası düğmesiyle makinenin nereye baktığını görebilirsin');
+  $('evfHint').innerHTML = state.meter === 'spot'
+   ? (state.spotLinked ? 'Vizöre tıkla/sürükle: <b>Noktasal ölçüm</b> + AF noktası birlikte taşınır.' : '<b>Merkezde Sabit:</b> Tıklamak yalnızca yeşil AF noktasını taşır; sarı ölçüm merkezde kalır.')
+   : 'Üstten <b>Ölçüm Ağırlık Haritası</b>nı açarak makinenin hangi bölgeye öncelik verdiğini görebilir, vizöre tıklayıp doğrudan Noktasal ölçüme geçebilirsin.';
  }
 
- /* Görev Modu */
  function renderMission() {
   const m = MISSIONS[state.missionIdx];
   $('missionBar').hidden = state.appMode !== 'mission';
   $('modeFree').setAttribute('aria-pressed', String(state.appMode === 'free'));
   $('modeMission').setAttribute('aria-pressed', String(state.appMode === 'mission'));
-  $('btnCheck').hidden = state.appMode !== 'mission';
   $('missionScore').textContent = 'Tamamlanan: ' + state.missionsDone.size + ' / ' + MISSIONS.length;
-  $('missionPills').innerHTML = MISSIONS.map((x, i) => {
-   const cls = (i === state.missionIdx ? 'is-on ' : '') + (state.missionsDone.has(i) ? 'is-done' : '');
-   return '<button type="button" class="' + cls.trim() + '" data-mi="' + i + '">' + (state.missionsDone.has(i) ? '✓ ' : '') + 'G' + (i + 1) + '</button>';
-  }).join('');
+  $('missionPills').innerHTML = MISSIONS.map((x, i) =>
+   `<button type="button" class="${(i === state.missionIdx ? 'is-on ' : '') + (state.missionsDone.has(i) ? 'is-done' : '')}" data-mi="${i}">${state.missionsDone.has(i) ? '✓ ' : ''}G${i + 1}</button>`
+  ).join('');
   $('missionPills').querySelectorAll('button').forEach(b => b.onclick = () => startMission(+b.dataset.mi));
   $('missionTitle').textContent = m.title;
   $('missionDesc').textContent = m.desc;
   if (state.missionsDone.has(state.missionIdx)) {
-   $('missionStatus').className = 'mission-status ok';
-   $('missionStatus').textContent = '✓ ' + m.okMsg;
+   $('missionStatus').className = 'mission-status ok'; $('missionStatus').textContent = '✓ ' + m.okMsg;
   } else {
-   $('missionStatus').className = 'mission-status';
-   $('missionStatus').textContent = 'Ayarları yapıp “Görevi Kontrol Et”e bas.';
+   $('missionStatus').className = 'mission-status'; $('missionStatus').textContent = 'Ayarları yapıp “Görevi Kontrol Et”e bas.';
   }
  }
 
  function startMission(idx) {
   state.missionIdx = clamp(idx, 0, MISSIONS.length - 1);
   const m = MISSIONS[state.missionIdx];
-  const scIdx = SCENES.findIndex(s => s.id === m.scene);
-  if (m.scene === 'studio') state.studioBg = 'dark';
-  state.meter = 'multi';
-  state.compEV = 0;
-  state.aelLocked = false;
+  state.studioBg = m.bg;
+  state.meter = 'multi'; state.compEV = 0; state.aelLocked = false;
   $('compRange').value = 0;
-  if (scIdx >= 0) loadScene(scIdx);
+  loadScene(0);
   renderMission();
  }
 
  $('btnCheck').onclick = () => {
   const m = MISSIONS[state.missionIdx];
-  if (m.scene === curScene().id && m.check(state, state.lastInfo)) {
-   state.missionsDone.add(state.missionIdx);
-   renderMission();
-   $('missionStatus').className = 'mission-status ok';
-   $('missionStatus').textContent = '✓ ' + m.okMsg;
+  if (m.check(state, state.lastInfo)) {
+   state.missionsDone.add(state.missionIdx); renderMission();
   } else {
-   $('missionStatus').className = 'mission-status warn';
-   $('missionStatus').textContent = m.hintMsg;
+   $('missionStatus').className = 'mission-status warn'; $('missionStatus').textContent = m.hintMsg;
   }
  };
 
- /* Sahne Şeridi */
- $('sceneStrip').innerHTML = SCENES.map((s, i) =>
-  '<button type="button" class="sbtn' + (s.isDraw ? ' is-draw' : '') + '" data-si="' + i + '" aria-pressed="' + (i === 0) + '"><strong>' + (i + 1) + '. ' + s.short + '</strong><small>' + s.sub + '</small></button>'
- ).join('');
- $('sceneStrip').querySelectorAll('.sbtn').forEach(b => b.onclick = () => loadScene(+b.dataset.si));
-
- /* Stüdyo Fon & Etiket Düğmeleri */
- document.querySelectorAll('#studioBar [data-bg]').forEach(b => b.onclick = () => {
-  state.studioBg = b.dataset.bg;
-  updateUI();
-  if (curScene().isDraw) buildStudioPixels();
- });
- $('btnObjLabels').onclick = () => {
-  state.showObjLabels = !state.showObjLabels;
-  updateUI();
-  renderFrame();
- };
-
- /* Olaylar */
- document.querySelectorAll('[data-meter]').forEach(b => b.onclick = () => {
-  state.meter = b.dataset.meter;
-  updateUI(); renderFrame();
- });
+ document.querySelectorAll('#studioBar [data-bg]').forEach(b => b.onclick = () => { state.studioBg = b.dataset.bg; updateUI(); buildStudioPixels(); });
+ $('btnObjLabels').onclick = () => { state.showObjLabels = !state.showObjLabels; updateUI(); renderFrame(); };
+ document.querySelectorAll('[data-meter]').forEach(b => b.onclick = () => { state.meter = b.dataset.meter; updateUI(); renderFrame(); });
  $('btnLinkAf').onclick = () => { state.spotLinked = true; updateUI(); renderFrame(); };
  $('btnLinkCenter').onclick = () => { state.spotLinked = false; updateUI(); renderFrame(); };
-
- $('compRange').oninput = e => {
-  state.compEV = Math.round(Number(e.target.value) * 3) / 3;
-  updateUI(); renderFrame();
- };
- $('evQuick').querySelectorAll('button').forEach(b => b.onclick = () => {
-  state.compEV = Number(b.dataset.ev);
-  $('compRange').value = state.compEV;
-  updateUI(); renderFrame();
- });
-
+ $('compRange').oninput = e => { state.compEV = +e.target.value; updateUI(); renderFrame(); };
+ $('evQuick').querySelectorAll('button').forEach(b => b.onclick = () => { state.compEV = +b.dataset.ev; $('compRange').value = state.compEV; updateUI(); renderFrame(); });
  $('btnAel').onclick = () => {
-  if (!state.aelLocked) {
-   state.aelAutoEV = computeMetering().autoEV;
-   state.aelLocked = true;
-  } else {
-   state.aelLocked = false;
-  }
+  state.aelLocked = !state.aelLocked;
+  if (state.aelLocked) state.aelAutoEV = computeMetering().autoEV;
   updateUI(); renderFrame();
  };
  $('btnHeatmap').onclick = () => { state.showHeatmap = !state.showHeatmap; updateUI(); renderFrame(); };
  $('btnClip').onclick = () => { state.showClip = !state.showClip; updateUI(); renderFrame(); };
-
- $('modeFree').onclick = () => { state.appMode = 'free'; renderMission(); };
+ $('modeFree').onclick = () => { state.appMode = 'free'; renderMission(); updateUI(); };
  $('modeMission').onclick = () => { state.appMode = 'mission'; startMission(state.missionIdx); };
  $('btnReset').onclick = () => {
-  state.meter = 'multi'; state.compEV = 0; state.aelLocked = false; state.spotLinked = true;
-  $('compRange').value = 0;
-  state.afPt = { ...curScene().spotTarget };
-  updateUI(); renderFrame();
+  state.meter = 'multi'; state.compEV = 0; state.aelLocked = false; state.showHeatmap = false; state.showClip = false; state.spotLinked = true; state.studioBg = 'dark';
+  $('compRange').value = 0; loadScene(0);
  };
- $('btnFull').onclick = async () => {
-  try {
-   if (document.fullscreenElement) await document.exitFullscreen();
-   else await document.documentElement.requestFullscreen();
-  } catch {}
- };
+ $('themeBtn').onclick = () => document.body.classList.toggle('light');
+ $('btnFull').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
 
- function moveFromPointer(e) {
-  if (state.meter !== 'spot') return;
-  const r = $('evfWrap').getBoundingClientRect();
-  const pr = state.photoRect;
-  const cx = ((e.clientX - r.left) / r.width) * viewCanvas.width;
-  const cy = ((e.clientY - r.top) / r.height) * viewCanvas.height;
-  state.afPt.x = clamp((cx - pr.x) / Math.max(1, pr.w), 0.04, 0.96);
-  state.afPt.y = clamp((cy - pr.y) / Math.max(1, pr.h), 0.04, 0.96);
+ const moveSpot = ev => {
+  const rect = viewCanvas.getBoundingClientRect();
+  const nx = clamp((ev.clientX - rect.left) / rect.width, 0.04, 0.96);
+  const ny = clamp((ev.clientY - rect.top) / rect.height, 0.04, 0.96);
+  state.afPt = { x: nx, y: ny };
+  if (state.meter !== 'spot') { state.meter = 'spot'; updateUI(); }
   renderFrame();
- }
- $('evfWrap').addEventListener('pointerdown', e => {
-  state.dragging = true;
-  $('evfWrap').setPointerCapture(e.pointerId);
-  moveFromPointer(e);
- });
- $('evfWrap').addEventListener('pointermove', e => { if (state.dragging) moveFromPointer(e); });
- $('evfWrap').addEventListener('pointerup', () => { state.dragging = false; });
-
- const topBtn = $('topBtn');
- const syncTop = () => { topBtn.hidden = window.scrollY < 260; };
- window.addEventListener('scroll', syncTop, { passive: true });
- topBtn.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
- syncTop();
+ };
+ viewCanvas.addEventListener('pointerdown', e => { state.dragging = true; moveSpot(e); });
+ window.addEventListener('pointermove', e => { if (state.dragging) moveSpot(e); });
+ window.addEventListener('pointerup', () => { state.dragging = false; });
 
  loadScene(0);
 })();
 </script>
-</body>
-</html>
+</body></html>

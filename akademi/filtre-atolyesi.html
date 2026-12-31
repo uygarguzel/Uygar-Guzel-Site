@@ -5,35 +5,31 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Filtreler ve Uzun Pozlama Atölyesi · ND, CPL, GND, UV, Efekt &amp; Close-Up · Uygar Güzel</title>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<meta name="description" content="ND, CPL (Polarize), GND (Dereceli), UV, Black Mist, Yıldız, Kızılötesi (IR) ve Close-Up filtrelerinin nasıl çalıştığını canlı simülatörle keşfet; ND uzun pozlama hesaplayıcı ve Bulb sayacıyla sahaya hazırlan.">
+<meta name="description" content="ND, CPL (Polarize), GND (Dereceli), UV, Black Mist, Yıldız, Kızılötesi (IR) ve Close-Up filtrelerinin 3B sahnelerde nasıl çalıştığını canlı keşfet; ND uzun pozlama hesaplayıcı ve Bulb sayacıyla sahaya hazırlan.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}
-html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:14.5px/1.48 var(--sans);overflow-x:clip;scroll-padding-top:86px;color-scheme:dark}
-:root{
-  --bg:#111312;--card:#191c1a;--card2:#212522;--line:#2d322e;
-  --gold:#e8c288;--gold-soft:rgba(232,194,136,.15);--ink:#f5f0e7;--muted:#b1b5ae;
-  --ok:#6ec28f;--ok-bg:#15271d;--warn:#e5a95c;--err:#e4766c;--err-bg:#2a1918;
-  --sans:'DM Sans',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  --serif:'Iowan Old Style',Baskerville,'Palatino Linotype',Georgia,serif;
-}
-body.light{
-  --bg:#f2efe8;--card:#fbf9f4;--card2:#efeae0;--line:#d5cebf;
-  --gold:#8c5a1f;--gold-soft:rgba(140,90,31,.11);--ink:#1b1d1a;--muted:#5a5d56;
-  --ok:#167a4b;--ok-bg:#e5f4ec;--warn:#a66312;--err:#b63e34;--err-bg:#fbeae8;
-  color-scheme:light;
-}
+:root{--sans:'DM Sans',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--serif:'Iowan Old Style','Baskerville','Palatino Linotype',Georgia,serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box;font-size:inherit}
+html{background:#121413;scroll-padding-top:84px}
+body{margin:0;min-height:100dvh;--bg:#121413;--panel:#1b1e1c;--card:#232724;--fg:#f6f3eb;--muted:#a4a8a2;--gold:#e3c18c;--green:#6ee09a;--sky:#7ec4ff;--warm:#f5a957;--err:#ef7c6d;--line:rgba(255,255,255,.11);--line2:rgba(255,255,255,.18);background:var(--bg);color:var(--fg);font:13.5px/1.4 var(--sans);-webkit-font-smoothing:antialiased;color-scheme:dark;overflow-x:clip}
+body.light{--bg:#eeede7;--panel:#f8f7f2;--card:#efede6;--fg:#181a17;--muted:#5e625b;--gold:#8b5d22;--green:#197a54;--sky:#1d67a8;--warm:#c46a1c;--err:#b93b32;--line:rgba(24,26,23,.12);--line2:rgba(24,26,23,.22);color-scheme:light}
 a{color:inherit;text-decoration:none}
+p{margin:0}
+small,em,summary{color:var(--gold)}
+[hidden]{display:none!important}
 button,select,input{font:inherit;color:inherit}
 button,select{cursor:pointer}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button{font-size:12.5px;font-weight:500;color:var(--fg);background:var(--card);border:1px solid var(--line2);padding:6px 12px;border-radius:8px;max-width:100%;transition:background .15s,color .15s,border-color .15s}
+button:hover,button.on,button.is-on,button[aria-pressed=true]{background:var(--gold);color:#141614;border-color:var(--gold);font-weight:600}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+main{width:min(1440px,96%);margin:10px auto 32px}
 
 /* Sticky Üst Bar (#ugTop) */
-#ugTop{position:sticky;top:0;isolation:isolate;z-index:60;width:100%;background:rgba(18,20,19,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #ffffff1c;box-shadow:0 6px 22px rgba(0,0,0,.3);color:#faf8f3}
-#ugTop .ugHead{display:grid;grid-template-columns:1fr minmax(0,auto) 1fr;align-items:center;gap:14px;width:100%;max-width:1460px;min-height:68px;padding:10px clamp(16px,3vw,42px);margin:auto}
+#ugTop{position:sticky;top:0;isolation:isolate;z-index:60;width:100%;background:#141614;border-bottom:1px solid #ffffff1c;box-shadow:0 6px 20px rgba(0,0,0,.22);color:#faf8f3;font:14px/1.3 var(--sans)}
+#ugTop .ugHead{display:grid;grid-template-columns:1fr minmax(0,auto) 1fr;align-items:center;gap:14px;width:100%;max-width:1520px;min-height:66px;padding:10px clamp(16px,3vw,42px);margin:auto}
 #ugTop .ugBack,#ugTop .ugHome{display:flex;align-items:center;padding:4px 0;white-space:nowrap}
 #ugTop .ugBack{justify-self:start;gap:9px;font:500 14px/1.3 var(--sans);color:#cccac5}
 #ugTop .ugBack svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6}
@@ -41,7 +37,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 #ugTop .ug-name{color:#ddbf91;font:italic 400 clamp(20px,1.8vw,26px)/1.2 var(--serif);letter-spacing:-.02em}
 #ugTop .ugBack:hover,#ugTop .ugHome:hover .ug-name{color:#ffe1ac}
 #ugTop .modules{position:relative;justify-self:center;text-align:center}
-#ugTop summary{display:flex;align-items:center;justify-content:center;gap:10px;list-style:none;cursor:pointer}
+#ugTop summary{display:flex;align-items:center;justify-content:center;gap:10px;list-style:none;cursor:pointer;color:#faf8f3}
 #ugTop summary::-webkit-details-marker{display:none}
 #ugTop summary:after{content:'';width:8px;height:8px;border:solid #dbbb88;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);flex:none}
 #ugTop details[open] summary:after{transform:translateY(3px) rotate(225deg)}
@@ -50,160 +46,147 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 #ugTop .ugMenu{position:absolute;z-index:10;top:calc(100% + 8px);left:50%;transform:translateX(-50%);width:min(320px,90vw);padding:6px;background:#202320;border:1px solid #ffffff2b;box-shadow:0 16px 40px #0008;border-radius:10px}
 #ugTop .ugMenu a{display:block;text-align:left;font:14px/1.35 var(--sans);color:#f2efe8;padding:10px 12px;border-radius:6px}
 #ugTop .ugMenu a:is(:hover,:focus,[aria-current]){color:#efcd98;background:#ffffff10}
-#ugTop .ugTools{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;padding:6px 10px;background:#181b19;border-top:1px solid #ffffff12}
-#ugTop .ugTools button,#ugTop .ugTools a.tool-link{display:inline-flex;align-items:center;gap:5px;min-height:30px;padding:5px 11px;font:500 12px/1.2 var(--sans);border-radius:6px;background:#ffffff08;color:#f2eee7;border:1px solid #ffffff2b;transition:all .15s}
-#ugTop .ugTools button:hover,#ugTop .ugTools a.tool-link:hover{background:#e1c291;color:#121412;border-color:#e1c291}
 
-.wrap{max-width:1400px;margin:0 auto;padding:18px clamp(14px,2.8vw,34px) 54px}
+/* Modern Stüdyo Araç Çubuğu & Filtre Seçici */
+.top-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;padding:8px 12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:0 0 10px}
+.top-tools button,.top-tools a.tool-link{display:inline-flex;align-items:center;gap:5px;min-height:31px;padding:5.5px 12px;font-size:12px;font-weight:500;border-radius:8px;background:var(--card);color:var(--fg);border:1px solid var(--line2);transition:background .15s,color .15s,border-color .15s}
+.top-tools button:hover,.top-tools button.is-active,.top-tools a.tool-link:hover{background:var(--gold);color:#141614;border-color:var(--gold);font-weight:600}
+.tool-sep{width:1px;height:18px;background:var(--line2);margin:0 2px}
 
-.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;margin-bottom:14px}
-.kicker{font:700 11px/1.2 var(--sans);letter-spacing:.15em;color:var(--gold);text-transform:uppercase;margin:0 0 4px}
-.hero h2{margin:0 0 4px;font:400 clamp(22px,2.5vw,32px)/1.14 var(--serif);letter-spacing:-.02em}
-.hero p{margin:0;color:var(--muted);max-width:74ch;font-size:14px}
+.filter-strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;padding:9px 11px;background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+.f-card{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 10px;border-radius:9px;background:var(--card);border:1px solid var(--line2);text-align:left}
+.f-card .fc-code{font:700 9.8px/1.1 var(--sans);letter-spacing:.08em;color:var(--gold);text-transform:uppercase}
+.f-card .fc-name{font:600 13px/1.2 var(--sans);color:var(--fg)}
+.f-card .fc-hint{font-size:11px;color:var(--muted);line-height:1.25}
+.f-card:hover{border-color:var(--gold);background:rgba(227,193,140,.13);color:var(--fg)}
+.f-card.is-on{background:var(--gold);border-color:var(--gold);color:#141614}
+.f-card.is-on .fc-code,.f-card.is-on .fc-name{color:#141614}
+.f-card.is-on .fc-hint{color:#29251d}
 
-/* 3 Ana Mod Sekmesi */
-.mode-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:15px}
-.mode-tab{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:12px 15px;border-radius:12px;background:var(--card);border:1.5px solid var(--line);transition:border-color .16s,background .16s,transform .15s}
-.mode-tab:hover{border-color:var(--gold);transform:translateY(-1px)}
-.mode-tab.is-active{border-color:var(--gold);background:var(--gold-soft);box-shadow:0 6px 20px rgba(0,0,0,.18)}
-.mode-tab .mt-top{display:flex;align-items:center;gap:8px;width:100%}
-.mode-tab .mt-ico{font-size:18px;line-height:1}
-.mode-tab .mt-title{font:600 15px/1.2 var(--sans);color:var(--ink)}
-.mode-tab .mt-tag{margin-left:auto;font:700 10px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:999px;border:1px solid var(--line);color:var(--gold)}
-.mode-tab .mt-sub{font-size:12.5px;color:var(--muted);line-height:1.35}
-
-/* Filtre Ailesi Seçim Şeridi */
-.filter-strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:14px}
-.f-card{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 11px;border-radius:10px;background:var(--card);border:1.5px solid var(--line);text-align:left;transition:all .15s}
-.f-card:hover{border-color:var(--gold);transform:translateY(-1px)}
-.f-card.is-on{border-color:var(--gold);background:var(--gold-soft)}
-.f-card .fc-code{font:700 10.5px/1.1 var(--mono);letter-spacing:.06em;color:var(--gold);text-transform:uppercase}
-.f-card .fc-name{font:600 13.5px/1.25 var(--sans);color:var(--ink)}
-.f-card .fc-hint{font-size:11.5px;color:var(--muted);line-height:1.28}
-
-/* Ana 3 Sütunlu Atölye */
-.studio-grid{display:grid;grid-template-columns:clamp(260px,23vw,310px) minmax(0,1fr) clamp(270px,24vw,325px);gap:14px;align-items:start}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:15px}
-.panel-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:11px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+/* Ana 2 Sütun Yerleşim (Sol: Filtre Ayarları | Sağ: 3B Sahne + Optik Şema) */
+.desk{display:grid;grid-template-columns:clamp(310px,25vw,360px) minmax(0,1fr);gap:14px;align-items:stretch}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px;height:100%}
+.panel-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:8px;border-bottom:1px solid var(--line)}
 .panel-h small{font:700 10.5px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
-.panel-h span{font-size:12px;color:var(--muted)}
+.panel-h span{font:700 11px/1.2 var(--sans);padding:3px 8px;border-radius:999px;background:rgba(227,193,140,.14);border:1px solid rgba(227,193,140,.35);color:var(--gold)}
 
-.ctrl-stack{display:flex;flex-direction:column;gap:11px}
-.seg-switch{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:9px;background:var(--card2);border:1px solid var(--line)}
+.ctrl-stack{display:flex;flex-direction:column;gap:9px}
+.ctrl-box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 11px;display:flex;flex-direction:column;gap:8px}
+.seg-switch{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:3px;border-radius:8px;background:var(--panel);border:1px solid var(--line)}
 .seg-switch.two{grid-template-columns:1fr 1fr}
-.seg-btn{padding:6.5px 7px;border:0;border-radius:6px;background:transparent;color:var(--muted);font:600 12px/1.2 var(--sans);transition:all .15s}
-.seg-btn.is-on{background:var(--gold);color:#141513}
+.seg-btn{padding:6px 6px;border:0;border-radius:6px;background:transparent;color:var(--muted);font:600 11.5px/1.2 var(--sans)}
+.seg-btn:hover{color:var(--fg);background:var(--card)}
+.seg-btn.is-on{background:var(--gold);color:#141614;font-weight:700}
+
 .field{display:flex;flex-direction:column;gap:5px}
-.field-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px}
-.field-top label{font-weight:500;color:var(--ink)}
-.field-top output,.field-top .val-b{font:700 13px/1 var(--mono);color:var(--gold)}
-.field select,.field input[type=number]{width:100%;padding:7px 9px;border-radius:7px;background:var(--card2);border:1px solid var(--line);color:var(--ink);font-size:13.5px}
-.field input[type=range]{width:100%;accent-color:var(--gold);margin:0;cursor:pointer}
-.sub-note{font-size:11.5px;color:var(--muted);line-height:1.38}
+.field-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px}
+.field-top label{font-weight:600;color:var(--fg)}
+.field-top output,.field-top .val-b{font:700 12.2px/1 var(--sans);color:var(--gold)}
+.field select,.field input[type=number]{width:100%;padding:7px 9px;border-radius:8px;background:var(--card);border:1px solid var(--line2);color:var(--fg);font-size:13px}
+input[type=range]{width:100%;appearance:none;height:6px;border-radius:999px;background:var(--line2);cursor:pointer;margin:2px 0}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:15px;height:15px;border-radius:50%;background:#faf6ee;border:2px solid #141614;box-shadow:0 0 0 1.5px var(--gold);cursor:ew-resize}
+input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:#faf6ee;border:2px solid #141614}
+.sub-note{font-size:11.5px;color:var(--muted);line-height:1.4}
 .quick-row{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
-.q-btn{padding:4px 8px;border-radius:5px;border:1px solid var(--line);background:var(--card2);font:600 11.5px/1.2 var(--mono);color:var(--muted)}
-.q-btn:hover,.q-btn.is-on{border-color:var(--gold);color:var(--gold);background:var(--gold-soft)}
+.q-btn{padding:5px 8.5px;border-radius:7px;border:1px solid var(--line2);background:var(--panel);font:600 11.3px/1.2 var(--sans);color:var(--fg)}
+.q-btn.is-on{background:var(--gold);border-color:var(--gold);color:#141614}
 .divider{height:1px;background:var(--line);margin:2px 0}
 
-/* Orta Sahne */
-.stage-card{background:var(--card);border:1px solid var(--line);border-radius:13px;overflow:hidden}
-.stage-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:9px 13px;background:var(--card2);border-bottom:1px solid var(--line)}
-.stage-badge{display:inline-flex;align-items:center;gap:6px;font:700 11px/1.2 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
-.stage-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.act-btn{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:7px;border:1px solid var(--line);background:var(--card);font:600 12px/1.2 var(--sans);color:var(--ink);transition:all .15s}
-.act-btn:hover,.act-btn.is-on{border-color:var(--gold);color:var(--gold);background:var(--gold-soft)}
-.act-btn.primary{background:var(--gold);color:#141513;border-color:var(--gold);font-weight:700}
-.act-btn.primary:hover{filter:brightness(1.08);color:#141513}
+.side-metrics{margin-top:auto;display:grid;grid-template-columns:1fr;gap:7px}
+.m-cell{padding:8px 10px;border-radius:9px;background:var(--card);border:1px solid var(--line)}
+.m-cell small{display:block;font:700 9.8px/1.15 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.m-cell b{display:block;font:700 12.8px/1.3 var(--sans);color:var(--fg);margin-top:3px}
+.m-cell b.gold{color:var(--gold)}
 
-.canvas-box{position:relative;background:#0b0e10}
+/* Sağ Sahne Kartı */
+.stage-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;height:100%}
+.stage-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:9px 13px;background:var(--card);border-bottom:1px solid var(--line)}
+.stage-badge{display:inline-flex;align-items:center;gap:6px;font:700 10.8px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.stage-actions{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.act-btn{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:7px;border:1px solid var(--line2);background:var(--panel);font:600 11.8px/1.2 var(--sans);color:var(--fg)}
+.act-btn.primary{background:var(--gold);color:#141614;border-color:var(--gold);font-weight:700}
+
+.canvas-box{position:relative;background:#0b0e10;flex:1;display:flex;flex-direction:column}
 canvas{display:block;width:100%;height:auto;touch-action:none}
-#sceneCanvas{cursor:ew-resize}
+#sceneCanvas{cursor:ew-resize;aspect-ratio:840/500;object-fit:cover}
 #opticsCanvas{border-top:1px solid var(--line);background:#101413}
-.split-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 13px;background:var(--card2);border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
-.split-bar input[type=range]{flex:1;max-width:240px;accent-color:var(--gold);margin:0}
+.split-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;background:var(--card);border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.split-bar b{color:var(--gold);font-variant-numeric:tabular-nums}
+.split-bar input[type=range]{flex:1;max-width:280px;margin:0}
 
-/* Sağ Panel: Nasıl Çalışır & Saha Notları */
-.info-hero{padding:11px 13px;border-radius:10px;background:var(--card2);border:1px solid var(--line);border-left:3.5px solid var(--gold);margin-bottom:11px}
-.info-hero small{display:block;font:700 10px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:3px}
-.info-hero strong{display:block;font:500 20px/1.18 var(--serif);color:var(--ink)}
-.info-hero p{margin:5px 0 0;font-size:12.5px;color:var(--muted);line-height:1.42}
+/* Tam Genişlik Optik Bilgi Şeridi (Görselin altında, Yardım kutusuyla aynı genişlik) */
+.info-strip{margin-top:12px;display:grid;grid-template-columns:1.1fr 1.2fr 1fr;gap:12px}
+.info-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.info-card.hero-accent{border-left:3px solid var(--gold)}
+.info-card.warn-accent{border-left:3px solid var(--warm)}
+.info-card small{display:block;font:700 10px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.info-card strong.title{display:block;font:500 18px/1.2 var(--serif);color:var(--fg);margin-bottom:5px}
+.info-card p{font-size:12.6px;color:var(--muted);line-height:1.48}
+.info-card ul{margin:0;padding-left:16px;display:grid;gap:4px;font-size:12.5px;color:var(--fg);line-height:1.42}
+.info-card li::marker{color:var(--gold)}
+.info-card.warn-accent small{color:var(--warm)}
+.info-card b,.info-card strong{color:var(--fg)}
 
-.metrics-mini{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:11px}
-.m-cell{padding:8px 9px;border-radius:8px;background:var(--card2);border:1px solid var(--line)}
-.m-cell small{display:block;font-size:10.5px;color:var(--muted)}
-.m-cell b{display:block;font:700 13.5px/1.25 var(--mono);color:var(--ink);margin-top:2px}
-
-.bullet-box{padding:10px 12px;border-radius:9px;background:var(--card2);border:1px solid var(--line);margin-bottom:9px}
-.bullet-box h4{margin:0 0 6px;font:700 10.5px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
-.bullet-box ul{margin:0;padding-left:16px;display:grid;gap:4px;font-size:12.5px;color:var(--ink);line-height:1.4}
-.bullet-box li::marker{color:var(--gold)}
-
-.alert-box{padding:9px 11px;border-radius:8px;font-size:12.5px;line-height:1.42;margin-bottom:9px;border:1px solid var(--line);background:var(--card2)}
-.alert-box.warn{border-color:var(--warn);background:rgba(229,169,92,.1)}
-.alert-box.ok{border-color:var(--ok);background:var(--ok-bg)}
-.alert-box strong{color:var(--gold)}
-.alert-box.warn strong{color:var(--warn)}
-.alert-box.ok strong{color:var(--ok)}
-
-/* ================= MOD 2: HESAPLAYICI & BULB SAYACI ================= */
-.calc-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:14px;align-items:start}
-.calc-result{padding:16px;border-radius:12px;background:var(--card2);border:1.5px solid var(--gold);text-align:center;margin-bottom:12px}
+/* MOD 2: HESAPLAYICI & BULB SAYACI */
+.calc-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:14px;align-items:stretch}
+.calc-result{padding:16px;border-radius:11px;background:var(--card);border:1.5px solid var(--gold);text-align:center}
 .calc-result small{display:block;font:700 10.5px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
-.calc-big{font:500 clamp(30px,3.6vw,44px)/1.1 var(--serif);color:var(--ink);margin:6px 0 4px;font-variant-numeric:tabular-nums}
-.calc-sub{font-size:13px;color:var(--muted)}
-.timer-box{padding:14px;border-radius:11px;background:var(--card2);border:1px solid var(--line);text-align:center;margin-bottom:12px}
-.timer-read{font:700 clamp(34px,3.8vw,48px)/1.05 var(--mono);color:var(--gold);margin:4px 0 10px;font-variant-numeric:tabular-nums}
-.timer-bar{height:8px;border-radius:99px;background:var(--bg);border:1px solid var(--line);overflow:hidden;margin-bottom:12px}
+.calc-big{font:500 clamp(30px,3.6vw,44px)/1.1 var(--serif);color:var(--fg);margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.calc-sub{font-size:12.6px;color:var(--muted)}
+.timer-box{padding:14px;border-radius:11px;background:var(--card);border:1px solid var(--line);text-align:center}
+.timer-read{font:700 clamp(34px,3.8vw,46px)/1.05 var(--sans);color:var(--gold);margin:4px 0 10px;font-variant-numeric:tabular-nums}
+.timer-bar{height:8px;border-radius:99px;background:var(--panel);border:1px solid var(--line);overflow:hidden;margin-bottom:12px}
 .timer-bar i{display:block;height:100%;width:0%;background:var(--gold);transition:width .18s linear}
 .timer-btns{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
-.checklist{display:grid;gap:7px}
-.chk-item{display:flex;align-items:flex-start;gap:9px;padding:8px 10px;border-radius:8px;background:var(--card2);border:1px solid var(--line);cursor:pointer;font-size:13px;line-height:1.38}
-.chk-item input{accent-color:var(--gold);margin:2px 0 0;width:16px;height:16px;flex:none}
-.chk-item.is-done{opacity:.68;text-decoration:line-through}
+.checklist{display:grid;gap:6px}
+.chk-item{display:flex;align-items:flex-start;gap:9px;padding:7.5px 10px;border-radius:8px;background:var(--card);border:1px solid var(--line);cursor:pointer;font-size:12.5px;line-height:1.38}
+.chk-item input{accent-color:var(--gold);margin:2px 0 0;width:15px;height:15px;flex:none}
+.chk-item.is-done{opacity:.62;text-decoration:line-through}
 .stack-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 
-/* ================= MOD 3: SAHA GÖREVLERİ (QUIZ) ================= */
-.quiz-wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.85fr);gap:14px;align-items:start}
-.quiz-stage{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:18px}
+/* MOD 3: SAHA GÖREVLERİ (QUIZ) */
+.quiz-wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(290px,.85fr);gap:14px;align-items:stretch}
+.quiz-stage{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column}
 .quiz-prog{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;font-size:12.5px;color:var(--muted)}
-.quiz-prog b{color:var(--gold);font-family:var(--mono)}
-.quiz-q{font:500 clamp(19px,2vw,24px)/1.28 var(--serif);color:var(--ink);margin:0 0 8px}
-.quiz-scene-note{margin:0 0 14px;font-size:13.5px;color:var(--muted);line-height:1.5;padding:10px 12px;border-radius:9px;background:var(--card2);border-left:3px solid var(--gold)}
+.quiz-prog b{color:var(--gold);font-family:var(--sans)}
+.quiz-q{font:500 clamp(19px,2vw,24px)/1.28 var(--serif);color:var(--fg);margin:0 0 8px}
+.quiz-scene-note{margin:0 0 14px;font-size:13px;color:var(--muted);line-height:1.5;padding:10px 12px;border-radius:9px;background:var(--card);border-left:3px solid var(--gold)}
 .quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px}
-.q-opt{display:flex;flex-direction:column;gap:2px;padding:11px 13px;border-radius:10px;background:var(--card2);border:1.5px solid var(--line);text-align:left;transition:all .15s}
-.q-opt:hover:not(:disabled){border-color:var(--gold);transform:translateY(-1px)}
-.q-opt strong{font-size:14px;color:var(--ink)}
-.q-opt small{font-size:12px;color:var(--muted)}
-.q-opt.is-right{border-color:var(--ok);background:var(--ok-bg)}
-.q-opt.is-wrong{border-color:var(--err);background:var(--err-bg)}
-.quiz-fb{padding:12px 14px;border-radius:10px;font-size:13.5px;line-height:1.5;margin-bottom:12px;border:1px solid var(--line);background:var(--card2)}
-.quiz-fb.ok{border-color:var(--ok);background:var(--ok-bg)}
-.quiz-fb.err{border-color:var(--err);background:var(--err-bg)}
-.quiz-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.q-opt{display:flex;flex-direction:column;gap:2px;padding:11px 13px;border-radius:10px;background:var(--card);border:1.5px solid var(--line2);text-align:left}
+.q-opt strong{font-size:13.5px;color:var(--fg)}
+.q-opt small{font-size:11.8px;color:var(--muted)}
+.q-opt:hover:not(:disabled){border-color:var(--gold);background:rgba(227,193,140,.13);color:var(--fg)}
+.q-opt.is-right{border-color:var(--green);background:rgba(110,224,154,.14)}
+.q-opt.is-wrong{border-color:var(--err);background:rgba(239,124,109,.14)}
+.quiz-fb{padding:11px 13px;border-radius:10px;font-size:13px;line-height:1.48;margin-bottom:12px;border:1px solid var(--line);background:var(--card)}
+.quiz-fb.ok{border-color:var(--green);background:rgba(110,224,154,.13);color:var(--green)}
+.quiz-fb.err{border-color:var(--err);background:rgba(239,124,109,.13);color:var(--err)}
+.quiz-nav{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.bullet-box{padding:10px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.bullet-box h4{margin:0 0 6px;font:700 10.5px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.bullet-box ul{margin:0;padding-left:16px;display:grid;gap:5px;font-size:12.4px;color:var(--fg);line-height:1.42}
+.bullet-box li::marker{color:var(--gold)}
+.alert-box{padding:10px 12px;border-radius:10px;font-size:12.4px;line-height:1.45;border:1px solid rgba(245,169,87,.45);background:rgba(245,169,87,.1)}
+.alert-box strong{color:var(--warm)}
 
 /* Alt Yardım & Sözlük */
-.help-details{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:13px;overflow:hidden}
-.help-details summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;cursor:pointer;font:600 14.5px/1.3 var(--sans);color:var(--gold)}
-.help-details summary::-webkit-details-marker{display:none}
-.help-details summary span{font-size:12px;color:var(--muted);font-weight:500}
-.help-body{padding:0 18px 18px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.help-body h4{margin:14px 0 6px;font:700 11.5px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
-.help-body p,.help-body li{font-size:13px;line-height:1.5;color:var(--muted)}
-.help-body strong{color:var(--ink)}
-.help-body ul{margin:0;padding-left:16px;display:grid;gap:6px}
-
-[hidden]{display:none!important}
+.help-box{margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 16px;width:100%}
+.help-box summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;font-weight:600;font-size:13.5px}
+.help-box summary::-webkit-details-marker{display:none}
+.help-box summary span{font-size:12px;color:var(--muted);font-weight:500}
+.help-body{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.help-body h4{margin:0 0 7px;font:500 15.5px/1.2 var(--serif);color:var(--gold)}
+.help-body ul{margin:0;padding-left:16px;display:grid;gap:6px;font-size:12.6px;line-height:1.48;color:var(--muted)}
+.help-body strong{color:var(--fg)}
 
 @media(max-width:1120px){
-  .studio-grid{grid-template-columns:270px minmax(0,1fr)}
-  .info-panel{grid-column:1/-1}
   .filter-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .desk,.info-strip{grid-template-columns:1fr}
+  .stage-card{order:-1}
 }
 @media(max-width:860px){
-  .mode-tabs,.calc-grid,.quiz-wrap,.help-body{grid-template-columns:1fr}
-  .studio-grid{grid-template-columns:1fr}
+  .calc-grid,.quiz-wrap,.help-body,.quiz-opts{grid-template-columns:1fr}
   .filter-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .quiz-opts{grid-template-columns:1fr}
 }
 @media(max-width:680px){
   #ugTop .ugHead{grid-template-columns:1fr 1fr;gap:4px 6px;padding:6px 14px 9px}
@@ -232,42 +215,24 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
     </details>
     <a class="ugHome" href="../index.html" aria-label="Uygar Güzel · Ana sayfa"><span class="ug-name">Uygar Güzel</span></a>
   </div>
-  <div class="ugTools">
+</header>
+
+<main>
+  <!-- Modern Stüdyo Araç & Mod Çubuğu -->
+  <div class="top-tools" role="toolbar" aria-label="Atölye modları ve araçlar">
+    <button type="button" class="mode-tab is-active" data-mode="lab" aria-selected="true">🔬 Filtre Laboratuvarı (6 Aile)</button>
+    <button type="button" class="mode-tab" data-mode="calc" aria-selected="false">⏱️ ND Hesaplayıcı &amp; Bulb</button>
+    <button type="button" class="mode-tab" data-mode="quiz" aria-selected="false">🎯 8 Saha Görevi</button>
+    <span class="tool-sep" aria-hidden="true"></span>
     <button type="button" id="themeBtn">◐ Tema</button>
     <button type="button" id="fsBtn">⛶ Sunum</button>
     <button type="button" id="resetBtn">↺ Sıfırla</button>
     <a class="tool-link" href="../akademi/optik-ders-notu.html">↗ Ders 16 · Optik &amp; Filtreler</a>
   </div>
-</header>
-
-<main class="wrap">
-  <div class="hero">
-    <div>
-      <p class="kicker">ND · CPL · GND · UV · EFEKT (BLACK MIST, YILDIZ, IR) · CLOSE-UP</p>
-      <h2>Hangi filtre ışığa ne yapar? Canlı gör, uzun pozlamanı hesapla.</h2>
-      <p>Objektifin önüne taktığın her cam ışığı farklı bir fiziksel kurala göre büker, süzer ya da dağıtır. Filtreleri canlı sahnelerde filtresiz hâliyle kıyasla, sahada ND/Bulb süreni hesapla.</p>
-    </div>
-  </div>
-
-  <!-- 3 Ana Mod Sekmesi -->
-  <div class="mode-tabs" role="tablist" aria-label="Atölye modları">
-    <button type="button" class="mode-tab is-active" role="tab" aria-selected="true" data-mode="lab">
-      <div class="mt-top"><span class="mt-ico" aria-hidden="true">🔬</span><span class="mt-title">Filtre Laboratuvarı</span><span class="mt-tag">6 Aile · Canlı</span></div>
-      <span class="mt-sub">CPL, ND, GND, UV, Efekt (Black Mist, Yıldız, IR) ve Close-Up filtrelerini bölünmüş perde ve optik şemayla test et.</span>
-    </button>
-    <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="calc">
-      <div class="mt-top"><span class="mt-ico" aria-hidden="true">⏱️</span><span class="mt-title">ND Hesaplayıcı &amp; Bulb Sayacı</span><span class="mt-tag">Saha Aracı</span></div>
-      <span class="mt-sub">Filtresiz baz ölçümünü gir, ND + CPL istifle; yeni enstantaneyi hesapla ve sesli Bulb sayacını başlat.</span>
-    </button>
-    <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="quiz">
-      <div class="mt-top"><span class="mt-ico" aria-hidden="true">🎯</span><span class="mt-title">Hangi Filtre? Saha Görevleri</span><span class="mt-tag">8 Senaryo</span></div>
-      <span class="mt-sub">8 gerçek saha probleminde doğru filtreyi ve kullanım tekniğini seçerek bilgini sına.</span>
-    </button>
-  </div>
 
   <!-- ===================== MOD 1: FİLTRE LABORATUVARI ===================== -->
   <section id="viewLab">
-    <div class="filter-strip" id="filterStrip" role="tablist" aria-label="Filtre türleri">
+    <nav class="filter-strip" id="filterStrip" role="tablist" aria-label="Filtre türleri">
       <button type="button" class="f-card is-on" data-filter="cpl">
         <span class="fc-code">POLARİZE</span>
         <span class="fc-name">CPL Filtre</span>
@@ -298,19 +263,20 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
         <span class="fc-name">Close-Up Mercek</span>
         <span class="fc-hint">Standart lensle yakın çekim büyütme</span>
       </button>
-    </div>
+    </nav>
 
-    <div class="studio-grid">
-      <!-- SOL PANEL: Aktif Filtre Kontrolleri -->
+    <div class="desk">
+      <!-- SOL PANEL: Filtre Ayarları -->
       <aside class="panel ctrl-panel">
         <div class="panel-h"><small>FİLTRE AYARLARI</small><span id="ctrlTag">CPL</span></div>
         <div class="ctrl-stack" id="ctrlStack"></div>
+        <div class="side-metrics" id="sideMetrics"></div>
       </aside>
 
-      <!-- ORTA PANEL: Canlı Sahne + Optik Şema -->
+      <!-- SAĞ PANEL: 3B Canlı Sahne + Optik Şema -->
       <div class="stage-card">
         <div class="stage-top">
-          <span class="stage-badge" id="stageTitle">● CANLI SAHNE · CPL POLARİZE</span>
+          <span class="stage-badge" id="stageTitle">● CANLI 3B SAHNE · CPL DAİRESEL POLARİZE</span>
           <div class="stage-actions">
             <button type="button" class="act-btn is-on" id="btnSplit">◧ Öncesi / Sonrası</button>
             <button type="button" class="act-btn" id="btnFull">▣ Tam Filtreli</button>
@@ -318,8 +284,8 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
           </div>
         </div>
         <div class="canvas-box">
-          <canvas id="sceneCanvas" width="840" height="490" aria-label="Filtre etkisi canlı önizleme sahnesi"></canvas>
-          <canvas id="opticsCanvas" width="840" height="148" aria-label="Filtrenin optik çalışma şeması"></canvas>
+          <canvas id="sceneCanvas" width="840" height="500" aria-label="Filtre etkisi 3B canlı önizleme sahnesi"></canvas>
+          <canvas id="opticsCanvas" width="840" height="140" aria-label="Filtrenin optik çalışma şeması"></canvas>
         </div>
         <div class="split-bar">
           <span>Filtresiz (Sol)</span>
@@ -327,13 +293,10 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
           <span>Filtreli (Sağ) · <b id="splitPct">%50</b></span>
         </div>
       </div>
-
-      <!-- SAĞ PANEL: Optik Mantık & Saha İpuçları -->
-      <aside class="panel info-panel">
-        <div class="panel-h"><small>NASIL ÇALIŞIR?</small><span id="lossBadge">−1,5 stop</span></div>
-        <div id="infoContent"></div>
-      </aside>
     </div>
+
+    <!-- Tam Genişlik Optik Mantık & Saha Notları -->
+    <div class="info-strip" id="infoContent"></div>
   </section>
 
   <!-- ===================== MOD 2: ND HESAPLAYICI & BULB SAYACI ===================== -->
@@ -342,71 +305,76 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
       <div class="panel">
         <div class="panel-h"><small>1 · FİLTRESİZ BAZ ÖLÇÜM &amp; FİLTRE SEÇİMİ</small><span>Pozometre değerin</span></div>
         <div class="ctrl-stack">
-          <div class="field">
-            <div class="field-top"><label for="calcBaseShutter">Filtresiz baz enstantane</label><output id="calcBaseOut">1/125 sn</output></div>
-            <input type="range" id="calcBaseShutter" min="0" max="24" value="12">
-            <span class="sub-note">Sola = uzun süre · Sağa = kısa süre. Önce filtreyi takmadan ölçtüğün değeri seç.</span>
-          </div>
-          <div class="stack-row">
+          <div class="ctrl-box">
             <div class="field">
-              <div class="field-top"><label for="calcFilter1">Ana filtre (ND)</label></div>
-              <select id="calcFilter1">
-                <option value="0">Filtresiz (0 stop)</option>
-                <option value="1">ND2 · 1 stop (2×)</option>
-                <option value="2">ND4 · 2 stop (4×)</option>
-                <option value="3">ND8 · 3 stop (8×)</option>
-                <option value="4">ND16 · 4 stop (16×)</option>
-                <option value="5">ND32 · 5 stop (32×)</option>
-                <option value="6">ND64 · 6 stop (64×)</option>
-                <option value="8">ND256 · 8 stop (256×)</option>
-                <option value="10" selected>ND1000 · 10 stop (1024×)</option>
-                <option value="13">ND8000 · 13 stop (8192×)</option>
-                <option value="15">ND32000 · 15 stop</option>
-              </select>
-            </div>
-            <div class="field">
-              <div class="field-top"><label for="calcFilter2">İkinci filtre (İstifleme)</label></div>
-              <select id="calcFilter2">
-                <option value="0" selected>Yok (0 stop)</option>
-                <option value="1.5">CPL Polarize (~1,5 stop)</option>
-                <option value="2">CPL Yoğun (~2 stop)</option>
-                <option value="3">+ ND8 (3 stop)</option>
-                <option value="6">+ ND64 (6 stop)</option>
-                <option value="0.33">+ Black Mist 1/4 (~1/3 stop)</option>
-              </select>
+              <div class="field-top"><label for="calcBaseShutter">Filtresiz baz enstantane</label><output id="calcBaseOut">1/125 sn</output></div>
+              <input type="range" id="calcBaseShutter" min="0" max="17" value="12">
+              <span class="sub-note">Sola = uzun süre · Sağa = kısa süre. Önce filtreyi takmadan ölçtüğün değeri seç.</span>
             </div>
           </div>
-          <div class="divider"></div>
-          <div class="stack-row">
-            <div class="field">
-              <div class="field-top"><label for="calcIsoShift">ISO farkı (isteğe bağlı)</label></div>
-              <select id="calcIsoShift">
-                <option value="0" selected>Değiştirme (0 stop)</option>
-                <option value="-1">ISO’yu 1 stop düşür (ör. 200→100)</option>
-                <option value="-2">ISO’yu 2 stop düşür (ör. 400→100)</option>
-                <option value="1">ISO’yu 1 stop artır (ör. 100→200)</option>
-                <option value="2">ISO’yu 2 stop artır (ör. 100→400)</option>
-              </select>
+          <div class="ctrl-box">
+            <div class="stack-row">
+              <div class="field">
+                <div class="field-top"><label for="calcFilter1">Ana filtre (ND)</label></div>
+                <select id="calcFilter1">
+                  <option value="0">Filtresiz (0 stop)</option>
+                  <option value="1">ND2 · 1 stop (2×)</option>
+                  <option value="2">ND4 · 2 stop (4×)</option>
+                  <option value="3">ND8 · 3 stop (8×)</option>
+                  <option value="4">ND16 · 4 stop (16×)</option>
+                  <option value="5">ND32 · 5 stop (32×)</option>
+                  <option value="6">ND64 · 6 stop (64×)</option>
+                  <option value="8">ND256 · 8 stop (256×)</option>
+                  <option value="10" selected>ND1000 · 10 stop (1024×)</option>
+                  <option value="13">ND8000 · 13 stop (8192×)</option>
+                  <option value="15">ND32000 · 15 stop</option>
+                </select>
+              </div>
+              <div class="field">
+                <div class="field-top"><label for="calcFilter2">İkinci filtre (İstifleme)</label></div>
+                <select id="calcFilter2">
+                  <option value="0" selected>Yok (0 stop)</option>
+                  <option value="1.5">CPL Polarize (~1,5 stop)</option>
+                  <option value="2">CPL Yoğun (~2 stop)</option>
+                  <option value="3">+ ND8 (3 stop)</option>
+                  <option value="6">+ ND64 (6 stop)</option>
+                  <option value="0.33">+ Black Mist 1/4 (~1/3 stop)</option>
+                </select>
+              </div>
             </div>
-            <div class="field">
-              <div class="field-top"><label for="calcApShift">Diyafram farkı (isteğe bağlı)</label></div>
-              <select id="calcApShift">
-                <option value="0" selected>Değiştirme (0 stop)</option>
-                <option value="-1">1 stop kıs (ör. f/8→f/11 · süre 2×)</option>
-                <option value="-2">2 stop kıs (ör. f/5.6→f/11 · süre 4×)</option>
-                <option value="1">1 stop aç (ör. f/11→f/8 · süre ½)</option>
-                <option value="2">2 stop aç (ör. f/11→f/5.6 · süre ¼)</option>
-              </select>
+            <div class="divider"></div>
+            <div class="stack-row">
+              <div class="field">
+                <div class="field-top"><label for="calcIsoShift">ISO farkı (isteğe bağlı)</label></div>
+                <select id="calcIsoShift">
+                  <option value="0" selected>Değiştirme (0 stop)</option>
+                  <option value="-1">ISO’yu 1 stop düşür (ör. 200→100)</option>
+                  <option value="-2">ISO’yu 2 stop düşür (ör. 400→100)</option>
+                  <option value="1">ISO’yu 1 stop artır (ör. 100→200)</option>
+                  <option value="2">ISO’yu 2 stop artır (ör. 100→400)</option>
+                </select>
+              </div>
+              <div class="field">
+                <div class="field-top"><label for="calcApShift">Diyafram farkı (isteğe bağlı)</label></div>
+                <select id="calcApShift">
+                  <option value="0" selected>Değiştirme (0 stop)</option>
+                  <option value="-1">1 stop kıs (ör. f/8→f/11 · süre 2×)</option>
+                  <option value="-2">2 stop kıs (ör. f/5.6→f/11 · süre 4×)</option>
+                  <option value="1">1 stop aç (ör. f/11→f/8 · süre ½)</option>
+                  <option value="2">2 stop aç (ör. f/11→f/5.6 · süre ¼)</option>
+                </select>
+              </div>
             </div>
           </div>
-          <div class="divider"></div>
-          <div class="field">
-            <div class="field-top"><label>Hızlı saha senaryoları</label></div>
-            <div class="quick-row">
-              <button type="button" class="q-btn" data-cpreset="12,6,1.5">Orman Şelalesi (ND64 + CPL)</button>
-              <button type="button" class="q-btn" data-cpreset="14,10,0">Gündüz Deniz Tülü (ND1000)</button>
-              <button type="button" class="q-btn" data-cpreset="11,10,1.5">Bulut Akışı (ND1000 + CPL)</button>
-              <button type="button" class="q-btn" data-cpreset="15,3,0">Güneşli Portre f/1.4 (ND8)</button>
+          <div class="ctrl-box">
+            <div class="field">
+              <div class="field-top"><label>Hızlı saha senaryoları</label></div>
+              <div class="quick-row">
+                <button type="button" class="q-btn" data-cpreset="12,6,1.5">Orman Şelalesi (ND64 + CPL)</button>
+                <button type="button" class="q-btn" data-cpreset="14,10,0">Gündüz Deniz Tülü (ND1000)</button>
+                <button type="button" class="q-btn" data-cpreset="11,10,1.5">Bulut Akışı (ND1000 + CPL)</button>
+                <button type="button" class="q-btn" data-cpreset="15,3,0">Güneşli Portre f/1.4 (ND8)</button>
+              </div>
             </div>
           </div>
         </div>
@@ -421,7 +389,7 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
         </div>
 
         <div class="timer-box">
-          <small class="kicker" style="margin-bottom:2px">SAHADA BULB ZAMANLAYICI</small>
+          <small style="display:block;font:700 10px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase">SAHADA BULB ZAMANLAYICI</small>
           <div class="timer-read" id="timerDisplay">00:08</div>
           <div class="timer-bar"><i id="timerFill"></i></div>
           <div class="timer-btns">
@@ -431,7 +399,7 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
           </div>
         </div>
 
-        <div class="panel-h" style="margin-top:4px"><small>SAHADA UNUTMA · 5 ADIM</small><span>İşaretle</span></div>
+        <div class="panel-h" style="margin-top:2px"><small>SAHADA UNUTMA · 5 ADIM</small><span>İşaretle</span></div>
         <div class="checklist" id="fieldChecklist">
           <label class="chk-item"><input type="checkbox"><span>1. Makineyi tripoda sabitle; lens/gövde sabitlemesini (IS/IBIS/VR) kapat.</span></label>
           <label class="chk-item"><input type="checkbox"><span>2. Filtreyi takmadan önce kadrajı kur, ölçümü al ve konuya netle.</span></label>
@@ -475,7 +443,7 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
             <li><strong>Makro lens olmadan yakın çekim:</strong> Akromatik Close-Up (+2 / +4 diyoptri).</li>
           </ul>
         </div>
-        <div class="alert-box warn">
+        <div class="alert-box">
           <strong>Yazılımla yapılamayan 2 filtre:</strong> CPL (gerçek yansıma kaldırma) ve ND (gerçek uzun pozlama hareket akışı) sonradan Lightroom’da birebir taklit edilemez; mutlaka çekim anında objektife takılır.
         </div>
       </aside>
@@ -483,13 +451,13 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
   </section>
 
   <!-- Alt Kılavuz & Terimler Sözlüğü -->
-  <details class="help-details">
+  <details class="help-box">
     <summary>Yardım · Atölye Kılavuzu &amp; Filtre Terimleri Sözlüğü <span>Aç / Kapat ▾</span></summary>
     <div class="help-body">
       <div>
         <h4>Atölye Nasıl Kullanılır?</h4>
         <ul>
-          <li><strong>Filtre Laboratuvarı:</strong> Üstteki 6 filtre kartından birini seç. Görselin üstünde fareyi veya parmağını sağa-sola sürükleyerek <em>Filtresiz</em> ve <em>Filtreli</em> hâlini karşılaştır.</li>
+          <li><strong>Filtre Laboratuvarı:</strong> Üstteki 6 filtre kartından birini seç. 3B sahnenin üstünde fareyi veya parmağını sağa-sola sürükleyerek <em>Filtresiz</em> ve <em>Filtreli</em> hâlini karşılaştır.</li>
           <li><strong>Optik Şema:</strong> Sahnenin hemen altındaki şema, ışığın filtreden geçerken fiziksel olarak nasıl kırıldığını, süzüldüğünü veya dağıldığını gösterir.</li>
           <li><strong>ND Hesaplayıcı:</strong> Sahada telefonundan baz enstantaneni ve taktığın filtreleri seç; 30 saniyeyi aşan pozlamalarda dahili <em>Bulb Sayacı</em> ile süreyi sesli takip et.</li>
           <li><strong>Çap &amp; Step-Up İpucu:</strong> Her lensin önünde <code>Ø 67mm</code>, <code>Ø 77mm</code> gibi filtre çapı yazar. En büyük lensinin çapında kaliteli bir filtre alıp diğer lenslere ucuz <em>Step-Up adaptör halkası</em> ile takabilirsin.</li>
@@ -510,1269 +478,1303 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
 </main>
 
 <script>
-const $=id=>document.getElementById(id);
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
 /* Menü & Üst Araçlar */
-(()=>{
-  const det=document.querySelector('#ugTop details');
-  document.addEventListener('click',e=>{if(det&&(!det.contains(e.target)||e.target.closest('.ugMenu a')))det.open=false});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&det?.open){det.open=false;det.querySelector('summary').focus()}});
-  $('themeBtn').onclick=()=>{document.body.classList.toggle('light');drawAll()};
-  $('fsBtn').onclick=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()};
+(() => {
+  const det = document.querySelector('#ugTop details');
+  document.addEventListener('click', e => { if (det && (!det.contains(e.target) || e.target.closest('.ugMenu a'))) det.open = false; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && det?.open) { det.open = false; det.querySelector('summary').focus(); } });
+  $('themeBtn').onclick = () => { document.body.classList.toggle('light'); drawAll(); };
+  $('fsBtn').onclick = () => { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.(); else document.exitFullscreen?.(); };
 })();
 
+/* ================= 3B SAHNE VARLIKLARI ================= */
+const SCENE_SRCS = {
+  lake:      'sim-sahneler/iso-gol.jpg',
+  waterfall: 'oyun-sahneler/07-selale.jpg',
+  vista:     'oyun-sahneler/01-manzara.jpg',
+  coast:     'sim-sahneler/kelvin-ege.jpg',
+  cafe:      'sim-sahneler/iso-kafe.jpg',
+  bridge:    'sim-sahneler/iso-bogaz.jpg',
+  forest:    'sim-sahneler/dof-bg.jpg',
+  macro:     'oyun-sahneler/06-makro.jpg'
+};
+const IMGS = {};
+const IR_CACHE = { 720: null, 850: null };
+const CPL_CACHE = { key: '', canvas: null };
+const MIST_CACHE = { canvas: null, ready: false };
+const STAR_SPOTS = [
+  [0.14, 0.45, 1.0], [0.22, 0.36, 1.3], [0.31, 0.46, 0.9], [0.42, 0.44, 1.0],
+  [0.52, 0.34, 1.35], [0.63, 0.45, 0.95], [0.74, 0.47, 0.9], [0.85, 0.46, 1.0],
+  [0.27, 0.56, 0.65], [0.47, 0.58, 0.7], [0.68, 0.57, 0.65], [0.79, 0.55, 0.7]
+];
+
+function drawCover(ctx, img, W, H, zoom = 1, cx = 0.5, cy = 0.5) {
+  if (!img || !img.complete || !img.naturalWidth) return false;
+  const iw = img.naturalWidth, ih = img.naturalHeight;
+  const baseScale = Math.max(W / iw, H / ih) * zoom;
+  const dw = iw * baseScale, dh = ih * baseScale;
+  const dx = W * 0.5 - dw * cx;
+  const dy = H * 0.5 - dh * cy;
+  ctx.drawImage(img, dx, dy, dw, dh);
+  return true;
+}
+
+function buildIRBuffer(nm) {
+  const img = IMGS.forest;
+  if (!img || !img.complete || !img.naturalWidth) return null;
+  const W = 840, H = 500;
+  const off = document.createElement('canvas');
+  off.width = W; off.height = H;
+  const octx = off.getContext('2d');
+  drawCover(octx, img, W, H);
+  const id = octx.getImageData(0, 0, W, H);
+  const d = id.data;
+  const is850 = nm === 850;
+  for (let i = 0; i < d.length; i += 4) {
+    const r = d[i] / 255, g = d[i + 1] / 255, b = d[i + 2] / 255;
+    const greenness = clamp((g - Math.max(r * 0.92, b * 0.95)) * 3.8, 0, 1);
+    const blueness = clamp((b - Math.max(r, g * 0.88)) * 3.4, 0, 1);
+    const warmPath = clamp((r - b) * 1.4, 0, 1) * (1 - greenness);
+    let ir = r * 0.34 + g * 0.56 + b * 0.10;
+    ir = clamp(ir + greenness * 0.72 - blueness * 0.68 + warmPath * 0.08, 0.02, 1.0);
+    // Yüksek kontrastlı IR ton eğrisi
+    ir = clamp((ir - 0.10) * 1.18, 0.02, 1.0);
+    if (is850) {
+      const v = Math.round(Math.pow(ir, 0.92) * 255);
+      d[i] = v; d[i + 1] = v; d[i + 2] = v;
+    } else {
+      // 720nm: kar beyazı altın-krem yapraklar, koyu kobalt-lacivert gökyüzü
+      const cr = clamp(ir * 1.04 - blueness * 0.16, 0, 1);
+      const cg = clamp(ir * 0.99 - blueness * 0.08, 0, 1);
+      const cb = clamp(ir * 0.88 + blueness * 0.22, 0, 1);
+      d[i] = Math.round(cr * 255);
+      d[i + 1] = Math.round(cg * 255);
+      d[i + 2] = Math.round(cb * 255);
+    }
+  }
+  octx.putImageData(id, 0, 0);
+  IR_CACHE[nm] = off;
+  return off;
+}
+
+function buildMistBloom() {
+  const img = IMGS.cafe;
+  if (!img || !img.complete || !img.naturalWidth) return null;
+  const W = 210, H = 125;
+  const off = document.createElement('canvas');
+  off.width = W; off.height = H;
+  const octx = off.getContext('2d');
+  drawCover(octx, img, W, H);
+  const id = octx.getImageData(0, 0, W, H);
+  const d = id.data;
+  for (let i = 0; i < d.length; i += 4) {
+    const lum = (d[i] * 0.299 + d[i + 1] * 0.587 + d[i + 2] * 0.114) / 255;
+    const k = clamp((lum - 0.58) / 0.42, 0, 1);
+    const b = k * k;
+    d[i] = Math.round(d[i] * b);
+    d[i + 1] = Math.round(d[i + 1] * b * 0.92);
+    d[i + 2] = Math.round(d[i + 2] * b * 0.78);
+  }
+  octx.putImageData(id, 0, 0);
+  MIST_CACHE.canvas = off;
+  MIST_CACHE.ready = true;
+  return off;
+}
+
+function getCPLCanvas(pwr, skyFactor) {
+  const img = IMGS.lake;
+  if (!img || !img.complete || !img.naturalWidth) return null;
+  const key = Math.round(pwr * 40) + '_' + Math.round(skyFactor * 40);
+  if (CPL_CACHE.key === key && CPL_CACHE.canvas) return CPL_CACHE.canvas;
+  const W = 840, H = 500;
+  const off = CPL_CACHE.canvas || document.createElement('canvas');
+  off.width = W; off.height = H;
+  const octx = off.getContext('2d');
+  drawCover(octx, img, W, H);
+  const id = octx.getImageData(0, 0, W, H);
+  const d = id.data;
+  for (let y = 0; y < H; y++) {
+    const ny = y / H;
+    for (let x = 0; x < W; x++) {
+      const i = (y * W + x) * 4;
+      let r = d[i], g = d[i + 1], b = d[i + 2];
+      // Gökyüzü (üst yarı mavi bölgeler): güneşe 90° iken derin maviye çek
+      if (ny < 0.56 && b > r + 8) {
+        const skyW = clamp((b - r) / 90, 0, 1) * clamp((0.56 - ny) / 0.25, 0, 1) * skyFactor;
+        r *= (1 - skyW * 0.44);
+        g *= (1 - skyW * 0.24);
+        b *= (1 - skyW * 0.08);
+      }
+      // Yeşil yaprak & orman parlamasını kes → renk doygunluğunu artır
+      const avg = (r + g + b) / 3;
+      const satBoost = 1 + pwr * 0.28;
+      r = clamp(avg + (r - avg) * satBoost, 0, 255);
+      g = clamp(avg + (g - avg) * satBoost, 0, 255);
+      b = clamp(avg + (b - avg) * satBoost, 0, 255);
+      // Göl yüzeyi derinleştirme
+      if (ny > 0.52) {
+        const waterW = clamp((ny - 0.52) / 0.25, 0, 1) * pwr;
+        r *= (1 - waterW * 0.22);
+        g *= (1 - waterW * 0.09);
+        b *= (1 - waterW * 0.04);
+      }
+      d[i] = r; d[i + 1] = g; d[i + 2] = b;
+    }
+  }
+  octx.putImageData(id, 0, 0);
+  CPL_CACHE.key = key;
+  CPL_CACHE.canvas = off;
+  return off;
+}
+
+Object.entries(SCENE_SRCS).forEach(([k, src]) => {
+  const img = new Image();
+  img.onload = () => {
+    if (k === 'cafe') buildMistBloom();
+    drawAll();
+  };
+  img.src = src;
+  IMGS[k] = img;
+});
+
 /* ================= DURUM (STATE) ================= */
-const state={
-  mode:'lab',
-  filter:'cpl',
-  view:'split', // split | full | raw
-  split:0.5,
-  t:0,
-  // CPL
-  cplAngle:78,
-  cplSun:90,
-  cplWide:false,
-  // ND
-  ndScene:'waterfall', // waterfall | sea
-  ndStops:10, // 0,2,3,6,10,99(vnd)
-  ndVndVal:5,
-  ndBaseIdx:5, // 1/60
-  // GND
-  gndType:'soft', // soft | hard | rev
-  gndStops:3,
-  gndPos:0.46,
-  // UV
-  uvType:'mrc', // none | cheap | mrc
-  uvBacklight:true,
-  // FX
-  fxSub:'mist', // mist | star | ir
-  mistStrength:0.5, // 0.25, 0.5, 0.85
-  starPoints:6, // 4, 6, 8
-  starAngle:20,
-  irNm:720, // 720 | 850
-  // Close-up
-  cuDiopter:4, // 0, 2, 4, 10
-  cuAchro:true
+const state = {
+  mode: 'lab',
+  filter: 'cpl',
+  view: 'split',
+  split: 0.5,
+  t: 0,
+  cplAngle: 78,
+  cplSun: 90,
+  cplWide: false,
+  ndScene: 'waterfall',
+  ndStops: 10,
+  ndVndVal: 5,
+  ndBaseIdx: 5,
+  gndType: 'soft',
+  gndStops: 3,
+  gndPos: 0.44,
+  uvType: 'mrc',
+  uvBacklight: true,
+  fxSub: 'mist',
+  mistStrength: 0.5,
+  starPoints: 6,
+  starAngle: 20,
+  irNm: 720,
+  cuDiopter: 4,
+  cuAchro: true
 };
 
 /* ================= MOD SEKMELERİ ================= */
-function setMode(m){
-  state.mode=m;
-  document.querySelectorAll('.mode-tab').forEach(b=>{
-    const on=b.dataset.mode===m;
-    b.classList.toggle('is-active',on);
-    b.setAttribute('aria-selected',String(on));
+function setMode(m) {
+  state.mode = m;
+  document.querySelectorAll('.mode-tab').forEach(b => {
+    const on = b.dataset.mode === m;
+    b.classList.toggle('is-active', on);
+    b.setAttribute('aria-selected', String(on));
   });
-  $('viewLab').hidden=m!=='lab';
-  $('viewCalc').hidden=m!=='calc';
-  $('viewQuiz').hidden=m!=='quiz';
-  if(m==='lab')drawAll();
+  $('viewLab').hidden = m !== 'lab';
+  $('viewCalc').hidden = m !== 'calc';
+  $('viewQuiz').hidden = m !== 'quiz';
+  if (m === 'lab') drawAll();
 }
-document.querySelectorAll('.mode-tab').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+document.querySelectorAll('.mode-tab').forEach(b => b.onclick = () => setMode(b.dataset.mode));
 
-/* ================= FİLTRE SEÇİMİ & KONTROLLER ================= */
-const FILTER_META={
-  cpl:{
-    badge:'● CANLI SAHNE · CPL DAİRESEL POLARİZE',
-    tag:'CPL',
-    title:'CPL (Dairesel Polarize)',
-    lead:'Yalnızca belirli açıda titreşen ışık dalgalarını geçirerek metalik olmayan yüzeylerdeki (su, cam, yaprak) parlamaları keser ve mavi gökyüzünü derinleştirir.',
-    loss:()=>'−1,5 ile −2 stop',
-    best:()=>'Su/cam yansıması, gökyüzü, sonbahar yaprakları',
-    when:['Göl, deniz veya vitrin camının arkasını net görmek istediğinde','Güneşli havada soluk gökyüzünü koyu mavi yapıp bulutları belirginleştirmek için','Islak yaprak ve taşlardaki beyaz parlamayı silip renk doygunluğunu artırmak için'],
-    watch:'En güçlü gökyüzü etkisi <b>güneşe 90° yan açıda</b> alınır. 24 mm’den geniş açılarda gökyüzünde tek taraf koyu bant oluşabilir; metal yüzeylerde polarizasyon çalışmaz.'
+/* ================= FİLTRE METAVERİ & KONTROLLER ================= */
+const FILTER_META = {
+  cpl: {
+    badge: '● CANLI 3B SAHNE · CPL DAİRESEL POLARİZE',
+    tag: 'CPL',
+    title: 'CPL (Dairesel Polarize)',
+    lead: 'Yalnızca belirli açıda titreşen ışık dalgalarını geçirerek metalik olmayan yüzeylerdeki (su, cam, yaprak) parlamaları keser ve mavi gökyüzünü derinleştirir.',
+    loss: () => '−1,5 ile −2 stop',
+    best: () => 'Su/cam yansıması, gökyüzü, orman yaprakları',
+    when: ['Göl, deniz veya vitrin camının arkasını net görmek istediğinde', 'Güneşli havada soluk gökyüzünü koyu mavi yapıp bulutları belirginleştirmek için', 'Islak yaprak ve taşlardaki beyaz parlamayı silip renk doygunluğunu artırmak için'],
+    watch: 'En güçlü gökyüzü etkisi <b>güneşe 90° yan açıda</b> alınır. 24 mm’den geniş açılarda gökyüzünde tek taraf koyu bant oluşabilir; metal yüzeylerde polarizasyon çalışmaz.'
   },
-  nd:{
-    badge:'● CANLI SAHNE · ND NÖTR YOĞUNLUK (UZUN POZLAMA)',
-    tag:'ND',
-    title:'ND (Nötr Yoğunluk)',
-    lead:'Renk dengesini bozmadan objektife giren ışığı eşit oranda azaltır. Gündüz ortasında bile uzun enstantane veya çok açık diyafram (f/1.4) kullanmanı sağlar.',
-    loss:()=>state.ndStops===99?`−${state.ndVndVal} stop (VND)`:state.ndStops===0?'0 stop (Filtresiz)':`−${state.ndStops} stop (${Math.pow(2,state.ndStops)}×)`,
-    best:()=>state.ndStops>=6?'Tül şelale, deniz sisi, akışkan bulutlar':'Hafif hareket akışı veya güneşli portre f/1.4',
-    when:['Şelale ve dalgaları ipek/tül dokusuna çevirmek için (ND64 veya ND1000)','Kalabalık meydanlarda yürüyen insanları uzun pozlamayla silmek için','Parlak güneşte f/1.4 – f/1.8 diyaframla portre çekerken patlamayı önlemek için (ND8)'],
-    watch:'Koyu ND (6–10 stop) takılıyken makine karanlıktan dolayı netleyemez: <b>önce filtresiz netle, MF’ye al, sonra filtreyi tak.</b> Değişken ND’yi (VND) geniş açıda sona dayarsan koyu X-deseni oluşur.'
+  nd: {
+    badge: '● CANLI 3B SAHNE · ND NÖTR YOĞUNLUK (UZUN POZLAMA)',
+    tag: 'ND',
+    title: 'ND (Nötr Yoğunluk)',
+    lead: 'Renk dengesini bozmadan objektife giren ışığı eşit oranda azaltır. Gündüz ortasında bile uzun enstantane veya çok açık diyafram (f/1.4) kullanmanı sağlar.',
+    loss: () => state.ndStops === 99 ? `−${state.ndVndVal} stop (VND)` : state.ndStops === 0 ? '0 stop (Filtresiz)' : `−${state.ndStops} stop (${Math.pow(2, state.ndStops)}×)`,
+    best: () => state.ndStops >= 6 ? 'Tül şelale, aynalı göl, akışkan bulutlar' : 'Hafif hareket akışı veya güneşli portre f/1.4',
+    when: ['Şelale ve dalgaları ipek/tül dokusuna çevirmek için (ND64 veya ND1000)', 'Kalabalık meydanlarda yürüyen insanları uzun pozlamayla silmek için', 'Parlak güneşte f/1.4 – f/1.8 diyaframla portre çekerken patlamayı önlemek için (ND8)'],
+    watch: 'Koyu ND (6–10 stop) takılıyken makine karanlıktan dolayı netleyemez: <b>önce filtresiz netle, MF’ye al, sonra filtreyi tak.</b> Değişken ND’yi (VND) geniş açıda sona dayarsan koyu X-deseni oluşur.'
   },
-  gnd:{
-    badge:'● CANLI SAHNE · GND DERECELİ NÖTR YOĞUNLUK',
-    tag:'GND',
-    title:'GND (Dereceli ND)',
-    lead:'Üst yarısı koyu, alt yarısı şeffaf olan dikdörtgen/kare filtredir. Gün doğumu ve batımında çok parlak gökyüzünü kısıp karanlık ön planı tek karede dengeler.',
-    loss:()=>`Üst: −${state.gndStops} stop · Alt: 0`,
-    best:()=>state.gndType==='hard'?'Düz deniz / ova ufku':state.gndType==='rev'?'Güneş ufuk çizgisindeyken':'Dağlık / ağaçlı engebeli ufuk',
-    when:['Gökyüzü ile yer arasındaki ışık farkı 3–4 stoptan fazlaysa','HDR birleştirme yapmadan tek RAW karede dinamik aralığı kurtarmak istediğinde','Deniz ufkunda gün batımında güneşi yakmadan kıyı kayalarını görünür kılmak için'],
-    watch:'<b>Hard (Sert) GND</b> düz deniz ufkunda harikadır ama dağ zirvelerini karartır. Engebeli ufukta <b>Soft (Yumuşak)</b>, güneş tam ufuktayken ortası en koyu olan <b>Reverse (Ters) GND</b> seç.'
+  gnd: {
+    badge: '● CANLI 3B SAHNE · GND DERECELİ NÖTR YOĞUNLUK',
+    tag: 'GND',
+    title: 'GND (Dereceli ND)',
+    lead: 'Üst yarısı koyu, alt yarısı şeffaf olan dikdörtgen/kare filtredir. Gün doğumu ve batımında çok parlak gökyüzünü kısıp karanlık ön planı tek karede dengeler.',
+    loss: () => `Üst: −${state.gndStops} stop · Alt: 0`,
+    best: () => state.gndType === 'hard' ? 'Düz deniz / ova ufku' : state.gndType === 'rev' ? 'Güneş ufuk çizgisindeyken' : 'Dağlık / ağaçlı engebeli ufuk',
+    when: ['Gökyüzü ile yer arasındaki ışık farkı 3–4 stoptan fazlaysa', 'HDR birleştirme yapmadan tek RAW karede dinamik aralığı kurtarmak istediğinde', 'Dağ veya deniz ufkunda gökyüzünü yakmadan ön planı görünür kılmak için'],
+    watch: '<b>Hard (Sert) GND</b> düz deniz ufkunda harikadır ama dağ zirvelerini karartır. Engebeli ufukta <b>Soft (Yumuşak)</b>, güneş tam ufuktayken ortası en koyu olan <b>Reverse (Ters) GND</b> seç.'
   },
-  uv:{
-    badge:'● CANLI SAHNE · UV & KORUYUCU FİLTRE',
-    tag:'UV',
-    title:'UV / Koruyucu Filtre',
-    lead:'Film çağında morötesi puslanmayı kesen UV filtreler, dijital sensörlerde zaten dahili UV kesici bulunduğu için bugün temel olarak ön camı darbe, tuz ve tozdan korumak için takılır.',
-    loss:()=>'0 stop (Işık kaybı yok)',
-    best:()=>'Deniz serpintisi, rüzgârlı toz/kum, yağmur, kalabalık',
-    when:['Deniz kenarı tuzlu serpinti, çöl kumu veya çamurlu ortamda ön elemanı korumak için','Lens kapağını takmadan hızlı çalışılan etkinlik/sokak çekimlerinde fiziksel kalkan olarak'],
-    watch:'<b>Ucuz ve kaplamasız UV filtre</b> ters ışıkta veya gece lambalarında kontrastı düşürür, hayalet yansıma (ghosting) üretir. Takacaksan mutlaka <b>MRC (çok kaplamalı)</b> kaliteli cam seç; stüdyo/gece ters ışıkta çıkarabilirsin.'
+  uv: {
+    badge: '● CANLI 3B SAHNE · UV & KORUYUCU FİLTRE',
+    tag: 'UV',
+    title: 'UV / Koruyucu Filtre',
+    lead: 'Dijital sensörlerde dahili UV kesici bulunduğu için UV/koruyucu camlar bugün temel olarak ön elemanı tuzlu serpinti, kum ve darbeden korumak için takılır.',
+    loss: () => '0 stop (Işık kaybı yok)',
+    best: () => 'Deniz serpintisi, rüzgârlı toz/kum, yağmur, kalabalık',
+    when: ['Deniz kenarı tuzlu serpinti, çöl kumu veya çamurlu ortamda ön elemanı korumak için', 'Lens kapağını takmadan hızlı çalışılan etkinlik/sokak çekimlerinde fiziksel kalkan olarak'],
+    watch: '<b>Ucuz ve kaplamasız UV filtre</b> ters ışıkta veya gece lambalarında kontrastı düşürür, hayalet yansıma (ghosting) üretir. Takacaksan mutlaka <b>MRC (çok kaplamalı)</b> kaliteli cam seç.'
   },
-  fx:{
-    badge:'● CANLI SAHNE · EFEKT FİLTRELERİ',
-    tag:'EFEKT',
-    title:'Efekt Filtreleri (Black Mist · Yıldız · IR)',
-    lead:'Teknik düzeltme değil, doğrudan estetik karakter ve atmosfer yaratır: ışığa sinematik hale (Black Mist), nokta ışıklara yıldız kolu (Cross) veya görünmez kızılötesi spektrum (IR).',
-    loss:()=>state.fxSub==='mist'?'−1/3 stop':state.fxSub==='star'?'−1/3 stop':'−6 ile −12 stop (Tripod)',
-    best:()=>state.fxSub==='mist'?'Gece portre, neon, sinematik sokak':state.fxSub==='star'?'Gece köprü, vitrin, su parıltısı':'Güneşli doğa, sürreal B&W manzara',
-    when:['<b>Black Mist (1/8 – 1/2):</b> Dijital keskinliği yumuşatır, ışık kaynaklarına film benzeri sıcak hale verir','<b>Yıldız (4x/6x/8x):</b> Gece lambalarına, takılara ve su yansımalarına parlak yıldız ışınları ekler','<b>Kızılötesi (IR 720/850nm):</b> Görünür ışığı kesip kızılötesini geçirir; yeşil yapraklar kar beyazına döner (Wood Etkisi)'],
-    watch:'Black Mist’te <b>1/4</b> en dengeli günlük güçtür (1/2 çok sisli olabilir). IR filtreyle normal gövdede pozlama 5–30 saniye sürer; tripod ve özel beyaz ayarı şarttır.'
+  fx: {
+    badge: '● CANLI 3B SAHNE · EFEKT FİLTRELERİ',
+    tag: 'EFEKT',
+    title: 'Efekt Filtreleri (Black Mist · Yıldız · IR)',
+    lead: 'Teknik düzeltme değil, doğrudan estetik karakter ve atmosfer yaratır: ışığa sinematik hale (Black Mist), nokta ışıklara yıldız kolu (Cross) veya görünmez kızılötesi spektrum (IR).',
+    loss: () => state.fxSub === 'mist' ? '−1/3 stop' : state.fxSub === 'star' ? '−1/3 stop' : '−6 ile −12 stop (Tripod)',
+    best: () => state.fxSub === 'mist' ? 'Gece kafe, neon, sinematik sokak' : state.fxSub === 'star' ? 'Gece köprü, vitrin, su parıltısı' : 'Güneşli doğa, sürreal B&W manzara',
+    when: ['<b>Black Mist (1/8 – 1/2):</b> Dijital keskinliği yumuşatır, ışık kaynaklarına film benzeri sıcak hale verir', '<b>Yıldız (4x/6x/8x):</b> Gece lambalarına ve köprü ışıklarına parlak yıldız ışınları ekler', '<b>Kızılötesi (IR 720/850nm):</b> Görünür ışığı kesip kızılötesini geçirir; yeşil yapraklar kar beyazına döner (Wood Etkisi)'],
+    watch: 'Black Mist’te <b>1/4</b> en dengeli günlük güçtür (1/2 çok sisli olabilir). IR filtreyle normal gövdede pozlama 5–30 saniye sürer; tripod ve özel beyaz ayarı şarttır.'
   },
-  closeup:{
-    badge:'● CANLI SAHNE · CLOSE-UP (DİYOPTRİ) MERCEK',
-    tag:'CLOSE-UP',
-    title:'Close-Up (Yakın Çekim / Diyoptri)',
-    lead:'Objektifin önüne büyüteç gibi vidalanan pozitif diyoptrili (+2, +4, +10) optik camdır. Makro lens taşımadan minimum netleme mesafesini kısaltıp konuyu büyütür.',
-    loss:()=>'0 stop (Işık kaybı yok!)',
-    best:()=>'Çiçek, böcek, yüzük, doku · Makro lens alternatifi',
-    when:['Makro lensin yokken 50 mm veya 70–200 mm teleobjektifle yakın çekim yapmak istediğinde','Uzatma tüpünün aksine <b>sıfır ışık kaybı</b> ile çalışmak istediğinde','Çantada çok az yer kaplayan hafif bir makro çözümü aradığında'],
-    watch:'Tek camlı ucuz +10 filtreler köşelerde yumuşama ve renk saçılması (CA) üretir. Keskin sonuç için <b>akromatik (çift elemanlı)</b> Close-Up (ör. Raynox DCR-250 / Canon 500D) ve f/8–f/11 diyafram tercih et.'
+  closeup: {
+    badge: '● CANLI 3B SAHNE · CLOSE-UP (DİYOPTRİ) MERCEK',
+    tag: 'CLOSE-UP',
+    title: 'Close-Up (Yakın Çekim / Diyoptri)',
+    lead: 'Objektifin önüne büyüteç gibi vidalanan pozitif diyoptrili (+2, +4, +10) optik camdır. Makro lens taşımadan minimum netleme mesafesini kısaltıp konuyu büyütür.',
+    loss: () => '0 stop (Işık kaybı yok!)',
+    best: () => 'Çiçek, arı, yüzük, doku · Makro lens alternatifi',
+    when: ['Makro lensin yokken 50 mm veya 70–200 mm teleobjektifle yakın çekim yapmak istediğinde', 'Uzatma tüpünün aksine <b>sıfır ışık kaybı</b> ile çalışmak istediğinde', 'Çantada çok az yer kaplayan hafif bir makro çözümü aradığında'],
+    watch: 'Tek camlı ucuz +10 filtreler köşelerde yumuşama ve renk saçılması (CA) üretir. Keskin sonuç için <b>akromatik (çift elemanlı)</b> Close-Up ve f/8–f/11 diyafram tercih et.'
   }
 };
 
-const ND_BASE_SPEEDS=[
-  {lbl:'1/2000 sn',s:1/2000},{lbl:'1/1000 sn',s:1/1000},{lbl:'1/500 sn',s:1/500},
-  {lbl:'1/250 sn',s:1/250},{lbl:'1/125 sn',s:1/125},{lbl:'1/60 sn',s:1/60},
-  {lbl:'1/30 sn',s:1/30},{lbl:'1/15 sn',s:1/15},{lbl:'1/8 sn',s:1/8},
-  {lbl:'1/4 sn',s:1/4},{lbl:'1/2 sn',s:0.5},{lbl:'1 sn',s:1}
+const ND_BASE_SPEEDS = [
+  { lbl: '1/2000 sn', s: 1 / 2000 }, { lbl: '1/1000 sn', s: 1 / 1000 }, { lbl: '1/500 sn', s: 1 / 500 },
+  { lbl: '1/250 sn', s: 1 / 250 }, { lbl: '1/125 sn', s: 1 / 125 }, { lbl: '1/60 sn', s: 1 / 60 },
+  { lbl: '1/30 sn', s: 1 / 30 }, { lbl: '1/15 sn', s: 1 / 15 }, { lbl: '1/8 sn', s: 1 / 8 },
+  { lbl: '1/4 sn', s: 1 / 4 }, { lbl: '1/2 sn', s: 0.5 }, { lbl: '1 sn', s: 1 }
 ];
 
-function fmtShutter(sec){
-  if(sec<0.4){
-    const denom=Math.max(1,Math.round(1/sec));
-    return '1/'+denom.toLocaleString('tr-TR')+' sn';
+function fmtShutter(sec) {
+  if (sec < 0.4) {
+    const denom = Math.max(1, Math.round(1 / sec));
+    return '1/' + denom.toLocaleString('tr-TR') + ' sn';
   }
-  if(sec<10)return sec.toLocaleString('tr-TR',{maximumFractionDigits:1})+' sn';
-  if(sec<60)return Math.round(sec)+' sn';
-  const m=Math.floor(sec/60),s=Math.round(sec%60);
-  if(m<60)return s?`${m} dk ${s} sn`:`${m} dk`;
-  const h=Math.floor(m/60),rm=m%60;
+  if (sec < 10) return sec.toLocaleString('tr-TR', { maximumFractionDigits: 1 }) + ' sn';
+  if (sec < 60) return Math.round(sec) + ' sn';
+  const m = Math.floor(sec / 60), s = Math.round(sec % 60);
+  if (m < 60) return s ? `${m} dk ${s} sn` : `${m} dk`;
+  const h = Math.floor(m / 60), rm = m % 60;
   return `${h} sa ${rm} dk`;
 }
 
-function buildControls(){
-  const box=$('ctrlStack');
+function buildControls() {
+  const box = $('ctrlStack');
   box.replaceChildren();
-  const meta=FILTER_META[state.filter];
-  $('ctrlTag').textContent=meta.tag;
-  $('stageTitle').textContent=meta.badge;
+  const meta = FILTER_META[state.filter];
+  $('ctrlTag').textContent = meta.tag;
+  $('stageTitle').textContent = meta.badge;
 
-  if(state.filter==='cpl'){
-    box.innerHTML=`
-      <div class="field">
-        <div class="field-top"><label for="cAngle">Polarize halkası açısı</label><output id="cAngleOut">${state.cplAngle}°</output></div>
-        <input type="range" id="cAngle" min="0" max="90" value="${state.cplAngle}">
-        <span class="sub-note">0° = etki kapalı · 90° = maksimum yansıma kesme ve gökyüzü doygunluğu.</span>
-      </div>
-      <div class="field">
-        <div class="field-top"><label>Güneşe göre bakış açın</label><span class="val-b">${state.cplSun}°</span></div>
-        <div class="seg-switch">
-          <button type="button" class="seg-btn ${state.cplSun===0?'is-on':''}" data-sun="0">0° Karşı</button>
-          <button type="button" class="seg-btn ${state.cplSun===45?'is-on':''}" data-sun="45">45° Çapraz</button>
-          <button type="button" class="seg-btn ${state.cplSun===90?'is-on':''}" data-sun="90">90° Yan ★</button>
+  if (state.filter === 'cpl') {
+    box.innerHTML = `
+      <div class="ctrl-box">
+        <div class="field">
+          <div class="field-top"><label for="cAngle">Polarize halkası açısı</label><output id="cAngleOut">${state.cplAngle}°</output></div>
+          <input type="range" id="cAngle" min="0" max="90" value="${state.cplAngle}">
+          <span class="sub-note">0° = etki kapalı · 90° = maksimum yansıma kesme ve gökyüzü doygunluğu.</span>
         </div>
-        <span class="sub-note">Gökyüzü koyulaşması güneşe tam 90° yan durduğunda zirveye çıkar.</span>
       </div>
-      <div class="divider"></div>
-      <label class="chk-item" style="margin:0"><input type="checkbox" id="cWide" ${state.cplWide?'checked':''}><span>Ultra geniş açı (&lt;24 mm) gökyüzü bandını göster</span></label>
+      <div class="ctrl-box">
+        <div class="field">
+          <div class="field-top"><label>Güneşe göre bakış açın</label><span class="val-b">${state.cplSun}°</span></div>
+          <div class="seg-switch">
+            <button type="button" class="seg-btn ${state.cplSun === 0 ? 'is-on' : ''}" data-sun="0">0° Karşı</button>
+            <button type="button" class="seg-btn ${state.cplSun === 45 ? 'is-on' : ''}" data-sun="45">45° Çapraz</button>
+            <button type="button" class="seg-btn ${state.cplSun === 90 ? 'is-on' : ''}" data-sun="90">90° Yan ★</button>
+          </div>
+          <span class="sub-note">Gökyüzü koyulaşması güneşe tam 90° yan durduğunda zirveye çıkar.</span>
+        </div>
+      </div>
+      <label class="chk-item"><input type="checkbox" id="cWide" ${state.cplWide ? 'checked' : ''}><span>Ultra geniş açı (&lt;24 mm) gökyüzü bandını göster</span></label>
     `;
-    $('cAngle').oninput=e=>{state.cplAngle=+e.target.value;$('cAngleOut').textContent=state.cplAngle+'°';drawAll()};
-    box.querySelectorAll('[data-sun]').forEach(b=>b.onclick=()=>{state.cplSun=+b.dataset.sun;buildControls();drawAll()});
-    $('cWide').onchange=e=>{state.cplWide=e.target.checked;drawAll()};
-  } else if(state.filter==='nd'){
-    const base=ND_BASE_SPEEDS[state.ndBaseIdx];
-    const stops=state.ndStops===99?state.ndVndVal:state.ndStops;
-    const eff=base.s*Math.pow(2,stops);
-    box.innerHTML=`
-      <div class="field">
-        <div class="field-top"><label>Sahne</label></div>
-        <div class="seg-switch two">
-          <button type="button" class="seg-btn ${state.ndScene==='waterfall'?'is-on':''}" data-nds="waterfall">💧 Şelale</button>
-          <button type="button" class="seg-btn ${state.ndScene==='sea'?'is-on':''}" data-nds="sea">🌊 Deniz &amp; İskele</button>
+    $('cAngle').oninput = e => { state.cplAngle = +e.target.value; $('cAngleOut').textContent = state.cplAngle + '°'; drawAll(); };
+    box.querySelectorAll('[data-sun]').forEach(b => b.onclick = () => { state.cplSun = +b.dataset.sun; buildControls(); drawAll(); });
+    $('cWide').onchange = e => { state.cplWide = e.target.checked; drawAll(); };
+  } else if (state.filter === 'nd') {
+    const base = ND_BASE_SPEEDS[state.ndBaseIdx];
+    const stops = state.ndStops === 99 ? state.ndVndVal : state.ndStops;
+    const eff = base.s * Math.pow(2, stops);
+    box.innerHTML = `
+      <div class="ctrl-box">
+        <div class="field">
+          <div class="field-top"><label>3B Sahne</label></div>
+          <div class="seg-switch two">
+            <button type="button" class="seg-btn ${state.ndScene === 'waterfall' ? 'is-on' : ''}" data-nds="waterfall">💧 Orman Şelalesi</button>
+            <button type="button" class="seg-btn ${state.ndScene === 'sea' ? 'is-on' : ''}" data-nds="sea">🌊 Göl &amp; Bulut</button>
+          </div>
         </div>
       </div>
-      <div class="field">
-        <div class="field-top"><label>ND Yoğunluğu</label><span class="val-b" id="ndStopsVal">${stops} stop</span></div>
-        <div class="quick-row">
-          ${[[0,'Yok'],[2,'ND4 (2)'],[3,'ND8 (3)'],[6,'ND64 (6)'],[10,'ND1000 (10)'],[99,'VND (2–8)']].map(([v,l])=>`<button type="button" class="q-btn ${state.ndStops===v?'is-on':''}" data-ndv="${v}">${l}</button>`).join('')}
+      <div class="ctrl-box">
+        <div class="field">
+          <div class="field-top"><label>ND Yoğunluğu</label><span class="val-b" id="ndStopsVal">${stops} stop</span></div>
+          <div class="quick-row">
+            ${[[0, 'Yok'], [2, 'ND4 (2)'], [3, 'ND8 (3)'], [6, 'ND64 (6)'], [10, 'ND1000 (10)'], [99, 'VND (2–8)']].map(([v, l]) => `<button type="button" class="q-btn ${state.ndStops === v ? 'is-on' : ''}" data-ndv="${v}">${l}</button>`).join('')}
+          </div>
         </div>
+        ${state.ndStops === 99 ? `
+        <div class="field">
+          <div class="field-top"><label for="vndRng">VND döndürme (2 → 8 stop)</label><output id="vndOut">${state.ndVndVal} stop</output></div>
+          <input type="range" id="vndRng" min="2" max="8" step="0.5" value="${state.ndVndVal}">
+          <span class="sub-note">6+ stop üzerinde iki polarize katman çapraz <b>X-deseni</b> oluşturmaya başlar!</span>
+        </div>` : ''}
       </div>
-      ${state.ndStops===99?`
-      <div class="field">
-        <div class="field-top"><label for="vndRng">VND döndürme (2 → 8 stop)</label><output id="vndOut">${state.ndVndVal} stop</output></div>
-        <input type="range" id="vndRng" min="2" max="8" step="0.5" value="${state.ndVndVal}">
-        <span class="sub-note">6,5+ stop üzerinde iki polarize katman çapraz <b>X-deseni</b> oluşturmaya başlar!</span>
-      </div>`:''}
-      <div class="field">
-        <div class="field-top"><label for="ndBase">Filtresiz baz enstantane</label><output id="ndBaseOut">${base.lbl}</output></div>
-        <input type="range" id="ndBase" min="0" max="${ND_BASE_SPEEDS.length-1}" value="${ND_BASE_SPEEDS.length-1-state.ndBaseIdx}">
-        <span class="sub-note">Sola = yavaş · Sağa = hızlı. Yeni süre: <b id="ndEffOut" style="color:var(--gold)">${fmtShutter(eff)}</b></span>
+      <div class="ctrl-box">
+        <div class="field">
+          <div class="field-top"><label for="ndBase">Filtresiz baz enstantane</label><output id="ndBaseOut">${base.lbl}</output></div>
+          <input type="range" id="ndBase" min="0" max="${ND_BASE_SPEEDS.length - 1}" value="${ND_BASE_SPEEDS.length - 1 - state.ndBaseIdx}">
+          <span class="sub-note">Sola = yavaş · Sağa = hızlı. Yeni süre: <b id="ndEffOut" style="color:var(--gold)">${fmtShutter(eff)}</b></span>
+        </div>
       </div>
     `;
-    box.querySelectorAll('[data-nds]').forEach(b=>b.onclick=()=>{state.ndScene=b.dataset.nds;buildControls();drawAll()});
-    box.querySelectorAll('[data-ndv]').forEach(b=>b.onclick=()=>{state.ndStops=+b.dataset.ndv;buildControls();buildInfo();drawAll()});
-    if($('vndRng'))$('vndRng').oninput=e=>{
-      state.ndVndVal=+e.target.value;
-      $('vndOut').textContent=state.ndVndVal+' stop';
-      if($('ndStopsVal'))$('ndStopsVal').textContent=state.ndVndVal+' stop';
-      if($('ndEffOut'))$('ndEffOut').textContent=fmtShutter(ND_BASE_SPEEDS[state.ndBaseIdx].s*Math.pow(2,state.ndVndVal));
-      buildInfo();drawAll();
+    box.querySelectorAll('[data-nds]').forEach(b => b.onclick = () => { state.ndScene = b.dataset.nds; buildControls(); drawAll(); });
+    box.querySelectorAll('[data-ndv]').forEach(b => b.onclick = () => { state.ndStops = +b.dataset.ndv; buildControls(); buildInfo(); drawAll(); });
+    if ($('vndRng')) $('vndRng').oninput = e => {
+      state.ndVndVal = +e.target.value;
+      $('vndOut').textContent = state.ndVndVal + ' stop';
+      if ($('ndStopsVal')) $('ndStopsVal').textContent = state.ndVndVal + ' stop';
+      if ($('ndEffOut')) $('ndEffOut').textContent = fmtShutter(ND_BASE_SPEEDS[state.ndBaseIdx].s * Math.pow(2, state.ndVndVal));
+      buildInfo(); drawAll();
     };
-    $('ndBase').oninput=e=>{
-      state.ndBaseIdx=ND_BASE_SPEEDS.length-1-(+e.target.value);
-      const b=ND_BASE_SPEEDS[state.ndBaseIdx];
-      $('ndBaseOut').textContent=b.lbl;
-      const st=state.ndStops===99?state.ndVndVal:state.ndStops;
-      if($('ndEffOut'))$('ndEffOut').textContent=fmtShutter(b.s*Math.pow(2,st));
+    $('ndBase').oninput = e => {
+      state.ndBaseIdx = ND_BASE_SPEEDS.length - 1 - (+e.target.value);
+      const b = ND_BASE_SPEEDS[state.ndBaseIdx];
+      $('ndBaseOut').textContent = b.lbl;
+      const st = state.ndStops === 99 ? state.ndVndVal : state.ndStops;
+      if ($('ndEffOut')) $('ndEffOut').textContent = fmtShutter(b.s * Math.pow(2, st));
       drawAll();
     };
-  } else if(state.filter==='gnd'){
-    box.innerHTML=`
-      <div class="field">
-        <div class="field-top"><label>Geçiş tipi</label></div>
-        <div class="seg-switch">
-          <button type="button" class="seg-btn ${state.gndType==='soft'?'is-on':''}" data-gt="soft">Soft (Yumuşak)</button>
-          <button type="button" class="seg-btn ${state.gndType==='hard'?'is-on':''}" data-gt="hard">Hard (Sert)</button>
-          <button type="button" class="seg-btn ${state.gndType==='rev'?'is-on':''}" data-gt="rev">Reverse (Ters)</button>
+  } else if (state.filter === 'gnd') {
+    box.innerHTML = `
+      <div class="ctrl-box">
+        <div class="field">
+          <div class="field-top"><label>Geçiş tipi</label></div>
+          <div class="seg-switch">
+            <button type="button" class="seg-btn ${state.gndType === 'soft' ? 'is-on' : ''}" data-gt="soft">Soft (Yumuşak)</button>
+            <button type="button" class="seg-btn ${state.gndType === 'hard' ? 'is-on' : ''}" data-gt="hard">Hard (Sert)</button>
+            <button type="button" class="seg-btn ${state.gndType === 'rev' ? 'is-on' : ''}" data-gt="rev">Reverse (Ters)</button>
+          </div>
+          <span class="sub-note">Soft dağ/ağaç için, Hard düz deniz ufku için, Reverse güneş ufka inmişken kullanılır.</span>
         </div>
-        <span class="sub-note">Soft dağ/ağaç için, Hard düz deniz ufku için, Reverse güneş ufka inmişken kullanılır.</span>
       </div>
-      <div class="field">
-        <div class="field-top"><label for="gStop">Gökyüzü karartma gücü</label><output id="gStopOut">GND${Math.pow(2,state.gndStops)} · ${state.gndStops} stop</output></div>
-        <input type="range" id="gStop" min="1" max="4" step="1" value="${state.gndStops}">
-      </div>
-      <div class="field">
-        <div class="field-top"><label for="gPos">Filtre tutucu yüksekliği (Ufuk hizası)</label><output id="gPosOut">%${Math.round(state.gndPos*100)}</output></div>
-        <input type="range" id="gPos" min="20" max="75" value="${Math.round(state.gndPos*100)}">
-        <span class="sub-note">Kare tutucuyu yukarı/aşağı kaydırıp karartma çizgisini ufukla hizala.</span>
+      <div class="ctrl-box">
+        <div class="field">
+          <div class="field-top"><label for="gStop">Gökyüzü karartma gücü</label><output id="gStopOut">GND${Math.pow(2, state.gndStops)} · ${state.gndStops} stop</output></div>
+          <input type="range" id="gStop" min="1" max="4" step="1" value="${state.gndStops}">
+        </div>
+        <div class="field">
+          <div class="field-top"><label for="gPos">Filtre tutucu yüksekliği (Ufuk hizası)</label><output id="gPosOut">%${Math.round(state.gndPos * 100)}</output></div>
+          <input type="range" id="gPos" min="20" max="75" value="${Math.round(state.gndPos * 100)}">
+          <span class="sub-note">Kare tutucuyu yukarı/aşağı kaydırıp karartma çizgisini ufukla hizala.</span>
+        </div>
       </div>
     `;
-    box.querySelectorAll('[data-gt]').forEach(b=>b.onclick=()=>{state.gndType=b.dataset.gt;buildControls();buildInfo();drawAll()});
-    $('gStop').oninput=e=>{state.gndStops=+e.target.value;$('gStopOut').textContent=`GND${Math.pow(2,state.gndStops)} · ${state.gndStops} stop`;buildInfo();drawAll()};
-    $('gPos').oninput=e=>{state.gndPos=+e.target.value/100;$('gPosOut').textContent='%'+e.target.value;drawAll()};
-  } else if(state.filter==='uv'){
-    box.innerHTML=`
-      <div class="field">
-        <div class="field-top"><label>Ön camdaki filtre</label></div>
-        <div class="seg-switch">
-          <button type="button" class="seg-btn ${state.uvType==='none'?'is-on':''}" data-uv="none">Filtresiz</button>
-          <button type="button" class="seg-btn ${state.uvType==='cheap'?'is-on':''}" data-uv="cheap">Ucuz UV</button>
-          <button type="button" class="seg-btn ${state.uvType==='mrc'?'is-on':''}" data-uv="mrc">MRC UV ★</button>
+    box.querySelectorAll('[data-gt]').forEach(b => b.onclick = () => { state.gndType = b.dataset.gt; buildControls(); buildInfo(); drawAll(); });
+    $('gStop').oninput = e => { state.gndStops = +e.target.value; $('gStopOut').textContent = `GND${Math.pow(2, state.gndStops)} · ${state.gndStops} stop`; buildInfo(); drawAll(); };
+    $('gPos').oninput = e => { state.gndPos = +e.target.value / 100; $('gPosOut').textContent = '%' + e.target.value; drawAll(); };
+  } else if (state.filter === 'uv') {
+    box.innerHTML = `
+      <div class="ctrl-box">
+        <div class="field">
+          <div class="field-top"><label>Ön camdaki filtre</label></div>
+          <div class="seg-switch">
+            <button type="button" class="seg-btn ${state.uvType === 'none' ? 'is-on' : ''}" data-uv="none">Filtresiz</button>
+            <button type="button" class="seg-btn ${state.uvType === 'cheap' ? 'is-on' : ''}" data-uv="cheap">Ucuz UV</button>
+            <button type="button" class="seg-btn ${state.uvType === 'mrc' ? 'is-on' : ''}" data-uv="mrc">MRC UV ★</button>
+          </div>
+          <span class="sub-note">Ucuz kaplamasız cam ters ışıkta hayalet (ghosting) ve puslanma yaratır; çok kaplamalı (MRC) cam görüntüyü korur.</span>
         </div>
-        <span class="sub-note">Ucuz kaplamasız cam ters ışıkta hayalet (ghosting) ve puslanma yaratır; çok kaplamalı (MRC) cam görüntüyü korur.</span>
       </div>
-      <div class="divider"></div>
-      <label class="chk-item" style="margin:0"><input type="checkbox" id="uvBack" ${state.uvBacklight?'checked':''}><span>Sert ters ışık (Güneş / gece lambası) açık</span></label>
+      <label class="chk-item"><input type="checkbox" id="uvBack" ${state.uvBacklight ? 'checked' : ''}><span>Sert ters ışık (Güneş parlaması) açık</span></label>
     `;
-    box.querySelectorAll('[data-uv]').forEach(b=>b.onclick=()=>{state.uvType=b.dataset.uv;buildControls();buildInfo();drawAll()});
-    $('uvBack').onchange=e=>{state.uvBacklight=e.target.checked;drawAll()};
-  } else if(state.filter==='fx'){
-    box.innerHTML=`
-      <div class="field">
-        <div class="field-top"><label>Efekt türü</label></div>
-        <div class="seg-switch">
-          <button type="button" class="seg-btn ${state.fxSub==='mist'?'is-on':''}" data-fx="mist">Black Mist</button>
-          <button type="button" class="seg-btn ${state.fxSub==='star'?'is-on':''}" data-fx="star">Yıldız (Cross)</button>
-          <button type="button" class="seg-btn ${state.fxSub==='ir'?'is-on':''}" data-fx="ir">Kızılötesi IR</button>
+    box.querySelectorAll('[data-uv]').forEach(b => b.onclick = () => { state.uvType = b.dataset.uv; buildControls(); buildInfo(); drawAll(); });
+    $('uvBack').onchange = e => { state.uvBacklight = e.target.checked; drawAll(); };
+  } else if (state.filter === 'fx') {
+    box.innerHTML = `
+      <div class="ctrl-box">
+        <div class="field">
+          <div class="field-top"><label>Efekt türü</label></div>
+          <div class="seg-switch">
+            <button type="button" class="seg-btn ${state.fxSub === 'mist' ? 'is-on' : ''}" data-fx="mist">Black Mist</button>
+            <button type="button" class="seg-btn ${state.fxSub === 'star' ? 'is-on' : ''}" data-fx="star">Yıldız (Cross)</button>
+            <button type="button" class="seg-btn ${state.fxSub === 'ir' ? 'is-on' : ''}" data-fx="ir">Kızılötesi IR</button>
+          </div>
         </div>
       </div>
-      ${state.fxSub==='mist'?`
-      <div class="field">
-        <div class="field-top"><label>Difüzyon gücü</label><span class="val-b">${state.mistStrength<=0.3?'1/8':state.mistStrength<=0.6?'1/4':'1/2'}</span></div>
-        <div class="seg-switch">
-          <button type="button" class="seg-btn ${state.mistStrength===0.25?'is-on':''}" data-ms="0.25">1/8 Hafif</button>
-          <button type="button" class="seg-btn ${state.mistStrength===0.5?'is-on':''}" data-ms="0.5">1/4 Dengeli</button>
-          <button type="button" class="seg-btn ${state.mistStrength===0.85?'is-on':''}" data-ms="0.85">1/2 Yoğun</button>
+      ${state.fxSub === 'mist' ? `
+      <div class="ctrl-box">
+        <div class="field">
+          <div class="field-top"><label>Difüzyon gücü</label><span class="val-b">${state.mistStrength <= 0.3 ? '1/8' : state.mistStrength <= 0.6 ? '1/4' : '1/2'}</span></div>
+          <div class="seg-switch">
+            <button type="button" class="seg-btn ${state.mistStrength === 0.25 ? 'is-on' : ''}" data-ms="0.25">1/8 Hafif</button>
+            <button type="button" class="seg-btn ${state.mistStrength === 0.5 ? 'is-on' : ''}" data-ms="0.5">1/4 Dengeli</button>
+            <button type="button" class="seg-btn ${state.mistStrength === 0.85 ? 'is-on' : ''}" data-ms="0.85">1/2 Yoğun</button>
+          </div>
+          <span class="sub-note">Mikro siyah tanecikler parlak ışıklarda sinematik hale oluşturur, gölgeleri hafif yumuşatır.</span>
         </div>
-        <span class="sub-note">Mikro siyah tanecikler parlak noktalarda sinematik hale oluşturur, gölgeleri hafif yumuşatır.</span>
-      </div>`:''}
-      ${state.fxSub==='star'?`
-      <div class="field">
-        <div class="field-top"><label>Yıldız ışın kolu</label><span class="val-b">${state.starPoints}x</span></div>
-        <div class="seg-switch">
-          <button type="button" class="seg-btn ${state.starPoints===4?'is-on':''}" data-sp="4">4 Kol</button>
-          <button type="button" class="seg-btn ${state.starPoints===6?'is-on':''}" data-sp="6">6 Kol</button>
-          <button type="button" class="seg-btn ${state.starPoints===8?'is-on':''}" data-sp="8">8 Kol</button>
+      </div>` : ''}
+      ${state.fxSub === 'star' ? `
+      <div class="ctrl-box">
+        <div class="field">
+          <div class="field-top"><label>Yıldız ışın kolu</label><span class="val-b">${state.starPoints}x</span></div>
+          <div class="seg-switch">
+            <button type="button" class="seg-btn ${state.starPoints === 4 ? 'is-on' : ''}" data-sp="4">4 Kol</button>
+            <button type="button" class="seg-btn ${state.starPoints === 6 ? 'is-on' : ''}" data-sp="6">6 Kol</button>
+            <button type="button" class="seg-btn ${state.starPoints === 8 ? 'is-on' : ''}" data-sp="8">8 Kol</button>
+          </div>
         </div>
-      </div>
-      <div class="field">
-        <div class="field-top"><label for="stAng">Halka döndürme açısı</label><output id="stAngOut">${state.starAngle}°</output></div>
-        <input type="range" id="stAng" min="0" max="90" value="${state.starAngle}">
-      </div>`:''}
-      ${state.fxSub==='ir'?`
-      <div class="field">
-        <div class="field-top"><label>Dalga boyu kesimi</label><span class="val-b">${state.irNm} nm</span></div>
-        <div class="seg-switch two">
-          <button type="button" class="seg-btn ${state.irNm===720?'is-on':''}" data-ir="720">720 nm (Kısmi renk)</button>
-          <button type="button" class="seg-btn ${state.irNm===850?'is-on':''}" data-ir="850">850 nm (Saf S&amp;B)</button>
+        <div class="field">
+          <div class="field-top"><label for="stAng">Halka döndürme açısı</label><output id="stAngOut">${state.starAngle}°</output></div>
+          <input type="range" id="stAng" min="0" max="90" value="${state.starAngle}">
         </div>
-        <span class="sub-note">720 nm hafif sahte renk (altın/mavi) bırakır; 850 nm yüksek kontrastlı saf siyah-beyaz üretir.</span>
-      </div>`:''}
+      </div>` : ''}
+      ${state.fxSub === 'ir' ? `
+      <div class="ctrl-box">
+        <div class="field">
+          <div class="field-top"><label>Dalga boyu kesimi</label><span class="val-b">${state.irNm} nm</span></div>
+          <div class="seg-switch two">
+            <button type="button" class="seg-btn ${state.irNm === 720 ? 'is-on' : ''}" data-ir="720">720 nm (Kısmi renk)</button>
+            <button type="button" class="seg-btn ${state.irNm === 850 ? 'is-on' : ''}" data-ir="850">850 nm (Saf S&amp;B)</button>
+          </div>
+          <span class="sub-note">Yeşil yapraklar kar beyazı (Wood Etkisi), mavi gökyüzü derin siyaha döner.</span>
+        </div>
+      </div>` : ''}
     `;
-    box.querySelectorAll('[data-fx]').forEach(b=>b.onclick=()=>{state.fxSub=b.dataset.fx;buildControls();buildInfo();drawAll()});
-    box.querySelectorAll('[data-ms]').forEach(b=>b.onclick=()=>{state.mistStrength=+b.dataset.ms;buildControls();drawAll()});
-    box.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{state.starPoints=+b.dataset.sp;buildControls();drawAll()});
-    if($('stAng'))$('stAng').oninput=e=>{state.starAngle=+e.target.value;$('stAngOut').textContent=state.starAngle+'°';drawAll()};
-    box.querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>{state.irNm=+b.dataset.ir;buildControls();drawAll()});
-  } else if(state.filter==='closeup'){
-    const maxDist=state.cuDiopter>0?Math.round(100/state.cuDiopter)+' cm':'∞ (Normal)';
-    box.innerHTML=`
-      <div class="field">
-        <div class="field-top"><label>Diyoptri büyütme gücü</label><span class="val-b">${state.cuDiopter?'+'+state.cuDiopter:'Yok'}</span></div>
-        <div class="quick-row">
-          ${[[0,'Filtresiz'],[2,'+2'],[4,'+4'],[10,'+10']].map(([v,l])=>`<button type="button" class="q-btn ${state.cuDiopter===v?'is-on':''}" data-cu="${v}">${l}</button>`).join('')}
+    box.querySelectorAll('[data-fx]').forEach(b => b.onclick = () => { state.fxSub = b.dataset.fx; buildControls(); buildInfo(); drawAll(); });
+    box.querySelectorAll('[data-ms]').forEach(b => b.onclick = () => { state.mistStrength = +b.dataset.ms; buildControls(); drawAll(); });
+    box.querySelectorAll('[data-sp]').forEach(b => b.onclick = () => { state.starPoints = +b.dataset.sp; buildControls(); drawAll(); });
+    if ($('stAng')) $('stAng').oninput = e => { state.starAngle = +e.target.value; $('stAngOut').textContent = state.starAngle + '°'; drawAll(); };
+    box.querySelectorAll('[data-ir]').forEach(b => b.onclick = () => { state.irNm = +b.dataset.ir; buildControls(); drawAll(); });
+  } else if (state.filter === 'closeup') {
+    const maxDist = state.cuDiopter > 0 ? Math.round(100 / state.cuDiopter) + ' cm' : '∞ (Normal)';
+    box.innerHTML = `
+      <div class="ctrl-box">
+        <div class="field">
+          <div class="field-top"><label>Diyoptri büyütme gücü</label><span class="val-b">${state.cuDiopter ? '+' + state.cuDiopter : 'Yok'}</span></div>
+          <div class="quick-row">
+            ${[[0, 'Filtresiz'], [2, '+2'], [4, '+4'], [10, '+10']].map(([v, l]) => `<button type="button" class="q-btn ${state.cuDiopter === v ? 'is-on' : ''}" data-cu="${v}">${l}</button>`).join('')}
+          </div>
+          <span class="sub-note">Yeni maksimum netleme mesafesi: <b style="color:var(--gold)">${maxDist}</b> (50 mm lens).</span>
         </div>
-        <span class="sub-note">Yeni maksimum netleme mesafesi: <b style="color:var(--gold)">${maxDist}</b> (50 mm objektif varsayımı).</span>
       </div>
-      <div class="field">
-        <div class="field-top"><label>Cam yapısı</label></div>
-        <div class="seg-switch two">
-          <button type="button" class="seg-btn ${!state.cuAchro?'is-on':''}" data-ach="0">Tek elemanlı</button>
-          <button type="button" class="seg-btn ${state.cuAchro?'is-on':''}" data-ach="1">Akromatik (Çift) ★</button>
+      <div class="ctrl-box">
+        <div class="field">
+          <div class="field-top"><label>Cam yapısı</label></div>
+          <div class="seg-switch two">
+            <button type="button" class="seg-btn ${!state.cuAchro ? 'is-on' : ''}" data-ach="0">Tek elemanlı</button>
+            <button type="button" class="seg-btn ${state.cuAchro ? 'is-on' : ''}" data-ach="1">Akromatik (Çift) ★</button>
+          </div>
+          <span class="sub-note">Tek elemanlı cam köşelerde yumuşama ve mor/yeşil saçılma yapar; akromatik mercek bunu engeller.</span>
         </div>
-        <span class="sub-note">Tek elemanlı cam köşelerde yumuşama ve mor/yeşil saçılma yapar; akromatik mercek bunu engeller.</span>
       </div>
     `;
-    box.querySelectorAll('[data-cu]').forEach(b=>b.onclick=()=>{state.cuDiopter=+b.dataset.cu;buildControls();buildInfo();drawAll()});
-    box.querySelectorAll('[data-ach]').forEach(b=>b.onclick=()=>{state.cuAchro=b.dataset.ach==='1';buildControls();drawAll()});
+    box.querySelectorAll('[data-cu]').forEach(b => b.onclick = () => { state.cuDiopter = +b.dataset.cu; buildControls(); buildInfo(); drawAll(); });
+    box.querySelectorAll('[data-ach]').forEach(b => b.onclick = () => { state.cuAchro = b.dataset.ach === '1'; buildControls(); drawAll(); });
   }
 }
 
-function buildInfo(){
-  const m=FILTER_META[state.filter];
-  $('lossBadge').textContent=m.loss();
-  $('infoContent').innerHTML=`
-    <div class="info-hero">
+function buildInfo() {
+  const m = FILTER_META[state.filter];
+  $('sideMetrics').innerHTML = `
+    <div class="m-cell"><small>Işık Kaybı</small><b class="gold">${m.loss()}</b></div>
+    <div class="m-cell"><small>En Güçlü Kullanım Alanı</small><b>${m.best()}</b></div>
+  `;
+  $('infoContent').innerHTML = `
+    <div class="info-card hero-accent">
       <small>OPTİK GÖREV</small>
-      <strong>${m.title}</strong>
+      <strong class="title">${m.title}</strong>
       <p>${m.lead}</p>
     </div>
-    <div class="metrics-mini">
-      <div class="m-cell"><small>Işık kaybı</small><b>${m.loss()}</b></div>
-      <div class="m-cell"><small>En güçlü alan</small><b style="font-family:var(--sans);font-size:12.5px">${m.best()}</b></div>
+    <div class="info-card">
+      <small>NE ZAMAN KULLANILIR?</small>
+      <ul>${m.when.map(w => `<li>${w}</li>`).join('')}</ul>
     </div>
-    <div class="bullet-box">
-      <h4>Ne zaman kullanılır?</h4>
-      <ul>${m.when.map(w=>`<li>${w}</li>`).join('')}</ul>
+    <div class="info-card warn-accent">
+      <small>SAHADA DİKKAT</small>
+      <p>${m.watch}</p>
     </div>
-    <div class="alert-box warn"><strong>Dikkat:</strong> ${m.watch}</div>
   `;
 }
 
-document.querySelectorAll('#filterStrip .f-card').forEach(btn=>{
-  btn.onclick=()=>{
-    state.filter=btn.dataset.filter;
-    document.querySelectorAll('#filterStrip .f-card').forEach(x=>x.classList.toggle('is-on',x===btn));
-    buildControls();buildInfo();drawAll();
+document.querySelectorAll('#filterStrip .f-card').forEach(btn => {
+  btn.onclick = () => {
+    state.filter = btn.dataset.filter;
+    document.querySelectorAll('#filterStrip .f-card').forEach(x => x.classList.toggle('is-on', x === btn));
+    buildControls(); buildInfo(); drawAll();
   };
 });
 
-/* Öncesi / Sonrası Görünüm Kontrolleri */
-function setView(v){
-  state.view=v;
-  $('btnSplit').classList.toggle('is-on',v==='split');
-  $('btnFull').classList.toggle('is-on',v==='full');
-  $('btnRaw').classList.toggle('is-on',v==='raw');
-  if(v==='full'){state.split=0;$('splitRange').value=100;$('splitPct').textContent='%100'}
-  else if(v==='raw'){state.split=1;$('splitRange').value=0;$('splitPct').textContent='%0'}
-  else{state.split=0.5;$('splitRange').value=50;$('splitPct').textContent='%50'}
+function setView(v) {
+  state.view = v;
+  $('btnSplit').classList.toggle('is-on', v === 'split');
+  $('btnFull').classList.toggle('is-on', v === 'full');
+  $('btnRaw').classList.toggle('is-on', v === 'raw');
+  if (v === 'full') { state.split = 0; $('splitRange').value = 100; $('splitPct').textContent = '%100'; }
+  else if (v === 'raw') { state.split = 1; $('splitRange').value = 0; $('splitPct').textContent = '%0'; }
+  else { state.split = 0.5; $('splitRange').value = 50; $('splitPct').textContent = '%50'; }
   drawAll();
 }
-$('btnSplit').onclick=()=>setView('split');
-$('btnFull').onclick=()=>setView('full');
-$('btnRaw').onclick=()=>setView('raw');
-$('splitRange').oninput=e=>{
-  const pct=+e.target.value;
-  state.view='split';
-  $('btnSplit').classList.add('is-on');$('btnFull').classList.remove('is-on');$('btnRaw').classList.remove('is-on');
-  state.split=1-(pct/100);
-  $('splitPct').textContent='%'+pct;
+$('btnSplit').onclick = () => setView('split');
+$('btnFull').onclick = () => setView('full');
+$('btnRaw').onclick = () => setView('raw');
+$('splitRange').oninput = e => {
+  const pct = +e.target.value;
+  state.view = 'split';
+  $('btnSplit').classList.add('is-on'); $('btnFull').classList.remove('is-on'); $('btnRaw').classList.remove('is-on');
+  state.split = 1 - (pct / 100);
+  $('splitPct').textContent = '%' + pct;
   drawAll();
 };
 
-/* Canvas üzerinde doğrudan sürükleyerek bölünmüş perdeyi kaydır */
-let dragSplit=false;
-const sCanvas=$('sceneCanvas');
-function updateSplitFromPointer(e){
-  const r=sCanvas.getBoundingClientRect();
-  const x=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));
-  state.view='split';
-  state.split=x;
-  const pct=Math.round((1-x)*100);
-  $('splitRange').value=pct;$('splitPct').textContent='%'+pct;
-  $('btnSplit').classList.add('is-on');$('btnFull').classList.remove('is-on');$('btnRaw').classList.remove('is-on');
+let dragSplit = false;
+const sCanvas = $('sceneCanvas');
+function updateSplitFromPointer(e) {
+  const r = sCanvas.getBoundingClientRect();
+  const x = clamp((e.clientX - r.left) / r.width, 0, 1);
+  state.view = 'split';
+  state.split = x;
+  const pct = Math.round((1 - x) * 100);
+  $('splitRange').value = pct; $('splitPct').textContent = '%' + pct;
+  $('btnSplit').classList.add('is-on'); $('btnFull').classList.remove('is-on'); $('btnRaw').classList.remove('is-on');
   drawAll();
 }
-sCanvas.addEventListener('pointerdown',e=>{dragSplit=true;sCanvas.setPointerCapture(e.pointerId);updateSplitFromPointer(e)});
-sCanvas.addEventListener('pointermove',e=>{if(dragSplit)updateSplitFromPointer(e)});
-sCanvas.addEventListener('pointerup',()=>{dragSplit=false});
+sCanvas.addEventListener('pointerdown', e => { dragSplit = true; sCanvas.setPointerCapture?.(e.pointerId); updateSplitFromPointer(e); });
+sCanvas.addEventListener('pointermove', e => { if (dragSplit) updateSplitFromPointer(e); });
+sCanvas.addEventListener('pointerup', () => { dragSplit = false; });
 
-$('resetBtn').onclick=()=>{
-  state.cplAngle=78;state.cplSun=90;state.cplWide=false;
-  state.ndScene='waterfall';state.ndStops=10;state.ndVndVal=5;state.ndBaseIdx=5;
-  state.gndType='soft';state.gndStops=3;state.gndPos=0.46;
-  state.uvType='mrc';state.uvBacklight=true;
-  state.fxSub='mist';state.mistStrength=0.5;state.starPoints=6;state.starAngle=20;state.irNm=720;
-  state.cuDiopter=4;state.cuAchro=true;
-  setView('split');buildControls();buildInfo();drawAll();
+$('resetBtn').onclick = () => {
+  state.cplAngle = 78; state.cplSun = 90; state.cplWide = false;
+  state.ndScene = 'waterfall'; state.ndStops = 10; state.ndVndVal = 5; state.ndBaseIdx = 5;
+  state.gndType = 'soft'; state.gndStops = 3; state.gndPos = 0.44;
+  state.uvType = 'mrc'; state.uvBacklight = true;
+  state.fxSub = 'mist'; state.mistStrength = 0.5; state.starPoints = 6; state.starAngle = 20; state.irNm = 720;
+  state.cuDiopter = 4; state.cuAchro = true;
+  setView('split'); buildControls(); buildInfo(); drawAll();
 };
 
-/* ================= CANLI SAHNE ÇİZİMLERİ ================= */
-function drawCPLScene(g,W,H,filtered){
-  const pwr=filtered?Math.sin(state.cplAngle*Math.PI/180):0;
-  const skyFactor=pwr*Math.sin(state.cplSun*Math.PI/180);
-  const horizon=H*0.52;
-
-  // Gökyüzü
-  const sky=g.createLinearGradient(0,0,0,horizon);
-  const r1=Math.round(138-skyFactor*112), g1=Math.round(182-skyFactor*108), b1=Math.round(212-skyFactor*54);
-  const r2=Math.round(214-skyFactor*94), g2=Math.round(229-skyFactor*75), b2=Math.round(238-skyFactor*34);
-  sky.addColorStop(0,`rgb(${r1},${g1},${b1})`);
-  sky.addColorStop(1,`rgb(${r2},${g2},${b2})`);
-  g.fillStyle=sky;g.fillRect(0,0,W,horizon);
-
-  // Ultra geniş açı düzensiz polarizasyon bandı
-  if(filtered&&state.cplWide&&pwr>0.2){
-    const band=g.createLinearGradient(0,0,W,0);
-    band.addColorStop(0,'rgba(12,34,74,0)');
-    band.addColorStop(0.45,`rgba(8,26,64,${(0.48*pwr).toFixed(2)})`);
-    band.addColorStop(0.75,`rgba(8,26,64,${(0.32*pwr).toFixed(2)})`);
-    band.addColorStop(1,'rgba(12,34,74,0)');
-    g.fillStyle=band;g.fillRect(0,0,W,horizon);
-  }
-
-  // Bulutlar (CPL gökyüzünü koyulaştırdıkça bulutlar fırlar)
-  g.fillStyle=`rgba(255,255,255,${0.86+skyFactor*0.14})`;
-  [[170,95,46],[214,88,56],[262,96,42],[560,115,44],[610,104,58],[662,116,40]].forEach(([x,y,r])=>{
-    g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill();
-  });
-
-  // Uzak dağ & yeşil orman (CPL yaprak parlamasını kaldırıp yeşili doygunlaştırır)
-  g.fillStyle=`rgb(${Math.round(74-pwr*22)},${Math.round(104-pwr*16)},${Math.round(118-pwr*22)})`;
-  g.beginPath();g.moveTo(0,horizon);g.lineTo(135,horizon-92);g.lineTo(295,horizon-38);g.lineTo(475,horizon-112);g.lineTo(655,horizon-46);g.lineTo(W,horizon-84);g.lineTo(W,horizon);g.closePath();g.fill();
-
-  const fR=Math.round(72-pwr*34), fG=Math.round(118+pwr*14), fB=Math.round(68-pwr*32);
-  g.fillStyle=`rgb(${fR},${fG},${fB})`;
-  g.beginPath();g.moveTo(0,horizon);
-  for(let x=0;x<=W;x+=28){g.lineTo(x,horizon-18-Math.sin(x*0.04)*12)}
-  g.lineTo(W,horizon);g.closePath();g.fill();
-
-  // Göl yüzeyi
-  const water=g.createLinearGradient(0,horizon,0,H);
-  water.addColorStop(0,`rgb(${Math.round(64-pwr*32)},${Math.round(112-pwr*28)},${Math.round(132-pwr*22)})`);
-  water.addColorStop(1,`rgb(${Math.round(32-pwr*16)},${Math.round(74-pwr*14)},${Math.round(86-pwr*8)})`);
-  g.fillStyle=water;g.fillRect(0,horizon,W,H-horizon);
-
-  // Su altındaki çakıl taşları ve balıklar (yansıma kalktıkça görünür!)
-  const subVis=0.14+pwr*0.86;
-  g.save();g.globalAlpha=subVis;
-  [[150,360,34,15,'#8b745a'],[230,415,44,18,'#6c5a47'],[360,390,38,14,'#7a6852'],[510,428,48,18,'#655442'],[670,382,36,15,'#826d54']].forEach(([x,y,rx,ry,c])=>{
-    g.fillStyle=c;g.beginPath();g.ellipse(x,y,rx,ry,0,0,Math.PI*2);g.fill();
-  });
-  // İki küçük kırmızı-turuncu balık
-  const fx=290+Math.sin(state.t*0.8)*28;
-  g.fillStyle='#e57f45';g.beginPath();g.ellipse(fx,352,18,7,0,0,Math.PI*2);g.fill();
-  g.beginPath();g.moveTo(fx-16,352);g.lineTo(fx-27,344);g.lineTo(fx-27,360);g.closePath();g.fill();
-  const fx2=545-Math.sin(state.t*0.65)*22;
-  g.fillStyle='#e8a254';g.beginPath();g.ellipse(fx2,388,15,6,0,0,Math.PI*2);g.fill();
-  g.beginPath();g.moveTo(fx2+14,388);g.lineTo(fx2+24,382);g.lineTo(fx2+24,394);g.closePath();g.fill();
-  g.restore();
-
-  // Suyun üstündeki sert beyaz güneş yansıması (CPL ile silinir!)
-  const glare=Math.max(0.03,1-pwr*0.95);
+/* ================= 3B SAHNE + FİLTRE FİZİĞİ ================= */
+function drawBadge(g, x, y, text, accent = false) {
   g.save();
-  const glGrad=g.createLinearGradient(0,horizon,0,H);
-  glGrad.addColorStop(0,`rgba(235,244,252,${(0.76*glare).toFixed(2)})`);
-  glGrad.addColorStop(1,`rgba(220,235,245,${(0.45*glare).toFixed(2)})`);
-  g.fillStyle=glGrad;g.fillRect(0,horizon,W,H-horizon);
-  for(let i=0;i<16;i++){
-    const wy=horizon+16+i*14;
-    const wx=(i*79+state.t*12)%W;
-    g.fillStyle=`rgba(255,255,255,${(0.55*glare).toFixed(2)})`;
-    g.fillRect(wx-45,wy,90+Math.sin(i+state.t)*24,3);
+  g.font = '700 11.5px "DM Sans",system-ui';
+  const tw = g.measureText(text).width + 18;
+  g.fillStyle = 'rgba(14,17,16,.84)';
+  g.beginPath(); g.roundRect(x, y, tw, 25, 6); g.fill();
+  g.strokeStyle = accent ? 'rgba(227,193,140,.65)' : 'rgba(255,255,255,.16)';
+  g.lineWidth = 1; g.stroke();
+  g.fillStyle = accent ? '#f0ca8b' : '#e6e2d9';
+  g.textBaseline = 'middle';
+  g.fillText(text, x + 9, y + 13);
+  g.restore();
+}
+
+function drawCPLScene(g, W, H, filtered) {
+  const pwr = filtered ? Math.sin(state.cplAngle * Math.PI / 180) : 0;
+  const skyFactor = pwr * Math.sin(state.cplSun * Math.PI / 180);
+  const horizon = H * 0.54;
+
+  const cplBuf = filtered ? getCPLCanvas(pwr, skyFactor) : null;
+  if (cplBuf) {
+    g.drawImage(cplBuf, 0, 0, W, H);
+  } else if (!drawCover(g, IMGS.lake, W, H)) {
+    g.fillStyle = '#1b2b34'; g.fillRect(0, 0, W, H);
+  }
+
+  // Filtresizde su yüzeyi & yaprak üstü beyaz polarize parlaması (CPL ile erir!)
+  const glare = Math.max(0.02, 1 - pwr * 0.96);
+  g.save();
+  // Üst gökyüzü hafif puslu filtresiz görünüm
+  if (glare > 0.08) {
+    const haze = g.createLinearGradient(0, 0, 0, horizon);
+    haze.addColorStop(0, `rgba(225,236,248,${(0.28 * glare).toFixed(2)})`);
+    haze.addColorStop(1, `rgba(240,245,250,${(0.20 * glare).toFixed(2)})`);
+    g.fillStyle = haze; g.fillRect(0, 0, W, horizon);
+  }
+  // Göl üstündeki sert beyaz güneş yansıması
+  const wGlare = g.createLinearGradient(0, horizon, 0, H);
+  wGlare.addColorStop(0, `rgba(235,244,252,${(0.58 * glare).toFixed(2)})`);
+  wGlare.addColorStop(1, `rgba(218,234,246,${(0.32 * glare).toFixed(2)})`);
+  g.fillStyle = wGlare; g.fillRect(0, horizon, W, H - horizon);
+  for (let i = 0; i < 14; i++) {
+    const wy = horizon + 18 + i * 14;
+    const wx = (i * 83 + state.t * 14) % W;
+    g.fillStyle = `rgba(255,255,255,${(0.46 * glare).toFixed(2)})`;
+    g.fillRect(wx - 44, wy, 88 + Math.sin(i + state.t) * 20, 2.5);
   }
   g.restore();
 
-  // Sağ altta cam vitrin köşesi (cam parlaması demosu)
-  const gx=W-210,gy=H-150,gw=185,gh=128;
-  g.fillStyle='#1d1b18';g.fillRect(gx,gy,gw,gh);
-  // Vitrin içindeki fotoğraf makinesi silueti (cam parlaması azalınca belirginleşir)
-  g.save();g.globalAlpha=0.22+pwr*0.78;
-  g.fillStyle='#3d3a34';g.fillRect(gx+44,gy+54,96,54);
-  g.fillStyle='#d6b88b';g.fillRect(gx+70,gy+40,44,16);
-  g.fillStyle='#141614';g.beginPath();g.arc(gx+92,gy+81,20,0,Math.PI*2);g.fill();
-  g.strokeStyle='#e8c288';g.lineWidth=2.5;g.stroke();
+  // Ultra geniş açı (<24mm) düzensiz polarizasyon bandı
+  if (filtered && state.cplWide && pwr > 0.2) {
+    const band = g.createLinearGradient(0, 0, W, 0);
+    band.addColorStop(0, 'rgba(10,28,68,0)');
+    band.addColorStop(0.48, `rgba(8,22,58,${(0.52 * pwr).toFixed(2)})`);
+    band.addColorStop(0.74, `rgba(8,22,58,${(0.34 * pwr).toFixed(2)})`);
+    band.addColorStop(1, 'rgba(10,28,68,0)');
+    g.fillStyle = band; g.fillRect(0, 0, W, horizon);
+  }
+
+  // Sağ altta kompakt Cam Vitrin Yansıma Testi (cam parlaması kalkışı net görünsün)
+  const gx = W - 188, gy = H - 122, gw = 172, gh = 106;
+  g.save();
+  g.beginPath(); g.roundRect(gx, gy, gw, gh, 8); g.clip();
+  g.fillStyle = '#181a18'; g.fillRect(gx, gy, gw, gh);
+  // İçerideki kamera detayı (yansıma kalktıkça netleşir)
+  g.globalAlpha = 0.26 + pwr * 0.74;
+  g.fillStyle = '#383b36'; g.beginPath(); g.roundRect(gx + 38, gy + 44, 96, 46, 6); g.fill();
+  g.fillStyle = '#d9bc8e'; g.fillRect(gx + 64, gy + 32, 44, 14);
+  g.fillStyle = '#121514'; g.beginPath(); g.arc(gx + 86, gy + 67, 17, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = '#e3c18c'; g.lineWidth = 2.2; g.stroke();
+  // Çapraz cam yansıması
+  g.globalAlpha = 0.78 * glare;
+  g.fillStyle = '#edf5fc';
+  g.beginPath(); g.moveTo(gx, gy); g.lineTo(gx + gw * 0.78, gy); g.lineTo(gx + gw * 0.24, gy + gh); g.lineTo(gx, gy + gh); g.closePath(); g.fill();
+  g.beginPath(); g.moveTo(gx + gw * 0.88, gy); g.lineTo(gx + gw, gy); g.lineTo(gx + gw * 0.56, gy + gh); g.lineTo(gx + gw * 0.44, gy + gh); g.closePath(); g.fill();
   g.restore();
-  // Cam üstü çapraz beyaz yansıma (CPL ile kaybolur)
-  g.save();g.globalAlpha=0.78*glare;
-  g.fillStyle='#eef5fa';
-  g.beginPath();g.moveTo(gx,gy);g.lineTo(gx+gw*0.78,gy);g.lineTo(gx+gw*0.24,gy+gh);g.lineTo(gx,gy+gh);g.closePath();g.fill();
-  g.beginPath();g.moveTo(gx+gw*0.88,gy);g.lineTo(gx+gw,gy);g.lineTo(gx+gw*0.56,gy+gh);g.lineTo(gx+gw*0.44,gy+gh);g.closePath();g.fill();
-  g.restore();
-  g.strokeStyle='#7a766d';g.lineWidth=3;g.strokeRect(gx,gy,gw,gh);
-  g.fillStyle='rgba(15,18,17,.75)';g.fillRect(gx+6,gy+6,92,18);
-  g.fillStyle='#f3efe6';g.font='600 10.5px "DM Sans",sans-serif';g.fillText('VİTRİN CAMI',gx+13,gy+19);
+  g.strokeStyle = 'rgba(227,193,140,.55)'; g.lineWidth = 1.6;
+  g.beginPath(); g.roundRect(gx, gy, gw, gh, 8); g.stroke();
+  g.fillStyle = 'rgba(12,15,14,.78)'; g.fillRect(gx + 6, gy + 6, 86, 17);
+  g.fillStyle = '#f3efe6'; g.font = '700 9.8px "DM Sans",system-ui'; g.fillText('VİTRİN CAMI', gx + 12, gy + 18);
+
+  if (filtered) drawBadge(g, W - 184, 14, `CPL · ${state.cplAngle}° (${state.cplSun}°)`, true);
+  else drawBadge(g, 14, 14, 'FİLTRESİZ · Parlamalı', false);
 }
 
-function drawNDScene(g,W,H,filtered){
-  const base=ND_BASE_SPEEDS[state.ndBaseIdx];
-  const stops=filtered?(state.ndStops===99?state.ndVndVal:state.ndStops):0;
-  const effSec=base.s*Math.pow(2,stops);
-  // 0 = tamamen donuk (1/250s), 1 = ipek/tül (4s+)
-  const silk=Math.max(0,Math.min(1,(Math.log10(Math.max(0.004,effSec))+2.1)/2.8));
+function drawNDScene(g, W, H, filtered) {
+  const base = ND_BASE_SPEEDS[state.ndBaseIdx];
+  const stops = filtered ? (state.ndStops === 99 ? state.ndVndVal : state.ndStops) : 0;
+  const effSec = base.s * Math.pow(2, stops);
+  const silk = clamp((Math.log10(Math.max(0.004, effSec)) + 2.1) / 2.8, 0, 1);
 
-  if(state.ndScene==='waterfall'){
-    // Orman gökyüzü ve kayalık vadi
-    const bg=g.createLinearGradient(0,0,0,H);
-    bg.addColorStop(0,'#243638');bg.addColorStop(0.5,'#192726');bg.addColorStop(1,'#0f1c20');
-    g.fillStyle=bg;g.fillRect(0,0,W,H);
-    // Sol ve sağ kayalıklar + yosun
-    g.fillStyle='#2b312f';
-    g.beginPath();g.moveTo(0,80);g.lineTo(295,120);g.lineTo(270,350);g.lineTo(0,390);g.closePath();g.fill();
-    g.beginPath();g.moveTo(W,60);g.lineTo(545,118);g.lineTo(575,355);g.lineTo(W,385);g.closePath();g.fill();
-    g.fillStyle='#3d5c45';
-    g.beginPath();g.ellipse(150,115,120,38,0.12,0,Math.PI*2);g.fill();
-    g.beginPath();g.ellipse(690,105,130,42,-0.1,0,Math.PI*2);g.fill();
+  if (state.ndScene === 'waterfall') {
+    if (!drawCover(g, IMGS.waterfall, W, H)) { g.fillStyle = '#142022'; g.fillRect(0, 0, W, H); }
 
-    // Şelale gövdesi
-    if(silk>0.25){
-      const sg=g.createLinearGradient(0,110,0,375);
-      sg.addColorStop(0,`rgba(235,245,250,${(0.35+silk*0.58).toFixed(2)})`);
-      sg.addColorStop(1,`rgba(195,222,235,${(0.3+silk*0.6).toFixed(2)})`);
-      g.fillStyle=sg;
-      g.beginPath();g.moveTo(310,118);g.lineTo(530,118);g.bezierCurveTo(545,240,562,315,575,372);g.lineTo(265,372);g.bezierCurveTo(278,315,295,240,310,118);g.closePath();g.fill();
-      // İnce akış çizgileri
-      for(let i=0;i<14;i++){
-        const x=316+i*16;
-        g.strokeStyle=`rgba(255,255,255,${(0.18+silk*0.26).toFixed(2)})`;
-        g.lineWidth=2+silk*4;
-        g.beginPath();g.moveTo(x,118);g.lineTo(x+(i-6.5)*2.8,370);g.stroke();
+    // Şelale merkez bölgesine uzun pozlama tül akışı vs kısa pozlama keskin damlalar
+    const cx = W * 0.495, topY = H * 0.16, botY = H * 0.78, wTop = W * 0.20, wBot = W * 0.30;
+    if (silk > 0.18) {
+      g.save();
+      // İpeksi dikey tül katmanları
+      for (let k = -3; k <= 3; k++) {
+        g.globalAlpha = silk * 0.16;
+        g.drawImage(IMGS.waterfall, 0, 0, IMGS.waterfall.naturalWidth || 1, IMGS.waterfall.naturalHeight || 1, 0, k * silk * 5.5, W, H);
       }
-    }
-    // Donuk su damlaları ve köpükler (kısa enstantanede net, uzun pozlamada kaybolur)
-    const dropAlpha=Math.max(0,1-silk*1.15);
-    if(dropAlpha>0.02){
-      g.fillStyle=`rgba(225,240,248,${(0.85*dropAlpha).toFixed(2)})`;
-      for(let i=0;i<140;i++){
-        const y=120+((i*37+state.t*210)%248);
-        const spread=(y-120)/248;
-        const x=315+((i*53)%210)+(Math.sin(i)*26*spread);
-        const r=2+(i%4);
-        g.beginPath();g.ellipse(x,y,r,r*(1.2+silk*3.5),0,0,Math.PI*2);g.fill();
-      }
-    }
-    // Alt gölet + sis
-    const pool=g.createLinearGradient(0,360,0,H);
-    pool.addColorStop(0,'#1b3540');pool.addColorStop(1,'#0d1e26');
-    g.fillStyle=pool;g.fillRect(0,360,W,H-360);
-    if(silk>0.2){
-      const mist=g.createRadialGradient(W/2,368,18,W/2,368,220);
-      mist.addColorStop(0,`rgba(235,246,252,${(silk*0.72).toFixed(2)})`);
-      mist.addColorStop(1,'rgba(235,246,252,0)');
-      g.fillStyle=mist;g.fillRect(140,300,W-280,140);
-    }else{
-      for(let i=0;i<30;i++){
-        g.strokeStyle='rgba(205,230,242,.38)';g.lineWidth=1.6;
-        const rx=120+(i*23+state.t*28)%600,ry=376+(i%6)*16;
-        g.beginPath();g.moveTo(rx,ry);g.lineTo(rx+28,ry);g.stroke();
-      }
-    }
-    // Ön plan taşları
-    g.fillStyle='#1f2625';
-    g.beginPath();g.ellipse(140,455,115,38,0,0,Math.PI*2);g.fill();
-    g.beginPath();g.ellipse(710,462,125,42,0,0,Math.PI*2);g.fill();
-  } else {
-    // Deniz, iskele & bulut akışı
-    const hor=H*0.48;
-    const sky=g.createLinearGradient(0,0,0,hor);
-    sky.addColorStop(0,'#27425c');sky.addColorStop(0.65,'#647e94');sky.addColorStop(1,'#deb58a');
-    g.fillStyle=sky;g.fillRect(0,0,W,hor);
-    // Bulutlar (kısa pozda yumuşak topaklar, uzun pozda çizgisel akış)
-    for(let i=0;i<7;i++){
-      const cy=52+i*24, cx=(90+i*120+state.t*(silk>0.4?8:16))%(W+180)-90;
-      g.fillStyle=`rgba(255,248,238,${(0.55-silk*0.18).toFixed(2)})`;
-      g.beginPath();g.ellipse(cx,cy,56+silk*145,16-silk*6,0,0,Math.PI*2);g.fill();
-    }
-    // Deniz (dalgalı vs süt gibi pürüzsüz)
-    const sea=g.createLinearGradient(0,hor,0,H);
-    sea.addColorStop(0,'#4f6e80');sea.addColorStop(1,'#1e3645');
-    g.fillStyle=sea;g.fillRect(0,hor,W,H-hor);
-    if(silk>0.2){
-      const smooth=g.createLinearGradient(0,hor,0,H);
-      smooth.addColorStop(0,`rgba(220,235,244,${(silk*0.42).toFixed(2)})`);
-      smooth.addColorStop(1,`rgba(170,200,218,${(silk*0.24).toFixed(2)})`);
-      g.fillStyle=smooth;g.fillRect(0,hor,W,H-hor);
-    }
-    const waveA=Math.max(0,1-silk*1.15);
-    if(waveA>0.03){
-      g.strokeStyle=`rgba(225,240,248,${(0.45*waveA).toFixed(2)})`;g.lineWidth=2;
-      for(let r=0;r<18;r++){
-        const y=hor+14+r*13;
+      g.globalAlpha = 1;
+      // Süt gibi akan dikey şelale perdesi
+      const veil = g.createLinearGradient(0, topY, 0, botY);
+      veil.addColorStop(0, `rgba(232,244,252,${(silk * 0.44).toFixed(2)})`);
+      veil.addColorStop(0.65, `rgba(218,238,248,${(silk * 0.56).toFixed(2)})`);
+      veil.addColorStop(1, `rgba(232,246,255,${(silk * 0.68).toFixed(2)})`);
+      g.fillStyle = veil;
+      g.beginPath();
+      g.moveTo(cx - wTop * 0.5, topY);
+      g.lineTo(cx + wTop * 0.5, topY);
+      g.bezierCurveTo(cx + wBot * 0.52, (topY + botY) * 0.55, cx + wBot * 0.55, botY - 18, cx + wBot * 0.58, botY);
+      g.lineTo(cx - wBot * 0.58, botY);
+      g.bezierCurveTo(cx - wBot * 0.55, botY - 18, cx - wBot * 0.52, (topY + botY) * 0.55, cx - wTop * 0.5, topY);
+      g.closePath(); g.fill();
+      for (let i = 0; i < 16; i++) {
+        const u = (i / 15) - 0.5;
+        g.strokeStyle = `rgba(255,255,255,${(0.14 + silk * 0.24).toFixed(2)})`;
+        g.lineWidth = 1.8 + silk * 3.8;
         g.beginPath();
-        for(let x=0;x<=W;x+=24){
-          const dy=Math.sin(x*0.04+r+state.t*3)*3*waveA;
-          if(x===0)g.moveTo(x,y+dy);else g.lineTo(x,y+dy);
+        g.moveTo(cx + u * wTop * 0.92, topY + 6);
+        g.lineTo(cx + u * wBot * 0.96, botY);
+        g.stroke();
+      }
+      // Havuz üstü beyaz sis
+      const mist = g.createRadialGradient(cx, botY + 4, 18, cx, botY + 4, W * 0.30);
+      mist.addColorStop(0, `rgba(235,247,255,${(silk * 0.65).toFixed(2)})`);
+      mist.addColorStop(1, 'rgba(235,247,255,0)');
+      g.fillStyle = mist; g.fillRect(cx - W * 0.32, botY - 70, W * 0.64, 150);
+      g.restore();
+    }
+
+    // Kısa pozlamada havada donmuş keskin su damlacıkları
+    const dropA = Math.max(0, 1 - silk * 1.15);
+    if (dropA > 0.03) {
+      g.save();
+      g.fillStyle = `rgba(236,248,255,${(0.84 * dropA).toFixed(2)})`;
+      for (let i = 0; i < 120; i++) {
+        const p = ((i * 37 + state.t * 215) % 290) / 290;
+        const y = topY + p * (botY - topY);
+        const span = wTop + (wBot - wTop) * p;
+        const x = cx + (((i * 73) % 100) / 100 - 0.5) * span;
+        const r = 1.6 + (i % 3);
+        g.beginPath(); g.ellipse(x, y, r, r * (1.2 + silk * 3.2), 0, 0, Math.PI * 2); g.fill();
+      }
+      g.restore();
+    }
+  } else {
+    // Göl & Bulut Uzun Pozlama (sim-sahneler/iso-gol.jpg)
+    if (!drawCover(g, IMGS.lake, W, H)) { g.fillStyle = '#1d3240'; g.fillRect(0, 0, W, H); }
+    const hor = H * 0.54;
+    if (silk > 0.16) {
+      g.save();
+      // Bulutlara yatay uzun pozlama akışı
+      for (let i = 0; i < 6; i++) {
+        const cy = 44 + i * 26;
+        const cx = ((80 + i * 145 + state.t * 10) % (W + 240)) - 120;
+        const cg = g.createLinearGradient(cx - 120, cy, cx + 120, cy);
+        cg.addColorStop(0, 'rgba(255,250,242,0)');
+        cg.addColorStop(0.5, `rgba(255,250,242,${(silk * 0.34).toFixed(2)})`);
+        cg.addColorStop(1, 'rgba(255,250,242,0)');
+        g.fillStyle = cg;
+        g.beginPath(); g.ellipse(cx, cy, 85 + silk * 150, 14 - silk * 5, 0, 0, Math.PI * 2); g.fill();
+      }
+      // Göl yüzeyinde sütlü ayna pürüzsüzlüğü
+      const smooth = g.createLinearGradient(0, hor, 0, H);
+      smooth.addColorStop(0, `rgba(210,232,245,${(silk * 0.38).toFixed(2)})`);
+      smooth.addColorStop(1, `rgba(155,195,216,${(silk * 0.28).toFixed(2)})`);
+      g.fillStyle = smooth; g.fillRect(0, hor, W, H - hor);
+      g.restore();
+    }
+    const waveA = Math.max(0, 1 - silk * 1.15);
+    if (waveA > 0.03) {
+      g.save();
+      g.strokeStyle = `rgba(232,245,255,${(0.45 * waveA).toFixed(2)})`;
+      g.lineWidth = 1.8;
+      for (let r = 0; r < 14; r++) {
+        const y = hor + 16 + r * 14;
+        g.beginPath();
+        for (let x = 0; x <= W; x += 26) {
+          const dy = Math.sin(x * 0.045 + r + state.t * 3.2) * 2.8 * waveA;
+          if (x === 0) g.moveTo(x, y + dy); else g.lineTo(x, y + dy);
         }
         g.stroke();
       }
-    }
-    // Ahşap iskele kazıkları (her zaman keskin çünkü sabit!)
-    for(let i=0;i<5;i++){
-      const k=i/4, xL=295-k*145, xR=545+k*145, y=hor+28+k*175, h=36+k*56, w=10+k*14;
-      g.fillStyle='#2a221c';
-      g.fillRect(xL-w/2,y-h,w,h);g.fillRect(xR-w/2,y-h,w,h);
-      g.fillStyle='#46382d';
-      g.fillRect(xL,y-h*0.75,xR-xL,5+k*6);
+      g.restore();
     }
   }
 
   // VND X-deseni uyarısı
-  if(filtered&&state.ndStops===99&&state.ndVndVal>=6){
-    const xAlpha=Math.min(0.82,(state.ndVndVal-5.5)*0.32);
+  if (filtered && state.ndStops === 99 && state.ndVndVal >= 6) {
+    const xAlpha = Math.min(0.82, (state.ndVndVal - 5.5) * 0.32);
     g.save();
-    g.strokeStyle=`rgba(10,12,18,${xAlpha.toFixed(2)})`;
-    g.lineWidth=95;
-    g.beginPath();g.moveTo(-40,-40);g.lineTo(W+40,H+40);g.moveTo(W+40,-40);g.lineTo(-40,H+40);g.stroke();
-    g.fillStyle='rgba(228,118,108,.92)';g.fillRect(W/2-135,H/2-18,270,36);
-    g.fillStyle='#141513';g.font='700 13px "DM Sans",sans-serif';g.textAlign='center';
-    g.fillText('⚠ VND X-DESENİ (Çapraz Kararma)',W/2,H/2+5);g.textAlign='left';
+    g.strokeStyle = `rgba(10,12,18,${xAlpha.toFixed(2)})`;
+    g.lineWidth = 96;
+    g.beginPath(); g.moveTo(-40, -40); g.lineTo(W + 40, H + 40); g.moveTo(W + 40, -40); g.lineTo(-40, H + 40); g.stroke();
+    g.fillStyle = 'rgba(239,124,109,.92)'; g.beginPath(); g.roundRect(W / 2 - 142, H / 2 - 18, 284, 36, 8); g.fill();
+    g.fillStyle = '#141513'; g.font = '700 13px "DM Sans",system-ui'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText('⚠ VND X-DESENİ (Çapraz Kararma)', W / 2, H / 2);
     g.restore();
   }
 
-  // Süre rozeti
-  g.fillStyle='rgba(15,18,17,.78)';g.fillRect(filtered?W-176:14,14,162,28);
-  g.fillStyle=filtered?'#e8c288':'#d2d6d0';g.font='700 12.5px ui-monospace,monospace';
-  g.fillText((filtered?'FİLTRELİ · ':'FİLTRESİZ · ')+fmtShutter(effSec),filtered?W-166:24,33);
+  if (filtered) drawBadge(g, W - 210, 14, `FİLTRELİ · ${fmtShutter(effSec)}`, true);
+  else drawBadge(g, 14, 14, `FİLTRESİZ · ${fmtShutter(effSec)}`, false);
 }
 
-function drawGNDScene(g,W,H,filtered){
-  const hor=H*0.50;
-  const gPosPx=H*state.gndPos;
-  const darkAmt=filtered?(state.gndStops/4)*0.72:0;
+function drawGNDScene(g, W, H, filtered) {
+  if (!drawCover(g, IMGS.vista, W, H)) { g.fillStyle = '#253340'; g.fillRect(0, 0, W, H); }
+  const gPosPx = H * state.gndPos;
 
-  // Zemin: filtresizken ön planı doğru pozlarsak gökyüzü patlar; GND gökyüzünü kurtarır
-  const sky=g.createLinearGradient(0,0,0,hor);
-  if(filtered){
-    sky.addColorStop(0,'#2e4e73');
-    sky.addColorStop(0.55,'#c86d42');
-    sky.addColorStop(1,'#f2b35c');
-  }else{
-    sky.addColorStop(0,'#dce7f0');
-    sky.addColorStop(0.55,'#fff2db');
-    sky.addColorStop(1,'#ffffff');
+  // Filtresizde yüksek dinamik aralık yüzünden üst gökyüzü patlar (+2.2 EV washout)
+  if (!filtered) {
+    const blow = g.createLinearGradient(0, 0, 0, H * 0.56);
+    blow.addColorStop(0, 'rgba(255,252,244,.82)');
+    blow.addColorStop(0.68, 'rgba(255,248,232,.74)');
+    blow.addColorStop(1, 'rgba(255,248,232,0)');
+    g.fillStyle = blow; g.fillRect(0, 0, W, H * 0.58);
+    drawBadge(g, 14, 14, 'FİLTRESİZ · Patlamış Gökyüzü', false);
+    return;
   }
-  g.fillStyle=sky;g.fillRect(0,0,W,hor);
 
-  // Güneş diski ufukta
-  const sun=g.createRadialGradient(W*0.52,hor-14,8,W*0.52,hor-14,filtered?110:190);
-  sun.addColorStop(0,'#fff8e6');
-  sun.addColorStop(0.35,filtered?'rgba(247,168,78,.72)':'rgba(255,255,255,.95)');
-  sun.addColorStop(1,'rgba(247,168,78,0)');
-  g.fillStyle=sun;g.fillRect(0,0,W,hor+40);
-
-  // Bulut dokuları (GND ile kurtulan detaylar!)
-  g.fillStyle=filtered?'rgba(255,212,158,.55)':'rgba(255,255,255,.35)';
-  [[160,92,90,16],[340,72,110,18],[640,98,96,15]].forEach(([x,y,rx,ry])=>{
-    g.beginPath();g.ellipse(x,y,rx,ry,0,0,Math.PI*2);g.fill();
-  });
-
-  // Solda sivri dağ (Hard GND'de ucunun kararmasını göstermek için!)
-  g.fillStyle='#2a333b';
-  g.beginPath();g.moveTo(0,hor);g.lineTo(140,hor-108);g.lineTo(275,hor);g.closePath();g.fill();
-
-  // Deniz ve ön plan kayalıkları (her zaman dengeli görünür)
-  const sea=g.createLinearGradient(0,hor,0,H);
-  sea.addColorStop(0,'#465864');sea.addColorStop(1,'#1e292e');
-  g.fillStyle=sea;g.fillRect(0,hor,W,H-hor);
-  // Suda güneş yansıması
-  g.fillStyle='rgba(248,195,120,.38)';g.fillRect(W*0.44,hor,W*0.16,H-hor);
-  // Ön plan kayaları
-  g.fillStyle='#3d3a35';
-  g.beginPath();g.moveTo(0,H);g.lineTo(0,H-130);g.lineTo(175,H-95);g.lineTo(260,H);g.closePath();g.fill();
-  g.fillStyle='#34312d';
-  g.beginPath();g.moveTo(W,H);g.lineTo(W,H-115);g.lineTo(W-210,H-78);g.lineTo(W-290,H);g.closePath();g.fill();
-
-  // GND karartma maskesi
-  if(filtered){
-    const mGrad=g.createLinearGradient(0,0,0,H);
-    if(state.gndType==='hard'){
-      const p=Math.max(0.05,Math.min(0.95,state.gndPos));
-      mGrad.addColorStop(0,`rgba(12,18,26,${darkAmt.toFixed(2)})`);
-      mGrad.addColorStop(Math.max(0,p-0.025),`rgba(12,18,26,${darkAmt.toFixed(2)})`);
-      mGrad.addColorStop(Math.min(1,p+0.025),'rgba(12,18,26,0)');
-      mGrad.addColorStop(1,'rgba(12,18,26,0)');
-    }else if(state.gndType==='soft'){
-      const p=Math.max(0.1,Math.min(0.9,state.gndPos));
-      mGrad.addColorStop(0,`rgba(12,18,26,${darkAmt.toFixed(2)})`);
-      mGrad.addColorStop(Math.max(0,p-0.16),`rgba(12,18,26,${(darkAmt*0.72).toFixed(2)})`);
-      mGrad.addColorStop(Math.min(1,p+0.14),'rgba(12,18,26,0)');
-      mGrad.addColorStop(1,'rgba(12,18,26,0)');
-    }else{
-      // Reverse GND: ufuk çizgisinde en koyu, tepeye doğru açılır
-      const p=Math.max(0.12,Math.min(0.88,state.gndPos));
-      mGrad.addColorStop(0,`rgba(12,18,26,${(darkAmt*0.32).toFixed(2)})`);
-      mGrad.addColorStop(Math.max(0,p-0.04),`rgba(12,18,26,${(darkAmt*1.05).toFixed(2)})`);
-      mGrad.addColorStop(Math.min(1,p+0.03),'rgba(12,18,26,0)');
-      mGrad.addColorStop(1,'rgba(12,18,26,0)');
-    }
-    g.fillStyle=mGrad;g.fillRect(0,0,W,H);
-
-    // Ufuk hiza çizgisi
-    g.save();g.strokeStyle='rgba(232,194,136,.85)';g.lineWidth=1.5;g.setLineDash([6,5]);
-    g.beginPath();g.moveTo(0,gPosPx);g.lineTo(W,gPosPx);g.stroke();g.restore();
+  // Filtreli: GND geçiş eğrisine göre gökyüzünü kontrollü kıs (detaylar kurtulur!)
+  const p = clamp(state.gndPos, 0.14, 0.86);
+  const darkAmt = (state.gndStops / 4) * 0.58;
+  // Üst gökyüzüne zengin sıcak-mavi denge + dereceli ND yoğunluğu
+  const mGrad = g.createLinearGradient(0, 0, 0, H);
+  if (state.gndType === 'hard') {
+    mGrad.addColorStop(0, `rgba(14,22,34,${darkAmt.toFixed(2)})`);
+    mGrad.addColorStop(Math.max(0, p - 0.022), `rgba(14,22,34,${darkAmt.toFixed(2)})`);
+    mGrad.addColorStop(Math.min(1, p + 0.022), 'rgba(14,22,34,0)');
+    mGrad.addColorStop(1, 'rgba(14,22,34,0)');
+  } else if (state.gndType === 'soft') {
+    mGrad.addColorStop(0, `rgba(14,22,34,${darkAmt.toFixed(2)})`);
+    mGrad.addColorStop(Math.max(0, p - 0.16), `rgba(14,22,34,${(darkAmt * 0.72).toFixed(2)})`);
+    mGrad.addColorStop(Math.min(1, p + 0.14), 'rgba(14,22,34,0)');
+    mGrad.addColorStop(1, 'rgba(14,22,34,0)');
+  } else {
+    // Reverse GND: ufuk çizgisinde en koyu, tepeye doğru açılır
+    mGrad.addColorStop(0, `rgba(14,22,34,${(darkAmt * 0.28).toFixed(2)})`);
+    mGrad.addColorStop(Math.max(0, p - 0.035), `rgba(14,22,34,${(darkAmt * 1.05).toFixed(2)})`);
+    mGrad.addColorStop(Math.min(1, p + 0.03), 'rgba(14,22,34,0)');
+    mGrad.addColorStop(1, 'rgba(14,22,34,0)');
   }
+  g.fillStyle = mGrad; g.fillRect(0, 0, W, H);
+
+  // Ufuk hiza çizgisi
+  g.save();
+  g.strokeStyle = 'rgba(227,193,140,.88)'; g.lineWidth = 1.6; g.setLineDash([7, 5]);
+  g.beginPath(); g.moveTo(0, gPosPx); g.lineTo(W, gPosPx); g.stroke();
+  g.restore();
+
+  const lbl = `GND ${state.gndType.toUpperCase()} · −${state.gndStops} STOP`;
+  drawBadge(g, W - 196, 14, lbl, true);
 }
 
-function drawUVScene(g,W,H,filtered){
-  const sky=g.createLinearGradient(0,0,0,H*0.56);
-  sky.addColorStop(0,'#1f3c5c');sky.addColorStop(0.6,'#5e7f9e');sky.addColorStop(1,'#e8be8c');
-  g.fillStyle=sky;g.fillRect(0,0,W,H*0.56);
-  // Dağ sırtı + deniz
-  g.fillStyle='#243138';
-  g.beginPath();g.moveTo(0,H*0.56);g.lineTo(220,H*0.34);g.lineTo(440,H*0.48);g.lineTo(660,H*0.30);g.lineTo(W,H*0.44);g.lineTo(W,H*0.56);g.closePath();g.fill();
-  g.fillStyle='#192f3b';g.fillRect(0,H*0.56,W,H*0.44);
+function drawUVScene(g, W, H, filtered) {
+  if (!drawCover(g, IMGS.coast, W, H)) { g.fillStyle = '#20425d'; g.fillRect(0, 0, W, H); }
 
-  // Güneş
-  if(state.uvBacklight){
-    const sg=g.createRadialGradient(W*0.72,H*0.24,10,W*0.72,H*0.24,130);
-    sg.addColorStop(0,'#ffffff');sg.addColorStop(0.28,'rgba(255,222,155,.85)');sg.addColorStop(1,'rgba(255,222,155,0)');
-    g.fillStyle=sg;g.fillRect(0,0,W,H);
+  if (state.uvBacklight) {
+    const sg = g.createRadialGradient(W * 0.72, H * 0.18, 8, W * 0.72, H * 0.18, 165);
+    sg.addColorStop(0, 'rgba(255,255,250,.96)');
+    sg.addColorStop(0.28, 'rgba(255,228,162,.62)');
+    sg.addColorStop(1, 'rgba(255,228,162,0)');
+    g.fillStyle = sg; g.fillRect(0, 0, W, H);
   }
 
-  // Deniz serpintisi damlacıkları (ön cam koruması hissi)
-  g.fillStyle='rgba(255,255,255,.16)';
-  [[110,360,6],[145,390,4],[210,415,5],[690,375,5],[740,420,7]].forEach(([x,y,r])=>{
-    g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill();
+  // Ön camdaki ince deniz serpintisi damlaları (koruma vurgusu)
+  g.fillStyle = 'rgba(255,255,255,.22)';
+  [[95, 360, 5], [142, 405, 3.8], [215, 425, 4.5], [710, 385, 4.5], [755, 430, 6]].forEach(([x, y, r]) => {
+    g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
   });
 
-  if(filtered&&state.uvType==='cheap'){
-    // Ucuz UV: puslanma + kontrast kaybı + yeşil/pembe hayalet yansıma (ghosting)
-    g.fillStyle=state.uvBacklight?'rgba(240,234,220,.26)':'rgba(230,232,235,.10)';
-    g.fillRect(0,0,W,H);
-    if(state.uvBacklight){
-      const ghosts=[[W*0.54,H*0.42,38,'rgba(120,230,170,.32)'],[W*0.40,H*0.58,56,'rgba(230,145,210,.26)'],[W*0.26,H*0.74,26,'rgba(140,210,255,.32)']];
-      ghosts.forEach(([x,y,r,c])=>{
-        g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill();
+  if (filtered && state.uvType === 'cheap') {
+    g.fillStyle = state.uvBacklight ? 'rgba(242,236,222,.30)' : 'rgba(232,234,236,.12)';
+    g.fillRect(0, 0, W, H);
+    if (state.uvBacklight) {
+      const ghosts = [
+        [W * 0.56, H * 0.36, 40, 'rgba(110,235,175,.34)'],
+        [W * 0.41, H * 0.55, 58, 'rgba(235,142,212,.28)'],
+        [W * 0.25, H * 0.72, 28, 'rgba(135,210,255,.34)']
+      ];
+      ghosts.forEach(([x, y, r, c]) => {
+        g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
       });
     }
   }
 
-  // Durum etiketi
-  const lbl=!filtered?'FİLTRESİZ · Saf optik':state.uvType==='cheap'?'UCUZ UV · Kontrast kaybı & ghosting':state.uvType==='mrc'?'MRC UV · Kayıpsız koruma':'FİLTRESİZ';
-  g.fillStyle='rgba(15,18,17,.8)';g.fillRect(filtered?W-255:14,14,242,26);
-  g.fillStyle=filtered&&state.uvType==='cheap'?'#e4766c':'#e8c288';g.font='700 11.5px "DM Sans",sans-serif';
-  g.fillText(lbl,filtered?W-245:24,31);
+  if (!filtered) drawBadge(g, 14, 14, 'FİLTRESİZ · Saf Optik', false);
+  else if (state.uvType === 'cheap') drawBadge(g, W - 266, 14, 'UCUZ UV · Kontrast Kaybı & Ghosting', false);
+  else if (state.uvType === 'mrc') drawBadge(g, W - 228, 14, 'MRC UV · Kayıpsız Koruma ★', true);
+  else drawBadge(g, W - 150, 14, 'FİLTRESİZ', false);
 }
 
-function drawFXScene(g,W,H,filtered){
-  if(state.fxSub==='mist'){
-    // Gece kafe sokağı & sıcak ışıklar
-    const bg=g.createLinearGradient(0,0,0,H);
-    bg.addColorStop(0,'#0e131a');bg.addColorStop(0.6,'#171d26');bg.addColorStop(1,'#141517');
-    g.fillStyle=bg;g.fillRect(0,0,W,H);
-    // Binalar
-    g.fillStyle='#1d222b';g.fillRect(40,95,210,320);g.fillRect(580,75,220,340);
-    g.fillStyle='#141820';g.fillRect(250,155,330,260);
-    // Islak kaldırım
-    g.fillStyle='#11151b';g.fillRect(0,385,W,H-385);
-    // Kafe vitrini
-    g.fillStyle='#3b2718';g.fillRect(295,250,240,135);
-    g.fillStyle='#f6be68';g.fillRect(310,268,96,74);g.fillRect(424,268,96,74);
-
-    // Işık kaynakları (sokak lambaları + neon)
-    const lights=[[145,145,10,'#ffd27a'],[415,182,11,'#ffdf9a'],[680,140,10,'#ff876b'],[358,305,16,'#ffd889'],[472,305,16,'#ffd889']];
-    lights.forEach(([x,y,r,col])=>{
-      if(filtered){
-        const rad=r*(4.5+state.mistStrength*9.5);
-        const halo=g.createRadialGradient(x,y,r*0.4,x,y,rad);
-        halo.addColorStop(0,col);
-        halo.addColorStop(0.28,`rgba(255,214,142,${(0.32+state.mistStrength*0.36).toFixed(2)})`);
-        halo.addColorStop(1,'rgba(255,214,142,0)');
-        g.fillStyle=halo;g.beginPath();g.arc(x,y,rad,0,Math.PI*2);g.fill();
-      }
-      g.fillStyle='#fffaf0';g.beginPath();g.arc(x,y,r*0.75,0,Math.PI*2);g.fill();
-    });
-    // Gölgelerde hafif yumuşama (Black Mist kontrastı kırar)
-    if(filtered){
-      g.fillStyle=`rgba(36,30,24,${(state.mistStrength*0.20).toFixed(2)})`;
-      g.fillRect(0,0,W,H);
-    }
-  } else if(state.fxSub==='star'){
-    // Gece köprü ve su yansıması
-    const bg=g.createLinearGradient(0,0,0,H*0.58);
-    bg.addColorStop(0,'#090f1a');bg.addColorStop(1,'#1a273c');
-    g.fillStyle=bg;g.fillRect(0,0,W,H*0.58);
-    g.fillStyle='#0d1624';g.fillRect(0,H*0.58,W,H*0.42);
-    // Köprü kemeri ve direkleri
-    g.strokeStyle='#2f3c4f';g.lineWidth=6;
-    g.beginPath();g.moveTo(0,H*0.54);g.lineTo(W,H*0.54);g.stroke();
-    g.lineWidth=9;
-    g.beginPath();g.moveTo(220,H*0.58);g.lineTo(220,130);g.moveTo(620,H*0.58);g.lineTo(620,130);g.stroke();
-    g.lineWidth=2.5;
-    g.beginPath();g.moveTo(0,H*0.54);g.quadraticCurveTo(110,270,220,140);g.quadraticCurveTo(420,270,620,140);g.quadraticCurveTo(730,270,W,H*0.54);g.stroke();
-
-    // Nokta ışık kaynakları
-    const lamps=[[110,H*0.52,'#ffe49e'],[220,132,'#ffdf8e'],[320,H*0.52,'#ffe49e'],[420,H*0.52,'#ffd27a'],[520,H*0.52,'#ffe49e'],[620,132,'#ffdf8e'],[730,H*0.52,'#ffe49e']];
-    lamps.forEach(([x,y,col])=>{
-      // Suda yansıma
-      g.fillStyle='rgba(255,220,145,.28)';g.fillRect(x-3,H*0.58,6,H*0.36);
-      if(filtered){
-        const arms=state.starPoints;
-        const len=y<200?68:46;
-        g.save();g.translate(x,y);g.rotate(state.starAngle*Math.PI/180);
-        for(let i=0;i<arms;i++){
-          const a=(i*Math.PI*2)/arms;
-          const lg=g.createLinearGradient(0,0,Math.cos(a)*len,Math.sin(a)*len);
-          lg.addColorStop(0,'rgba(255,248,225,.95)');
-          lg.addColorStop(0.45,'rgba(255,222,145,.55)');
-          lg.addColorStop(1,'rgba(255,222,145,0)');
-          g.strokeStyle=lg;g.lineWidth=2.1;
-          g.beginPath();g.moveTo(0,0);g.lineTo(Math.cos(a)*len,Math.sin(a)*len);g.stroke();
-        }
+function drawFXScene(g, W, H, filtered) {
+  if (state.fxSub === 'mist') {
+    if (!drawCover(g, IMGS.cafe, W, H)) { g.fillStyle = '#181412'; g.fillRect(0, 0, W, H); }
+    if (filtered) {
+      if (!MIST_CACHE.ready) buildMistBloom();
+      if (MIST_CACHE.canvas) {
+        g.save();
+        g.globalCompositeOperation = 'screen';
+        g.filter = `blur(${(10 + state.mistStrength * 22).toFixed(1)}px)`;
+        g.globalAlpha = 0.42 + state.mistStrength * 0.52;
+        g.drawImage(MIST_CACHE.canvas, 0, 0, W, H);
+        g.filter = `blur(${(3 + state.mistStrength * 8).toFixed(1)}px)`;
+        g.globalAlpha = 0.25 + state.mistStrength * 0.35;
+        g.drawImage(MIST_CACHE.canvas, 0, 0, W, H);
         g.restore();
       }
-      g.fillStyle=col;g.beginPath();g.arc(x,y,4.5,0,Math.PI*2);g.fill();
-      g.fillStyle='#ffffff';g.beginPath();g.arc(x,y,2.2,0,Math.PI*2);g.fill();
-    });
-  } else {
-    // Kızılötesi IR (Wood Etkisi: yeşil yapraklar kar beyazı, mavi gökyüzü ve su simsiyah!)
-    const is850=state.irNm===850;
-    const hor=H*0.54;
-    const sky=g.createLinearGradient(0,0,0,hor);
-    if(!filtered){
-      sky.addColorStop(0,'#2c6fb3');sky.addColorStop(1,'#a6cce8');
-    }else if(is850){
-      sky.addColorStop(0,'#060708');sky.addColorStop(1,'#24272b');
-    }else{
-      sky.addColorStop(0,'#0e1b30');sky.addColorStop(1,'#3a4d66');
+      // Sıcak sinematik gölge yumuşaması
+      g.fillStyle = `rgba(42,32,22,${(state.mistStrength * 0.16).toFixed(2)})`;
+      g.fillRect(0, 0, W, H);
+      const tag = state.mistStrength <= 0.3 ? '1/8' : state.mistStrength <= 0.6 ? '1/4' : '1/2';
+      drawBadge(g, W - 190, 14, `BLACK MIST ${tag} · Hale`, true);
+    } else {
+      drawBadge(g, 14, 14, 'FİLTRESİZ · Keskin Dijital', false);
     }
-    g.fillStyle=sky;g.fillRect(0,0,W,hor);
-    // Bulutlar
-    g.fillStyle=filtered?'#f2f2f2':'#ffffff';
-    [[190,98,42],[232,90,52],[276,98,38],[610,108,46],[658,100,54]].forEach(([x,y,r])=>{
-      g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill();
-    });
-    // Göl
-    g.fillStyle=!filtered?'#2a6799':is850?'#0a0b0d':'#131e2c';
-    g.fillRect(0,hor,W,H-hor);
-    // Çayır kıyısı
-    g.fillStyle=!filtered?'#4a8a3e':is850?'#e6e8ea':'#efe6d5';
-    g.beginPath();g.moveTo(0,H);g.lineTo(0,hor+20);g.quadraticCurveTo(220,hor+55,340,H);g.closePath();g.fill();
-    g.beginPath();g.moveTo(W,H);g.lineTo(W,hor+12);g.quadraticCurveTo(610,hor+50,510,H);g.closePath();g.fill();
-    // Ağaçlar (Wood Effect!)
-    const trees=[[120,hor+10,64],[215,hor+24,52],[670,hor+14,70],[755,hor+28,50]];
-    trees.forEach(([x,y,r])=>{
-      g.fillStyle=!filtered?'#4d3726':'#2c2b29';
-      g.fillRect(x-7,y-10,14,56);
-      const leaf1=!filtered?'#2f7a32':is850?'#f6f7f8':'#fbf5e8';
-      const leaf2=!filtered?'#469c42':is850?'#dfe2e6':'#eadbc0';
-      g.fillStyle=leaf2;g.beginPath();g.arc(x-18,y-24,r*0.62,0,Math.PI*2);g.arc(x+20,y-20,r*0.58,0,Math.PI*2);g.fill();
-      g.fillStyle=leaf1;g.beginPath();g.arc(x,y-44,r*0.72,0,Math.PI*2);g.fill();
-    });
+  } else if (state.fxSub === 'star') {
+    if (!drawCover(g, IMGS.bridge, W, H)) { g.fillStyle = '#0d1522'; g.fillRect(0, 0, W, H); }
+    if (filtered) {
+      const arms = state.starPoints;
+      const rot = state.starAngle * Math.PI / 180;
+      STAR_SPOTS.forEach(([nx, ny, s]) => {
+        const x = nx * W, y = ny * H, len = 46 * s;
+        g.save();
+        g.translate(x, y); g.rotate(rot);
+        for (let i = 0; i < arms; i++) {
+          const a = (i * Math.PI * 2) / arms;
+          const lg = g.createLinearGradient(0, 0, Math.cos(a) * len, Math.sin(a) * len);
+          lg.addColorStop(0, 'rgba(255,250,232,.95)');
+          lg.addColorStop(0.45, 'rgba(255,222,148,.58)');
+          lg.addColorStop(1, 'rgba(255,222,148,0)');
+          g.strokeStyle = lg; g.lineWidth = 2.0;
+          g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.cos(a) * len, Math.sin(a) * len); g.stroke();
+        }
+        g.fillStyle = 'rgba(255,252,240,.92)';
+        g.beginPath(); g.arc(0, 0, 2.8 * s, 0, Math.PI * 2); g.fill();
+        g.restore();
+      });
+      drawBadge(g, W - 208, 14, `YILDIZ ${arms}x · Açı ${state.starAngle}°`, true);
+    } else {
+      drawBadge(g, 14, 14, 'FİLTRESİZ · Nokta Işıklar', false);
+    }
+  } else {
+    if (!filtered) {
+      if (!drawCover(g, IMGS.forest, W, H)) { g.fillStyle = '#29492f'; g.fillRect(0, 0, W, H); }
+      drawBadge(g, 14, 14, 'FİLTRESİZ · Görünür Spektrum', false);
+    } else {
+      const irBuf = IR_CACHE[state.irNm] || buildIRBuffer(state.irNm);
+      if (irBuf) g.drawImage(irBuf, 0, 0, W, H);
+      else drawCover(g, IMGS.forest, W, H);
+      drawBadge(g, W - 216, 14, `KIZILÖTESİ IR ${state.irNm}nm · Wood`, true);
+    }
   }
 }
 
-function drawCloseUpScene(g,W,H,filtered){
-  const d=filtered?state.cuDiopter:0;
-  const zoom=1+d*0.16; // +2 -> 1.32x, +4 -> 1.64x, +10 -> 2.6x
-
-  // Yumuşak yeşil bahçe bokeh arka planı
-  const bg=g.createRadialGradient(W/2,H/2,40,W/2,H/2,W*0.65);
-  bg.addColorStop(0,'#2e4630');bg.addColorStop(1,'#121d14');
-  g.fillStyle=bg;g.fillRect(0,0,W,H);
-  [[130,110,48,'rgba(170,210,130,.14)'],[690,140,62,'rgba(240,215,135,.13)'],[190,390,56,'rgba(130,195,140,.11)'],[660,380,44,'rgba(220,195,120,.12)']].forEach(([x,y,r,c])=>{
-    g.fillStyle=c;g.beginPath();g.arc(x,y,r*zoom*0.8,0,Math.PI*2);g.fill();
-  });
-
-  // Çiçek + uğur böceği + su damlası (büyütmeli)
-  g.save();
-  g.translate(W/2,H/2+15);
-  g.scale(zoom,zoom);
-  // Sap
-  g.strokeStyle='#3d7a3c';g.lineWidth=7;g.beginPath();g.moveTo(0,18);g.quadraticCurveTo(-12,110,-28,190);g.stroke();
-  // Taç yapraklar
-  for(let i=0;i<8;i++){
-    g.save();g.rotate((i*Math.PI)/4);
-    const pg=g.createLinearGradient(0,0,0,-85);
-    pg.addColorStop(0,'#f2c56b');pg.addColorStop(0.35,'#f7ece0');pg.addColorStop(1,'#f2d5cf');
-    g.fillStyle=pg;
-    g.beginPath();g.ellipse(0,-48,22,42,0,0,Math.PI*2);g.fill();
-    g.restore();
+function drawCloseUpScene(g, W, H, filtered) {
+  const d = filtered ? state.cuDiopter : 0;
+  const zoom = 1 + d * 0.16;
+  if (!drawCover(g, IMGS.macro, W, H, zoom, 0.5, 0.52)) {
+    g.fillStyle = '#1b2b1d'; g.fillRect(0, 0, W, H);
   }
-  // Çiçek merkezi
-  g.fillStyle='#d99426';g.beginPath();g.arc(0,0,24,0,Math.PI*2);g.fill();
-  g.fillStyle='#9e6211';
-  for(let i=0;i<16;i++){const a=i*2.39,rr=Math.sqrt(i)*4.8;g.beginPath();g.arc(Math.cos(a)*rr,Math.sin(a)*rr,2.1,0,Math.PI*2);g.fill()}
-  // Sağ taç yaprakta küçük uğur böceği
-  g.save();g.translate(42,-14);g.rotate(-0.35);
-  g.fillStyle='#d1362c';g.beginPath();g.ellipse(0,0,12,9,0,0,Math.PI*2);g.fill();
-  g.fillStyle='#191919';g.beginPath();g.arc(-10,0,4.5,0,Math.PI*2);g.fill();
-  g.beginPath();g.moveTo(-6,0);g.lineTo(12,0);g.strokeStyle='#191919';g.lineWidth=1.4;g.stroke();
-  [[-1,-4],[4,-3],[1,4],[6,3]].forEach(([bx,by])=>{g.beginPath();g.arc(bx,by,1.6,0,Math.PI*2);g.fill()});
-  g.restore();
-  // Sol yaprakta çiy damlası
-  g.fillStyle='rgba(215,242,255,.78)';g.beginPath();g.arc(-44,-22,7,0,Math.PI*2);g.fill();
-  g.fillStyle='#ffffff';g.beginPath();g.arc(-46,-24,2.2,0,Math.PI*2);g.fill();
-  g.restore();
 
-  // Tek elemanlı ucuz Close-Up camda kenar yumuşaması & renk saçılması
-  if(filtered&&d>0&&!state.cuAchro){
-    const edge=g.createRadialGradient(W/2,H/2,W*0.18,W/2,H/2,W*0.56);
-    edge.addColorStop(0,'rgba(0,0,0,0)');
-    edge.addColorStop(0.75,`rgba(130,85,170,${(d*0.018).toFixed(2)})`);
-    edge.addColorStop(1,`rgba(20,24,22,${(0.28+d*0.035).toFixed(2)})`);
-    g.fillStyle=edge;g.fillRect(0,0,W,H);
-  }
-  g.fillStyle='rgba(15,18,17,.78)';g.fillRect(filtered?W-170:14,14,156,26);
-  g.fillStyle=filtered?'#e8c288':'#d2d6d0';g.font='700 12px ui-monospace,monospace';
-  g.fillText(filtered?(d?`CLOSE-UP +${d} (${zoom.toFixed(2)}×)`:'FİLTRESİZ (1×)'):'FİLTRESİZ (1×)',filtered?W-160:24,31);
-}
-
-function drawScene(){
-  const c=$('sceneCanvas'),g=c.getContext('2d'),W=c.width,H=c.height;
-  const drawFn=({cpl:drawCPLScene,nd:drawNDScene,gnd:drawGNDScene,uv:drawUVScene,fx:drawFXScene,closeup:drawCloseUpScene})[state.filter];
-  const splitX=Math.round(W*state.split);
-
-  // Sol taraf: Filtresiz
-  if(splitX>0){
-    g.save();g.beginPath();g.rect(0,0,splitX,H);g.clip();
-    drawFn(g,W,H,false);
-    g.restore();
-  }
-  // Sağ taraf: Filtreli
-  if(splitX<W){
-    g.save();g.beginPath();g.rect(splitX,0,W-splitX,H);g.clip();
-    drawFn(g,W,H,true);
-    g.restore();
-  }
-  // Bölünmüş perde çizgisi ve tutamacı
-  if(splitX>2&&splitX<W-2){
+  // Tek elemanlı ucuz Close-Up camda köşe yumuşaması & mor/yeşil renk saçılması
+  if (filtered && d > 0 && !state.cuAchro) {
     g.save();
-    g.strokeStyle='#e8c288';g.lineWidth=2.5;
-    g.beginPath();g.moveTo(splitX,0);g.lineTo(splitX,H);g.stroke();
-    g.fillStyle='#141614';g.beginPath();g.arc(splitX,H/2,16,0,Math.PI*2);g.fill();
-    g.strokeStyle='#e8c288';g.lineWidth=2;g.stroke();
-    g.fillStyle='#e8c288';g.font='700 12px system-ui';g.textAlign='center';g.textBaseline='middle';
-    g.fillText('◀▶',splitX,H/2+0.5);
+    g.globalAlpha = Math.min(0.45, d * 0.045);
+    g.globalCompositeOperation = 'screen';
+    drawCover(g, IMGS.macro, W, H, zoom * 1.015, 0.502, 0.52);
+    g.restore();
+    const edge = g.createRadialGradient(W / 2, H / 2, W * 0.20, W / 2, H / 2, W * 0.56);
+    edge.addColorStop(0, 'rgba(0,0,0,0)');
+    edge.addColorStop(0.74, `rgba(140,86,182,${(d * 0.022).toFixed(2)})`);
+    edge.addColorStop(1, `rgba(18,22,20,${(0.32 + d * 0.036).toFixed(2)})`);
+    g.fillStyle = edge; g.fillRect(0, 0, W, H);
+  }
+
+  if (filtered) drawBadge(g, W - 196, 14, d ? `CLOSE-UP +${d} (${zoom.toFixed(2)}×)` : 'FİLTRESİZ (1×)', true);
+  else drawBadge(g, 14, 14, 'FİLTRESİZ (1×)', false);
+}
+
+function drawScene() {
+  const c = $('sceneCanvas'), g = c.getContext('2d'), W = c.width, H = c.height;
+  const drawFn = ({ cpl: drawCPLScene, nd: drawNDScene, gnd: drawGNDScene, uv: drawUVScene, fx: drawFXScene, closeup: drawCloseUpScene })[state.filter];
+  const splitX = Math.round(W * state.split);
+
+  if (splitX > 0) {
+    g.save(); g.beginPath(); g.rect(0, 0, splitX, H); g.clip();
+    drawFn(g, W, H, false);
+    g.restore();
+  }
+  if (splitX < W) {
+    g.save(); g.beginPath(); g.rect(splitX, 0, W - splitX, H); g.clip();
+    drawFn(g, W, H, true);
+    g.restore();
+  }
+  if (splitX > 2 && splitX < W - 2) {
+    g.save();
+    g.strokeStyle = '#e3c18c'; g.lineWidth = 2.5;
+    g.beginPath(); g.moveTo(splitX, 0); g.lineTo(splitX, H); g.stroke();
+    g.fillStyle = '#141614'; g.beginPath(); g.arc(splitX, H / 2, 16, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = '#e3c18c'; g.lineWidth = 2; g.stroke();
+    g.fillStyle = '#e3c18c'; g.font = '700 11.5px "DM Sans",system-ui,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText('◀▶', splitX, H / 2 + 0.5);
     g.restore();
   }
 }
 
 /* ================= OPTİK ÇALIŞMA PRENSİBİ ŞEMASI ================= */
-function drawOptics(){
-  const c=$('opticsCanvas'),g=c.getContext('2d'),W=c.width,H=c.height;
-  const light=document.body.classList.contains('light');
-  g.fillStyle=light?'#ece8de':'#111514';g.fillRect(0,0,W,H);
+function drawOptics() {
+  const c = $('opticsCanvas'), g = c.getContext('2d'), W = c.width, H = c.height;
+  const light = document.body.classList.contains('light');
+  g.fillStyle = light ? '#ece8de' : '#111514'; g.fillRect(0, 0, W, H);
 
-  const fx=W*0.44, lx=W*0.72, sx=W*0.89, cy=H*0.52;
-  const ink=light?'#1a1c19':'#ede8de', muted=light?'#5a5d56':'#9da39c', gold=light?'#8c5a1f':'#e8c288';
+  const fx = W * 0.44, lx = W * 0.72, sx = W * 0.89, cy = H * 0.52;
+  const ink = light ? '#181a17' : '#ede8de', muted = light ? '#5e625b' : '#9da39c', gold = light ? '#8b5d22' : '#e3c18c';
 
-  // Başlık
-  g.fillStyle=gold;g.font='700 11px "DM Sans",sans-serif';g.textAlign='left';
-  g.fillText('OPTİK ÇALIŞMA ŞEMASI',16,20);
+  g.fillStyle = gold; g.font = '700 10.5px "DM Sans",sans-serif'; g.textAlign = 'left';
+  g.fillText('OPTİK ÇALIŞMA ŞEMASI', 16, 20);
 
-  // Gelen ışık ışınları (Sol -> Filtre)
-  const rays=[-32,-16,0,16,32];
-  rays.forEach((dy,i)=>{
-    g.strokeStyle=state.filter==='fx'&&state.fxSub==='ir'?(i%2?'#e0584c':'#5da4e8'):'#f2c977';
-    g.lineWidth=2.2;
-    g.beginPath();g.moveTo(42,cy+dy);g.lineTo(fx-10,cy+dy);g.stroke();
+  const rays = [-30, -15, 0, 15, 30];
+  rays.forEach((dy, i) => {
+    g.strokeStyle = state.filter === 'fx' && state.fxSub === 'ir' ? (i % 2 ? '#e0584c' : '#5da4e8') : '#f2c977';
+    g.lineWidth = 2.1;
+    g.beginPath(); g.moveTo(42, cy + dy); g.lineTo(fx - 10, cy + dy); g.stroke();
   });
 
-  // Filtre camı (ortada)
-  if(state.filter==='gnd'){
-    const fg=g.createLinearGradient(0,cy-46,0,cy+46);
-    fg.addColorStop(0,'rgba(18,22,26,.9)');fg.addColorStop(0.52,'rgba(18,22,26,.35)');fg.addColorStop(1,'rgba(210,230,240,.15)');
-    g.fillStyle=fg;
-  }else if(state.filter==='nd'){
-    g.fillStyle=`rgba(18,22,26,${0.25+Math.min(0.68,(state.ndStops===99?state.ndVndVal:state.ndStops)*0.07)})`;
-  }else if(state.filter==='fx'&&state.fxSub==='ir'){
-    g.fillStyle='rgba(110,16,24,.82)';
-  }else if(state.filter==='closeup'){
-    g.fillStyle='rgba(165,212,240,.28)';
-  }else{
-    g.fillStyle='rgba(190,220,235,.22)';
+  if (state.filter === 'gnd') {
+    const fg = g.createLinearGradient(0, cy - 42, 0, cy + 42);
+    fg.addColorStop(0, 'rgba(18,22,26,.9)'); fg.addColorStop(0.52, 'rgba(18,22,26,.35)'); fg.addColorStop(1, 'rgba(210,230,240,.15)');
+    g.fillStyle = fg;
+  } else if (state.filter === 'nd') {
+    g.fillStyle = `rgba(18,22,26,${0.25 + Math.min(0.68, (state.ndStops === 99 ? state.ndVndVal : state.ndStops) * 0.07)})`;
+  } else if (state.filter === 'fx' && state.fxSub === 'ir') {
+    g.fillStyle = 'rgba(110,16,24,.82)';
+  } else if (state.filter === 'closeup') {
+    g.fillStyle = 'rgba(165,212,240,.28)';
+  } else {
+    g.fillStyle = 'rgba(190,220,235,.22)';
   }
-  g.strokeStyle=gold;g.lineWidth=2;
-  if(state.filter==='closeup'){
-    g.beginPath();g.ellipse(fx,cy,10,46,0,0,Math.PI*2);g.fill();g.stroke();
-  }else{
-    g.fillRect(fx-7,cy-46,14,92);g.strokeRect(fx-7,cy-46,14,92);
+  g.strokeStyle = gold; g.lineWidth = 2;
+  if (state.filter === 'closeup') {
+    g.beginPath(); g.ellipse(fx, cy, 10, 42, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+  } else {
+    g.fillRect(fx - 7, cy - 42, 14, 84); g.strokeRect(fx - 7, cy - 42, 14, 84);
   }
-  // CPL ızgara çizgileri
-  if(state.filter==='cpl'){
-    g.strokeStyle=gold;g.lineWidth=1;
-    for(let y=cy-38;y<=cy+38;y+=8){g.beginPath();g.moveTo(fx-6,y);g.lineTo(fx+6,y);g.stroke()}
+  if (state.filter === 'cpl') {
+    g.strokeStyle = gold; g.lineWidth = 1;
+    for (let y = cy - 34; y <= cy + 34; y += 8) { g.beginPath(); g.moveTo(fx - 6, y); g.lineTo(fx + 6, y); g.stroke(); }
   }
 
-  // Filtreden çıkan ışınlar (Filtre -> Objektif -> Sensör)
-  rays.forEach((dy,i)=>{
-    let alpha=0.9, col='#f2c977', bend=0;
-    if(state.filter==='cpl'){
-      if(i===1||i===3){alpha=Math.max(0.08,1-Math.sin(state.cplAngle*Math.PI/180)*0.92);col='#9fd0f2'}
-    }else if(state.filter==='nd'){
-      const st=state.ndStops===99?state.ndVndVal:state.ndStops;
-      alpha=Math.max(0.14,1-st*0.08);
-    }else if(state.filter==='gnd'){
-      if(dy<0)alpha=Math.max(0.14,1-state.gndStops*0.2);
-    }else if(state.filter==='fx'&&state.fxSub==='ir'){
-      if(i%2===0){alpha=0.06;col='#5da4e8'}else{alpha=0.95;col='#e86458'}
-    }else if(state.filter==='closeup'){
-      bend=-dy*0.22*(state.cuDiopter/10);
+  rays.forEach((dy, i) => {
+    let alpha = 0.9, col = '#f2c977', bend = 0;
+    if (state.filter === 'cpl') {
+      if (i === 1 || i === 3) { alpha = Math.max(0.08, 1 - Math.sin(state.cplAngle * Math.PI / 180) * 0.92); col = '#7ec4ff'; }
+    } else if (state.filter === 'nd') {
+      const st = state.ndStops === 99 ? state.ndVndVal : state.ndStops;
+      alpha = Math.max(0.14, 1 - st * 0.08);
+    } else if (state.filter === 'gnd') {
+      if (dy < 0) alpha = Math.max(0.14, 1 - state.gndStops * 0.2);
+    } else if (state.filter === 'fx' && state.fxSub === 'ir') {
+      if (i % 2 === 0) { alpha = 0.06; col = '#5da4e8'; } else { alpha = 0.95; col = '#e86458'; }
+    } else if (state.filter === 'closeup') {
+      bend = -dy * 0.22 * (state.cuDiopter / 10);
     }
-    g.save();g.globalAlpha=alpha;g.strokeStyle=col;g.lineWidth=2.2;
-    g.beginPath();g.moveTo(fx+10,cy+dy);g.lineTo(lx-12,cy+dy+bend);g.lineTo(sx-6,cy+(state.filter==='closeup'?0:dy*0.18));g.stroke();
+    g.save(); g.globalAlpha = alpha; g.strokeStyle = col; g.lineWidth = 2.1;
+    g.beginPath(); g.moveTo(fx + 10, cy + dy); g.lineTo(lx - 12, cy + dy + bend); g.lineTo(sx - 6, cy + (state.filter === 'closeup' ? 0 : dy * 0.18)); g.stroke();
     g.restore();
   });
 
-  // Objektif ve Sensör bloğu
-  g.fillStyle=light?'#d8d4c8':'#252a27';g.strokeStyle=muted;g.lineWidth=1.6;
-  g.beginPath();g.ellipse(lx,cy,11,42,0,0,Math.PI*2);g.fill();g.stroke();
-  g.fillStyle=gold;g.fillRect(sx-4,cy-30,7,60);
+  g.fillStyle = light ? '#d8d4c8' : '#252a27'; g.strokeStyle = muted; g.lineWidth = 1.6;
+  g.beginPath(); g.ellipse(lx, cy, 11, 38, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+  g.fillStyle = gold; g.fillRect(sx - 4, cy - 28, 7, 56);
 
-  // Alt etiketler
-  g.fillStyle=muted;g.font='600 11px "DM Sans",sans-serif';g.textAlign='center';
-  g.fillText('Gelen Işık',120,H-12);
-  g.fillText(FILTER_META[state.filter].tag+' Filtre',fx,H-12);
-  g.fillText('Objektif',lx,H-12);
-  g.fillText('Sensör',sx,H-12);
+  g.fillStyle = muted; g.font = '600 10.8px "DM Sans",sans-serif'; g.textAlign = 'center';
+  g.fillText('Gelen Işık', 120, H - 11);
+  g.fillText(FILTER_META[state.filter].tag + ' Filtre', fx, H - 11);
+  g.fillText('Objektif', lx, H - 11);
+  g.fillText('Sensör', sx, H - 11);
 
-  // Sağ üst özet açıklama
-  const noteMap={
-    cpl:'Yatay yansıma dalgalarını keser, dikey ışığı geçirir',
-    nd:'Tüm dalga boylarını eşit oranda azaltır (renk nötr)',
-    gnd:'Üstten gelen parlak gökyüzü ışığını kısar, alt şeffaftır',
-    uv:'Çok kaplamalı (MRC) cam ışığı %99,5 geçirerek korur',
-    fx:state.fxSub==='mist'?'Parlak ışıkları yumuşakça dağıtır':state.fxSub==='star'?'Mikro çizgiler nokta ışığı kırınımla yıldıza çevirir':'Görünür ışığı keser, >720nm kızılötesini geçirir',
-    closeup:'Dışbükey cam ışınları erken kırarak yakın mesafeyi netler'
+  const noteMap = {
+    cpl: 'Yatay yansıma dalgalarını keser, dikey ışığı geçirir',
+    nd: 'Tüm dalga boylarını eşit oranda azaltır (renk nötr)',
+    gnd: 'Üstten gelen parlak gökyüzü ışığını kısar, alt şeffaftır',
+    uv: 'Çok kaplamalı (MRC) cam ışığı %99,5 geçirerek korur',
+    fx: state.fxSub === 'mist' ? 'Parlak ışıkları yumuşakça dağıtır' : state.fxSub === 'star' ? 'Mikro çizgiler nokta ışığı kırınımla yıldıza çevirir' : 'Görünür ışığı keser, >720nm kızılötesini geçirir',
+    closeup: 'Dışbükey cam ışınları erken kırarak yakın mesafeyi netler'
   };
-  g.fillStyle=ink;g.font='500 11.5px "DM Sans",sans-serif';g.textAlign='right';
-  g.fillText(noteMap[state.filter],W-16,20);
+  g.fillStyle = ink; g.font = '500 11.2px "DM Sans",sans-serif'; g.textAlign = 'right';
+  g.fillText(noteMap[state.filter], W - 16, 20);
 }
 
-function drawAll(){
-  if(state.mode==='lab'){drawScene();drawOptics()}
+function drawAll() {
+  if (state.mode === 'lab') { drawScene(); drawOptics(); }
 }
 
-/* Canlı animasyon (su/bulut/balık akışı için hafif 30fps) */
-let lastAnim=0;
-function loop(ts){
-  if(state.mode==='lab'&&(state.filter==='nd'||state.filter==='cpl')&&ts-lastAnim>34){
-    state.t+=0.035;lastAnim=ts;drawScene();
+let lastAnim = 0;
+function loop(ts) {
+  if (state.mode === 'lab' && (state.filter === 'nd' || state.filter === 'cpl') && ts - lastAnim > 34) {
+    state.t += 0.035; lastAnim = ts; drawScene();
   }
   requestAnimationFrame(loop);
 }
 
 /* ================= MOD 2: ND HESAPLAYICI & BULB SAYACI ================= */
-const CALC_SPEEDS=[
-  {lbl:'30 sn',s:30},{lbl:'15 sn',s:15},{lbl:'8 sn',s:8},{lbl:'4 sn',s:4},{lbl:'2 sn',s:2},{lbl:'1 sn',s:1},
-  {lbl:'1/2 sn',s:0.5},{lbl:'1/4 sn',s:0.25},{lbl:'1/8 sn',s:0.125},{lbl:'1/15 sn',s:1/15},{lbl:'1/30 sn',s:1/30},
-  {lbl:'1/60 sn',s:1/60},{lbl:'1/125 sn',s:1/125},{lbl:'1/250 sn',s:1/250},{lbl:'1/500 sn',s:1/500},
-  {lbl:'1/1000 sn',s:1/1000},{lbl:'1/2000 sn',s:1/2000},{lbl:'1/4000 sn',s:1/4000}
+const CALC_SPEEDS = [
+  { lbl: '30 sn', s: 30 }, { lbl: '15 sn', s: 15 }, { lbl: '8 sn', s: 8 }, { lbl: '4 sn', s: 4 }, { lbl: '2 sn', s: 2 }, { lbl: '1 sn', s: 1 },
+  { lbl: '1/2 sn', s: 0.5 }, { lbl: '1/4 sn', s: 0.25 }, { lbl: '1/8 sn', s: 0.125 }, { lbl: '1/15 sn', s: 1 / 15 }, { lbl: '1/30 sn', s: 1 / 30 },
+  { lbl: '1/60 sn', s: 1 / 60 }, { lbl: '1/125 sn', s: 1 / 125 }, { lbl: '1/250 sn', s: 1 / 250 }, { lbl: '1/500 sn', s: 1 / 500 },
+  { lbl: '1/1000 sn', s: 1 / 1000 }, { lbl: '1/2000 sn', s: 1 / 2000 }, { lbl: '1/4000 sn', s: 1 / 4000 }
 ];
-$('calcBaseShutter').max=CALC_SPEEDS.length-1;
-$('calcBaseShutter').value=12; // 1/125 sn
+$('calcBaseShutter').max = CALC_SPEEDS.length - 1;
+$('calcBaseShutter').value = 12;
 
-let calcSec=8,timerRem=8,timerId=null;
-function fmtMMSS(sec){
-  const s=Math.max(0,Math.ceil(sec));
-  const h=Math.floor(s/3600),m=Math.floor((s%3600)/60),r=s%60;
-  if(h>0)return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(r).padStart(2,'0')}`;
-  return `${String(m).padStart(2,'0')}:${String(r).padStart(2,'0')}`;
+let calcSec = 8, timerRem = 8, timerId = null;
+function fmtMMSS(sec) {
+  const s = Math.max(0, Math.ceil(sec));
+  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+  if (h > 0) return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+  return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
 }
-function beep(freq=880,dur=0.12){
-  try{
-    const ctx=new(window.AudioContext||window.webkitAudioContext)();
-    const o=ctx.createOscillator(),gn=ctx.createGain();
-    o.frequency.value=freq;gn.gain.value=0.08;o.connect(gn);gn.connect(ctx.destination);
-    o.start();o.stop(ctx.currentTime+dur);
-  }catch{}
+function beep(freq = 880, dur = 0.12) {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const o = ctx.createOscillator(), gn = ctx.createGain();
+    o.frequency.value = freq; gn.gain.value = 0.08; o.connect(gn); gn.connect(ctx.destination);
+    o.start(); o.stop(ctx.currentTime + dur);
+  } catch {}
 }
-function stopTimer(){if(timerId){clearInterval(timerId);timerId=null}}
-function resetTimer(){
+function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
+function resetTimer() {
   stopTimer();
-  timerRem=Math.max(1,Math.round(calcSec));
-  $('timerDisplay').textContent=fmtMMSS(timerRem);
-  $('timerFill').style.width='0%';
+  timerRem = Math.max(1, Math.round(calcSec));
+  $('timerDisplay').textContent = fmtMMSS(timerRem);
+  $('timerFill').style.width = '0%';
 }
-function updateCalc(){
-  const base=CALC_SPEEDS[+$('calcBaseShutter').value];
-  $('calcBaseOut').textContent=base.lbl;
-  const f1=+$('calcFilter1').value, f2=+$('calcFilter2').value;
-  const isoS=+$('calcIsoShift').value, apS=+$('calcApShift').value;
-  const filterStops=f1+f2;
-  const netStops=filterStops-isoS-apS;
-  calcSec=base.s*Math.pow(2,netStops);
-  const ratio=Math.round(Math.pow(2,filterStops));
-  $('calcStopsBadge').textContent=filterStops.toLocaleString('tr-TR',{maximumFractionDigits:1})+' stop filtre';
-  $('calcFinalTime').textContent=fmtShutter(calcSec);
-  const isBulb=calcSec>30;
-  $('calcModeLbl').textContent=isBulb?'BULB (B) MODU GEREKİR (>30 sn)':'MAKİNEYE GİRİLECEK YENİ ENSTANTANE';
-  $('calcRatioText').textContent=`Filtre azaltma: ${filterStops.toLocaleString('tr-TR',{maximumFractionDigits:1})} stop (1 / ${ratio.toLocaleString('tr-TR')}) · ${isBulb?'Kablo / uygulama ile Bulb sayacını kullan':'Makinede M modunda doğrudan ayarlanabilir'}`;
+function updateCalc() {
+  const base = CALC_SPEEDS[+$('calcBaseShutter').value] || CALC_SPEEDS[12];
+  $('calcBaseOut').textContent = base.lbl;
+  const f1 = +$('calcFilter1').value || 0, f2 = +$('calcFilter2').value || 0;
+  const isoS = +$('calcIsoShift').value || 0, apS = +$('calcApShift').value || 0;
+  const filterStops = f1 + f2;
+  const netStops = filterStops - isoS - apS;
+  calcSec = base.s * Math.pow(2, netStops);
+  const ratio = Math.round(Math.pow(2, filterStops));
+  $('calcStopsBadge').textContent = filterStops.toLocaleString('tr-TR', { maximumFractionDigits: 1 }) + ' stop filtre';
+  $('calcFinalTime').textContent = fmtShutter(calcSec);
+  const isBulb = calcSec > 30;
+  $('calcModeLbl').textContent = isBulb ? 'BULB (B) MODU GEREKİR (>30 sn)' : 'MAKİNEYE GİRİLECEK YENİ ENSTANTANE';
+  $('calcRatioText').textContent = `Filtre azaltma: ${filterStops.toLocaleString('tr-TR', { maximumFractionDigits: 1 })} stop (1 / ${ratio.toLocaleString('tr-TR')}) · ${isBulb ? 'Kablo / uygulama ile Bulb sayacını kullan' : 'Makinede M modunda doğrudan ayarlanabilir'}`;
   resetTimer();
 }
-['calcBaseShutter','calcFilter1','calcFilter2','calcIsoShift','calcApShift'].forEach(id=>$(id).addEventListener('input',updateCalc));
-document.querySelectorAll('[data-cpreset]').forEach(b=>b.onclick=()=>{
-  const [bi,f1,f2]=b.dataset.cpreset.split(',');
-  $('calcBaseShutter').value=bi;$('calcFilter1').value=f1;$('calcFilter2').value=f2;
-  $('calcIsoShift').value='0';$('calcApShift').value='0';
+['calcBaseShutter', 'calcFilter1', 'calcFilter2', 'calcIsoShift', 'calcApShift'].forEach(id => $(id).addEventListener('input', updateCalc));
+document.querySelectorAll('[data-cpreset]').forEach(b => b.onclick = () => {
+  const [bi, f1, f2] = b.dataset.cpreset.split(',');
+  $('calcBaseShutter').value = bi; $('calcFilter1').value = f1; $('calcFilter2').value = f2;
+  $('calcIsoShift').value = '0'; $('calcApShift').value = '0';
   updateCalc();
 });
-$('timerStart').onclick=()=>{
-  if(timerId)return;
-  const total=Math.max(1,Math.round(calcSec));
-  if(timerRem<=0)timerRem=total;
-  beep(660,0.08);
-  timerId=setInterval(()=>{
-    timerRem=Math.max(0,timerRem-1);
-    $('timerDisplay').textContent=fmtMMSS(timerRem);
-    $('timerFill').style.width=((1-timerRem/total)*100)+'%';
-    if(timerRem>0&&timerRem<=3)beep(520,0.08);
-    if(timerRem<=0){stopTimer();beep(1040,0.35)}
-  },1000);
+$('timerStart').onclick = () => {
+  if (timerId) return;
+  const total = Math.max(1, Math.round(calcSec));
+  if (timerRem <= 0) timerRem = total;
+  beep(660, 0.08);
+  timerId = setInterval(() => {
+    timerRem = Math.max(0, timerRem - 1);
+    $('timerDisplay').textContent = fmtMMSS(timerRem);
+    $('timerFill').style.width = ((1 - timerRem / total) * 100) + '%';
+    if (timerRem > 0 && timerRem <= 3) beep(520, 0.08);
+    if (timerRem <= 0) { stopTimer(); beep(1040, 0.35); }
+  }, 1000);
 };
-$('timerPause').onclick=stopTimer;
-$('timerReset').onclick=resetTimer;
+$('timerPause').onclick = stopTimer;
+$('timerReset').onclick = resetTimer;
 
-$('fieldChecklist').querySelectorAll('input').forEach(ch=>{
-  ch.onchange=()=>ch.closest('.chk-item').classList.toggle('is-done',ch.checked);
+$('fieldChecklist').querySelectorAll('input').forEach(ch => {
+  ch.onchange = () => ch.closest('.chk-item').classList.toggle('is-done', ch.checked);
 });
 
 /* ================= MOD 3: 8 SAHA GÖREVİ ================= */
-const QUIZ=[
+const QUIZ = [
   {
-    q:'Güneşli bir öğle vaktinde ormandaki şelalenin suyunu ipek gibi akıtmak istiyorsun.',
-    ctx:'Filtresiz ölçümün f/11 ve ISO 100’de 1/60 sn çıkıyor. Enstantaneyi 1–2 saniye civarına uzatmak gerekiyor.',
-    opts:[
-      {t:'ND64 (6 stop) + Tripod',s:'Süreyi ~1 saniyeye çeker',ok:true},
-      {t:'UV Koruyucu Filtre',s:'Işık kaybı olmadan korur',ok:false},
-      {t:'Black Mist 1/4',s:'Parlak alanlara hale verir',ok:false},
-      {t:'Close-Up +4',s:'Yakın çekim büyütmesi sağlar',ok:false}
+    q: 'Güneşli bir öğle vaktinde ormandaki şelalenin suyunu ipek gibi akıtmak istiyorsun.',
+    ctx: 'Filtresiz ölçümün f/11 ve ISO 100’de 1/60 sn çıkıyor. Enstantaneyi 1–2 saniye civarına uzatmak gerekiyor.',
+    opts: [
+      { t: 'ND64 (6 stop) + Tripod', s: 'Süreyi ~1 saniyeye çeker', ok: true },
+      { t: 'UV Koruyucu Filtre', s: 'Işık kaybı olmadan korur', ok: false },
+      { t: 'Black Mist 1/4', s: 'Parlak alanlara hale verir', ok: false },
+      { t: 'Close-Up +4', s: 'Yakın çekim büyütmesi sağlar', ok: false }
     ],
-    fb:'Doğru! 1/60 sn üzerine 6 stop (ND64) eklendiğinde enstantane ~1 saniyeye çıkar; orman içi şelalelerde ipeksi akış için en ideal aralıktır.'
+    fb: 'Doğru! 1/60 sn üzerine 6 stop (ND64) eklendiğinde enstantane ~1 saniyeye çıkar; orman içi şelalelerde ipeksi akış için en ideal aralıktır.'
   },
   {
-    q:'Bir kahve dükkânının cam vitrininden içeride çalışan baristayı çekmek istiyorsun ama camda karşı binanın yansıması var.',
-    ctx:'Açı değiştirsen de beyaz cam parlaması konuyu kapatıyor. Bu yansımayı çekim anında silmek için ne takarsın?',
-    opts:[
-      {t:'ND1000 Filtre',s:'10 stop ışık keser',ok:false},
-      {t:'CPL Dairesel Polarize',s:'Halkayı çevirerek cam yansımasını keser',ok:true},
-      {t:'GND Hard 3 Stop',s:'Üst yarıyı karartır',ok:false},
-      {t:'Yıldız (6x) Filtre',s:'Işıklara 6 kol ekler',ok:false}
+    q: 'Bir kahve dükkânının cam vitrininden içeride çalışan baristayı çekmek istiyorsun ama camda karşı binanın yansıması var.',
+    ctx: 'Açı değiştirsen de beyaz cam parlaması konuyu kapatıyor. Bu yansımayı çekim anında silmek için ne takarsın?',
+    opts: [
+      { t: 'ND1000 Filtre', s: '10 stop ışık keser', ok: false },
+      { t: 'CPL Dairesel Polarize', s: 'Halkayı çevirerek cam yansımasını keser', ok: true },
+      { t: 'GND Hard 3 Stop', s: 'Üst yarıyı karartır', ok: false },
+      { t: 'Yıldız (6x) Filtre', s: 'Işıklara 6 kol ekler', ok: false }
     ],
-    fb:'Harika! CPL polarize filtre cam ve su gibi metalik olmayan yüzeylerdeki polarize yansımaları halkayı çevirerek büyük ölçüde yok eder; yazılımla sonradan geri getirilemez.'
+    fb: 'Harika! CPL polarize filtre cam ve su gibi metalik olmayan yüzeylerdeki polarize yansımaları halkayı çevirerek büyük ölçüde yok eder; yazılımla sonradan geri getirilemez.'
   },
   {
-    q:'Düz deniz ufkunda gün batımı çekiyorsun: gökyüzü çok parlak, kıyıdaki kayalık ön plan ise kapkaranlık.',
-    ctx:'Tek RAW karede hem gökyüzünün turuncu dokusunu hem kayaların ayrıntısını korumak istiyorsun.',
-    opts:[
-      {t:'Hard (Sert) GND · 3 Stop',s:'Düz ufukta yalnızca üst yarıyı dengeler',ok:true},
-      {t:'ND8 Filtre',s:'Tüm kareyi eşit karartır',ok:false},
-      {t:'Close-Up +2',s:'Ön planı yakınlaştırır',ok:false},
-      {t:'IR 850 nm',s:'Kızılötesi siyah-beyaz üretir',ok:false}
+    q: 'Düz deniz ufkunda gün batımı çekiyorsun: gökyüzü çok parlak, kıyıdaki kayalık ön plan ise kapkaranlık.',
+    ctx: 'Tek RAW karede hem gökyüzünün turuncu dokusunu hem kayaların ayrıntısını korumak istiyorsun.',
+    opts: [
+      { t: 'Hard (Sert) GND · 3 Stop', s: 'Düz ufukta yalnızca üst yarıyı dengeler', ok: true },
+      { t: 'ND8 Filtre', s: 'Tüm kareyi eşit karartır', ok: false },
+      { t: 'Close-Up +2', s: 'Ön planı yakınlaştırır', ok: false },
+      { t: 'IR 850 nm', s: 'Kızılötesi siyah-beyaz üretir', ok: false }
     ],
-    fb:'Kesinlikle! Düz deniz ufkunda Hard (Sert) GND gökyüzünü 3 stop kısarken ön planı tamamen aydınlık bırakır. Dağlık engebeli ufuk olsaydı Soft GND seçerdik.'
+    fb: 'Kesinlikle! Düz deniz ufkunda Hard (Sert) GND gökyüzünü 3 stop kısarken ön planı tamamen aydınlık bırakır. Dağlık engebeli ufuk olsaydı Soft GND seçerdik.'
   },
   {
-    q:'Gece sokakta neon tabelalar ve sıcak kafe ışıkları önünde portre çekiyorsun; dijital keskinliği yumuşatıp sinematik bir hale istiyorsun.',
-    ctx:'Işık kaynaklarının etrafında film görüntüsüne yakın kremsi bir parıltı hedefliyorsun.',
-    opts:[
-      {t:'CPL Polarize',s:'Kontrastı artırır',ok:false},
-      {t:'Black Mist (1/4 veya 1/8)',s:'Parlak ışıklara sinematik hale verir',ok:true},
-      {t:'ND1000 Filtre',s:'Pozlamayı dakikalarca uzatır',ok:false},
-      {t:'IR 720 nm',s:'Kızılötesi spektrum geçirir',ok:false}
+    q: 'Gece sokakta neon tabelalar ve sıcak kafe ışıkları önünde portre çekiyorsun; dijital keskinliği yumuşatıp sinematik bir hale istiyorsun.',
+    ctx: 'Işık kaynaklarının etrafında film görüntüsüne yakın kremsi bir parıltı hedefliyorsun.',
+    opts: [
+      { t: 'CPL Polarize', s: 'Kontrastı artırır', ok: false },
+      { t: 'Black Mist (1/4 veya 1/8)', s: 'Parlak ışıklara sinematik hale verir', ok: true },
+      { t: 'ND1000 Filtre', s: 'Pozlamayı dakikalarca uzatır', ok: false },
+      { t: 'IR 720 nm', s: 'Kızılötesi spektrum geçirir', ok: false }
     ],
-    fb:'Tam isabet! Black Mist (difüzyon) filtreleri gece sokak ve portrelerde ışık kaynaklarına yumuşak sinematik bir hale ekler, cilt dokusunu nazikçe yumuşatır.'
+    fb: 'Tam isabet! Black Mist (difüzyon) filtreleri gece sokak ve portrelerde ışık kaynaklarına yumuşak sinematik bir hale ekler, cilt dokusunu nazikçe yumuşatır.'
   },
   {
-    q:'Yanında makro lens yok; 50 mm objektifinle çiçeğin üzerindeki uğur böceğini çok daha yakından ve ışık kaybı olmadan çekmek istiyorsun.',
-    ctx:'En pratik ve hafif optik filtre çözümü hangisi?',
-    opts:[
-      {t:'Akromatik Close-Up (+4)',s:'Minimum netleme mesafesini kısaltır, 0 stop kayıp',ok:true},
-      {t:'GND Soft 2 Stop',s:'Gökyüzünü dengeler',ok:false},
-      {t:'UV Filtre',s:'Yalnızca ön camı korur',ok:false},
-      {t:'Yıldız (4x) Filtre',s:'Işın efekti ekler',ok:false}
+    q: 'Yanında makro lens yok; 50 mm objektifinle çiçeğin üzerindeki arıyı çok daha yakından ve ışık kaybı olmadan çekmek istiyorsun.',
+    ctx: 'En pratik ve hafif optik filtre çözümü hangisi?',
+    opts: [
+      { t: 'Akromatik Close-Up (+4)', s: 'Minimum netleme mesafesini kısaltır, 0 stop kayıp', ok: true },
+      { t: 'GND Soft 2 Stop', s: 'Gökyüzünü dengeler', ok: false },
+      { t: 'UV Filtre', s: 'Yalnızca ön camı korur', ok: false },
+      { t: 'Yıldız (4x) Filtre', s: 'Işın efekti ekler', ok: false }
     ],
-    fb:'Doğru! Akromatik Close-Up mercek, mevcut lensinin önüne vidalanarak sıfır ışık kaybıyla büyütme sağlar ve köşe keskinliğini korur.'
+    fb: 'Doğru! Akromatik Close-Up mercek, mevcut lensinin önüne vidalanarak sıfır ışık kaybıyla büyütme sağlar ve köşe keskinliğini korur.'
   },
   {
-    q:'Fırtınalı bir günde dalgaların sıçradığı kayalık kıyıda çekim yapıyorsun; tuzlu su damlacıklarından ön lens camını koruman gerekiyor.',
-    ctx:'Görüntü kalitesini bozmadan fiziksel kalkan oluşturmak için hangi tercihi yaparsın?',
-    opts:[
-      {t:'Ucuz kaplamasız UV filtre',s:'En ekonomik cam',ok:false},
-      {t:'Çok kaplamalı (MRC) UV / Koruyucu',s:'Yansıma yapmadan ön camı korur',ok:true},
-      {t:'Black Mist 1/2',s:'Yoğun sis efekti verir',ok:false},
-      {t:'ND1000',s:'10 stop karartır',ok:false}
+    q: 'Fırtınalı bir günde dalgaların sıçradığı kayalık kıyıda çekim yapıyorsun; tuzlu su damlacıklarından ön lens camını koruman gerekiyor.',
+    ctx: 'Görüntü kalitesini bozmadan fiziksel kalkan oluşturmak için hangi tercihi yaparsın?',
+    opts: [
+      { t: 'Ucuz kaplamasız UV filtre', s: 'En ekonomik cam', ok: false },
+      { t: 'Çok kaplamalı (MRC) UV / Koruyucu', s: 'Yansıma yapmadan ön camı korur', ok: true },
+      { t: 'Black Mist 1/2', s: 'Yoğun sis efekti verir', ok: false },
+      { t: 'ND1000', s: '10 stop karartır', ok: false }
     ],
-    fb:'Doğru! Tuzlu serpinti ve kumda kaliteli çok kaplamalı (MRC) bir UV/koruyucu filtre ön elemanı güvende tutarken ters ışıkta ghosting ve kontrast kaybını önler.'
+    fb: 'Doğru! Tuzlu serpinti ve kumda kaliteli çok kaplamalı (MRC) bir UV/koruyucu filtre ön elemanı güvende tutarken ters ışıkta ghosting ve kontrast kaybını önler.'
   },
   {
-    q:'Güneşli bir parkta yeşil ağaçların kar gibi bembeyaz, mavi gökyüzü ve gölün ise kapkara çıktığı sürreal bir manzara üretmek istiyorsun.',
-    ctx:'“Wood Etkisi” adı verilen bu görünüm hangi filtreyle elde edilir?',
-    opts:[
-      {t:'CPL Polarize',s:'Yeşili daha koyu yeşil yapar',ok:false},
-      {t:'Kızılötesi (IR 720nm / 850nm)',s:'Klorofilin yansıttığı kızılötesini kaydeder',ok:true},
-      {t:'GND Reverse',s:'Ufuktaki güneşi kısar',ok:false},
-      {t:'Yıldız (8x) Filtre',s:'Nokta ışıklara ışın ekler',ok:false}
+    q: 'Güneşli bir parkta yeşil ağaçların kar gibi bembeyaz, mavi gökyüzü ve gölün ise kapkara çıktığı sürreal bir manzara üretmek istiyorsun.',
+    ctx: '“Wood Etkisi” adı verilen bu görünüm hangi filtreyle elde edilir?',
+    opts: [
+      { t: 'CPL Polarize', s: 'Yeşili daha koyu yeşil yapar', ok: false },
+      { t: 'Kızılötesi (IR 720nm / 850nm)', s: 'Klorofilin yansıttığı kızılötesini kaydeder', ok: true },
+      { t: 'GND Reverse', s: 'Ufuktaki güneşi kısar', ok: false },
+      { t: 'Yıldız (8x) Filtre', s: 'Nokta ışıklara ışın ekler', ok: false }
     ],
-    fb:'Bravo! Kızılötesi (IR) filtre görünür ışığı kesip 720 nm ve üstünü geçirir; güneş altındaki yeşil yapraklar kızılötesini yoğun yansıttığı için bembeyaz parlar.'
+    fb: 'Bravo! Kızılötesi (IR) filtre görünür ışığı kesip 720 nm ve üstünü geçirir; güneş altındaki yeşil yapraklar kızılötesini yoğun yansıttığı için bembeyaz parlar.'
   },
   {
-    q:'Gece aydınlatılmış bir köprü ve şehir ışıklarında, her sokak lambasından düzenli 6 kollu parlak ışınlar çıksın istiyorsun.',
-    ctx:'Diyaframı f/16’ya kısmadan, doğrudan açık diyaframda bile güçlü ışın efekti hangi filtreyle alınır?',
-    opts:[
-      {t:'Yıldız (Cross Screen · 6x) Filtre',s:'Mikro oyuklu camla 6 kollu ışın üretir',ok:true},
-      {t:'Black Mist 1/8',s:'Yumuşak dairesel hale verir',ok:false},
-      {t:'ND64 Filtre',s:'6 stop ışık azaltır',ok:false},
-      {t:'Close-Up +2',s:'Yakın odaklama sağlar',ok:false}
+    q: 'Gece aydınlatılmış bir köprü ve şehir ışıklarında, her sokak lambasından düzenli 6 kollu parlak ışınlar çıksın istiyorsun.',
+    ctx: 'Diyaframı f/16’ya kısmadan, doğrudan açık diyaframda bile güçlü ışın efekti hangi filtreyle alınır?',
+    opts: [
+      { t: 'Yıldız (Cross Screen · 6x) Filtre', s: 'Mikro oyuklu camla 6 kollu ışın üretir', ok: true },
+      { t: 'Black Mist 1/8', s: 'Yumuşak dairesel hale verir', ok: false },
+      { t: 'ND64 Filtre', s: '6 stop ışık azaltır', ok: false },
+      { t: 'Close-Up +2', s: 'Yakın odaklama sağlar', ok: false }
     ],
-    fb:'Doğru! Yıldız (Cross) filtresi üzerindeki mikroskobik çizgi ızgarası sayesinde nokta ışık kaynaklarını 4, 6 veya 8 kollu yıldızlara dönüştürür; halkayı çevirerek kolların açısını ayarlayabilirsin.'
+    fb: 'Doğru! Yıldız (Cross) filtresi üzerindeki mikroskobik çizgi ızgarası sayesinde nokta ışık kaynaklarını 4, 6 veya 8 kollu yıldızlara dönüştürür; halkayı çevirerek kolların açısını ayarlayabilirsin.'
   }
 ];
 
-let qIdx=0,qScore=0,qDone=false;
-function renderQuiz(){
-  const item=QUIZ[qIdx];qDone=false;
-  $('quizStep').textContent=`Senaryo ${qIdx+1} / ${QUIZ.length}`;
-  $('quizScore').textContent=qScore;
-  $('quizQuestion').textContent=item.q;
-  $('quizContext').textContent=item.ctx;
-  $('quizFb').hidden=true;$('quizNext').hidden=true;
-  const box=$('quizOpts');box.replaceChildren();
-  item.opts.forEach(opt=>{
-    const b=document.createElement('button');b.type='button';b.className='q-opt';
-    b.innerHTML=`<strong>${opt.t}</strong><small>${opt.s}</small>`;
-    b.onclick=()=>{
-      if(qDone)return;qDone=true;
-      if(opt.ok)qScore++;
-      $('quizScore').textContent=qScore;
-      [...box.children].forEach((btn,i)=>{
-        btn.disabled=true;
-        if(item.opts[i].ok)btn.classList.add('is-right');
-        else if(btn===b)btn.classList.add('is-wrong');
+let qIdx = 0, qScore = 0, qDone = false;
+function renderQuiz() {
+  const item = QUIZ[qIdx]; qDone = false;
+  $('quizStep').textContent = `Senaryo ${qIdx + 1} / ${QUIZ.length}`;
+  $('quizScore').textContent = qScore;
+  $('quizQuestion').textContent = item.q;
+  $('quizContext').textContent = item.ctx;
+  $('quizFb').hidden = true; $('quizNext').hidden = true;
+  const box = $('quizOpts'); box.replaceChildren();
+  item.opts.forEach(opt => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'q-opt';
+    b.innerHTML = `<strong>${opt.t}</strong><small>${opt.s}</small>`;
+    b.onclick = () => {
+      if (qDone) return; qDone = true;
+      if (opt.ok) qScore++;
+      $('quizScore').textContent = qScore;
+      [...box.children].forEach((btn, i) => {
+        btn.disabled = true;
+        if (item.opts[i].ok) btn.classList.add('is-right');
+        else if (btn === b) btn.classList.add('is-wrong');
       });
-      const fb=$('quizFb');fb.hidden=false;
-      fb.className='quiz-fb '+(opt.ok?'ok':'err');
-      fb.innerHTML=`<strong>${opt.ok?'✓ Doğru seçim!':'✕ Bu sahne için daha uygun bir filtre var.'}</strong> ${item.fb}`;
-      $('quizNext').hidden=false;
-      $('quizNext').textContent=qIdx<QUIZ.length-1?'Sonraki Senaryo →':`Tamamlandı (${qScore}/${QUIZ.length}) · Tekrar Dene`;
+      const fb = $('quizFb'); fb.hidden = false;
+      fb.className = 'quiz-fb ' + (opt.ok ? 'ok' : 'err');
+      fb.innerHTML = `<strong>${opt.ok ? '✓ Doğru seçim!' : '✕ Bu sahne için daha uygun bir filtre var.'}</strong> ${item.fb}`;
+      $('quizNext').hidden = false;
+      $('quizNext').textContent = qIdx < QUIZ.length - 1 ? 'Sonraki Senaryo →' : `Tamamlandı (${qScore}/${QUIZ.length}) · Tekrar Dene`;
     };
     box.append(b);
   });
 }
-$('quizNext').onclick=()=>{
-  if(qIdx<QUIZ.length-1){qIdx++;renderQuiz()}
-  else{qIdx=0;qScore=0;renderQuiz()}
+$('quizNext').onclick = () => {
+  if (qIdx < QUIZ.length - 1) { qIdx++; renderQuiz(); }
+  else { qIdx = 0; qScore = 0; renderQuiz(); }
 };
-$('quizRestart').onclick=()=>{qIdx=0;qScore=0;renderQuiz()};
+$('quizRestart').onclick = () => { qIdx = 0; qScore = 0; renderQuiz(); };
 
-/* Başlat */
-buildControls();buildInfo();updateCalc();renderQuiz();drawAll();
+buildControls(); buildInfo(); updateCalc(); renderQuiz(); drawAll();
 requestAnimationFrame(loop);
+})();
 </script>
 </body>
 </html>

@@ -1,680 +1,581 @@
-<!doctype html>
-<html lang="tr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sensör Boyutları ve Çarpan Faktörü Simülatörü · Uygar Güzel</title>
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sensör Boyutları ve Çarpan · Uygar Güzel Fotoğraf Akademisi</title>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<meta name="description" content="Orta Format, Full Frame, APS-C (1.5× / 1.6×), Micro Four Thirds, 1 inç ve telefon sensörlerinde gerçek görüş açısı, eşdeğer odak ve alan derinliği farkını canlı incele.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<meta name="description" content="Orta Format, Full Frame, APS-C (1.5× / 1.6×), Micro Four Thirds ve 1 inç sensörlerde gerçek görüş açısı, eşdeğer odak ve alan derinliği farkını 3B vadi sahnesinde incele.">
 <style>
-*{box-sizing:border-box}
-:root{
- --bg:#101211;--card:#171a18;--card2:#1e221f;--line:#2d322e;
- --ink:#f5f2eb;--muted:#b2b6ae;--gold:#e8c288;--ok:#6fd195;--warn:#f0a85b;--err:#ef7c6d;--sky:#6fb8ff;
- --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
- --serif:'Iowan Old Style',Baskerville,Georgia,serif;
-}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.52 system-ui,-apple-system,sans-serif;color-scheme:dark;min-height:100dvh}
+:root{--sans:'DM Sans',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--serif:'Iowan Old Style','Baskerville','Palatino Linotype',Georgia,serif}
+*{box-sizing:border-box;font-size:inherit}
+html{background:#121413}
+body{margin:0;min-height:100dvh;--bg:#121413;--panel:#1b1e1c;--card:#232724;--fg:#f6f3eb;--muted:#a4a8a2;--gold:#e3c18c;--green:#6ee09a;--sky:#7ec4ff;--warn:#f5a957;--err:#f07b6e;--line:rgba(255,255,255,.11);--line2:rgba(255,255,255,.18);background:var(--bg);color:var(--fg);font:13px/1.35 var(--sans);-webkit-font-smoothing:antialiased;color-scheme:dark}
+body.light{--bg:#eeede7;--panel:#f8f7f2;--card:#efede6;--fg:#181a17;--muted:#5e625b;--gold:#8b5d22;--green:#197a54;--sky:#1d67a8;--warn:#b36413;--err:#b8382c;--line:rgba(24,26,23,.12);--line2:rgba(24,26,23,.22);color-scheme:light}
+main{width:min(1440px,96%);margin:8px auto 22px}
+small,em,summary{color:var(--gold)}
+p{margin:0}
 a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 [hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
-/* Sticky Üst Bar */
-#ugTop{position:sticky;top:0;isolation:isolate;z-index:65;width:100%;background:#141614;color:#faf8f3;border-bottom:1px solid #ffffff1c;box-shadow:0 6px 20px rgba(0,0,0,.24);font:14px/1.3 system-ui,sans-serif}
-#ugTop .ugHead{display:grid;grid-template-columns:1fr minmax(0,auto) 1fr;align-items:center;gap:15px;width:100%;max-width:1520px;min-height:66px;padding:9px clamp(16px,3vw,44px);margin:auto}
-#ugTop .ugHome,#ugTop .ugBack{display:flex;align-items:center;padding:4px 0;white-space:nowrap}
-#ugTop .ugHome{justify-self:end}
-#ugTop .ug-name{color:#ddbf91;font:italic 400 clamp(20px,1.8vw,26px)/1.2 var(--serif);letter-spacing:-.02em}
-#ugTop .ugBack{justify-self:start;gap:9px;font:500 14px/1.3 system-ui;color:#cccac5}
-#ugTop .ugBack svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6}
-#ugTop .ugBack:hover,#ugTop .ugHome:hover .ug-name{color:#ffe1ac}
-#ugTop .modules{position:relative;justify-self:center;text-align:center}
-#ugTop summary{display:flex;align-items:center;justify-content:center;gap:10px;list-style:none;cursor:pointer}
-#ugTop summary::-webkit-details-marker{display:none}
-#ugTop summary:after{content:'';width:8px;height:8px;border:solid #dbbb88;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);flex:none}
-#ugTop details[open] summary:after{transform:translateY(3px) rotate(225deg)}
-#ugTop .ugTitle{margin:0;font:500 clamp(21px,2.2vw,33px)/1.14 var(--serif);letter-spacing:-.024em}
-#ugTop .ugTitle em{font-style:italic;color:#debf90}
-#ugTop .ugMenu{position:absolute;z-index:10;top:calc(100% + 7px);left:50%;transform:translateX(-50%);width:min(330px,92vw);max-height:66dvh;overflow:auto;padding:6px;background:#202320;border:1px solid #ffffff2b;box-shadow:0 16px 40px #0008;border-radius:10px}
-#ugTop .ugMenu a{display:block;text-align:left;font:14px/1.35 system-ui;color:#f2efe8;padding:10px 12px;border-radius:5px}
-#ugTop .ugMenu a:is(:hover,:focus,[aria-current]){color:#efcd98;background:#ffffff10}
-#ugTop .ugTools{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;padding:6px 10px;background:#1a1c1a;border-top:1px solid #ffffff12}
-#ugTop .ugTools button{min-height:30px;padding:5px 12px;font:500 12px/1.3 system-ui;border-radius:6px;background:#ffffff08;color:#f2eee7;border:1px solid #ffffff2e}
-#ugTop .ugTools button[aria-pressed=true]{background:var(--gold);color:#141614;border-color:var(--gold);font-weight:700}
+/* Kompakt Üst Araç Çubuğu & Sahne Şeridi */
+.top-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;padding:6px 10px;background:var(--panel);border:1px solid var(--line);border-radius:11px;margin:0 0 8px}
+.top-tools button{min-height:29px;padding:4.5px 11px;font-size:11.8px;font-weight:500}
+.tool-sep{width:1px;height:16px;background:var(--line2);margin:0 2px}
+nav{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:6px 10px;background:var(--panel);border:1px solid var(--line);border-radius:11px;margin:0 0 8px}
+nav small{font:700 10px/1.2 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-right:3px}
+button{font:inherit;font-size:12px;font-weight:500;color:var(--fg);background:var(--card);border:1px solid var(--line2);padding:5px 10.5px;border-radius:8px;cursor:pointer;max-width:100%;transition:background .15s,color .15s,border-color .15s}
+button:hover,button.on,button[aria-pressed=true]{background:var(--gold);color:#141614;border-color:var(--gold);font-weight:600}
+body.light button:hover,body.light button.on,body.light button[aria-pressed=true]{color:#fff}
+.push{margin-left:auto}
+.btn-accent{background:rgba(110,224,154,.12);border-color:rgba(110,224,154,.38);color:var(--green);font-weight:600}
+.btn-accent:hover,.btn-accent[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#101713}
+body.light .btn-accent{background:rgba(25,122,84,.09);border-color:rgba(25,122,84,.34);color:var(--green)}
+body.light .btn-accent:hover,body.light .btn-accent[aria-pressed=true]{background:var(--green);color:#fff}
 
-main{max-width:1380px;margin:0 auto;padding:18px clamp(14px,2.8vw,32px) 56px}
+.view-tabs{display:flex;gap:4px;margin-left:auto;background:var(--card);padding:3px;border-radius:8px;border:1px solid var(--line)}
+.view-tabs button{padding:4px 9px;font-size:11.2px;border:0;background:transparent;border-radius:6px;color:var(--muted)}
+.view-tabs button:hover{color:var(--fg);background:var(--panel)}
+.view-tabs button[aria-pressed=true]{background:var(--gold);color:#141614;font-weight:700}
+body.light .view-tabs button[aria-pressed=true]{color:#fff}
 
 /* Görev Barı */
-.mission-bar{background:var(--card);border:1px solid #524733;border-radius:14px;padding:14px 18px;margin-bottom:15px}
-.mission-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
-.mission-pills{display:flex;gap:6px;flex-wrap:wrap}
-.mission-pills button{padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:#1f2320;color:#d6d2c9;font:600 12px/1.2 system-ui}
-.mission-pills button.is-on{background:var(--gold);color:#141614;border-color:var(--gold)}
-.mission-pills button.is-done{border-color:rgba(111,209,149,.65);color:var(--ok)}
-.mission-pills button.is-on.is-done{background:var(--ok);color:#0f1a13;border-color:var(--ok)}
-.mission-body{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
-.mission-body h2{margin:0 0 3px;font:500 18px/1.25 var(--serif);color:#faf6ee}
-.mission-body p{margin:0;font-size:13.5px;color:#d4d0c7}
-.mission-status{padding:7px 12px;border-radius:8px;font:600 12.5px/1.35 system-ui;background:#232724;border:1px solid var(--line);color:#ddd9cf;max-width:340px}
-.mission-status.ok{background:rgba(111,209,149,.13);border-color:rgba(111,209,149,.55);color:#bdf3d0}
+.mission-bar{background:var(--panel);border:1px solid rgba(227,193,140,.42);border-radius:11px;padding:9px 13px;margin:0 0 8px}
+.mission-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.mission-pills{display:flex;gap:5px;flex-wrap:wrap}
+.mission-pills button{padding:3.5px 9px;border-radius:999px;font-size:11px;background:var(--card);border:1px solid var(--line2)}
+.mission-pills button.is-on{background:var(--gold);color:#141614;border-color:var(--gold);font-weight:700}
+.mission-pills button.is-done{border-color:var(--green);color:var(--green)}
+.mission-pills button.is-on.is-done{background:var(--green);color:#101713;border-color:var(--green)}
+body.light .mission-pills button.is-on,body.light .mission-pills button.is-on.is-done{color:#fff}
+.mission-body{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding-top:6px;border-top:1px solid var(--line)}
+.mission-body h2{margin:0 0 2px;font:500 15.5px/1.22 var(--serif);color:var(--fg)}
+.mission-body p{margin:0;font-size:12.2px;color:var(--muted)}
+.mission-status{padding:6px 10px;border-radius:8px;font:600 11.4px/1.3 var(--sans);background:var(--card);border:1px solid var(--line2);max-width:300px}
+.mission-status.ok{background:rgba(110,224,154,.14);border-color:rgba(110,224,154,.48);color:var(--green)}
 
-/* Sahne Seçim Şeridi */
-.scene-strip{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-.scene-btns{display:flex;gap:7px;flex-wrap:wrap}
-.sbtn{padding:8px 13px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:#dedad1;font:600 12.5px/1.2 system-ui}
-.sbtn:hover{border-color:#7d6b4e}
-.sbtn[aria-pressed=true]{border-color:var(--gold);background:rgba(232,194,136,.15);color:var(--gold)}
+/* Kompakt 3 Sütun: Sol Ayarlar | Orta Geniş 3B Vizör | Sağ Eşdeğer Kartlar + 1:1 Sensör Ölçeği */
+.desk{display:grid;grid-template-columns:clamp(284px,23.5vw,328px) minmax(0,1fr) clamp(214px,17.5vw,252px);gap:11px;align-items:stretch}
 
-/* Ana 2 Sütun */
-.stage{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(350px,1fr);gap:16px;align-items:start}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+aside{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:9px;display:flex;flex-direction:column;gap:7px;height:100%}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 2px 5px;border-bottom:1px solid var(--line)}
+.panel-head b{font:700 10px/1.2 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
+.val-pill{font:700 10.6px/1.1 var(--sans);font-variant-numeric:tabular-nums;padding:2.5px 7px;border-radius:999px;border:1px solid rgba(227,193,140,.35);color:var(--gold);background:rgba(227,193,140,.13);white-space:nowrap}
 
-/* Sol Görsel Alan: Çerçeve Haritası + Seçili Kadraj */
-.view-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px;background:#141715;border-bottom:1px solid var(--line)}
-.view-bar strong{font:600 13.5px/1.2 system-ui;color:#faf6ee}
-.view-bar small{font:600 11.5px/1.2 var(--mono);color:var(--gold)}
+.ctrl-card{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:8px 9px;display:flex;flex-direction:column;gap:6px}
+.ctrl-card.is-sens{border-left:3px solid var(--gold)}
+.ctrl-card.is-lens{border-left:3px solid var(--sky)}
+.ctrl-card.is-note{border-left:3px solid var(--green);margin-top:auto;flex:1;justify-content:center}
+.ctrl-top{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.ctrl-lbl{font:700 9.8px/1.2 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 
-.dual-view{display:grid;grid-template-columns:1.25fr 1fr;gap:12px;padding:14px;background:#111412}
-.frame-box{display:flex;flex-direction:column;gap:7px}
-.frame-box span{font:700 10.5px/1.2 var(--mono);letter-spacing:.08em;color:#aeb3ab;text-transform:uppercase;display:flex;justify-content:space-between}
-.frame-box span b{color:var(--gold)}
-.frame-box canvas{display:block;width:100%;aspect-ratio:4/3;border-radius:9px;background:#0a0b0a;border:1px solid #2d332e}
-
-/* Fiziksel Sensör Ölçek Diyagramı (mm) */
-.mm-section{padding:13px 15px 15px;border-top:1px solid var(--line);background:#151816}
-.mm-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px;flex-wrap:wrap}
-.mm-head strong{font:600 13.5px/1.2 system-ui;color:#faf6ee}
-.mm-head small{font:600 11.5px/1.2 var(--mono);color:#aeb3ab}
-#mmCanvas{display:block;width:100%;height:132px;border-radius:9px;background:#101311;border:1px solid #282d29}
-
-/* Sağ Panel: Sensör Seçici + Odak/Diyafram + Canlı Hesap */
-.ctrl-body{padding:15px 16px 16px;display:flex;flex-direction:column;gap:13px}
-.sensor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-.sens-btn{display:flex;flex-direction:column;gap:2px;text-align:left;padding:9px 11px;border-radius:10px;border:1.5px solid #303631;background:#1c201d;position:relative;transition:all .15s}
-.sens-btn:before{content:'';position:absolute;left:0;top:0;bottom:0;width:3.5px;border-radius:10px 0 0 10px;background:var(--sc)}
-.sens-btn:hover{border-color:#786c58}
-.sens-btn[aria-pressed=true]{border-color:var(--sc);background:#232824;box-shadow:0 0 0 1px var(--sc)}
-.sens-btn strong{font:600 13px/1.2 system-ui;color:#faf6ee;padding-left:4px}
-.sens-btn small{font:600 11px/1.25 var(--mono);color:#aeb3ab;padding-left:4px}
+.sensor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4.5px}
+.sens-btn{display:flex;flex-direction:column;gap:1px;text-align:left;padding:6px 8px;border-radius:8px;border:1.5px solid var(--line2);background:var(--panel);position:relative;overflow:hidden}
+.sens-btn::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3.5px;background:var(--sc)}
+.sens-btn strong{font:600 11px/1.15 var(--sans);color:var(--fg);padding-left:4px}
+.sens-btn small{font:600 9.6px/1.15 var(--sans);color:var(--muted);padding-left:4px;font-variant-numeric:tabular-nums}
+.sens-btn:hover,.sens-btn[aria-pressed=true]{background:var(--panel);border-color:var(--sc);box-shadow:0 0 0 1px var(--sc);color:var(--fg)}
+.sens-btn[aria-pressed=true] strong{color:var(--fg)}
 .sens-btn[aria-pressed=true] small{color:var(--sc)}
+body.light .sens-btn:hover,body.light .sens-btn[aria-pressed=true]{color:var(--fg)}
+body.light .sens-btn[aria-pressed=true] strong{color:var(--fg)}
 
-.ctrl-card{padding:11px 12px;border-radius:10px;background:#141715;border:1px solid #2b302c;display:flex;flex-direction:column;gap:7px}
-.ctrl-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.ctrl-head label{font:700 11px/1.2 var(--mono);letter-spacing:.07em;color:#aeb3ab;text-transform:uppercase}
-.ctrl-val{font:700 16px/1 var(--mono);color:var(--gold)}
-.pill-row{display:flex;gap:5px;flex-wrap:wrap}
-.pill-row button{flex:1;min-width:46px;padding:6px 5px;border-radius:7px;border:1px solid #343a35;background:#1d211e;color:#dcd8cf;font:600 12px/1 var(--mono)}
-.pill-row button:hover{border-color:var(--gold)}
-.pill-row button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#131514}
+.slider-block{display:flex;flex-direction:column;gap:3px}
+input[type=range]{width:100%;appearance:none;height:6px;border-radius:999px;background:var(--line2);cursor:pointer;margin:2px 0}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:14px;height:14px;border-radius:50%;background:#faf6ee;border:2px solid #141614;box-shadow:0 0 0 1.5px var(--gold);cursor:ew-resize}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#faf6ee;border:2px solid #141614}
+.ticks{display:flex;justify-content:space-between;font:600 9.4px/1 var(--sans);color:var(--muted);font-variant-numeric:tabular-nums}
 
-/* Canlı Hesaplama Özeti */
-.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.calc-box{padding:10px 11px;border-radius:10px;background:#141715;border:1px solid #2d332e}
-.calc-box small{display:block;font:700 10px/1.2 var(--mono);color:#9ea39b;letter-spacing:.07em;text-transform:uppercase;margin-bottom:4px}
-.calc-box strong{display:block;font:700 19px/1.15 var(--mono);color:var(--gold)}
-.calc-box span{display:block;font:500 11.5px/1.35 system-ui;color:#c3c0b8;margin-top:3px}
+#mentorNote{font-size:11.4px;line-height:1.42;color:var(--muted)}
+#mentorNote b{color:var(--fg)}
 
-.note-box{padding:10px 12px;border-radius:9px;background:#201d16;border-left:3px solid var(--gold);font-size:13px;line-height:1.48;color:#f0e3c6}
-.note-box b{color:var(--gold)}
+/* Orta: Ferah 3B Vizör */
+figure{margin:0;min-width:0;background:#0d100f;border:1px solid var(--line);border-radius:13px;overflow:hidden;display:flex;flex-direction:column;height:100%}
+.vf-wrap{position:relative;flex:1;background:#0a0c0b;display:flex;align-items:center;justify-content:center;overflow:hidden;min-height:400px}
+.vf-wrap.is-split{display:grid;grid-template-columns:1.15fr 1fr;gap:2px;background:#090b0a;align-items:stretch}
+.vf-pane{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;min-width:0;width:100%;height:100%}
+.vf-pane canvas{display:block;width:100%;height:100%;object-fit:contain}
+.vf-wrap:not(.is-split) .vf-pane[hidden]{display:none}
+.pane-chip{position:absolute;top:10px;left:10px;padding:4px 9px;border-radius:7px;background:rgba(12,15,14,.84);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.16);color:#f6f3eb;font:700 10.6px/1.2 var(--sans);pointer-events:none}
+.pane-chip b{color:#f0ca8b}
 
-.foot-note{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:#8e948c}
-#toTop{position:fixed;right:20px;bottom:22px;z-index:55;width:42px;height:42px;border-radius:999px;border:1px solid #e8c28866;background:rgba(20,22,20,.92);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:18px;opacity:0;pointer-events:none;transition:opacity .2s}
-#toTop.is-show{opacity:1;pointer-events:auto}
+/* Görselin Altına Gömülü Formül Şeridi */
+.vf-formula{position:absolute;left:12px;right:12px;bottom:10px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;pointer-events:none}
+.f-chip{padding:5px 11px;border-radius:8px;background:rgba(12,15,14,.84);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.16);color:#f6f3eb;font:700 11.4px/1.15 var(--sans);font-variant-numeric:tabular-nums}
+.f-chip.gold{border-color:rgba(227,193,140,.55);color:#f0ca8b}
 
-@media(max-width:1040px){.stage{grid-template-columns:1fr}}
-@media(max-width:700px){
-  #ugTop .ugHead{grid-template-columns:1fr 1fr;gap:2px 6px;padding:6px 14px 10px}
-  #ugTop .ugHome{grid-area:1/2}
-  #ugTop .modules{grid-area:2/1/3/3}
-  .dual-view{grid-template-columns:1fr}
-  .mission-body{grid-template-columns:1fr}
+/* Sağ Sütun: 4 Kompakt Eşdeğer Kart + 1:1 mm Fiziksel Sensör Kutusu */
+.right-col{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:8px;display:flex;flex-direction:column;gap:6px;height:100%}
+.right-head{font:700 9.6px/1.2 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--gold);padding:0 2px 4.5px;border-bottom:1px solid var(--line);text-align:center}
+.calc-stack{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.calc-box{padding:7px 7px;border-radius:8px;background:var(--card);border:1px solid var(--line);text-align:center}
+.calc-box small{display:block;font:700 8.6px/1.15 var(--sans);color:var(--muted);letter-spacing:.07em;text-transform:uppercase;margin-bottom:2px}
+.calc-box strong{display:block;font:700 14.5px/1.15 var(--sans);font-variant-numeric:tabular-nums;color:var(--gold)}
+.calc-box span{display:block;font:500 9.8px/1.25 var(--sans);color:var(--muted);margin-top:2px}
+
+.mm-card{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:8px 8px 7px;display:flex;flex-direction:column;gap:5px;flex:1;justify-content:center}
+.mm-card-top{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.mm-card-top small{font:700 9px/1.15 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--gold)}
+.mm-card-top span{font:600 9.6px/1.1 var(--sans);color:var(--muted);font-variant-numeric:tabular-nums}
+#mmCanvas{display:block;width:100%;height:142px;border-radius:7px;background:#0e1110;border:1px solid rgba(255,255,255,.08)}
+.mm-sub{font-size:10.4px;color:var(--muted);text-align:center;line-height:1.32}
+
+.help-box{margin-top:10px;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:10px 14px;width:100%}
+.help-box summary{cursor:pointer;font-weight:600;font-size:13px}
+.help-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:16px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.help-col h3{margin:0 0 7px;font:500 15.5px/1.25 var(--serif);color:var(--gold)}
+.help-col ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;line-height:1.45;font-size:12.5px}
+.help-col dl{margin:0;display:grid;gap:6px}
+.help-col dt{font-weight:700;color:var(--gold);font-size:12.5px}
+.help-col dd{margin:1px 0 0;opacity:.92;line-height:1.42;font-size:12.5px}
+.help-col a{color:var(--gold);text-decoration:underline;text-underline-offset:2px}
+
+@media(max-width:1180px){
+ .desk{grid-template-columns:clamp(270px,30vw,320px) minmax(0,1fr)}
+ .right-col{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;height:auto}
+ .right-head{display:none}
 }
-
-/* === MOBIL SABIT ONIZLEME === */
-@media(max-width:1040px){
-  #ugTop{position:static}
-  .stage>section.panel{position:sticky;top:0;z-index:25;box-shadow:0 12px 26px rgba(0,0,0,.62)}
+@media(max-width:860px){
+ .desk{grid-template-columns:1fr}
+ figure{order:-1}
+ aside,.right-col{height:auto;grid-template-columns:1fr}
+ .vf-wrap.is-split{grid-template-columns:1fr}
+ .help-grid,.mission-body{grid-template-columns:1fr}
+ nav small{display:none}
+ .view-tabs{margin-left:0}
 }
-@media(max-width:700px){
-  .wrap{padding:10px 10px 36px}
-  .stage>section.panel{margin-inline:-10px;border-radius:0 0 12px 12px;border-left:0;border-right:0}
-  .dual-view{grid-template-columns:1fr 1fr!important;gap:6px;padding:8px}
-  .dual-view canvas{max-height:20dvh;object-fit:contain}
-  .mm-section{padding:6px 10px 8px}
-  .mm-head{margin-bottom:4px}
-  .mm-head strong,.mm-head small{font-size:10.5px}
-  #mmCanvas{height:64px}
-}
-
 </style>
-<link rel="stylesheet" href="sim-ortak.css">
-</head>
+<style>#ugTop{position:relative;isolation:isolate;z-index:45;box-sizing:border-box;display:block;flex:none;width:100%;margin:0;padding:0;background:#141614;color:#faf8f3;border:0;border-bottom:1px solid #ffffff1c;overflow:visible;font:14px/1.3 var(--sans)}
+#ugTop *{box-sizing:border-box}
+#ugTop .ugHead{display:grid;grid-template-columns:1fr minmax(0,auto) 1fr;align-items:center;gap:14px;width:100%;max-width:1600px;min-height:60px;padding:8px clamp(16px,3vw,44px);margin:auto}
+#ugTop .ugHome,#ugTop .ugBack{margin:0;border:0;background:none;display:flex;align-items:center;padding:4px 0;text-decoration:none;white-space:nowrap;min-height:32px;width:auto}
+#ugTop .ugHome{justify-self:end}
+#ugTop .ug-name{color:#ddbf91;font:italic 400 clamp(19px,1.8vw,25px)/1.2 var(--serif);letter-spacing:-.02em}
+#ugTop .ugBack{justify-self:start;gap:9px;font:500 13.5px/1.3 var(--sans);color:#cccac5}
+#ugTop .ugBack svg{display:block;flex:none;width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6}
+#ugTop .ugBack:hover,#ugTop .ugHome:hover .ug-name{color:#ffe1ac}
+#ugTop .modules{display:block;position:relative;min-width:0;max-width:50vw;width:fit-content;justify-self:center;text-align:center;padding:0;border:0;margin:0;background:none;overflow:visible}
+#ugTop summary{display:flex;align-items:center;justify-content:center;padding:2px 0;gap:10px;list-style:none;cursor:pointer;border:0;background:none;color:#faf8f3}
+#ugTop summary::-webkit-details-marker{display:none}
+#ugTop summary:after{content:'';display:block;width:8px;height:8px;border:solid #dbbb88;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);flex:none;margin:0}
+#ugTop details[open] summary:after{transform:translateY(3px) rotate(225deg)}
+#ugTop .ugTitle{margin:0;font:500 clamp(21px,2.2vw,32px)/1.1 var(--serif);letter-spacing:-.025em;color:#faf8f3}
+#ugTop .ugTitle em{font-style:italic;color:#debf90}
+#ugTop .ugMenu{position:absolute;z-index:20;top:calc(100% + 8px);left:50%;transform:translateX(-50%);width:min(330px,90vw);padding:6px;background:#202320;border:1px solid #ffffff2b;box-shadow:0 16px 40px #0008;border-radius:10px}
+#ugTop .ugMenu a{display:block;text-align:left;font:14px/1.35 var(--sans);color:#f2efe8;padding:9px 12px;border-radius:5px;text-decoration:none}
+#ugTop .ugMenu a:is(:hover,:focus,[aria-current]){color:#efcd98;background:#ffffff10}
+@media(max-width:760px){#ugTop .ugHead{grid-template-columns:1fr 1fr;gap:4px 8px;padding:6px 14px 9px}#ugTop .ugHome{grid-area:1/2}#ugTop .modules{grid-area:2/1/3/3;max-width:96vw}#ugTop .ugTitle{font-size:21px}#ugTop .ug-name{font-size:18px}}
+</style>
 <body>
-<header id="ugTop"><div class="ugHead">
+<header id="ugTop">
+ <div class="ugHead">
   <a class="ugBack" href="../egitim.html#akademi"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg>Simülatörler</a>
   <details class="modules">
-    <summary><h1 class="ugTitle">Sensör Boyutları ve <em>Çarpan</em></h1></summary>
-    <div class="ugMenu">
-      <a href="../akademi/alan-derinligi.html">Diyafram ve Alan Derinliği</a>
-      <a href="../akademi/enstantane-ve-hareket.html">Enstantane ve Hareket</a>
-      <a href="../akademi/iso.html">ISO ve Görüntü Gürültüsü</a>
-      <a href="../akademi/pozlama-ucgeni.html">Pozlama Üçgeni</a>
-      <a href="../akademi/portre-isigi.html">Portre ve Yapay Işık (Stüdyo)</a>
-      <a href="../akademi/odak-perspektif.html">Odak Uzaklığı ve Perspektif</a>
-      <a href="../akademi/saat-kelvin.html">Saat ve Kelvin (Beyaz Dengesi)</a>
-      <a href="../akademi/netleme-simulatoru.html">Netleme ve Konu Takibi</a>
-      <a href="../akademi/olcum-simulatoru.html">Ölçüm Modları</a>
-      <a href="../akademi/histogram-simulatoru.html">Histogram ve Detay Kaybı</a>
-      <a href="../akademi/cekim-modlari.html">Çekim Modları (P / A / S / M)</a>
-      <a href="../akademi/sensor-simulatoru.html" aria-current="page">Sensör Boyutları ve Çarpan</a>
-    </div>
+   <summary><h1 class="ugTitle">Sensör Boyutları ve <em>Çarpan</em></h1></summary>
+   <div class="ugMenu">
+    <a href="alan-derinligi.html">Diyafram ve Alan Derinliği</a>
+    <a href="enstantane-ve-hareket.html">Enstantane ve Hareket</a>
+    <a href="iso.html">ISO ve Görüntü Gürültüsü</a>
+    <a href="pozlama-ucgeni.html">Pozlama Üçgeni</a>
+    <a href="portre-isigi.html">Portre ve Yapay Işık (Stüdyo)</a>
+    <a href="odak-perspektif.html">Odak Uzaklığı ve Perspektif</a>
+    <a href="saat-kelvin.html">Saat ve Kelvin (Beyaz Dengesi)</a>
+    <a href="netleme-simulatoru.html">Netleme ve Konu Takibi</a>
+    <a href="olcum-simulatoru.html">Ölçüm Modları</a>
+    <a href="histogram-simulatoru.html">Histogram ve Detay Kaybı</a>
+    <a href="cekim-modlari.html">Çekim Modları (P / A / S / M)</a>
+    <a href="sensor-simulatoru.html" aria-current="page">Sensör Boyutları ve Çarpan</a>
+   </div>
   </details>
   <a class="ugHome" href="../index.html" aria-label="Uygar Güzel · Ana sayfa"><span class="ug-name">Uygar Güzel</span></a>
-</div>
-<div class="ugTools">
-  <button type="button" id="btnMissionToggle" aria-pressed="true">🎯 6 Görev Modu</button>
-  <button type="button" id="btnShowAll" aria-pressed="true">📐 Tüm Çerçeveleri Üst Üste Göster</button>
-  <button type="button" onclick="document.body.classList.toggle('light')">◐ Tema</button>
-  <button type="button" onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()">⛶ Sunum</button>
-  <a href="sensor-ders-notu.html" target="_blank" rel="noopener noreferrer" style="padding:5px 11px;border-radius:6px;border:1px solid #ffffff2e;background:#ffffff08;font:500 12px/1.3 system-ui;color:#ebca94">Ders 15’i Oku ↗</a>
-</div>
+ </div>
 </header>
 
 <main>
-  <!-- 6 Görev Barı -->
-  <section class="mission-bar" id="missionBar">
-    <div class="mission-top">
-      <div class="mission-pills" id="missionPills"></div>
-      <span style="font:700 12px var(--mono);color:var(--gold)" id="missionScore">0 / 6 Görev</span>
+ <div class="top-tools">
+  <button type="button" id="themeBtn">◐ Tema</button>
+  <button type="button" id="fullBtn">⛶ Sunum</button>
+  <button type="button" id="btnReset">↺ Sıfırla</button>
+  <span class="tool-sep" aria-hidden="true"></span>
+  <button type="button" id="btnFreeMode" aria-pressed="true">Serbest İnceleme</button>
+  <button type="button" id="btnMissionToggle" aria-pressed="false">6 Pratik Görev</button>
+  <span class="tool-sep" aria-hidden="true"></span>
+  <button type="button" class="btn-accent" id="btnShowAll" aria-pressed="false">Tüm Çerçeveleri Göster</button>
+ </div>
+
+ <nav aria-label="Sahne ve görünüm seçimi" id="sceneBtns">
+  <small>Sahne</small>
+  <button type="button" class="on" data-sc="vadi">Doğa Vadisi</button>
+  <div class="view-tabs" role="group" aria-label="Görünüm modu">
+   <button type="button" data-view="map" aria-pressed="true">Çerçeve Haritası</button>
+   <button type="button" data-view="crop" aria-pressed="false">Çekilen Kare</button>
+   <button type="button" data-view="split" aria-pressed="false">Yan Yana</button>
+  </div>
+ </nav>
+
+ <section class="mission-bar" id="missionBar" hidden>
+  <div class="mission-top">
+   <div class="mission-pills" id="missionPills"></div>
+   <span style="font:700 11.5px/1 var(--sans);color:var(--gold)" id="missionScore">0 / 6 Görev</span>
+  </div>
+  <div class="mission-body">
+   <div><h2 id="mTitle">—</h2><p id="mDesc">—</p></div>
+   <div class="mission-status" id="mStatus">Sensör ve lens seçerek görevi tamamla.</div>
+  </div>
+ </section>
+
+ <!-- Kompakt 3 Sütun: Sol Ayarlar | Orta Geniş 3B Vadi | Sağ Eşdeğer Değerler + 1:1 Sensör -->
+ <div class="desk">
+  <aside>
+   <div class="panel-head">
+    <b>Çekim Ayarları</b>
+    <span class="val-pill" id="topBadge">1.00× · FF</span>
+   </div>
+
+   <div class="ctrl-card is-sens">
+    <div class="ctrl-top"><span class="ctrl-lbl">1 · Sensör Boyutu</span></div>
+    <div class="sensor-grid" id="sensorGrid"></div>
+   </div>
+
+   <div class="ctrl-card is-lens">
+    <div class="ctrl-top">
+     <span class="ctrl-lbl">2 · Objektif Odağı (Gerçek)</span>
+     <span class="val-pill" id="valFocal">50 mm</span>
     </div>
-    <div class="mission-body">
-      <div><h2 id="mTitle">—</h2><p id="mDesc">—</p></div>
-      <div class="mission-status" id="mStatus">Sensör ve lens seçerek görevi tamamla.</div>
+    <div class="slider-block">
+     <input type="range" id="focalRange" min="0" max="6" step="1" value="3" aria-label="Objektif odak uzaklığı">
+     <div class="ticks"><span>16</span><span>24</span><span>35</span><span>50</span><span>85</span><span>135</span><span>200</span></div>
     </div>
+
+    <div class="ctrl-top" style="margin-top:4px">
+     <span class="ctrl-lbl">3 · Diyafram (Bokeh)</span>
+     <span class="val-pill" id="valAp">f/2.8</span>
+    </div>
+    <div class="slider-block">
+     <input type="range" id="apRange" min="0" max="7" step="1" value="3" aria-label="Diyafram değeri">
+     <div class="ticks"><span>1.4</span><span>1.8</span><span>2</span><span>2.8</span><span>4</span><span>5.6</span><span>8</span><span>11</span></div>
+    </div>
+   </div>
+
+   <div class="ctrl-card is-note">
+    <div class="ctrl-top"><span class="ctrl-lbl">Sensör Özeti</span></div>
+    <div id="mentorNote"></div>
+   </div>
+  </aside>
+
+  <figure>
+   <div class="vf-wrap" id="vfWrap">
+    <div class="vf-pane" id="paneMap">
+     <canvas id="mapCanvas" width="880" height="660" aria-label="Geniş 3B vadi üzerinde sensör çerçeve haritası"></canvas>
+     <span class="pane-chip">ÇERÇEVE HARİTASI · <b>Dış Sınır: Orta Format</b></span>
+    </div>
+    <div class="vf-pane" id="paneCrop" hidden>
+     <canvas id="cropCanvas" width="800" height="600" aria-label="Seçili sensörün çektiği kadraj"></canvas>
+     <span class="pane-chip">ÇEKİLEN KARE · <b id="cropBadge">Full Frame (1.0×)</b></span>
+    </div>
+    <div class="vf-formula">
+     <span class="f-chip gold" id="topFormula">50 mm × 1.00 = 50 mm (FF Eşdeğeri)</span>
+    </div>
+   </div>
+  </figure>
+
+  <section class="right-col" aria-label="Eşdeğer odak, bokeh ve fiziksel boyut">
+   <div class="right-head">Eşdeğer Hesap</div>
+   <div class="calc-stack">
+    <div class="calc-box">
+     <small>FF Eşdeğer Odak</small>
+     <strong id="outEqFocal">50 mm</strong>
+     <span id="outFovNote">Referans tam kare</span>
+    </div>
+    <div class="calc-box">
+     <small>Eşdeğer Bokeh</small>
+     <strong id="outEqAp">f/2.8</strong>
+     <span id="outApNote">Işık yine f/2.8</span>
+    </div>
+    <div class="calc-box">
+     <small>Sensör Alanı</small>
+     <strong id="outArea">%100</strong>
+     <span id="outMmSize">36 × 24 mm</span>
+    </div>
+    <div class="calc-box">
+     <small>Düşük Işık</small>
+     <strong id="outNoise">0.0 EV</strong>
+     <span id="outNoiseNote">FF referans</span>
+    </div>
+   </div>
+
+   <div class="mm-card">
+    <div class="mm-card-top">
+     <small>1:1 Fiziksel Boyut</small>
+     <span id="mmDimTag">36.0 × 24.0 mm</span>
+    </div>
+    <canvas id="mmCanvas" width="240" height="146" aria-label="Full Frame ile seçili sensörün milimetre karşılaştırması"></canvas>
+    <p class="mm-sub" id="mmCompareTxt">Alan: 864 mm² (Full Frame’in %100’ü)</p>
+   </div>
   </section>
-
-  <!-- Sahne Seçimi -->
-  <div class="scene-strip">
-    <div class="scene-btns" id="sceneBtns">
-      <button type="button" class="sbtn" data-sc="draw" aria-pressed="true">🎨 Çizim: Ölçekli Meydan</button>
-      <button type="button" class="sbtn" data-sc="mountain" aria-pressed="false">🏔️ Fotoğraf: Dağın Eteğinde</button>
-      <button type="button" class="sbtn" data-sc="street" aria-pressed="false">🏛️ Fotoğraf: Hanlar Sokağı</button>
-    </div>
-    <span style="font:600 12px system-ui;color:#aeb3ab">Büyük sensör = daha GENİŞ görüş açısı · Küçük sensör = merkezden KIRPAR (daralır)</span>
-  </div>
-
-  <div class="stage">
-    <!-- SOL: GÖRÜŞ AÇISI HARİTASI + CANLI KADRAJ + 1:1 MM SENSÖR ÖLÇEĞİ -->
-    <section class="panel">
-      <div class="view-bar">
-        <strong>Aynı Objektif, Farklı Sensör: Görüş Açısı Karşılaştırması</strong>
-        <small id="topFormula">50 mm × 1.00 = 50 mm (FF Eşdeğeri)</small>
-      </div>
-
-      <div class="dual-view">
-        <div class="frame-box">
-          <span>GENİŞ SAHNE ÇERÇEVE HARİTASI <b id="mapRefLbl">Dış Sınır: Orta Format</b></span>
-          <canvas id="mapCanvas" width="600" height="450"></canvas>
-        </div>
-        <div class="frame-box">
-          <span>SEÇİLİ SENSÖRÜN ÇEKTİĞİ KARE <b id="cropBadge">Full Frame (1.0×)</b></span>
-          <canvas id="cropCanvas" width="480" height="360"></canvas>
-        </div>
-      </div>
-
-      <div class="mm-section">
-        <div class="mm-head">
-          <strong>1:1 Orantılı Fiziksel Sensör Boyutu (Milimetre)</strong>
-          <small id="mmCompareTxt">36.0 × 24.0 mm · Alan: 864 mm² (FF’in %100’ü)</small>
-        </div>
-        <canvas id="mmCanvas" width="760" height="132"></canvas>
-      </div>
-    </section>
-
-    <!-- SAĞ: SENSÖR & OBJEKTİF KONTROLLERİ + CANLI HESAPLAYICI -->
-    <aside class="panel">
-      <div class="ctrl-body">
-        <div>
-          <label style="display:block;font:700 11px var(--mono);color:#aeb3ab;letter-spacing:.08em;margin-bottom:7px">1. SENSÖR BOYUTU SEÇ</label>
-          <div class="sensor-grid" id="sensorGrid"></div>
-        </div>
-
-        <div class="ctrl-card">
-          <div class="ctrl-head">
-            <label>2. GERÇEK OBJEKTİF ODAĞI (ÜSTÜNDE YAZAN)</label>
-            <span class="ctrl-val" id="valFocal">50 mm</span>
-          </div>
-          <div class="pill-row" id="focalPills"></div>
-        </div>
-
-        <div class="ctrl-card">
-          <div class="ctrl-head">
-            <label>3. OBJEKTİF DİYAFRAMI (BOKEH EŞDEĞERİ)</label>
-            <span class="ctrl-val" id="valAp">f/2.8</span>
-          </div>
-          <div class="pill-row" id="apPills"></div>
-        </div>
-
-        <div class="calc-grid">
-          <div class="calc-box">
-            <small>FF EŞDEĞER ODAK</small>
-            <strong id="outEqFocal">50 mm</strong>
-            <span id="outFovNote">Referans tam kare görüşü</span>
-          </div>
-          <div class="calc-box">
-            <small>EŞDEĞER BOKEH (ALAN DERİNLİĞİ)</small>
-            <strong id="outEqAp">f/2.8</strong>
-            <span id="outApNote">Pozlama ışığı yine f/2.8 kalır!</span>
-          </div>
-          <div class="calc-box">
-            <small>SENSÖR ALANI (FF’E GÖRE)</small>
-            <strong id="outArea">%100</strong>
-            <span id="outMmSize">36.0 × 24.0 mm</span>
-          </div>
-          <div class="calc-box">
-            <small>DÜŞÜK IŞIK AVANTAJI</small>
-            <strong id="outNoise">0.0 EV</strong>
-            <span id="outNoiseNote">Full Frame referans noktası</span>
-          </div>
-        </div>
-
-        <div class="note-box" id="mentorNote"></div>
-      </div>
-    </aside>
-  </div>
-
-  <details class="help-box"><summary>Yardım · Simülatör Kılavuzu &amp; Terimler Sözlüğü</summary>
-<div class="help-grid">
- <div class="help-col">
-  <h3>Nasıl Kullanılır?</h3>
-  <ul>
-   <li><b>Sensör seç:</b> <b>Orta Format (0,79×), Full Frame (1×), APS-C (1,5× / 1,6×), Micro Four Thirds (2×)</b> ve <b>1 inç (2,7×)</b> sensörleri arasında geçiş yap.</li>
-   <li><b>Aynı objektifle görüş farkını gör:</b> Odak uzaklığını ve diyaframı değiştirerek aynı lensin küçük sensörde kadrajı nasıl daralttığını (kırptığını) canlı incele.</li>
-   <li><b>Çerçeveleri üst üste gör:</b> Üst çubuktaki <em>Tüm Çerçeveleri Üst Üste Göster</em> düğmesiyle bütün sensör boyutlarının aynı sahnedeki kadraj sınırlarını tek bakışta kıyasla.</li>
-   <li><b>6 Görev Modu:</b> Eşdeğer odak uzaklığı, sensör alanı ve eşdeğer alan derinliği (bokeh) kavramlarını 6 pratik görevle pekiştir.</li>
-  </ul>
  </div>
- <div class="help-col">
-  <h3>Temel Sensör Terimleri</h3>
-  <dl>
-   <div><dt>Çarpan Faktörü (Crop Factor)</dt><dd>Sensörün köşegeninin Full Frame’e (36×24 mm) oranıdır. Çarpan büyüdükçe aynı lens daha dar (yakınlaşmış) bir görüş açısı verir.</dd></div>
-   <div><dt>35 mm Eşdeğer Odak</dt><dd>Objektifin odak uzaklığı × çarpan faktörüdür. Örneğin APS-C (1,5×) gövdedeki 35 mm lens, Full Frame’de ~52,5 mm’lik bir görüş açısı sunar.</dd></div>
-   <div><dt>Orta Format (0,79×)</dt><dd>Full Frame’den daha büyük sensördür; bu yüzden aynı odak uzaklığındaki objektifle Full Frame’den daha <b>geniş</b> görür.</dd></div>
-   <div><dt>Eşdeğer Alan Derinliği</dt><dd>Aynı kadrajı elde etmek için küçük sensörde geri yürümek veya daha kısa odak kullanmak gerekir; bu nedenle büyük sensörler aynı f değerinde daha sığ alan derinliği (daha güçlü bokeh) verir.</dd></div>
-  </dl>
- </div>
-</div>
-</details>
+
+ <details class="help-box"><summary>Yardım · Simülatör Kılavuzu &amp; Terimler Sözlüğü</summary>
+  <div class="help-grid">
+   <div class="help-col">
+    <h3>Nasıl Kullanılır?</h3>
+    <ul>
+     <li><b>Sensör değiştir, kadrajı izle:</b> Aynı noktadan aynı lensle bakarken <b>Orta Format</b> balonu ve çiçekleri bile içine alır; <b>APS-C</b> sincap ve tavşanı kenarda bırakır; <b>1 İnç</b> ise yalnızca merkezdeki mavi kuşa odaklanır!</li>
+     <li><b>Görünüm sekmeleri:</b> <em>Çerçeve Haritası</em> ile kırpma sınırını, <em>Çekilen Kare</em> ile makinenin vizör sonucunu, <em>Yan Yana</em> ile ikisini birlikte gör.</li>
+     <li><b>Objektif &amp; Diyafram sürgüleri:</b> Gerçek odak uzaklığını ve diyaframı değiştirip sağdaki 35 mm eşdeğer odak ve eşdeğer bokeh değerlerini izle.</li>
+     <li><b>6 Pratik Görev:</b> Üst araç çubuğundan görev modunu açarak çarpan faktörünü uygulamalı pekiştir.</li>
+    </ul>
+   </div>
+   <div class="help-col">
+    <h3>Temel Sensör Terimleri</h3>
+    <dl>
+     <div><dt>Çarpan Faktörü (Crop Factor)</dt><dd>Sensörün köşegeninin Full Frame’e (36×24 mm) oranıdır. Çarpan büyüdükçe aynı lens daha dar bir görüş açısı verir.</dd></div>
+     <div><dt>35 mm Eşdeğer Odak</dt><dd>Objektifin odak uzaklığı × çarpan faktörüdür. Örneğin APS-C (1,5×) gövdedeki 35 mm lens, Full Frame’de ~52,5 mm gibi görür.</dd></div>
+     <div><dt>Orta Format (0,79×)</dt><dd>Full Frame’den daha büyük sensördür; bu yüzden aynı odak uzaklığındaki objektifle Full Frame’den daha <b>geniş</b> görür.</dd></div>
+     <div><dt>İlgili Ders Notu</dt><dd><a href="sensor-ders-notu.html">Sensör Boyutları ve Çarpan Ders Notu</a></dd></div>
+    </dl>
+   </div>
+  </div>
+ </details>
 </main>
-
-<button type="button" id="toTop" aria-label="Yukarı çık">↑</button>
 
 <script>
 (() => {
-  'use strict';
-  const topD = document.querySelector('#ugTop details');
-  if (topD) document.addEventListener('click', e => { if (!topD.contains(e.target) || e.target.closest('.ugMenu a')) topD.open = false; });
-  const toTop = document.getElementById('toTop');
-  window.addEventListener('scroll', () => toTop.classList.toggle('is-show', window.scrollY > 260), { passive: true });
-  toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+ 'use strict';
+ const $ = id => document.getElementById(id);
+ const topD = document.querySelector('#ugTop details');
+ if (topD) {
+  document.addEventListener('click', e => { if (!topD.contains(e.target) || e.target.closest('.ugMenu a')) topD.open = false; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && topD.open) topD.open = false; });
+ }
 
-  // Gerçek fiziksel sensör verileri (Orta Format en büyük -> Telefon en küçük!)
-  const FF_DIAG = Math.hypot(36.0, 24.0); // 43.2666 mm
-  const FF_AREA = 36.0 * 24.0;            // 864 mm²
+ const FF_AREA = 36.0 * 24.0;
+ const SENSORS = [
+  { id: 'mf',    name: 'Orta Format',     w: 44.0, h: 33.0, crop: 0.79, color: '#e3c18c', note: 'Full Frame’den %26 daha GENİŞ görür; sol üstteki balondan ön plandaki papatyalara kadar tüm vadiyi içine alır.' },
+  { id: 'ff',    name: 'Full Frame',      w: 36.0, h: 24.0, crop: 1.00, color: '#6ee09a', note: 'Tüm odak çarpanlarının referansıdır (1.0×). 50 mm objektif tam 50 mm görüş açısıyla sincap, tavşan, değirmen ve evi dengeli çerçeveler.' },
+  { id: 'apsc',  name: 'APS-C (1.5×)',    w: 23.5, h: 15.6, crop: 1.52, color: '#7ec4ff', note: 'Full Frame’in merkezini 1.5× kırpar: 35 mm klasik ~50 mm gibi, 50 mm ise ~75 mm portre gibi görür (kano ve yelkenli öne çıkar).' },
+  { id: 'canon', name: 'APS-C (Canon)',   w: 22.3, h: 14.9, crop: 1.61, color: '#b4a5ff', note: 'Canon APS-C sensörü 1.6× çarpanlıdır; 50 mm objektif tam 80 mm portre açısına dönüşür.' },
+  { id: 'mft',   name: 'Micro 4/3',       w: 17.3, h: 13.0, crop: 2.00, color: '#f5a957', note: 'Tam 2.0× çarpan: 200 mm tele objektif kompakt gövdede 400 mm kuş/vahşi yaşam erişimi sağlar!' },
+  { id: 'inch1', name: '1 İnç (Kompakt)', w: 13.2, h: 8.8,  crop: 2.73, color: '#f07b6e', note: '2.7× çarpan nedeniyle aynı lens yalnızca merkezdeki mavi kuşa yakınlaşır; geniş açı için ~9 mm gibi çok kısa lens gerekir.' }
+ ];
+ const FOCALS = [16, 24, 35, 50, 85, 135, 200];
+ const APERTURES = [1.4, 1.8, 2.0, 2.8, 4.0, 5.6, 8.0, 11];
 
-  const SENSORS = [
-    { id: 'mf',    name: 'Orta Format (GFX)',   w: 44.0, h: 33.0, crop: 0.79, color: '#e8c288', note: 'Full Frame’den %26 daha GENİŞ görür; olağanüstü dinamik aralık ve yumuşak alan derinliği sunar.' },
-    { id: 'ff',    name: 'Full Frame (35 mm)',  w: 36.0, h: 24.0, crop: 1.00, color: '#6fd195', note: 'Tüm odak uzaklığı çarpanlarının referansıdır (1.0×). 50 mm objektif tam 50 mm gibi görünür.' },
-    { id: 'apsc',  name: 'APS-C (Sony/Nik/Fuji)', w: 23.5, h: 15.6, crop: 1.52, color: '#6fb8ff', note: 'Full Frame kadrajın merkezini 1.5× kırpar: 35 mm objektif klasik ~50 mm gibi, 50 mm ise ~75 mm portre gibi görür.' },
-    { id: 'canon', name: 'APS-C (Canon)',       w: 22.3, h: 14.9, crop: 1.61, color: '#a59bf5', note: 'Canon APS-C sensörü 1.6× çarpanlıdır; 50 mm objektif tam 80 mm portre açısına dönüşür.' },
-    { id: 'mft',   name: 'Micro Four Thirds',   w: 17.3, h: 13.0, crop: 2.00, color: '#f0a85b', note: 'Tam 2.0× çarpan: 200 mm tele objektif kompakt gövdede 400 mm kuş/spor erişimi sağlar!' },
-    { id: 'inch1', name: '1 İnç (Kompakt/Drone)', w: 13.2, h: 8.8, crop: 2.73, color: '#ef7c6d', note: '2.7× çarpan nedeniyle geniş açı elde etmek için çok kısa gerçek odak uzaklıkları (~9 mm) kullanılır.' }
-  ];
+ const MISSIONS = [
+  { title: 'Görev 1 · Orta Format Full Frame’den Geniş Görür!', desc: '50 mm objektifi Orta Format (0.79×) gövdeye tak ve eşdeğer odağın ~39.5 mm’ye düşerek balonu bile kadraja aldığını gör.', setup: { sensId: 'ff', focalIdx: 3, apIdx: 3, showAll: false }, check: st => st.sensId === 'mf' && FOCALS[st.focalIdx] === 50 },
+  { title: 'Görev 2 · APS-C’de Klasik 50 mm Açısını Bul', desc: 'APS-C (1.5×) gövdede Full Frame’deki ~50 mm doğal görüş açısını yakalamak için hangi gerçek odak uzaklığını seçmelisin?', setup: { sensId: 'apsc', focalIdx: 3, apIdx: 3, showAll: false }, check: st => st.sensId === 'apsc' && FOCALS[st.focalIdx] === 35 },
+  { title: 'Görev 3 · Vahşi Yaşamda 400 mm Erişim (MFT 2×)', desc: 'Micro 4/3 (2.0×) gövdeyi seç ve uygun tele objektifle tam 400 mm eşdeğer odak uzaklığına ulaş!', setup: { sensId: 'ff', focalIdx: 4, apIdx: 4, showAll: false }, check: st => st.sensId === 'mft' && FOCALS[st.focalIdx] === 200 },
+  { title: 'Görev 4 · Canon APS-C ile 80 mm Portre Açısı', desc: 'Canon APS-C (1.6×) gövdede 50 mm objektifin yaklaşık 80 mm klasik portre açısına nasıl dönüştüğünü gör.', setup: { sensId: 'ff', focalIdx: 2, apIdx: 1, showAll: false }, check: st => st.sensId === 'canon' && FOCALS[st.focalIdx] === 50 },
+  { title: 'Görev 5 · APS-C’de Full Frame f/2.8 Bokehine Yaklaş', desc: 'APS-C (1.5×) gövdede eşdeğer alan derinliğini Full Frame f/2.8 civarına getirmek için hangi diyafram gerekir?', setup: { sensId: 'apsc', focalIdx: 3, apIdx: 4, showAll: false }, check: st => st.sensId === 'apsc' && (APERTURES[st.apIdx] === 1.8 || APERTURES[st.apIdx] === 2.0) },
+  { title: 'Görev 6 · Büyükten Küçüğe Tüm Çerçeveleri Kıyasla', desc: '“Tüm Çerçeveleri Göster” açıkken 1 İnç (2.7×) sensörü seçip yalnızca merkezdeki mavi kuşun kaldığını incele.', setup: { sensId: 'mf', focalIdx: 3, apIdx: 3, showAll: false }, check: st => st.sensId === 'inch1' && st.showAll }
+ ];
 
-  const FOCALS = [16, 24, 35, 50, 85, 135, 200];
-  const APERTURES = [1.4, 1.8, 2.0, 2.8, 4.0, 5.6, 8.0, 11];
+ const state = { sensId: 'apsc', focalIdx: 3, apIdx: 3, view: 'map', showAll: false, missionOn: false, mIdx: 0, solved: new Set() };
+ let vadiImg = null;
 
-  const MISSIONS = [
-    {
-      title: 'Görev 1 · Orta Format Full Frame’den Geniş Görür!',
-      desc: '50 mm objektifi Orta Format (0.79×) gövdeye tak ve eşdeğer odağın ~39.5 mm’ye düşerek Full Frame’den daha GENİŞ gördüğünü kanıtla.',
-      setup: { sensId: 'ff', focal: 50, ap: 2.8, showAll: true },
-      check: st => st.sensId === 'mf' && st.focal === 50
-    },
-    {
-      title: 'Görev 2 · APS-C’de Klasik 50 mm Açısını Bul',
-      desc: 'APS-C (1.5×) gövdede Full Frame’deki ~50 mm doğal görüş açısını yakalamak için hangi gerçek odak uzaklığını (objektifi) seçmelisin?',
-      setup: { sensId: 'apsc', focal: 50, ap: 2.8, showAll: true },
-      check: st => st.sensId === 'apsc' && st.focal === 35
-    },
-    {
-      title: 'Görev 3 · Vahşi Yaşamda 400 mm Erişim (MFT 2×)',
-      desc: 'Micro Four Thirds (2.0×) gövdeyi seç ve uygun tele objektifle tam 400 mm eşdeğer odak uzaklığına ulaş!',
-      setup: { sensId: 'ff', focal: 85, ap: 4.0, showAll: true },
-      check: st => st.sensId === 'mft' && st.focal === 200
-    },
-    {
-      title: 'Görev 4 · Canon APS-C ile 80 mm Portre Açısı',
-      desc: 'Canon APS-C (1.6×) gövdede 50 mm objektifin yaklaşık 80 mm klasik portre açısına nasıl dönüştüğünü gör.',
-      setup: { sensId: 'ff', focal: 35, ap: 1.8, showAll: true },
-      check: st => st.sensId === 'canon' && st.focal === 50
-    },
-    {
-      title: 'Görev 5 · APS-C’de Full Frame f/2.8 Bokehine Yaklaş',
-      desc: 'APS-C (1.5×) gövde seçiliyken eşdeğer alan derinliğini (bokeh) Full Frame f/2.8 civarına (f/2.7–f/3.0) getirmek için hangi objektif diyaframı gerekir?',
-      setup: { sensId: 'apsc', focal: 50, ap: 4.0, showAll: false },
-      check: st => st.sensId === 'apsc' && (st.ap === 1.8 || st.ap === 2.0)
-    },
-    {
-      title: 'Görev 6 · Büyükten Küçüğe Tüm Çerçeveleri Kıyasla',
-      desc: 'Üstteki "Tüm Çerçeveleri Üst Üste Göster" düğmesi açıkken 1 İnç (2.7×) sensörü seçip Orta Format ile arasındaki devasa kadraj farkını incele.',
-      setup: { sensId: 'mf', focal: 50, ap: 2.8, showAll: false },
-      check: st => st.sensId === 'inch1' && st.showAll
-    }
-  ];
+ const mapCanvas = $('mapCanvas'), mapCtx = mapCanvas.getContext('2d');
+ const cropCanvas = $('cropCanvas'), cropCtx = cropCanvas.getContext('2d');
+ const mmCanvas = $('mmCanvas'), mmCtx = mmCanvas.getContext('2d');
+ const masterC = document.createElement('canvas'); masterC.width = 880; masterC.height = 660;
+ const masterCtx = masterC.getContext('2d');
 
-  const state = {
-    sensId: 'ff', focal: 50, ap: 2.8, scene: 'draw', showAll: true,
-    missionOn: true, mIdx: 0, solved: new Set()
-  };
+ const getSensor = id => SENSORS.find(s => s.id === id) || SENSORS[1];
 
-  // Fotoğraf önbelleği
-  const photos = { mountain: null, street: null };
-  function loadPhoto(key, src) {
-    const im = new Image();
-    im.onload = () => { photos[key] = im; if (state.scene === key) drawAll(); };
-    im.src = src;
-  }
-  loadPhoto('mountain', '../assets/photos/dagin-eteginde.jpg');
-  loadPhoto('street', '../assets/photos/hanlar-sokagi.webp');
+ function drawMasterScene() {
+  const W = 880, H = 660;
+  masterCtx.fillStyle = '#0c0f0e'; masterCtx.fillRect(0, 0, W, H);
+  if (!vadiImg) return;
+  const iw = vadiImg.naturalWidth || vadiImg.width, ih = vadiImg.naturalHeight || vadiImg.height;
+  const ir = iw / ih, cr = W / H;
+  let sx = 0, sy = 0, sw = iw, sh = ih;
+  if (ir > cr) { sw = sh * cr; sx = (iw - sw) / 2; }
+  else { sh = sw / cr; sy = (ih - sh) / 2; }
+  masterCtx.drawImage(vadiImg, sx, sy, sw, sh, 0, 0, W, H);
+ }
 
-  const mapCanvas = document.getElementById('mapCanvas');
-  const mapCtx = mapCanvas.getContext('2d');
-  const cropCanvas = document.getElementById('cropCanvas');
-  const cropCtx = cropCanvas.getContext('2d');
-  const mmCanvas = document.getElementById('mmCanvas');
-  const mmCtx = mmCanvas.getContext('2d');
+ function drawAll() {
+  drawMasterScene();
+  const sel = getSensor(state.sensId), W = 880, H = 660;
+  mapCtx.clearRect(0, 0, W, H);
+  mapCtx.drawImage(masterC, 0, 0);
 
-  // Ana temiz sahne tamponu (Orta Format = 100% tam sahne)
-  const masterC = document.createElement('canvas'); masterC.width = 600; masterC.height = 450;
-  const masterCtx = masterC.getContext('2d');
+  const selW = (sel.w / 44.0) * W, selH = (sel.h / 33.0) * H;
+  const selX = (W - selW) / 2, selY = (H - selH) / 2;
 
-  function drawMasterScene() {
-    const W = masterC.width, H = masterC.height;
-    masterCtx.clearRect(0, 0, W, H);
+  // Seçili sensör dışı yumuşak karartma
+  mapCtx.save();
+  mapCtx.fillStyle = 'rgba(8,10,9,.56)';
+  mapCtx.beginPath(); mapCtx.rect(0, 0, W, H); mapCtx.rect(selX, selY, selW, selH); mapCtx.fill('evenodd');
+  mapCtx.restore();
 
-    if (state.scene !== 'draw' && photos[state.scene]) {
-      const im = photos[state.scene];
-      const ir = im.naturalWidth / im.naturalHeight;
-      const cr = W / H;
-      let sx = 0, sy = 0, sw = im.naturalWidth, sh = im.naturalHeight;
-      if (ir > cr) { sw = sh * cr; sx = (im.naturalWidth - sw) / 2; }
-      else { sh = sw / cr; sy = (im.naturalHeight - sh) / 2; }
-      masterCtx.drawImage(im, sx, sy, sw, sh, 0, 0, W, H);
-      return;
-    }
-
-    // Ölçekli Mimari & Manzara Çizimi (Kenarlardaki öğeler Orta Format'ta görünür, küçük sensörde kırpılır!)
-    const g = masterCtx.createLinearGradient(0, 0, 0, H * 0.68);
-    g.addColorStop(0, '#234466'); g.addColorStop(0.65, '#739fc2'); g.addColorStop(1, '#e8caa0');
-    masterCtx.fillStyle = g; masterCtx.fillRect(0, 0, W, H);
-
-    // Güneş (sağ üst — küçük sensörlerde kadraj dışı kalır)
-    masterCtx.fillStyle = '#fff0c2'; masterCtx.beginPath(); masterCtx.arc(520, 74, 24, 0, Math.PI * 2); masterCtx.fill();
-
-    // Uzak dağlar
-    masterCtx.fillStyle = '#314554';
-    masterCtx.beginPath();
-    masterCtx.moveTo(0, H * 0.68); masterCtx.lineTo(95, H * 0.34); masterCtx.lineTo(190, H * 0.56);
-    masterCtx.lineTo(300, H * 0.25); masterCtx.lineTo(420, H * 0.52); masterCtx.lineTo(525, H * 0.32);
-    masterCtx.lineTo(W, H * 0.54); masterCtx.lineTo(W, H); masterCtx.lineTo(0, H); masterCtx.fill();
-
-    // Meydan zemini
-    masterCtx.fillStyle = '#2b322d'; masterCtx.fillRect(0, H * 0.68, W, H * 0.32);
-    masterCtx.strokeStyle = 'rgba(232,194,136,.25)'; masterCtx.lineWidth = 2;
-    masterCtx.beginPath(); masterCtx.moveTo(300, H * 0.68); masterCtx.lineTo(180, H); masterCtx.moveTo(300, H * 0.68); masterCtx.lineTo(420, H); masterCtx.stroke();
-
-    // Sol & Sağ kenar kuleleri (Sadece Orta Format & Full Frame kenarlarında!)
-    masterCtx.fillStyle = '#735846';
-    masterCtx.fillRect(28, 175, 42, 138); // Sol kule (Orta format)
-    masterCtx.fillRect(530, 175, 42, 138); // Sağ kule (Orta format)
-    masterCtx.fillStyle = '#c88c52';
-    masterCtx.beginPath(); masterCtx.moveTo(22, 175); masterCtx.lineTo(49, 136); masterCtx.lineTo(76, 175); masterCtx.fill();
-    masterCtx.beginPath(); masterCtx.moveTo(524, 175); masterCtx.lineTo(551, 136); masterCtx.lineTo(578, 175); masterCtx.fill();
-
-    // Sol & Sağ ağaçlar (FF sınırında)
-    masterCtx.fillStyle = '#1f422b';
-    [118, 482].forEach(tx => {
-      masterCtx.beginPath(); masterCtx.moveTo(tx, 198); masterCtx.lineTo(tx - 26, 305); masterCtx.lineTo(tx + 26, 305); masterCtx.fill();
+  const list = state.showAll ? SENSORS : [getSensor('ff'), sel].filter((v, i, a) => a.indexOf(v) === i);
+  list.forEach(s => {
+   const rw = (s.w / 44.0) * W, rh = (s.h / 33.0) * H, rx = (W - rw) / 2, ry = (H - rh) / 2;
+   const isSel = s.id === sel.id;
+   mapCtx.save();
+   mapCtx.strokeStyle = s.color; mapCtx.lineWidth = isSel ? 3.5 : 1.6;
+   if (!isSel) mapCtx.setLineDash([7, 5]);
+   mapCtx.strokeRect(rx + 1.5, ry + 1.5, rw - 3, rh - 3);
+   mapCtx.setLineDash([]);
+   // Köşe vurguları (yalnızca seçili sensörde)
+   if (isSel) {
+    const cl = 18;
+    mapCtx.strokeStyle = '#ffffff'; mapCtx.lineWidth = 3;
+    [[rx, ry, 1, 1], [rx + rw, ry, -1, 1], [rx, ry + rh, 1, -1], [rx + rw, ry + rh, -1, -1]].forEach(([cx, cy, dx, dy]) => {
+     mapCtx.beginPath(); mapCtx.moveTo(cx + dx * cl, cy); mapCtx.lineTo(cx, cy); mapCtx.lineTo(cx, cy + dy * cl); mapCtx.stroke();
     });
-
-    // Merkez tarihi kemer ve kırmızı paltolu figür (Tüm sensörlerin odak merkezi)
-    masterCtx.fillStyle = '#c8b99e'; masterCtx.fillRect(226, 192, 148, 118);
-    masterCtx.fillStyle = '#242c33';
-    masterCtx.beginPath(); masterCtx.arc(300, 248, 34, Math.PI, 0); masterCtx.lineTo(334, 310); masterCtx.lineTo(266, 310); masterCtx.closePath(); masterCtx.fill();
-    // Kırmızı figür
-    masterCtx.fillStyle = '#de4b3e'; masterCtx.fillRect(292, 266, 16, 34);
-    masterCtx.fillStyle = '#f2caa6'; masterCtx.beginPath(); masterCtx.arc(300, 258, 7, 0, Math.PI * 2); masterCtx.fill();
-  }
-
-  function getSensor(id) { return SENSORS.find(s => s.id === id) || SENSORS[1]; }
-
-  function drawAll() {
-    drawMasterScene();
-    const sel = getSensor(state.sensId);
-    const W = mapCanvas.width, H = mapCanvas.height;
-
-    // 1. Geniş Sahne Haritası (Dış çerçeve = Orta Format 44x33 mm)
-    mapCtx.clearRect(0, 0, W, H);
-    mapCtx.drawImage(masterC, 0, 0);
-
-    // Seçili sensörün dışını hafif karart (kırpılan alanı anında gör!)
-    const selW = (sel.w / 44.0) * W;
-    const selH = (sel.h / 33.0) * H;
-    const selX = (W - selW) / 2;
-    const selY = (H - selH) / 2;
-
-    mapCtx.save();
-    mapCtx.fillStyle = 'rgba(8,10,9,.56)';
-    mapCtx.beginPath();
-    mapCtx.rect(0, 0, W, H);
-    mapCtx.rect(selX, selY, selW, selH);
-    mapCtx.fill('evenodd');
-    mapCtx.restore();
-
-    // Tüm sensör çerçeveleri (veya sadece seçili + FF referansı)
-    const list = state.showAll ? SENSORS : [getSensor('ff'), sel].filter((v, i, a) => a.indexOf(v) === i);
-    list.forEach(s => {
-      const rw = (s.w / 44.0) * W;
-      const rh = (s.h / 33.0) * H;
-      const rx = (W - rw) / 2;
-      const ry = (H - rh) / 2;
-      const isSel = s.id === sel.id;
-      mapCtx.save();
-      mapCtx.strokeStyle = s.color;
-      mapCtx.lineWidth = isSel ? 3 : 1.5;
-      if (!isSel) mapCtx.setLineDash([5, 4]);
-      mapCtx.strokeRect(rx + 1, ry + 1, rw - 2, rh - 2);
-      mapCtx.setLineDash([]);
-      // Etiket
-      mapCtx.font = (isSel ? '700 11.5px' : '600 10px') + ' ui-monospace,monospace';
-      const lbl = `${s.name.split(' ')[0]} (${s.crop}×)`;
-      const tw = mapCtx.measureText(lbl).width + 10;
-      mapCtx.fillStyle = isSel ? s.color : 'rgba(14,16,15,.82)';
-      mapCtx.fillRect(rx + 4, ry + 4, tw, 17);
-      mapCtx.fillStyle = isSel ? '#121412' : s.color;
-      mapCtx.fillText(lbl, rx + 9, ry + 16);
-      mapCtx.restore();
-    });
-
-    // 2. Seçili Sensörün Çektiği Gerçek Kare (Crop Önizlemesi)
-    const CW = cropCanvas.width, CH = cropCanvas.height;
-    cropCtx.clearRect(0, 0, CW, CH);
-    cropCtx.fillStyle = '#0a0b0a'; cropCtx.fillRect(0, 0, CW, CH);
-    // Sensörün gerçek en-boy oranını (4:3 vs 3:2) koruyarak çiz
-    const ar = sel.w / sel.h;
-    let dw = CW, dh = CW / ar;
-    if (dh > CH) { dh = CH; dw = CH * ar; }
-    const dx = (CW - dw) / 2, dy = (CH - dh) / 2;
-    cropCtx.drawImage(masterC, selX, selY, selW, selH, dx, dy, dw, dh);
-    cropCtx.strokeStyle = sel.color; cropCtx.lineWidth = 2.5;
-    cropCtx.strokeRect(dx + 1, dy + 1, dw - 2, dh - 2);
-
-    // 3. 1:1 Orantılı Fiziksel Milimetre Diyagramı
-    const MW = mmCanvas.width, MH = mmCanvas.height;
-    mmCtx.clearRect(0, 0, MW, MH);
-    const scale = 2.55; // 1 mm -> 2.55 px (44mm -> 112px, 33mm -> 84px)
-    const gap = 16;
-    const totalW = SENSORS.reduce((acc, s) => acc + s.w * scale, 0) + gap * (SENSORS.length - 1);
-    let curX = Math.max(12, (MW - totalW) / 2);
-    const baseY = MH - 26;
-    SENSORS.forEach(s => {
-      const bw = s.w * scale, bh = s.h * scale;
-      const by = baseY - bh;
-      const isSel = s.id === sel.id;
-      mmCtx.fillStyle = isSel ? s.color + '33' : '#1b201d';
-      mmCtx.strokeStyle = isSel ? s.color : '#444b45';
-      mmCtx.lineWidth = isSel ? 2.4 : 1.2;
-      mmCtx.fillRect(curX, by, bw, bh);
-      mmCtx.strokeRect(curX, by, bw, bh);
-
-      mmCtx.textAlign = 'center';
-      mmCtx.font = (isSel ? '700 10.5px' : '600 9.5px') + ' ui-monospace,monospace';
-      mmCtx.fillStyle = isSel ? s.color : '#a5aaa2';
-      mmCtx.fillText(`${s.crop}×`, curX + bw / 2, baseY + 14);
-      if (bw >= 44) {
-        mmCtx.fillStyle = isSel ? '#faf6ee' : '#858b84';
-        mmCtx.font = '600 9.5px ui-monospace,monospace';
-        mmCtx.fillText(`${s.w}×${s.h}`, curX + bw / 2, by + bh / 2 + 3);
-      }
-      curX += bw + gap;
-    });
-  }
-
-  function renderControls() {
-    const sel = getSensor(state.sensId);
-    // Sensör kartları
-    const sg = document.getElementById('sensorGrid');
-    sg.innerHTML = SENSORS.map(s => `
-      <button type="button" class="sens-btn" style="--sc:${s.color}" data-sid="${s.id}" aria-pressed="${s.id === state.sensId}">
-        <strong>${s.name}</strong>
-        <small>${s.w}×${s.h} mm · ${s.crop}×</small>
-      </button>`).join('');
-    sg.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
-      state.sensId = b.dataset.sid; syncAll();
-    }));
-
-    // Odak uzaklığı düğmeleri
-    const fp = document.getElementById('focalPills');
-    fp.innerHTML = FOCALS.map(f => `<button type="button" data-f="${f}" aria-pressed="${f === state.focal}">${f}</button>`).join('');
-    fp.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
-      state.focal = Number(b.dataset.f); syncAll();
-    }));
-
-    // Diyafram düğmeleri
-    const ap = document.getElementById('apPills');
-    ap.innerHTML = APERTURES.map(a => `<button type="button" data-a="${a}" aria-pressed="${a === state.ap}">f/${a}</button>`).join('');
-    ap.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
-      state.ap = Number(b.dataset.a); syncAll();
-    }));
-
-    // Hesaplamalar
-    const eqFocal = state.focal * sel.crop;
-    const eqAp = state.ap * sel.crop;
-    const area = sel.w * sel.h;
-    const areaPct = Math.round((area / FF_AREA) * 100);
-    const noiseStops = Math.log2(area / FF_AREA);
-
-    document.getElementById('valFocal').textContent = `${state.focal} mm`;
-    document.getElementById('valAp').textContent = `f/${state.ap}`;
-    document.getElementById('topFormula').textContent = `${state.focal} mm × ${sel.crop.toFixed(2)} = ${eqFocal.toFixed(1)} mm (FF Eşdeğeri)`;
-    document.getElementById('cropBadge').textContent = `${sel.name} (${sel.crop}×)`;
-    document.getElementById('mmCompareTxt').textContent = `${sel.w.toFixed(1)} × ${sel.h.toFixed(1)} mm · Alan: ${Math.round(area)} mm² (FF’in %${areaPct}’i)`;
-
-    document.getElementById('outEqFocal').textContent = `${eqFocal.toFixed(1).replace('.0', '')} mm`;
-    document.getElementById('outFovNote').textContent = sel.crop < 1
-      ? `Full Frame’den %${Math.round((1 / sel.crop - 1) * 100)} daha GENİŞ görüş!`
-      : (sel.crop === 1 ? 'Referans tam kare görüşü' : `Full Frame’e göre ${sel.crop}× daha DAR (yakın) görüş`);
-
-    document.getElementById('outEqAp').textContent = `f/${eqAp.toFixed(1)}`;
-    document.getElementById('outApNote').textContent = `Işık/pozlama hâlâ f/${state.ap}; bokeh FF f/${eqAp.toFixed(1)} gibidir.`;
-
-    document.getElementById('outArea').textContent = `%${areaPct}`;
-    document.getElementById('outMmSize').textContent = `${sel.w} × ${sel.h} mm (${Math.round(area)} mm²)`;
-
-    document.getElementById('outNoise').textContent = `${noiseStops >= 0 ? '+' : ''}${noiseStops.toFixed(1)} EV`;
-    document.getElementById('outNoiseNote').textContent = noiseStops > 0.2
-      ? 'Full Frame’den daha temiz yüksek ISO'
-      : (Math.abs(noiseStops) <= 0.2 ? 'Full Frame referans noktası' : `FF’e göre ~${Math.abs(noiseStops).toFixed(1)} durak daha erken gürültü`);
-
-    document.getElementById('mentorNote').innerHTML = `<b>${sel.name}:</b> ${sel.note}`;
-  }
-
-  function renderMissionBar() {
-    const pills = document.getElementById('missionPills');
-    pills.innerHTML = MISSIONS.map((m, i) => `
-      <button type="button" class="${i === state.mIdx ? 'is-on' : ''} ${state.solved.has(i) ? 'is-done' : ''}" data-mi="${i}">
-        ${state.solved.has(i) ? '✓ ' : ''}Görev ${i + 1}
-      </button>`).join('');
-    pills.querySelectorAll('button').forEach(b => b.addEventListener('click', () => startMission(Number(b.dataset.mi))));
-    document.getElementById('missionScore').textContent = `${state.solved.size} / ${MISSIONS.length} Görev`;
-    const m = MISSIONS[state.mIdx];
-    document.getElementById('mTitle').textContent = m.title;
-    document.getElementById('mDesc').textContent = m.desc;
-
-    const stEl = document.getElementById('mStatus');
-    if (m.check(state)) {
-      state.solved.add(state.mIdx);
-      stEl.className = 'mission-status ok';
-      stEl.textContent = '✓ Görev tamamlandı! Bir sonraki göreve geçebilirsin.';
-      document.getElementById('missionScore').textContent = `${state.solved.size} / ${MISSIONS.length} Görev`;
-    } else {
-      stEl.className = 'mission-status';
-      stEl.textContent = 'Doğru sensör, odak veya diyaframı seçerek görevi tamamla.';
-    }
-  }
-
-  function startMission(idx) {
-    state.mIdx = idx;
-    const s = MISSIONS[idx].setup;
-    state.sensId = s.sensId;
-    state.focal = s.focal;
-    state.ap = s.ap;
-    state.showAll = s.showAll;
-    document.getElementById('btnShowAll').setAttribute('aria-pressed', String(state.showAll));
-    syncAll();
-  }
-
-  function syncAll() {
-    renderControls();
-    drawAll();
-    if (state.missionOn) renderMissionBar();
-  }
-
-  // Üst ve sahne olayları
-  document.querySelectorAll('#sceneBtns button').forEach(b => b.addEventListener('click', () => {
-    state.scene = b.dataset.sc;
-    document.querySelectorAll('#sceneBtns button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    drawAll();
-  }));
-  document.getElementById('btnShowAll').addEventListener('click', e => {
-    state.showAll = !state.showAll;
-    e.currentTarget.setAttribute('aria-pressed', String(state.showAll));
-    syncAll();
-  });
-  document.getElementById('btnMissionToggle').addEventListener('click', e => {
-    state.missionOn = !state.missionOn;
-    e.currentTarget.setAttribute('aria-pressed', String(state.missionOn));
-    document.getElementById('missionBar').hidden = !state.missionOn;
+   }
+   mapCtx.font = (isSel ? '700 13px' : '600 11px') + ' "DM Sans",system-ui,sans-serif';
+   const lbl = `${s.name} (${s.crop}×)`;
+   const tw = mapCtx.measureText(lbl).width + 14;
+   const lx = isSel ? rx + 8 : rx + rw - tw - 6;
+   const ly = ry + 7;
+   mapCtx.fillStyle = isSel ? s.color : 'rgba(14,16,15,.84)';
+   mapCtx.beginPath();
+   if (mapCtx.roundRect) mapCtx.roundRect(lx, ly, tw, 22, 5); else mapCtx.rect(lx, ly, tw, 22);
+   mapCtx.fill();
+   mapCtx.fillStyle = isSel ? '#121412' : s.color;
+   mapCtx.fillText(lbl, lx + 7, ly + 15);
+   mapCtx.restore();
   });
 
-  startMission(0);
+  // Seçili sensörün çektiği kare (cropCanvas)
+  const CW = 800, CH = 600;
+  cropCtx.fillStyle = '#0a0b0a'; cropCtx.fillRect(0, 0, CW, CH);
+  const ar = sel.w / sel.h;
+  let dw = CW, dh = CW / ar; if (dh > CH) { dh = CH; dw = CH * ar; }
+  const dx = (CW - dw) / 2, dy = (CH - dh) / 2;
+  cropCtx.drawImage(masterC, selX, selY, selW, selH, dx, dy, dw, dh);
+  cropCtx.strokeStyle = sel.color; cropCtx.lineWidth = 3;
+  cropCtx.strokeRect(dx + 1.5, dy + 1.5, dw - 3, dh - 3);
+
+  // Sağ sütundaki 1:1 mm Fiziksel Sensör Karşılaştırması (Orta Format + Full Frame + Seçili Sensör iç içe!)
+  const MW = mmCanvas.width, MH = mmCanvas.height;
+  const isLight = document.body.classList.contains('light');
+  mmCtx.fillStyle = isLight ? '#e6e3da' : '#0f1210';
+  mmCtx.fillRect(0, 0, MW, MH);
+
+  const sc = 3.6; // 44 mm -> 158 px, 33 mm -> 118 px (tam sığar!)
+  const mfW = 44.0 * sc, mfH = 33.0 * sc;
+  const ox = (MW - mfW) / 2, oy = (MH - mfH) / 2 + 4;
+
+  // Dış referans: Orta Format (silik kesikli)
+  mmCtx.save();
+  mmCtx.strokeStyle = isLight ? 'rgba(24,26,23,.25)' : 'rgba(255,255,255,.20)';
+  mmCtx.setLineDash([4, 3]); mmCtx.lineWidth = 1.2;
+  mmCtx.strokeRect(ox, oy, mfW, mfH);
+  mmCtx.setLineDash([]);
+
+  // Referans: Full Frame (36x24 mm)
+  const ffW = 36.0 * sc, ffH = 24.0 * sc;
+  const ffx = (MW - ffW) / 2, ffy = (MH - ffH) / 2 + 4;
+  mmCtx.strokeStyle = '#6ee09a'; mmCtx.lineWidth = 1.6;
+  mmCtx.strokeRect(ffx, ffy, ffW, ffH);
+
+  // Seçili Sensör (dolgulu parlak)
+  const sw = sel.w * sc, sh = sel.h * sc;
+  const sx = (MW - sw) / 2, sy = (MH - sh) / 2 + 4;
+  mmCtx.fillStyle = sel.color + '3a';
+  mmCtx.strokeStyle = sel.color; mmCtx.lineWidth = 2.4;
+  mmCtx.fillRect(sx, sy, sw, sh);
+  mmCtx.strokeRect(sx, sy, sw, sh);
+
+  mmCtx.textAlign = 'center'; mmCtx.textBaseline = 'middle';
+  mmCtx.font = '700 11px "DM Sans",sans-serif';
+  mmCtx.fillStyle = isLight ? '#181a17' : '#faf6ee';
+  mmCtx.fillText(`${sel.crop}×`, MW / 2, sy + sh / 2);
+
+  mmCtx.font = '600 9px "DM Sans",sans-serif';
+  mmCtx.fillStyle = isLight ? '#5a5e57' : '#9da29b';
+  mmCtx.fillText('Dış kesikli: Orta Format · Yeşil: FF', MW / 2, 10);
+  mmCtx.restore();
+ }
+
+ function applyView() {
+  const vf = $('vfWrap');
+  vf.classList.toggle('is-split', state.view === 'split');
+  $('paneMap').hidden = state.view === 'crop';
+  $('paneCrop').hidden = state.view === 'map';
+  document.querySelectorAll('.view-tabs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === state.view)));
+ }
+
+ function renderControls() {
+  const sel = getSensor(state.sensId);
+  const focal = FOCALS[state.focalIdx], ap = APERTURES[state.apIdx];
+
+  $('sensorGrid').innerHTML = SENSORS.map(s =>
+   `<button type="button" class="sens-btn" style="--sc:${s.color}" data-sid="${s.id}" aria-pressed="${s.id === state.sensId}"><strong>${s.name}</strong><small>${s.w}×${s.h} mm · ${s.crop}×</small></button>`
+  ).join('');
+  $('sensorGrid').querySelectorAll('button').forEach(b => b.onclick = () => { state.sensId = b.dataset.sid; syncAll(); });
+
+  $('focalRange').value = state.focalIdx;
+  $('apRange').value = state.apIdx;
+
+  const eqFocal = focal * sel.crop, eqAp = ap * sel.crop;
+  const area = sel.w * sel.h, areaPct = Math.round((area / FF_AREA) * 100), noiseStops = Math.log2(area / FF_AREA);
+
+  $('topBadge').textContent = `${sel.crop.toFixed(2)}× · ${sel.name.split(' ')[0]}`;
+  $('valFocal').textContent = `${focal} mm`;
+  $('valAp').textContent = `f/${ap}`;
+  $('topFormula').textContent = `${focal} mm × ${sel.crop.toFixed(2)} = ${eqFocal.toFixed(1).replace('.0', '')} mm (FF Eşdeğeri)`;
+  $('cropBadge').textContent = `${sel.name} (${sel.crop}×)`;
+  $('mmDimTag').textContent = `${sel.w.toFixed(1)} × ${sel.h.toFixed(1)} mm`;
+  $('mmCompareTxt').textContent = `Alan: ${Math.round(area)} mm² (Full Frame’in %${areaPct}’i)`;
+
+  $('outEqFocal').textContent = `${eqFocal.toFixed(1).replace('.0', '')} mm`;
+  $('outFovNote').textContent = sel.crop < 1 ? `FF’den %${Math.round((1 / sel.crop - 1) * 100)} geniş` : (sel.crop === 1 ? 'Referans tam kare' : `${sel.crop}× dar görüş`);
+  $('outEqAp').textContent = `f/${eqAp.toFixed(1)}`;
+  $('outApNote').textContent = `Işık yine f/${ap}`;
+  $('outArea').textContent = `%${areaPct}`;
+  $('outMmSize').textContent = `${sel.w} × ${sel.h} mm`;
+  $('outNoise').textContent = `${noiseStops >= 0 ? '+' : ''}${noiseStops.toFixed(1)} EV`;
+  $('outNoiseNote').textContent = noiseStops > 0.2 ? 'Daha temiz ISO' : (Math.abs(noiseStops) <= 0.2 ? 'FF referans' : `${Math.abs(noiseStops).toFixed(1)} durak erken gren`);
+  $('mentorNote').innerHTML = `<b>${sel.name}:</b> ${sel.note}`;
+ }
+
+ function renderMissionBar() {
+  const m = MISSIONS[state.mIdx];
+  const isSolvedNow = m.check(state);
+  if (isSolvedNow) state.solved.add(state.mIdx);
+  const pills = $('missionPills');
+  pills.innerHTML = MISSIONS.map((mi, i) =>
+   `<button type="button" class="${i === state.mIdx ? 'is-on' : ''} ${state.solved.has(i) ? 'is-done' : ''}" data-mi="${i}">${state.solved.has(i) ? '✓ ' : ''}G${i + 1}</button>`
+  ).join('');
+  pills.querySelectorAll('button').forEach(b => b.onclick = () => startMission(+b.dataset.mi));
+  $('missionScore').textContent = `${state.solved.size} / ${MISSIONS.length} Görev`;
+  $('mTitle').textContent = m.title; $('mDesc').textContent = m.desc;
+  const stEl = $('mStatus');
+  if (isSolvedNow) {
+   stEl.className = 'mission-status ok'; stEl.textContent = '✓ Görev tamamlandı! Sonraki göreve geçebilirsin.';
+  } else {
+   stEl.className = 'mission-status'; stEl.textContent = 'Doğru sensör, odak veya diyaframı seç.';
+  }
+ }
+
+ function startMission(idx) {
+  state.mIdx = idx;
+  const s = MISSIONS[idx].setup;
+  Object.assign(state, { sensId: s.sensId, focalIdx: s.focalIdx, apIdx: s.apIdx, showAll: s.showAll });
+  $('btnShowAll').setAttribute('aria-pressed', String(state.showAll));
+  syncAll();
+ }
+
+ function syncAll() { renderControls(); applyView(); drawAll(); if (state.missionOn) renderMissionBar(); }
+
+ $('focalRange').oninput = e => { state.focalIdx = +e.target.value; syncAll(); };
+ $('apRange').oninput = e => { state.apIdx = +e.target.value; syncAll(); };
+ document.querySelectorAll('.view-tabs button').forEach(b => b.onclick = () => { state.view = b.dataset.view; applyView(); drawAll(); });
+ $('btnShowAll').onclick = e => { state.showAll = !state.showAll; e.currentTarget.setAttribute('aria-pressed', String(state.showAll)); syncAll(); };
+ $('btnFreeMode').onclick = () => { state.missionOn = false; $('btnFreeMode').setAttribute('aria-pressed', 'true'); $('btnMissionToggle').setAttribute('aria-pressed', 'false'); $('missionBar').hidden = true; };
+ $('btnMissionToggle').onclick = () => { state.missionOn = true; $('btnFreeMode').setAttribute('aria-pressed', 'false'); $('btnMissionToggle').setAttribute('aria-pressed', 'true'); $('missionBar').hidden = false; startMission(state.mIdx); };
+ $('btnReset').onclick = () => { state.sensId = 'apsc'; state.focalIdx = 3; state.apIdx = 3; state.view = 'map'; state.showAll = false; $('btnShowAll').setAttribute('aria-pressed', 'false'); syncAll(); };
+ $('themeBtn').onclick = () => { document.body.classList.toggle('light'); drawAll(); };
+ $('fullBtn').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
+
+ syncAll();
+ const im = new Image();
+ im.onload = () => { vadiImg = im; drawAll(); };
+ im.src = 'sim-sahneler/sensor-vadi.jpg?v=1';
 })();
 </script>
-</body>
-</html>
+</body></html>

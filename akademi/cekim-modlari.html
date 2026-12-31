@@ -1,406 +1,407 @@
-<!doctype html>
-<html lang="tr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Çekim Modları Simülatörü (P / A / S / M) · Uygar Güzel</title>
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Çekim Modları (AUTO / P / A / S / M) · Uygar Güzel Fotoğraf Akademisi</title>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<meta name="description" content="P, A/Av, S/Tv ve M çekim modlarında senin değiştirdiğin ayara karşılık makinenin hangi değeri otomatik hesapladığını canlı sahnelerde ve 6 görevle öğren.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<meta name="description" content="AUTO, P, A/Av, S/Tv ve M çekim modlarında senin değiştirdiğin ayara karşılık makinenin hangi değeri otomatik hesapladığını 5 adet 3B sahne ve 6 görevle öğren.">
 <style>
-*{box-sizing:border-box}
-:root{
- --bg:#101211;--card:#171a18;--card2:#1e221f;--line:#2d322e;
- --ink:#f5f2eb;--muted:#b2b6ae;--gold:#e8c288;--ok:#6fd195;--warn:#f0a85b;--err:#ef7c6d;
- --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
- --serif:'Iowan Old Style',Baskerville,Georgia,serif;
-}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.52 system-ui,-apple-system,sans-serif;color-scheme:dark;min-height:100dvh}
+:root{--sans:'DM Sans',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--serif:'Iowan Old Style','Baskerville','Palatino Linotype',Georgia,serif}
+*{box-sizing:border-box;font-size:inherit}
+html{background:#121413}
+body{margin:0;min-height:100dvh;--bg:#121413;--panel:#1b1e1c;--card:#232724;--fg:#f6f3eb;--muted:#a4a8a2;--gold:#e3c18c;--green:#6ee09a;--sky:#7ec4ff;--warn:#f5a957;--err:#f07b6e;--line:rgba(255,255,255,.11);--line2:rgba(255,255,255,.18);background:var(--bg);color:var(--fg);font:13px/1.35 var(--sans);-webkit-font-smoothing:antialiased;color-scheme:dark}
+body.light{--bg:#eeede7;--panel:#f8f7f2;--card:#efede6;--fg:#181a17;--muted:#5e625b;--gold:#8b5d22;--green:#197a54;--sky:#1d67a8;--warn:#b36413;--err:#b8382c;--line:rgba(24,26,23,.12);--line2:rgba(24,26,23,.22);color-scheme:light}
+main{width:min(1440px,96%);margin:8px auto 22px}
+small,em,summary{color:var(--gold)}
+p{margin:0}
 a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 [hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
-/* Sticky Üst Bar */
-#ugTop{position:sticky;top:0;isolation:isolate;z-index:65;width:100%;background:#141614;color:#faf8f3;border-bottom:1px solid #ffffff1c;box-shadow:0 6px 20px rgba(0,0,0,.24);font:14px/1.3 system-ui,sans-serif}
-#ugTop .ugHead{display:grid;grid-template-columns:1fr minmax(0,auto) 1fr;align-items:center;gap:12px;width:100%;max-width:1520px;min-height:48px;padding:6px clamp(16px,3vw,44px);margin:auto}
-#ugTop .ugHome,#ugTop .ugBack{display:flex;align-items:center;padding:2px 0;white-space:nowrap}
-#ugTop .ugHome{justify-self:end}
-#ugTop .ug-name{color:#ddbf91;font:italic 400 clamp(19px,1.6vw,24px)/1.15 var(--serif);letter-spacing:-.02em}
-#ugTop .ugBack{justify-self:start;gap:8px;font:500 13.5px/1.25 system-ui;color:#cccac5}
-#ugTop .ugBack svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6}
-#ugTop .ugBack:hover,#ugTop .ugHome:hover .ug-name{color:#ffe1ac}
-#ugTop .modules{position:relative;justify-self:center;text-align:center}
-#ugTop summary{display:flex;align-items:center;justify-content:center;gap:9px;list-style:none;cursor:pointer}
-#ugTop summary::-webkit-details-marker{display:none}
-#ugTop summary:after{content:'';width:7px;height:7px;border:solid #dbbb88;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);flex:none}
-#ugTop details[open] summary:after{transform:translateY(3px) rotate(225deg)}
-#ugTop .ugTitle{margin:0;font:500 clamp(19px,2vw,28px)/1.12 var(--serif);letter-spacing:-.024em}
-#ugTop .ugTitle em{font-style:italic;color:#debf90}
-#ugTop .ugMenu{position:absolute;z-index:10;top:calc(100% + 7px);left:50%;transform:translateX(-50%);width:min(330px,92vw);max-height:66dvh;overflow:auto;padding:6px;background:#202320;border:1px solid #ffffff2b;box-shadow:0 16px 40px #0008;border-radius:10px}
-#ugTop .ugMenu a{display:block;text-align:left;font:14px/1.35 system-ui;color:#f2efe8;padding:10px 12px;border-radius:5px}
-#ugTop .ugMenu a:is(:hover,:focus,[aria-current]){color:#efcd98;background:#ffffff10}
-#ugTop .ugTools{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;padding:4px 10px!important;background:#1a1c1a;border-top:1px solid #ffffff12}
-#ugTop .ugTools button,#ugTop .ugTools a{min-height:26px;padding:3px 10px;font:500 12px/1.25 system-ui;border-radius:6px;background:#ffffff08;color:#f2eee7;border:1px solid #ffffff2e}
-#ugTop .ugTools button[aria-pressed=true]{background:var(--gold);color:#141614;border-color:var(--gold);font-weight:700}
+/* Kompakt Stüdyo Araç Çubukları */
+.top-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;padding:6px 10px;background:var(--panel);border:1px solid var(--line);border-radius:11px;margin:0 0 8px}
+.top-tools button{min-height:29px;padding:4.5px 11px;font-size:11.8px;font-weight:500}
+.tool-sep{width:1px;height:16px;background:var(--line2);margin:0 2px}
+nav{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:6px 10px;background:var(--panel);border:1px solid var(--line);border-radius:11px;margin:0 0 8px}
+nav small{font:700 10px/1.2 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-right:3px}
+button{font:inherit;font-size:12px;font-weight:500;color:var(--fg);background:var(--card);border:1px solid var(--line2);padding:5px 10.5px;border-radius:8px;cursor:pointer;max-width:100%;transition:background .15s,color .15s,border-color .15s}
+button:hover,button.on,button[aria-pressed=true]{background:var(--gold);color:#141614;border-color:var(--gold);font-weight:600}
+body.light button:hover,body.light button.on,body.light button[aria-pressed=true]{color:#fff}
+button:disabled{opacity:.42;cursor:default}
 
-main{max-width:1380px;margin:0 auto!important;padding:8px clamp(12px,2vw,24px) 14px!important}
-
-/* Görev Barı (Kompakt) */
-.mission-bar{background:var(--card);border:1px solid #524733;border-radius:10px;padding:8px 14px;margin-bottom:9px}
-.mission-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:5px}
+/* Görev Barı */
+.mission-bar{background:var(--panel);border:1px solid rgba(227,193,140,.42);border-radius:11px;padding:9px 13px;margin:0 0 8px}
+.mission-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
 .mission-pills{display:flex;gap:5px;flex-wrap:wrap}
-.mission-pills button{padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:#1f2320;color:#d6d2c9;font:600 11.5px/1.2 system-ui}
-.mission-pills button.is-on{background:var(--gold);color:#141614;border-color:var(--gold)}
-.mission-pills button.is-done{border-color:rgba(111,209,149,.65);color:var(--ok)}
-.mission-pills button.is-on.is-done{background:var(--ok);color:#0f1a13;border-color:var(--ok)}
-.mission-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.mission-scene-pill{font:600 11px/1.2 var(--mono);padding:3px 8px;border-radius:999px;background:rgba(232,194,136,.12);border:1px solid rgba(232,194,136,.38);color:var(--gold)}
-.mission-body{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
-.mission-body h2{margin:0 0 1px;font:500 15.5px/1.2 var(--serif);color:#faf6ee}
-.mission-body p{margin:0;font-size:12.5px;line-height:1.35;color:#d4d0c7}
-.mission-status{padding:5px 10px;border-radius:7px;font:600 11.8px/1.3 system-ui;background:#232724;border:1px solid var(--line);color:#ddd9cf;max-width:300px}
-.mission-status.ok{background:rgba(111,209,149,.13);border-color:rgba(111,209,149,.55);color:#bdf3d0}
+.mission-pills button{padding:3.5px 9px;border-radius:999px;font-size:11px;background:var(--card);border:1px solid var(--line2)}
+.mission-pills button.is-on{background:var(--gold);color:#141614;border-color:var(--gold);font-weight:700}
+.mission-pills button.is-done{border-color:var(--green);color:var(--green)}
+.mission-pills button.is-on.is-done{background:var(--green);color:#101713;border-color:var(--green)}
+.mission-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.mission-scene-pill{font:700 10.8px/1.2 var(--sans);padding:3px 8px;border-radius:999px;background:rgba(227,193,140,.13);border:1px solid rgba(227,193,140,.35);color:var(--gold)}
+.mission-score{font:700 11.5px/1.2 var(--sans);color:var(--gold);font-variant-numeric:tabular-nums}
+.mission-body{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding-top:6px;border-top:1px solid var(--line)}
+.mission-body h2{margin:0 0 2px;font:500 15.5px/1.22 var(--serif);color:var(--fg)}
+.mission-body p{margin:0;font-size:12.2px;line-height:1.38;color:var(--muted)}
+.mission-status{padding:6px 10px;border-radius:8px;font:600 11.4px/1.3 var(--sans);background:var(--card);border:1px solid var(--line2);color:var(--fg);max-width:290px}
+.mission-status.ok{background:rgba(110,224,154,.14);border-color:rgba(110,224,154,.48);color:var(--green)}
 
-/* Sahne Seçici (Yalnızca Serbest Modda) */
-.scene-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-bottom:9px}
-.sbtn{display:flex;flex-direction:column;gap:1px;text-align:left;padding:7px 11px;border-radius:9px;border:1px solid var(--line);background:var(--card);transition:all .15s}
-.sbtn strong{font:600 12.5px/1.2 system-ui;color:#f5f1e8}
-.sbtn small{font:500 11px/1.2 system-ui;color:#9ea39b}
-.sbtn:hover{border-color:#7d6b4e}
-.sbtn[aria-pressed=true]{border-color:var(--gold);background:rgba(232,194,136,.12)}
-.sbtn[aria-pressed=true] strong{color:var(--gold)}
+/* Kompakt 3 Sütun: Sol Çekim Ayarları | Orta 3B Vizör (Pozometre gömülü) | Sağ Dikey EXIF + İpucu */
+.desk{display:grid;grid-template-columns:clamp(292px,24vw,336px) minmax(0,1fr) clamp(176px,14.2vw,206px);gap:11px;align-items:stretch}
 
-/* Ana 2 Sütun (Tek Ekrana Sığan Düzen) */
-.stage{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(350px,1fr);gap:12px;align-items:stretch}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+aside{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:9px;display:flex;flex-direction:column;gap:6px;height:100%}
+.panel-head{display:flex;align-items:center;justify-content:space-between;padding:0 2px 5px;border-bottom:1px solid var(--line)}
+.panel-head b{font:700 10px/1.2 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
+.panel-head span{font:600 10.5px/1.2 var(--sans);color:var(--muted)}
 
-/* Sol Sahne */
-.view-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 12px;background:#141715;border-bottom:1px solid var(--line)}
-.view-badges{display:flex;gap:5px;flex-wrap:wrap}
-.vbadge{padding:2px 8px;border-radius:999px;font:700 10.5px/1.2 var(--mono);background:#202421;border:1px solid #353b36;color:#e7e3da}
-.vbadge.ok{border-color:rgba(111,209,149,.55);color:#9bf2be}
-.vbadge.warn{border-color:rgba(240,168,91,.65);color:#ffd299}
-.vbadge.err{border-color:rgba(239,124,109,.7);color:#ffb3aa}
-
-.canvas-wrap{position:relative;aspect-ratio:16/9;max-height:clamp(220px,38vh,340px);width:100%;background:#0a0b0a;overflow:hidden;flex:1 1 auto}
-#sceneCanvas{display:block;width:100%;height:100%;object-fit:cover}
-
-/* Kamera Üst LCD Şeridi */
-.cam-lcd{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:7px 10px;background:#121513;border-top:1px solid var(--line)}
-.lcd-cell{padding:6px 8px;border-radius:8px;background:#181c19;border:1px solid #2b302c;transition:border-color .15s}
-.lcd-cell.is-user{border-color:rgba(232,194,136,.55);background:#211e16}
-.lcd-cell.is-auto{border-color:rgba(111,209,149,.5);background:#142019}
-.lcd-cell.is-limit{border-color:rgba(239,124,109,.75);background:#261817}
-.lcd-top{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-bottom:2px}
-.lcd-top small{font:700 9.5px/1.1 var(--mono);color:#a0a59d;letter-spacing:.05em}
-.who-tag{font:800 9px/1 system-ui;padding:2px 5px;border-radius:999px;letter-spacing:.04em}
-.who-tag.user{background:var(--gold);color:#141614}
-.who-tag.auto{background:var(--ok);color:#0d1a12}
-.lcd-val{font:700 15.5px/1.1 var(--mono);color:#faf6ee}
-
-/* Pozometre & Neden-Sonuç Kutusu */
-.ev-bar-wrap{padding:7px 12px 9px;background:#151816;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
-.ev-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.ev-track-box{display:flex;align-items:center;gap:7px;flex:1;min-width:180px}
-.ev-track{position:relative;flex:1;height:15px;display:flex;align-items:center}
-.ev-ticks{width:100%;height:6px;background:repeating-linear-gradient(to right,#777c76 0 1px,transparent 1px 16px);border-bottom:1px solid #4c524d}
-.ev-zero{position:absolute;left:50%;top:0;bottom:0;width:2px;background:#fff;transform:translateX(-50%)}
-.ev-pin{position:absolute;top:0;width:6px;height:15px;border-radius:2px;background:var(--gold);transform:translateX(-50%);transition:left .1s}
-.ev-pin.ok{background:var(--ok)}
-.ev-pin.err{background:var(--err)}
-.cause-box{padding:6px 10px;border-radius:7px;background:#1c201d;border-left:3px solid var(--gold);font-size:12.3px;line-height:1.36;color:#e7e3da}
-.cause-box b{color:var(--gold)}
-
-/* Sağ Panel: Mod Kadranı + Ayarlar (Kompakt) */
-.ctrl-body{padding:10px 12px;display:flex;flex-direction:column;gap:7px;height:100%;justify-content:space-between}
-.mode-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.mbtn{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 4px;border-radius:8px;border:1.5px solid #343a35;background:#1d211e;transition:all .15s}
-.mbtn strong{font:800 16px/1.1 var(--mono);color:#f5f1e8}
-.mbtn span{font:600 10px/1.15 system-ui;color:#a4a9a1}
-.mbtn:hover{border-color:var(--gold)}
-.mbtn[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#131514}
-.mbtn[aria-pressed=true] strong,.mbtn[aria-pressed=true] span{color:#131514}
-
-.mode-explain{padding:7px 10px;border-radius:8px;background:#141715;border:1px solid #2b302c;font-size:12px;line-height:1.36;color:#d6d2c9}
+/* 5 Mod Kadranı: AUTO · P · A/Av · S/Tv · M */
+.mode-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.mbtn{display:flex;flex-direction:column;align-items:center;gap:1px;padding:5.5px 2px;border-radius:8px;border:1.5px solid var(--line2);background:var(--card)}
+.mbtn strong{font:800 12.6px/1.1 var(--sans);color:var(--fg)}
+.mbtn span{font:600 9px/1.1 var(--sans);color:var(--muted)}
+.mbtn[data-mode="AUTO"]{border-color:rgba(110,224,154,.42)}
+.mbtn[data-mode="AUTO"] strong{color:var(--green)}
+.mbtn[aria-pressed=true]{background:var(--gold);border-color:var(--gold)}
+.mbtn[aria-pressed=true] strong,.mbtn[aria-pressed=true] span{color:#141614}
+.mbtn[data-mode="AUTO"][aria-pressed=true]{background:var(--green);border-color:var(--green)}
+.mbtn[data-mode="AUTO"][aria-pressed=true] strong,.mbtn[data-mode="AUTO"][aria-pressed=true] span{color:#101713}
+body.light .mbtn[aria-pressed=true] strong,body.light .mbtn[aria-pressed=true] span{color:#fff}
+.mode-explain{padding:6px 8px;border-radius:8px;background:var(--card);border:1px solid var(--line);font-size:11.2px;line-height:1.35;color:var(--muted)}
 .mode-explain strong{color:var(--gold)}
 
-.ctrl-card{padding:7px 10px;border-radius:8px;background:#141715;border:1px solid #2b302c;display:flex;flex-direction:column;gap:4px;transition:all .15s}
-.ctrl-card.is-user{border-color:rgba(232,194,136,.45)}
-.ctrl-card.is-auto{border-color:rgba(111,209,149,.35);background:#121b15}
+.ctrl-card{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:6.5px 9px;display:flex;flex-direction:column;gap:3.5px;transition:border-color .15s,background .15s}
+.ctrl-card.is-user{border-left:3px solid var(--gold)}
+.ctrl-card.is-auto{border-left:3px solid var(--green);background:rgba(110,224,154,.06)}
+body.light .ctrl-card.is-auto{background:rgba(25,122,84,.06)}
 .ctrl-card.is-disabled input{opacity:.38;pointer-events:none}
-.ctrl-head{display:flex;align-items:center;justify-content:space-between;gap:6px}
-.ctrl-head label{font:700 10.5px/1.15 var(--mono);letter-spacing:.06em;color:#aeb3ab;text-transform:uppercase}
-.ctrl-val-wrap{display:flex;align-items:center;gap:6px}
-.ctrl-val{font:700 13.5px/1 var(--mono);color:var(--gold)}
-.ctrl-card.is-auto .ctrl-val{color:var(--ok)}
-.ctrl-card input[type=range]{width:100%;accent-color:var(--gold);cursor:pointer;margin:0;height:16px}
+.ctrl-head{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.ctrl-head label{font:700 9.6px/1.15 var(--sans);letter-spacing:.09em;color:var(--muted);text-transform:uppercase}
+.ctrl-val-wrap{display:flex;align-items:center;gap:5px}
+.ctrl-val{font:700 12px/1 var(--sans);font-variant-numeric:tabular-nums;color:var(--gold)}
+.ctrl-card.is-auto .ctrl-val{color:var(--green)}
+input[type=range]{width:100%;appearance:none;height:5.5px;border-radius:999px;background:var(--line2);cursor:pointer;margin:2px 0}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:13.5px;height:13.5px;border-radius:50%;background:#faf6ee;border:2px solid #141614;box-shadow:0 0 0 1.5px var(--gold);cursor:ew-resize}
+input[type=range]::-moz-range-thumb{width:13.5px;height:13.5px;border-radius:50%;background:#faf6ee;border:2px solid #141614}
+.ctrl-card.is-auto input[type=range]::-webkit-slider-thumb{box-shadow:0 0 0 1.5px var(--green)}
+.who-tag{font:800 8.2px/1 var(--sans);padding:2.5px 5px;border-radius:999px;letter-spacing:.05em}
+.who-tag.user{background:var(--gold);color:#141614}
+.who-tag.auto{background:var(--green);color:#0f1912}
+body.light .who-tag.user,body.light .who-tag.auto{color:#fff}
 
-.auto-iso-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:1px}
-.toggle-pill{padding:3px 8px;border-radius:999px;border:1px solid #3c423d;background:#1f2320;font:700 10.5px/1.2 var(--mono);color:#d0cdc5}
-.toggle-pill[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#0f1a13}
+.auto-iso-row{display:flex;align-items:center;justify-content:space-between;gap:6px;padding-top:1px}
+.auto-iso-row span{font-size:10.6px;color:var(--muted)}
+.toggle-pill{padding:2.5px 7px;border-radius:999px;font:700 9.4px/1.2 var(--sans);background:var(--panel);border:1px solid var(--line2);color:var(--fg)}
+.toggle-pill[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#0f1912}
+body.light .toggle-pill[aria-pressed=true]{color:#fff}
 
-.light-box{padding:7px 10px;border-radius:8px;background:#191c1a;border:1px dashed #4a4437;display:flex;flex-direction:column;gap:4px}
-.light-box label{font:700 10.5px/1.15 var(--mono);color:var(--gold);letter-spacing:.06em}
-.light-box input{width:100%;accent-color:var(--gold);cursor:pointer;margin:0;height:16px}
+.light-box{margin-top:auto;padding:6.5px 9px;border-radius:9px;background:var(--card);border:1px dashed rgba(227,193,140,.42);display:flex;flex-direction:column;gap:3px}
+.light-box label{font:700 9.6px/1.15 var(--sans);color:var(--gold);letter-spacing:.08em;text-transform:uppercase}
+.sub-hint{font-size:10.4px;color:var(--muted);line-height:1.3}
 
-.help-box{margin-top:9px!important;padding:7px 12px!important}
+/* Orta: 3B Vizör (Pozometre Görselin Altına Gömülü!) */
+figure{margin:0;min-width:0;background:#0d100f;border:1px solid var(--line);border-radius:13px;overflow:hidden;display:flex;flex-direction:column;height:100%}
+.vf-wrap{position:relative;flex:1;background:#0a0e12;display:flex;align-items:center;justify-content:center;overflow:hidden;min-height:380px}
+#sceneCanvas{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:16/10}
+.vf-corners{position:absolute;inset:10px;pointer-events:none}
+.vf-corners i{position:absolute;width:14px;height:14px;border-color:rgba(255,255,255,.28);border-style:solid;border-width:0}
+.vf-corners i:nth-child(1){top:0;left:0;border-top-width:1.5px;border-left-width:1.5px}
+.vf-corners i:nth-child(2){top:0;right:0;border-top-width:1.5px;border-right-width:1.5px}
+.vf-corners i:nth-child(3){bottom:0;left:0;border-bottom-width:1.5px;border-left-width:1.5px}
+.vf-corners i:nth-child(4){bottom:0;right:0;border-bottom-width:1.5px;border-right-width:1.5px}
+.vf-badges{position:absolute;top:10px;left:10px;right:10px;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;pointer-events:none}
+.vbadge-group{display:flex;gap:5px;flex-wrap:wrap}
+.vbadge{padding:4px 9px;border-radius:7px;font:700 10.6px/1.2 var(--sans);background:rgba(12,15,14,.82);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.16);color:#f6f3eb}
+.vbadge.ok{border-color:rgba(110,224,154,.55);color:#9bf2be}
+.vbadge.warn{border-color:rgba(245,169,87,.65);color:#ffd299}
+.vbadge.err{border-color:rgba(240,123,110,.7);color:#ffb3aa}
 
-/* Açık tema okunabilirlik düzeltmeleri */
-body.light .view-head,body.light .cam-lcd,body.light .ev-bar-wrap{background:#ece9e0;border-color:var(--line)}
-body.light .lcd-cell,body.light .ctrl-card,body.light .mode-explain,body.light .light-box,body.light .cause-box{background:#f7f5ee;border-color:var(--line);color:#20231e}
-body.light .lcd-cell.is-user,body.light .ctrl-card.is-user{background:#f8f2e4;border-color:#c69f64}
-body.light .lcd-cell.is-auto,body.light .ctrl-card.is-auto{background:#e8f4ec;border-color:#5ea87b}
-body.light .lcd-cell.is-limit{background:#fbeae8;border-color:#d46b60}
-body.light .lcd-val,body.light .mbtn strong{color:#181a17}
-body.light .mbtn[aria-pressed=true] strong,body.light .mbtn[aria-pressed=true] span{color:#faf8f3!important}
-body.light .vbadge{background:#fff;border-color:#ccc7ba;color:#222520}
-body.light .vbadge.ok{color:#156e3e;border-color:#4fa372}
-body.light .vbadge.warn{color:#94560e;border-color:#cf8c3a}
-body.light .vbadge.err{color:#a83328;border-color:#cf5d52}
-body.light .lcd-top small,body.light .ctrl-head label,body.light .sbtn small{color:#5d6159}
-body.light .ctrl-card.is-auto .ctrl-val{color:#156e3e}
-body.light .ev-zero{background:#222}
+/* Görselin Altına Gömülü Şeffaf Cam Pozometre */
+.vf-meter-hud{position:absolute;left:10px;right:10px;bottom:10px;padding:7px 12px;border-radius:10px;background:rgba(12,15,14,.84);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.16);display:flex;align-items:center;justify-content:space-between;gap:10px;color:#e7e3da;pointer-events:none}
+.ev-lbl{font:700 10px/1 var(--sans);letter-spacing:.12em;color:#b8bdb5;white-space:nowrap}
+.ev-track-box{display:flex;align-items:center;gap:7px;flex:1;min-width:160px}
+.ev-track-box span{font:700 10px/1 var(--sans);color:#9ea39b;font-variant-numeric:tabular-nums}
+.ev-track{position:relative;flex:1;height:14px;display:flex;align-items:center}
+.ev-ticks{width:100%;height:5px;background:repeating-linear-gradient(to right,#888d86 0 1px,transparent 1px 16px);border-bottom:1px solid rgba(255,255,255,.28)}
+.ev-zero{position:absolute;left:50%;top:0;bottom:0;width:2px;background:#fff;transform:translateX(-50%)}
+.ev-pin{position:absolute;top:0;width:7px;height:14px;border-radius:3px;background:#e3c18c;transform:translateX(-50%);transition:left .1s;box-shadow:0 0 8px rgba(227,193,140,.55)}
+.ev-pin.ok{background:#6ee09a}
+.ev-pin.err{background:#f07b6e}
+#meterReadout{font:700 12.2px/1 var(--sans);color:#f0ca8b;font-variant-numeric:tabular-nums;white-space:nowrap}
 
-.foot-note{margin-top:14px;padding-top:10px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:#8e948c}
-#toTop{position:fixed;right:20px;bottom:22px;z-index:55;width:42px;height:42px;border-radius:999px;border:1px solid #e8c28866;background:rgba(20,22,20,.92);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:18px;opacity:0;pointer-events:none;transition:opacity .2s}
-#toTop.is-show{opacity:1;pointer-events:auto}
+/* Sağ Sütun: Kompakt Kamera EXIF Kutuları + Canlı İpucu */
+.exif-col{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:8px;display:flex;flex-direction:column;gap:5.5px;height:100%}
+.exif-head{font:700 9.4px/1.2 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--gold);padding:0 2px 4.5px;border-bottom:1px solid var(--line);text-align:center}
+.cam-lcd{display:flex;flex-direction:column;gap:5px}
+.lcd-cell{padding:5.5px 8px;border-radius:8px;background:var(--card);border:1px solid var(--line);transition:border-color .15s,background .15s;text-align:center}
+.lcd-cell.is-user{border-left:3px solid var(--gold);border-color:rgba(227,193,140,.42)}
+.lcd-cell.is-auto{border-left:3px solid var(--green);border-color:rgba(110,224,154,.38);background:rgba(110,224,154,.07)}
+body.light .lcd-cell.is-auto{background:rgba(25,122,84,.07)}
+.lcd-cell.is-limit{border-left:3px solid var(--err);border-color:rgba(240,123,110,.72);background:rgba(240,123,110,.1)}
+.lcd-top{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-bottom:2px}
+.lcd-top small{font:700 8.5px/1.1 var(--sans);color:var(--muted);letter-spacing:.08em}
+.lcd-val{font:700 13.8px/1.15 var(--sans);font-variant-numeric:tabular-nums;color:var(--fg)}
+.lcd-cell.is-auto .lcd-val{color:var(--green)}
+.lcd-cell.is-user .lcd-val{color:var(--gold)}
 
-@media(max-width:1020px){.stage{grid-template-columns:1fr}.scene-strip{grid-template-columns:repeat(2,1fr)}.canvas-wrap{max-height:none}}
-@media(max-width:680px){
-  #ugTop .ugHead{grid-template-columns:1fr 1fr;gap:2px 6px;padding:6px 14px 10px}
-  #ugTop .ugHome{grid-area:1/2}
-  #ugTop .modules{grid-area:2/1/3/3}
-  .cam-lcd{grid-template-columns:repeat(2,1fr)}
-  .mission-body{grid-template-columns:1fr}
+.cause-card{margin-top:auto;padding:7.5px 8.5px;border-radius:8px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);display:flex;flex-direction:column;gap:3.5px;flex:1;justify-content:center}
+.cause-card small{font:700 8.8px/1.15 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--gold)}
+#causeBox{font-size:11px;line-height:1.4;color:var(--muted)}
+#causeBox b{color:var(--fg)}
+
+.help-box{margin-top:10px;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:10px 14px;width:100%}
+.help-box summary{cursor:pointer;font-weight:600;font-size:13px}
+.help-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:16px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.help-col h3{margin:0 0 7px;font:500 15.5px/1.25 var(--serif);color:var(--gold)}
+.help-col ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;line-height:1.45;font-size:12.5px}
+.help-col dl{margin:0;display:grid;gap:6px}
+.help-col dt{font-weight:700;color:var(--gold);font-size:12.5px}
+.help-col dd{margin:1px 0 0;opacity:.92;line-height:1.42;font-size:12.5px}
+.help-col a{color:var(--gold);text-decoration:underline;text-underline-offset:2px}
+
+@media(max-width:1180px){
+ .desk{grid-template-columns:clamp(280px,30vw,330px) minmax(0,1fr)}
+ .exif-col{grid-column:1/-1;height:auto}
+ .cam-lcd{display:grid;grid-template-columns:repeat(4,1fr)}
 }
-
-/* === MOBIL SABIT ONIZLEME === */
-@media(max-width:1020px){
-  #ugTop{position:static}
-  .stage>section.panel{position:sticky;top:0;z-index:25;box-shadow:0 12px 26px rgba(0,0,0,.62)}
+@media(max-width:860px){
+ .desk{grid-template-columns:1fr}
+ figure{order:-1}
+ aside,.exif-col{height:auto}
+ .cam-lcd{grid-template-columns:repeat(2,1fr)}
+ .mission-body,.help-grid{grid-template-columns:1fr}
+ nav small{display:none}
 }
-@media(max-width:680px){
-  .wrap{padding:10px 10px 36px}
-  .stage>section.panel{margin-inline:-10px;border-radius:0 0 12px 12px;border-left:0;border-right:0}
-  .canvas-wrap{max-height:32dvh}
-  .canvas-wrap canvas{max-height:32dvh;object-fit:contain}
-  .cam-lcd{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:6px 8px}
-  .cam-lcd>div{padding:4px 5px}
-  .cam-lcd strong,.cam-lcd b{font-size:12px}
-  .cam-lcd small{font-size:9px}
-}
-
 </style>
-<link rel="stylesheet" href="sim-ortak.css">
-</head>
+<style>#ugTop{position:relative;isolation:isolate;z-index:45;box-sizing:border-box;display:block;flex:none;width:100%;margin:0;padding:0;background:#141614;color:#faf8f3;border:0;border-bottom:1px solid #ffffff1c;overflow:visible;font:14px/1.3 var(--sans)}
+#ugTop *{box-sizing:border-box}
+#ugTop .ugHead{display:grid;grid-template-columns:1fr minmax(0,auto) 1fr;align-items:center;gap:14px;width:100%;max-width:1600px;min-height:60px;padding:8px clamp(16px,3vw,44px);margin:auto}
+#ugTop .ugHome,#ugTop .ugBack{margin:0;border:0;background:none;display:flex;align-items:center;padding:4px 0;text-decoration:none;white-space:nowrap;min-height:32px;width:auto}
+#ugTop .ugHome{justify-self:end}
+#ugTop .ug-name{color:#ddbf91;font:italic 400 clamp(19px,1.8vw,25px)/1.2 var(--serif);letter-spacing:-.02em}
+#ugTop .ugBack{justify-self:start;gap:9px;font:500 13.5px/1.3 var(--sans);color:#cccac5}
+#ugTop .ugBack svg{display:block;flex:none;width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6}
+#ugTop .ugBack:hover,#ugTop .ugHome:hover .ug-name{color:#ffe1ac}
+#ugTop .modules{display:block;position:relative;min-width:0;max-width:50vw;width:fit-content;justify-self:center;text-align:center;padding:0;border:0;margin:0;background:none;overflow:visible}
+#ugTop summary{display:flex;align-items:center;justify-content:center;padding:2px 0;gap:10px;list-style:none;cursor:pointer;border:0;background:none;color:#faf8f3}
+#ugTop summary::-webkit-details-marker{display:none}
+#ugTop summary:after{content:'';display:block;width:8px;height:8px;border:solid #dbbb88;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);flex:none;margin:0}
+#ugTop details[open] summary:after{transform:translateY(3px) rotate(225deg)}
+#ugTop .ugTitle{margin:0;font:500 clamp(21px,2.2vw,32px)/1.1 var(--serif);letter-spacing:-.025em;color:#faf8f3}
+#ugTop .ugTitle em{font-style:italic;color:#debf90}
+#ugTop .ugMenu{position:absolute;z-index:20;top:calc(100% + 8px);left:50%;transform:translateX(-50%);width:min(330px,90vw);padding:6px;background:#202320;border:1px solid #ffffff2b;box-shadow:0 16px 40px #0008;border-radius:10px}
+#ugTop .ugMenu a{display:block;text-align:left;font:14px/1.35 var(--sans);color:#f2efe8;padding:9px 12px;border-radius:5px;text-decoration:none}
+#ugTop .ugMenu a:is(:hover,:focus,[aria-current]){color:#efcd98;background:#ffffff10}
+@media(max-width:760px){#ugTop .ugHead{grid-template-columns:1fr 1fr;gap:4px 8px;padding:6px 14px 9px}#ugTop .ugHome{grid-area:1/2}#ugTop .modules{grid-area:2/1/3/3;max-width:96vw}#ugTop .ugTitle{font-size:21px}#ugTop .ug-name{font-size:18px}}
+</style>
 <body>
-<header id="ugTop"><div class="ugHead">
+<header id="ugTop">
+ <div class="ugHead">
   <a class="ugBack" href="../egitim.html#akademi"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg>Simülatörler</a>
   <details class="modules">
-    <summary><h1 class="ugTitle">Çekim Modları <em>(P · A · S · M)</em></h1></summary>
-    <div class="ugMenu">
-      <a href="../akademi/alan-derinligi.html">Diyafram ve Alan Derinliği</a>
-      <a href="../akademi/enstantane-ve-hareket.html">Enstantane ve Hareket</a>
-      <a href="../akademi/iso.html">ISO ve Görüntü Gürültüsü</a>
-      <a href="../akademi/pozlama-ucgeni.html">Pozlama Üçgeni</a>
-      <a href="../akademi/portre-isigi.html">Portre ve Yapay Işık (Stüdyo)</a>
-      <a href="../akademi/odak-perspektif.html">Odak Uzaklığı ve Perspektif</a>
-      <a href="../akademi/saat-kelvin.html">Saat ve Kelvin (Beyaz Dengesi)</a>
-      <a href="../akademi/netleme-simulatoru.html">Netleme ve Konu Takibi</a>
-      <a href="../akademi/olcum-simulatoru.html">Ölçüm Modları</a>
-      <a href="../akademi/histogram-simulatoru.html">Histogram ve Detay Kaybı</a>
-      <a href="../akademi/cekim-modlari.html" aria-current="page">Çekim Modları (P / A / S / M)</a>
-      <a href="../akademi/sensor-simulatoru.html">Sensör Boyutları ve Çarpan</a>
-    </div>
+   <summary><h1 class="ugTitle">Çekim Modları <em>(AUTO · P · A · S · M)</em></h1></summary>
+   <div class="ugMenu">
+    <a href="alan-derinligi.html">Diyafram ve Alan Derinliği</a>
+    <a href="enstantane-ve-hareket.html">Enstantane ve Hareket</a>
+    <a href="iso.html">ISO ve Görüntü Gürültüsü</a>
+    <a href="pozlama-ucgeni.html">Pozlama Üçgeni</a>
+    <a href="portre-isigi.html">Portre ve Yapay Işık (Stüdyo)</a>
+    <a href="odak-perspektif.html">Odak Uzaklığı ve Perspektif</a>
+    <a href="saat-kelvin.html">Saat ve Kelvin (Beyaz Dengesi)</a>
+    <a href="netleme-simulatoru.html">Netleme ve Konu Takibi</a>
+    <a href="olcum-simulatoru.html">Ölçüm Modları</a>
+    <a href="histogram-simulatoru.html">Histogram ve Detay Kaybı</a>
+    <a href="cekim-modlari.html" aria-current="page">Çekim Modları (P / A / S / M)</a>
+    <a href="sensor-simulatoru.html">Sensör Boyutları ve Çarpan</a>
+   </div>
   </details>
   <a class="ugHome" href="../index.html" aria-label="Uygar Güzel · Ana sayfa"><span class="ug-name">Uygar Güzel</span></a>
-</div>
-<div class="ugTools">
-  <button type="button" id="btnMissionMode" aria-pressed="true">🎯 6 Görev Modu</button>
-  <button type="button" id="btnFreeMode" aria-pressed="false">🎬 Serbest Sahneler</button>
-  <button type="button" id="btnReset">↺ Sıfırla</button>
-  <button type="button" onclick="document.body.classList.toggle('light')">◐ Tema</button>
-  <button type="button" onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()">⛶ Sunum</button>
-  <a href="cekim-modlari-ders-notu.html" target="_blank" rel="noopener noreferrer" style="color:#ebca94">Ders 18’i Oku ↗</a>
-</div>
+ </div>
 </header>
 
 <main>
-  <!-- 6 Görev Barı (Görev modunda aktif; sahne göreve kilitlidir) -->
-  <section class="mission-bar" id="missionBar">
-    <div class="mission-top">
-      <div class="mission-pills" id="missionPills"></div>
-      <div class="mission-meta">
-        <span class="mission-scene-pill" id="mSceneBadge">🔒 Sahne: Parkta Portre</span>
-        <span style="font:700 11.5px var(--mono);color:var(--gold)" id="missionScore">0 / 6 Görev</span>
-      </div>
-    </div>
-    <div class="mission-body">
-      <div><h2 id="mTitle">—</h2><p id="mDesc">—</p></div>
-      <div class="mission-status" id="mStatus">Ayarları değiştirerek görevi tamamla.</div>
-    </div>
-  </section>
+ <div class="top-tools">
+  <button type="button" id="themeBtn">◐ Tema</button>
+  <button type="button" id="fullBtn">⛶ Sunum</button>
+  <button type="button" id="btnReset">↺ Sıfırla</button>
+  <span class="tool-sep" aria-hidden="true"></span>
+  <button type="button" id="btnFreeMode" aria-pressed="true">Serbest Sahneler</button>
+  <button type="button" id="btnMissionMode" aria-pressed="false">6 Görev Modu</button>
+ </div>
 
-  <!-- 4 Canlı Sahne (Yalnızca Serbest Sahneler modunda görünür) -->
-  <div class="scene-strip" id="sceneStrip" hidden></div>
+ <nav aria-label="Sahne seçimi" id="sceneStrip"></nav>
 
-  <div class="stage">
-    <!-- SOL: CANLI VİZÖR & KAMERA LCD -->
-    <section class="panel">
-      <div class="view-head">
-        <div class="view-badges">
-          <span class="vbadge" id="vMode">MOD: A / Av</span>
-          <span class="vbadge" id="vLight">IŞIK: EV 13</span>
-          <span class="vbadge" id="vRisk">DURUM: DENGELİ</span>
-        </div>
-        <span style="font:600 12px system-ui;color:#a8ada6" id="vSceneName">Parkta Portre</span>
-      </div>
-
-      <div class="canvas-wrap">
-        <canvas id="sceneCanvas" width="840" height="472"></canvas>
-      </div>
-
-      <div class="cam-lcd">
-        <div class="lcd-cell" id="lcdAp">
-          <div class="lcd-top"><small>DİYAFRAM</small><span class="who-tag user" id="whoAp">SEN</span></div>
-          <div class="lcd-val" id="outAp">f/2.8</div>
-        </div>
-        <div class="lcd-cell" id="lcdSh">
-          <div class="lcd-top"><small>ENSTANTANE</small><span class="who-tag auto" id="whoSh">MAKİNE</span></div>
-          <div class="lcd-val" id="outSh">1/1000</div>
-        </div>
-        <div class="lcd-cell" id="lcdIso">
-          <div class="lcd-top"><small>ISO</small><span class="who-tag user" id="whoIso">SEN</span></div>
-          <div class="lcd-val" id="outIso">100</div>
-        </div>
-        <div class="lcd-cell" id="lcdEv">
-          <div class="lcd-top"><small>POZLAMA</small><span class="who-tag user" id="whoEv">±EV</span></div>
-          <div class="lcd-val" id="outEv">0.0 EV</div>
-        </div>
-      </div>
-
-      <div class="ev-bar-wrap">
-        <div class="ev-row">
-          <span style="font:700 11px var(--mono);color:#a8ada6">POZOMETRE</span>
-          <div class="ev-track-box">
-            <span style="font:700 10.5px var(--mono);color:#8f948d">-3</span>
-            <div class="ev-track">
-              <div class="ev-ticks"></div>
-              <div class="ev-zero"></div>
-              <div class="ev-pin ok" id="evPin" style="left:50%"></div>
-            </div>
-            <span style="font:700 10.5px var(--mono);color:#8f948d">+3</span>
-          </div>
-          <span style="font:700 12.5px var(--mono);color:var(--gold)" id="meterReadout">0.0 EV</span>
-        </div>
-        <div class="cause-box" id="causeBox"></div>
-      </div>
-    </section>
-
-    <!-- SAĞ: MOD KADRANI & CANLI KONTROLLER -->
-    <aside class="panel">
-      <div class="ctrl-body">
-        <div class="mode-grid" role="group" aria-label="Çekim modu seç">
-          <button type="button" class="mbtn" data-mode="P" aria-pressed="false"><strong>P</strong><span>Program</span></button>
-          <button type="button" class="mbtn" data-mode="A" aria-pressed="true"><strong>A / Av</strong><span>Diyafram</span></button>
-          <button type="button" class="mbtn" data-mode="S" aria-pressed="false"><strong>S / Tv</strong><span>Enstantane</span></button>
-          <button type="button" class="mbtn" data-mode="M" aria-pressed="false"><strong>M</strong><span>Manuel</span></button>
-        </div>
-
-        <div class="mode-explain" id="modeExplain"></div>
-
-        <!-- Diyafram -->
-        <div class="ctrl-card" id="cardAp">
-          <div class="ctrl-head">
-            <label for="slAp">DİYAFRAM (f/1.8 – f/22)</label>
-            <div class="ctrl-val-wrap"><span class="who-tag user" id="tagAp">SEN</span><span class="ctrl-val" id="txtAp">f/2.8</span></div>
-          </div>
-          <input type="range" id="slAp" min="0" max="8" value="2">
-        </div>
-
-        <!-- Enstantane -->
-        <div class="ctrl-card" id="cardSh">
-          <div class="ctrl-head">
-            <label for="slSh">ENSTANTANE (2" – 1/4000)</label>
-            <div class="ctrl-val-wrap"><span class="who-tag auto" id="tagSh">MAKİNE</span><span class="ctrl-val" id="txtSh">1/1000</span></div>
-          </div>
-          <input type="range" id="slSh" min="0" max="13" value="11">
-        </div>
-
-        <!-- ISO + Auto ISO -->
-        <div class="ctrl-card" id="cardIso">
-          <div class="ctrl-head">
-            <label for="slIso">ISO HASSASİYETİ</label>
-            <div class="ctrl-val-wrap"><span class="who-tag user" id="tagIso">SEN</span><span class="ctrl-val" id="txtIso">ISO 100</span></div>
-          </div>
-          <input type="range" id="slIso" min="0" max="7" value="0">
-          <div class="auto-iso-row">
-            <span style="font-size:12px;color:#aeb3ab">Otomatik ISO (100 – 12800)</span>
-            <button type="button" class="toggle-pill" id="btnAutoIso" aria-pressed="false">OTO ISO: KAPALI</button>
-          </div>
-        </div>
-
-        <!-- Pozlama Telafisi (±EV) -->
-        <div class="ctrl-card" id="cardComp">
-          <div class="ctrl-head">
-            <label for="slComp">POZLAMA TELAFİSİ (±EV)</label>
-            <div class="ctrl-val-wrap"><span class="who-tag user" id="tagComp">SEN</span><span class="ctrl-val" id="txtComp">0.0 EV</span></div>
-          </div>
-          <input type="range" id="slComp" min="-9" max="9" value="0">
-          <small style="font-size:11.5px;color:#9da29a" id="compHint">P, A ve S modlarında makinenin hedef parlaklığını bilinçli kaydırır.</small>
-        </div>
-
-        <!-- Sahne Ortam Işığı (Dış Etken) -->
-        <div class="light-box">
-          <div class="ctrl-head">
-            <label for="slLight">☀️ ORTAM IŞIĞINI DEĞİŞTİR (GÜNEŞ → LOŞ ODA)</label>
-            <span class="ctrl-val" id="txtLight">EV 13</span>
-          </div>
-          <input type="range" id="slLight" min="5" max="16" step="0.5" value="13">
-          <small style="font-size:11.5px;color:#aeb3ab">Işığı düşürüp yükselterek seçili modun anlık tepkisini test et!</small>
-        </div>
-      </div>
-    </aside>
+ <section class="mission-bar" id="missionBar" hidden>
+  <div class="mission-top">
+   <div class="mission-pills" id="missionPills"></div>
+   <div class="mission-meta">
+    <span class="mission-scene-pill" id="mSceneBadge">Sahne: Tatil Hatırası</span>
+    <span class="mission-score" id="missionScore">0 / 6 Görev</span>
+   </div>
   </div>
+  <div class="mission-body">
+   <div><h2 id="mTitle">—</h2><p id="mDesc">—</p></div>
+   <div class="mission-status" id="mStatus">Ayarları değiştirerek görevi tamamla.</div>
+  </div>
+ </section>
 
-  <details class="help-box"><summary>Yardım · Simülatör Kılavuzu &amp; Terimler Sözlüğü</summary>
-<div class="help-grid">
- <div class="help-col">
-  <h3>Nasıl Kullanılır?</h3>
-  <ul>
-   <li><b>Mod kadranını çevir:</b> <b>P, A/Av, S/Tv</b> veya <b>M</b> modunu seç ve hangi ayarların kilitli/otomatik, hangilerinin senin kontrolünde olduğunu gör.</li>
-   <li><b>Bir ayarı oynat, makinenin tepkisini izle:</b> Örneğin A/Av modunda diyaframı kıstığında makinenin doğru pozlamayı korumak için enstantaneyi nasıl yavaşlattığını (veya Oto ISO’yu nasıl yükselttiğini) canlı izle.</li>
-   <li><b>Pozlama telafisi (±EV):</b> P, A ve S modlarında görüntüyü bilinçli açmak veya koyulaştırmak için ±EV sürgüsünü dene.</li>
-   <li><b>6 Görev Modu:</b> Farklı çekim sahnelerinde en doğru modu ve ayarı seçerek 6 pratik görevi tamamla.</li>
-  </ul>
+ <!-- Kompakt 3 Sütun: Sol Çekim Ayarları | Orta 3B Vizör (Pozometre gömülü) | Sağ Dikey EXIF + İpucu -->
+ <div class="desk">
+  <aside>
+   <div class="panel-head">
+    <b>Çekim Ayarları</b>
+    <span id="vSceneName">Çiçekli Tavşan</span>
+   </div>
+
+   <div class="mode-grid" role="group" aria-label="Çekim modu seç">
+    <button type="button" class="mbtn" data-mode="AUTO" aria-pressed="false"><strong>AUTO</strong><span>Tam Oto</span></button>
+    <button type="button" class="mbtn" data-mode="P" aria-pressed="false"><strong>P</strong><span>Program</span></button>
+    <button type="button" class="mbtn" data-mode="A" aria-pressed="true"><strong>A / Av</strong><span>Diyafram</span></button>
+    <button type="button" class="mbtn" data-mode="S" aria-pressed="false"><strong>S / Tv</strong><span>Enstant.</span></button>
+    <button type="button" class="mbtn" data-mode="M" aria-pressed="false"><strong>M</strong><span>Manuel</span></button>
+   </div>
+
+   <div class="mode-explain" id="modeExplain"></div>
+
+   <div class="ctrl-card" id="cardAp">
+    <div class="ctrl-head">
+     <label for="slAp">Diyafram (f/1.8 – f/22)</label>
+     <div class="ctrl-val-wrap"><span class="who-tag user" id="tagAp">SEN</span><span class="ctrl-val" id="txtAp">f/2.8</span></div>
+    </div>
+    <input type="range" id="slAp" min="0" max="8" value="2">
+   </div>
+
+   <div class="ctrl-card" id="cardSh">
+    <div class="ctrl-head">
+     <label for="slSh">Enstantane (2" – 1/4000)</label>
+     <div class="ctrl-val-wrap"><span class="who-tag auto" id="tagSh">MAKİNE</span><span class="ctrl-val" id="txtSh">1/1000</span></div>
+    </div>
+    <input type="range" id="slSh" min="0" max="13" value="11">
+   </div>
+
+   <div class="ctrl-card" id="cardIso">
+    <div class="ctrl-head">
+     <label for="slIso">ISO Hassasiyeti</label>
+     <div class="ctrl-val-wrap"><span class="who-tag user" id="tagIso">SEN</span><span class="ctrl-val" id="txtIso">ISO 100</span></div>
+    </div>
+    <input type="range" id="slIso" min="0" max="7" value="0">
+    <div class="auto-iso-row">
+     <span>Otomatik ISO (100 – 12800)</span>
+     <button type="button" class="toggle-pill" id="btnAutoIso" aria-pressed="false">OTO ISO: KAPALI</button>
+    </div>
+   </div>
+
+   <div class="ctrl-card" id="cardComp">
+    <div class="ctrl-head">
+     <label for="slComp">Pozlama Telafisi (±EV)</label>
+     <div class="ctrl-val-wrap"><span class="who-tag user" id="tagComp">SEN</span><span class="ctrl-val" id="txtComp">0.0 EV</span></div>
+    </div>
+    <input type="range" id="slComp" min="-9" max="9" value="0">
+    <span class="sub-hint" id="compHint">P, A ve S modlarında makinenin hedef parlaklığını bilinçli kaydırır.</span>
+   </div>
+
+   <div class="light-box">
+    <div class="ctrl-head">
+     <label for="slLight">Ortam Işığını Değiştir</label>
+     <span class="ctrl-val" id="txtLight">EV 13.0</span>
+    </div>
+    <input type="range" id="slLight" min="3" max="16" step="0.5" value="13">
+    <span class="sub-hint">Işığı düşürüp yükselterek seçili modun anlık tepkisini test et.</span>
+   </div>
+  </aside>
+
+  <figure>
+   <div class="vf-wrap">
+    <canvas id="sceneCanvas" width="960" height="600" aria-label="Çekim modları canlı vizör önizleme"></canvas>
+    <div class="vf-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="vf-badges">
+     <div class="vbadge-group">
+      <span class="vbadge" id="vMode">MOD: A / Av</span>
+      <span class="vbadge" id="vLight">IŞIK: EV 13.0</span>
+     </div>
+     <span class="vbadge ok" id="vRisk">✓ DENGELİ ÇEKİM</span>
+    </div>
+
+    <!-- Görselin Altına Gömülü Şeffaf Cam Pozometre -->
+    <div class="vf-meter-hud" aria-label="Canlı pozometre">
+     <span class="ev-lbl">POZOMETRE</span>
+     <div class="ev-track-box">
+      <span>−3</span>
+      <div class="ev-track">
+       <div class="ev-ticks"></div>
+       <div class="ev-zero"></div>
+       <div class="ev-pin ok" id="evPin" style="left:50%"></div>
+      </div>
+      <span>+3</span>
+     </div>
+     <span id="meterReadout">0.0 EV</span>
+    </div>
+   </div>
+  </figure>
+
+  <!-- Sağ Sütun: Kamera EXIF Kutuları + Canlı İpucu -->
+  <section class="exif-col" aria-label="Kamera EXIF verileri ve canlı ipucu">
+   <div class="exif-head">Kamera EXIF</div>
+   <div class="cam-lcd">
+    <div class="lcd-cell" id="lcdAp">
+     <div class="lcd-top"><small>DİYAFRAM</small><span class="who-tag user" id="whoAp">SEN</span></div>
+     <div class="lcd-val" id="outAp">f/2.8</div>
+    </div>
+    <div class="lcd-cell" id="lcdSh">
+     <div class="lcd-top"><small>ENSTANTANE</small><span class="who-tag auto" id="whoSh">MAKİNE</span></div>
+     <div class="lcd-val" id="outSh">1/1000</div>
+    </div>
+    <div class="lcd-cell" id="lcdIso">
+     <div class="lcd-top"><small>ISO</small><span class="who-tag user" id="whoIso">SEN</span></div>
+     <div class="lcd-val" id="outIso">100</div>
+    </div>
+    <div class="lcd-cell" id="lcdEv">
+     <div class="lcd-top"><small>POZLAMA</small><span class="who-tag user" id="whoEv">±EV</span></div>
+     <div class="lcd-val" id="outEv">0.0 EV</div>
+    </div>
+   </div>
+
+   <div class="cause-card">
+    <small>Canlı Tepki</small>
+    <div id="causeBox"></div>
+   </div>
+  </section>
  </div>
- <div class="help-col">
-  <h3>Temel Çekim Modları</h3>
-  <dl>
-   <div><dt>P (Program Modu)</dt><dd>Makine hem diyaframı hem enstantaneyi seçer; sen ISO, beyaz dengesi ve ±EV telafisini yönetirsin.</dd></div>
-   <div><dt>A / Av (Diyafram Öncelikli)</dt><dd>Sen diyaframı (alan derinliğini) belirlersin, makine doğru pozlama için enstantaneyi otomatik hesaplar. Portre, manzara ve sokakta en sık kullanılan moddur.</dd></div>
-   <div><dt>S / Tv (Enstantane Öncelikli)</dt><dd>Sen çekim hızını belirlersin (hareketi dondurmak veya akıtmak), makine uygun diyaframı seçer. Spor ve aksiyon çekimlerinde pratiktir.</dd></div>
-   <div><dt>M (Manuel Mod)</dt><dd>Diyafram, enstantane ve ISO tamamen senin elindedir. Stüdyo flaşı, gece uzun pozlama ve ışığın sabit olduğu sahnelerde tam tutarlılık verir.</dd></div>
-  </dl>
- </div>
-</div>
-</details>
+
+ <details class="help-box"><summary>Yardım · Simülatör Kılavuzu &amp; Terimler Sözlüğü</summary>
+  <div class="help-grid">
+   <div class="help-col">
+    <h3>Nasıl Kullanılır?</h3>
+    <ul>
+     <li><b>5 Mod Kadranı:</b> <b>AUTO, P, A/Av, S/Tv</b> veya <b>M</b> seçerek hangi ayarların <b style="color:var(--gold)">SEN</b>, hangilerinin <b style="color:var(--green)">MAKİNE</b> kontrolünde olduğunu sağdaki EXIF kutularından canlı izle.</li>
+     <li><b>5 Örnek Sahne:</b> <em>Tatil Hatırası</em> (AUTO), <em>Pazarcı Sincap</em> (P), <em>Çiçekli Tavşan</em> (A/Av bokeh), <em>Uçan Mavi Kuş</em> (S/Tv hareket dondurma) ve <em>Low-Key Baykuş</em> (M manuel düşük ışık kontrolü) arasında geç!</li>
+     <li><b>Ortam Işığını Değiştir:</b> Sol alttaki ışık sürgüsünü oynat; AUTO/P/A/S modları kareyi otomatik korurken M modunun nasıl sabit kaldığını gör.</li>
+     <li><b>6 Görev Modu:</b> Üst araç çubuğundan görev moduna geçerek tüm çekim modlarını uygulamalı sına.</li>
+    </ul>
+   </div>
+   <div class="help-col">
+    <h3>Temel Çekim Modları</h3>
+    <dl>
+     <div><dt>AUTO (Tam Otomatik)</dt><dd>Diyafram, enstantane, ISO ve pozlama dahil her kararı makine verir; hızlı anlık kareler içindir ama yaratıcı müdahale kilitlidir.</dd></div>
+     <div><dt>P (Program Modu)</dt><dd>Makine diyafram ve enstantaneyi seçer; sen ISO ve ±EV pozlama telafisi ile kareye müdahale edebilirsin.</dd></div>
+     <div><dt>A / Av (Diyafram Öncelikli)</dt><dd>Alan derinliğini (arka plan bulanıklığını) sen belirlersin, makine doğru pozlama için enstantaneyi hesaplar.</dd></div>
+     <div><dt>S / Tv (Enstantane) &amp; M (Manuel)</dt><dd>S modunda hareketi dondurma/akıtma hızını sen seçersin; M modunda tüm kontrol sendedir. <a href="cekim-modlari-ders-notu.html">Çekim Modları Ders Notu</a></dd></div>
+    </dl>
+   </div>
+  </div>
+ </details>
 </main>
-
-<button type="button" id="toTop" aria-label="Yukarı çık">↑</button>
 
 <script>
 (() => {
   'use strict';
+  const $ = id => document.getElementById(id);
+  const clamp = (v, lo, hi) => v < lo ? lo : (v > hi ? hi : v);
+
   const topD = document.querySelector('#ugTop details');
-  if (topD) document.addEventListener('click', e => { if (!topD.contains(e.target) || e.target.closest('.ugMenu a')) topD.open = false; });
-  const toTop = document.getElementById('toTop');
-  window.addEventListener('scroll', () => toTop.classList.toggle('is-show', window.scrollY > 260), { passive: true });
-  toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  if (topD) {
+    document.addEventListener('click', e => { if (!topD.contains(e.target) || e.target.closest('.ugMenu a')) topD.open = false; });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && topD.open) topD.open = false; });
+  }
 
   const APERTURES = [1.8, 2.0, 2.8, 4.0, 5.6, 8.0, 11, 16, 22];
   const SHUTTERS = [
@@ -410,100 +411,164 @@ body.light .ev-zero{background:#222}
     { v: 1/1000, lbl: '1/1000' }, { v: 1/2000, lbl: '1/2000' }, { v: 1/4000, lbl: '1/4000' }
   ];
   const ISOS = [100, 200, 400, 800, 1600, 3200, 6400, 12800];
-  const clamp = (v, lo, hi) => v < lo ? lo : (v > hi ? hi : v);
 
   const SCENES = [
-    { id: 'portrait', name: 'Parkta Portre', sub: 'Güneşli · EV 13 · Bokeh testi', baseEV: 13.0 },
-    { id: 'bike', name: 'Bisikletli Sporcu', sub: 'Bulutlu · EV 11 · Hareket testi', baseEV: 11.0 },
-    { id: 'cafe', name: 'Loş Kafe (İç Mekân)', sub: 'Az Işık · EV 6.5 · Titreşim tuzağı', baseEV: 6.5 },
-    { id: 'snow', name: 'Karlı Manzara', sub: 'Çok Parlak · EV 15 · ±EV testi', baseEV: 15.0 }
+    { id: 'auto',     name: 'Tatil Hatırası', baseEV: 13.5, recMode: 'AUTO' },
+    { id: 'squirrel', name: 'Pazarcı Sincap', baseEV: 13.0, recMode: 'P'    },
+    { id: 'rabbit',   name: 'Çiçekli Tavşan', baseEV: 13.0, recMode: 'A'    },
+    { id: 'bird',     name: 'Uçan Mavi Kuş',  baseEV: 12.5, recMode: 'S'    },
+    { id: 'owl',      name: 'Low-Key Baykuş', baseEV: 7.5,  recMode: 'M'    }
   ];
 
   const MODE_INFO = {
-    P: '<strong>P (Program):</strong> Hem diyaframı hem enstantaneyi makine birlikte seçer. Hızlı anlık çekimlerde pratiktir; parlaklığı <strong>±EV</strong> ile yönlendirebilirsin.',
-    A: '<strong>A / Av (Diyafram Öncelikli):</strong> Alan derinliğini (diyaframı) <strong>sen seçersin</strong>, makine ışığa göre enstantaneyi hesaplar. Portre ve manzarada en çok kullanılan moddur.',
-    S: '<strong>S / Tv (Enstantane Öncelikli):</strong> Hareketi dondurma/akıtma süresini <strong>sen seçersin</strong>, makine diyaframı hesaplar. Spor ve hareketli sahnelerde hız kazandırır.',
-    M: '<strong>M (Manuel):</strong> Diyafram ve enstantane tamamen <strong>sende</strong>! Sabit ışıkta tam kontrol sağlar. <strong>Oto ISO</strong> açarsan yarı-otomatik profesyonel moda (M+Auto ISO) dönüşür.'
+    AUTO: '<strong>AUTO (Tam Otomatik):</strong> Diyafram, enstantane, ISO ve pozlama dahil <strong>tüm ayarlar makinededir</strong>. Hızlı anı kareleri için pratiktir ama yaratıcı kontrol kilitlidir.',
+    P:    '<strong>P (Program):</strong> Diyafram ve enstantaneyi makine seçer; sen <strong>ISO</strong> ve <strong>±EV telafisi</strong> ile kareye yön verirsin.',
+    A:    '<strong>A / Av (Diyafram Öncelikli):</strong> Alan derinliğini (bokeh) <strong>sen seçersin</strong>, makine ışığa göre enstantaneyi hesaplar.',
+    S:    '<strong>S / Tv (Enstantane Öncelikli):</strong> Hareketi dondurma/akıtma hızını <strong>sen seçersin</strong>, makine diyaframı hesaplar.',
+    M:    '<strong>M (Manuel):</strong> Diyafram, enstantane ve ISO <strong>sende</strong>! Low-Key koyu fonlu portrelerde makinenin arka planı grileştirmesini engellemek için idealdir.'
   };
 
   const MISSIONS = [
     {
-      title: 'Görev 1 · Portrede A / Av ile Arka Planı Erit',
-      desc: 'Parkta Portre sahnesinde A / Av moduna geçip f/2.8 veya daha açık diyafram seç; makinenin enstantaneyi otomatik hızlandırdığını gör.',
-      setup: { scene: 0, mode: 'P', apIdx: 5, shIdx: 9, isoIdx: 0, autoIso: false, comp: 0 },
-      check: (st, c) => st.scene === 0 && st.mode === 'A' && c.ap <= 2.8 && Math.abs(c.meterEV) <= 0.6
-    },
-    {
-      title: 'Görev 2 · Bisikletliyi S / Tv ile Dondur',
-      desc: 'Bisikletli Sporcu sahnesinde S / Tv moduna geçip en az 1/1000 sn seç ve fotoğrafı karartmadan dengeli pozla (gerekirse ISO veya Oto ISO kullan).',
-      setup: { scene: 1, mode: 'A', apIdx: 5, shIdx: 7, isoIdx: 0, autoIso: false, comp: 0 },
-      check: (st, c) => st.scene === 1 && st.mode === 'S' && c.sh <= 1 / 1000 && Math.abs(c.meterEV) <= 0.6
-    },
-    {
-      title: 'Görev 3 · Loş Kafede A Modu Titreşim Tuzağını Çöz',
-      desc: 'Loş Kafe sahnesinde A modunda f/8 seçili olduğu için enstantane 1/4 sn’ye çakıldı! Diyaframı açıp (≤f/2.8) ve/veya ISO’yu yükselterek enstantaneyi en az 1/60 sn yap.',
-      setup: { scene: 2, mode: 'A', apIdx: 5, shIdx: 3, isoIdx: 0, autoIso: false, comp: 0 },
-      check: (st, c) => st.scene === 2 && st.mode === 'A' && c.sh <= 1 / 60 && Math.abs(c.meterEV) <= 0.6
-    },
-    {
-      title: 'Görev 4 · Karlı Sahnede ±EV Telafisini Kullan',
-      desc: 'Karlı Manzara sahnesinde A veya P modunda kar gri görünüyor! Pozlama Telafisini (+EV) +1.0 ile +1.7 EV arasına çıkarıp karı bembeyaz yap.',
-      setup: { scene: 3, mode: 'A', apIdx: 5, shIdx: 11, isoIdx: 0, autoIso: false, comp: 0 },
-      check: (st, c) => st.scene === 3 && (st.mode === 'A' || st.mode === 'P') && st.comp >= 1.0 && st.comp <= 1.7
-    },
-    {
-      title: 'Görev 5 · M (Manuel) Modda Pozometreyi Sıfırla',
-      desc: 'Parkta Portre sahnesinde M (Manuel) moda geç (Oto ISO kapalı) ve Diyafram + Enstantane ile pozometreyi tam 0.0 EV (±0.4) yap.',
+      title: 'Görev 1 · AUTO (Tam Otomatik) ile Tatil Hatırası',
+      desc: 'Tatil Hatırası sahnesinde AUTO moduna geç ve tüm ayarların (Diyafram, Enstantane, ISO, ±EV) yeşil MAKİNE kilidine girdiğini gör.',
       setup: { scene: 0, mode: 'M', apIdx: 6, shIdx: 12, isoIdx: 0, autoIso: false, comp: 0 },
-      check: (st, c) => st.scene === 0 && st.mode === 'M' && !st.autoIso && Math.abs(c.meterEV) <= 0.45
+      check: (st, c) => st.scene === 0 && st.mode === 'AUTO' && Math.abs(c.meterEV) <= 0.6
     },
     {
-      title: 'Görev 6 · Profesyonel M + Oto ISO Deneyimi',
-      desc: 'Bisikletli Sporcu sahnesinde M moduna geç, f/4 ve 1/1000 sn’yi kilitle, sonra OTO ISO’yu AÇ: Makinenin yalnızca ISO’yu ayarlayarak 0 EV’yi tutturduğunu gör!',
-      setup: { scene: 1, mode: 'M', apIdx: 3, shIdx: 11, isoIdx: 0, autoIso: false, comp: 0 },
-      check: (st, c) => st.scene === 1 && st.mode === 'M' && st.autoIso && c.ap === 4 && c.sh <= 1 / 1000 && Math.abs(c.meterEV) <= 0.5
+      title: 'Görev 2 · P Modunda Pazarcı Sincap’a +EV Telafisi Ver',
+      desc: 'Pazarcı Sincap sahnesinde P (Program) moduna geçip Pozlama Telafisini +0.7 ile +1.3 EV arasına çıkararak kareyi aydınlat!',
+      setup: { scene: 1, mode: 'AUTO', apIdx: 4, shIdx: 9, isoIdx: 0, autoIso: false, comp: 0 },
+      check: (st, c) => st.scene === 1 && st.mode === 'P' && st.comp >= 0.6 && st.comp <= 1.4
+    },
+    {
+      title: 'Görev 3 · A / Av ile Çiçekli Tavşan’da Arka Planı Erit',
+      desc: 'Çiçekli Tavşan portresinde A / Av moduna geçip f/2.8 veya daha açık diyafram seç; arka plan bokehle erirken makinenin enstantaneyi hızlandırdığını gör.',
+      setup: { scene: 2, mode: 'P', apIdx: 6, shIdx: 9, isoIdx: 0, autoIso: false, comp: 0 },
+      check: (st, c) => st.scene === 2 && st.mode === 'A' && c.ap <= 2.8 && Math.abs(c.meterEV) <= 0.6
+    },
+    {
+      title: 'Görev 4 · S / Tv ile Uçan Mavi Kuşu Havada Dondur',
+      desc: 'Uçan Mavi Kuş sahnesinde S / Tv moduna geç, enstantaneyi en az 1/1000 sn yap ve kareyi karartmadan dengeli pozla (gerekirse ISO / Oto ISO kullan).',
+      setup: { scene: 3, mode: 'A', apIdx: 5, shIdx: 7, isoIdx: 0, autoIso: false, comp: 0 },
+      check: (st, c) => st.scene === 3 && st.mode === 'S' && c.sh <= 1 / 1000 && Math.abs(c.meterEV) <= 0.6
+    },
+    {
+      title: 'Görev 5 · M Modda Low-Key Baykuşu Karanlık Fonda Koru',
+      desc: 'Low-Key Baykuş sahnesinde otomatik ölçüm siyah fonu griye açıyor! M (Manuel) modda (Oto ISO kapalı) pozometreyi −1.0 ile −1.7 EV arasına çekip siyah fonu derin tut.',
+      setup: { scene: 4, mode: 'M', apIdx: 2, shIdx: 6, isoIdx: 1, autoIso: false, comp: 0 },
+      check: (st, c) => st.scene === 4 && st.mode === 'M' && !st.autoIso && c.meterEV <= -0.9 && c.meterEV >= -1.8
+    },
+    {
+      title: 'Görev 6 · Profesyonel M + Oto ISO ile Kuş Takibi',
+      desc: 'Uçan Mavi Kuş sahnesinde M moduna geç, f/4 ve 1/1000 sn’yi kilitle, sonra OTO ISO’yu AÇ: Makine yalnızca ISO’yu ayarlayıp 0 EV’yi tutturacak!',
+      setup: { scene: 3, mode: 'M', apIdx: 3, shIdx: 11, isoIdx: 0, autoIso: false, comp: 0 },
+      check: (st, c) => st.scene === 3 && st.mode === 'M' && st.autoIso && c.ap === 4 && c.sh <= 1 / 1000 && Math.abs(c.meterEV) <= 0.55
     }
   ];
 
-  // Durum
+  // 5 Adet 3B Sahne + 2x2 Uçan Mavi Kuş + Yumuşak Tavşan Maskesi
+  const IMGS = { auto: null, squirrel: null, rabbit: null, rabbitSoft: null, birdBg: null, birdSheet: null, owl: null };
+  function buildSoftRabbitCutout(im) {
+    try {
+      const W = 960, H = 600;
+      const c = document.createElement('canvas'); c.width = W; c.height = H;
+      const g = c.getContext('2d');
+      const iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height;
+      const sc = Math.max(W / iw, H / ih);
+      const dw = iw * sc, dh = ih * sc;
+      g.drawImage(im, (W - dw) / 2, (H - dh) / 2, dw, dh);
+      // Keskin elips kesimi yerine geniş, tamamen pürüzsüz yumuşak alfa geçişi (sıfır daire izi!)
+      g.globalCompositeOperation = 'destination-in';
+      const mg = g.createRadialGradient(W * 0.485, H * 0.54, W * 0.14, W * 0.485, H * 0.54, W * 0.36);
+      mg.addColorStop(0, 'rgba(0,0,0,1)');
+      mg.addColorStop(0.55, 'rgba(0,0,0,0.92)');
+      mg.addColorStop(0.80, 'rgba(0,0,0,0.32)');
+      mg.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = mg;
+      g.fillRect(0, 0, W, H);
+      g.globalCompositeOperation = 'source-over';
+      return c;
+    } catch (_) { return null; }
+  }
+  function stripWhite(im) {
+    try {
+      const w = im.naturalWidth || im.width, h = im.naturalHeight || im.height;
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const g = c.getContext('2d'); g.drawImage(im, 0, 0, w, h);
+      const id = g.getImageData(0, 0, w, h), d = id.data, N = w * h;
+      const bg = new Uint8Array(N), q = new Int32Array(N);
+      let head = 0, tail = 0;
+      const isW = idx => { const o = idx * 4, r = d[o], gr = d[o + 1], b = d[o + 2]; const mn = Math.min(r, gr, b), mx = Math.max(r, gr, b); return mn >= 232 && (mx - mn) <= 18; };
+      const push = idx => { if (!bg[idx] && isW(idx)) { bg[idx] = 1; q[tail++] = idx; } };
+      for (let x = 0; x < w; x++) { push(x); push((h - 1) * w + x); }
+      for (let y = 1; y < h - 1; y++) { push(y * w); push(y * w + w - 1); }
+      // 2x2 hücre orta çizgilerini de tohumla ki 4 kuşun arası tamamen temizlensin
+      const mx = w >> 1, my = h >> 1;
+      for (let x = 0; x < w; x++) push(my * w + x);
+      for (let y = 0; y < h; y++) push(y * w + mx);
+      while (head < tail) {
+        const cur = q[head++], x = cur % w, y = (cur - x) / w;
+        if (x > 0) push(cur - 1); if (x + 1 < w) push(cur + 1);
+        if (y > 0) push(cur - w); if (y + 1 < h) push(cur + w);
+      }
+      for (let i = 0; i < N; i++) if (bg[i]) d[i * 4 + 3] = 0;
+      g.putImageData(id, 0, 0);
+      return c;
+    } catch (_) { return im; }
+  }
+  const loadIm = (src, cb) => { const im = new Image(); im.onload = () => cb(im); im.src = src; };
+  loadIm('sim-sahneler/mod-tatil.jpg?v=1', im => { IMGS.auto = im; });
+  loadIm('sim-sahneler/mod-sincap.jpg?v=1', im => { IMGS.squirrel = im; });
+  loadIm('sim-sahneler/mod-tavsan.jpg?v=1', im => { IMGS.rabbit = im; IMGS.rabbitSoft = buildSoftRabbitCutout(im); });
+  loadIm('oyun-sahneler/09-kus.jpg?v=1', im => { IMGS.birdBg = im; });
+  loadIm('oyun-sahneler/sprite-bird-sheet.jpg?v=1', im => { IMGS.birdSheet = stripWhite(im); });
+  loadIm('sim-sahneler/mod-baykus.jpg?v=1', im => { IMGS.owl = im; });
+
   const state = {
-    scene: 0, mode: 'A', apIdx: 2, shIdx: 11, isoIdx: 0, autoIso: false, comp: 0,
+    scene: 2, mode: 'A', apIdx: 2, shIdx: 11, isoIdx: 0, autoIso: false, comp: 0,
     lightEV: 13.0, lastAction: 'A / Av modunda diyaframı sen seçersin; makine enstantaneyi ışığa göre otomatik hesaplar.',
-    missionOn: true, mIdx: 0, solved: new Set()
+    missionOn: false, mIdx: 0, solved: new Set()
   };
 
   function nearestIdx(arr, target, getVal) {
     let bi = 0, bd = 1e9;
-    arr.forEach((x, i) => {
-      const d = Math.abs(Math.log2(getVal(x)) - Math.log2(target));
-      if (d < bd) { bd = d; bi = i; }
-    });
+    arr.forEach((x, i) => { const d = Math.abs(Math.log2(getVal(x)) - Math.log2(target)); if (d < bd) { bd = d; bi = i; } });
     return bi;
   }
 
-  // Gerçek Çekim Modu Çözücü
   function solveCamera() {
-    const targetTotalEV = state.lightEV - (state.mode === 'M' && !state.autoIso ? 0 : state.comp);
-    let apIdx = state.apIdx;
-    let shIdx = state.shIdx;
-    let isoIdx = state.isoIdx;
-    let limitWarn = '';
+    const isAutoMode = state.mode === 'AUTO';
+    const effComp = isAutoMode || (state.mode === 'M' && !state.autoIso) ? 0 : state.comp;
+    const targetTotalEV = state.lightEV - effComp;
+    let apIdx = state.apIdx, shIdx = state.shIdx, isoIdx = state.isoIdx, limitWarn = '';
 
-    if (state.mode === 'P') {
-      // Program hattı: Dengeli orta diyafram ve güvenli enstantane
+    if (isAutoMode) {
+      // Tam Otomatik (AUTO): Makine diyafram, enstantane ve ISO'yu tamamen kendi belirler
+      isoIdx = 0;
+      let idealAp = clamp(Math.pow(2, (targetTotalEV - 8) * 0.26) * 2.8, 2.0, 11);
+      apIdx = nearestIdx(APERTURES, idealAp, v => v);
+      let ap = APERTURES[apIdx];
+      let needSh = (ap * ap) / Math.pow(2, targetTotalEV);
+      if (needSh > 1 / 60) {
+        apIdx = 2; ap = APERTURES[apIdx]; // f/2.8
+        const neededIso = clamp(100 * (ap * ap / (1 / 60)) / Math.pow(2, targetTotalEV), 100, 12800);
+        isoIdx = nearestIdx(ISOS, neededIso, v => v);
+        needSh = (ap * ap) / Math.pow(2, targetTotalEV + Math.log2(ISOS[isoIdx] / 100));
+      }
+      shIdx = nearestIdx(SHUTTERS, clamp(needSh, 1 / 4000, 2), s => s.v);
+    } else if (state.mode === 'P') {
       if (state.autoIso) {
-        const wantEV = targetTotalEV;
-        // Önce ISO 100 dene; karanlıksa ISO yükselt
         isoIdx = 0;
-        let idealAp = clamp(Math.pow(2, (wantEV - 8) * 0.28) * 2.4, 2.0, 11);
+        let idealAp = clamp(Math.pow(2, (targetTotalEV - 8) * 0.28) * 2.4, 2.0, 11);
         apIdx = nearestIdx(APERTURES, idealAp, v => v);
         let ap = APERTURES[apIdx];
-        let needSh = (ap * ap) / Math.pow(2, wantEV);
+        let needSh = (ap * ap) / Math.pow(2, targetTotalEV);
         if (needSh > 1 / 60) {
           apIdx = 2; ap = APERTURES[apIdx];
-          const neededIso = clamp(100 * (ap * ap / (1 / 60)) / Math.pow(2, wantEV), 100, 12800);
+          const neededIso = clamp(100 * (ap * ap / (1 / 60)) / Math.pow(2, targetTotalEV), 100, 12800);
           isoIdx = nearestIdx(ISOS, neededIso, v => v);
-          needSh = (ap * ap) / Math.pow(2, wantEV + Math.log2(ISOS[isoIdx] / 100));
+          needSh = (ap * ap) / Math.pow(2, targetTotalEV + Math.log2(ISOS[isoIdx] / 100));
         }
         shIdx = nearestIdx(SHUTTERS, clamp(needSh, 1 / 4000, 2), s => s.v);
       } else {
@@ -511,109 +576,89 @@ body.light .ev-zero{background:#222}
         const idealAp = clamp(Math.pow(2, (effEV - 8.5) * 0.27) * 2.8, 1.8, 16);
         apIdx = nearestIdx(APERTURES, idealAp, v => v);
         const ap = APERTURES[apIdx];
-        const needSh = (ap * ap) / Math.pow(2, effEV);
-        shIdx = nearestIdx(SHUTTERS, clamp(needSh, 1 / 4000, 2), s => s.v);
+        shIdx = nearestIdx(SHUTTERS, clamp((ap * ap) / Math.pow(2, effEV), 1 / 4000, 2), s => s.v);
       }
     } else if (state.mode === 'A') {
       const ap = APERTURES[apIdx];
       if (state.autoIso) {
-        // En az 1/60 sn korumaya çalış
-        let needSh100 = (ap * ap) / Math.pow(2, targetTotalEV);
-        if (needSh100 > 1 / 60) {
-          const needIso = clamp(100 * ((ap * ap) / (1 / 60)) / Math.pow(2, targetTotalEV), 100, 12800);
-          isoIdx = nearestIdx(ISOS, needIso, v => v);
-        } else {
-          isoIdx = 0;
-        }
+        const needSh100 = (ap * ap) / Math.pow(2, targetTotalEV);
+        isoIdx = needSh100 > 1 / 60 ? nearestIdx(ISOS, clamp(100 * ((ap * ap) / (1 / 60)) / Math.pow(2, targetTotalEV), 100, 12800), v => v) : 0;
       }
       const effEV = targetTotalEV + Math.log2(ISOS[isoIdx] / 100);
       const rawSh = (ap * ap) / Math.pow(2, effEV);
       if (rawSh < 1 / 4000) limitWarn = 'Enstantane 1/4000 sınırına dayandı — aşırı parlak!';
-      if (rawSh > 2) limitWarn = 'Enstantane 2" sınırına dayandı — karanlık!';
+      if (rawSh > 2) limitWarn = 'Enstantane 2" sınırına dayandı — kare karanlık!';
       shIdx = nearestIdx(SHUTTERS, clamp(rawSh, 1 / 4000, 2), s => s.v);
     } else if (state.mode === 'S') {
       const sh = SHUTTERS[shIdx].v;
       if (state.autoIso) {
         const rawAp100 = Math.sqrt(sh * Math.pow(2, targetTotalEV));
-        if (rawAp100 < 2.0) {
-          const needIso = clamp(100 * (2.0 * 2.0 / sh) / Math.pow(2, targetTotalEV), 100, 12800);
-          isoIdx = nearestIdx(ISOS, needIso, v => v);
-        } else {
-          isoIdx = 0;
-        }
+        isoIdx = rawAp100 < 2.0 ? nearestIdx(ISOS, clamp(100 * (4 / sh) / Math.pow(2, targetTotalEV), 100, 12800), v => v) : 0;
       }
       const effEV = targetTotalEV + Math.log2(ISOS[isoIdx] / 100);
       const rawAp = Math.sqrt(sh * Math.pow(2, effEV));
       if (rawAp < 1.8) limitWarn = 'Diyafram f/1.8 sınırına dayandı — kare kararır! ISO yükselt.';
       if (rawAp > 22) limitWarn = 'Diyafram f/22 sınırına dayandı — kare fazla parlak!';
       apIdx = nearestIdx(APERTURES, clamp(rawAp, 1.8, 22), v => v);
-    } else if (state.mode === 'M') {
-      if (state.autoIso) {
-        const ap = APERTURES[apIdx];
-        const sh = SHUTTERS[shIdx].v;
-        const needIso = clamp(100 * ((ap * ap) / sh) / Math.pow(2, targetTotalEV), 100, 12800);
-        isoIdx = nearestIdx(ISOS, needIso, v => v);
-      }
+    } else if (state.mode === 'M' && state.autoIso) {
+      const ap = APERTURES[apIdx], sh = SHUTTERS[shIdx].v;
+      isoIdx = nearestIdx(ISOS, clamp(100 * ((ap * ap) / sh) / Math.pow(2, targetTotalEV), 100, 12800), v => v);
     }
 
-    const ap = APERTURES[apIdx];
-    const shObj = SHUTTERS[shIdx];
-    const iso = ISOS[isoIdx];
+    const ap = APERTURES[apIdx], shObj = SHUTTERS[shIdx], iso = ISOS[isoIdx];
     const camEV = Math.log2((ap * ap) / shObj.v) - Math.log2(iso / 100);
-    const meterEV = state.lightEV - camEV;
-    return { apIdx, shIdx, isoIdx, ap, sh: shObj.v, shLbl: shObj.lbl, iso, meterEV, limitWarn };
+    return { apIdx, shIdx, isoIdx, ap, sh: shObj.v, shLbl: shObj.lbl, iso, meterEV: state.lightEV - camEV, limitWarn };
   }
 
-  // DOM
-  const canvas = document.getElementById('sceneCanvas');
-  const ctx = canvas.getContext('2d');
-  const slAp = document.getElementById('slAp');
-  const slSh = document.getElementById('slSh');
-  const slIso = document.getElementById('slIso');
-  const slComp = document.getElementById('slComp');
-  const slLight = document.getElementById('slLight');
-  const btnAutoIso = document.getElementById('btnAutoIso');
-  const causeBox = document.getElementById('causeBox');
+  const canvas = $('sceneCanvas'), ctx = canvas.getContext('2d');
+  const slAp = $('slAp'), slSh = $('slSh'), slIso = $('slIso'), slComp = $('slComp'), slLight = $('slLight');
+  const btnAutoIso = $('btnAutoIso'), causeBox = $('causeBox');
 
   function renderScenesBar() {
-    const el = document.getElementById('sceneStrip');
-    el.innerHTML = SCENES.map((s, i) => `
-      <button type="button" class="sbtn" data-sc="${i}" aria-pressed="${i === state.scene}">
-        <strong>0${i + 1} · ${s.name}</strong><small>${s.sub}</small>
-      </button>`).join('');
-    el.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    const el = $('sceneStrip');
+    el.innerHTML = '<small>Sahne</small>' + SCENES.map((s, i) =>
+      `<button type="button" class="${i === state.scene ? 'on' : ''}" data-sc="${i}">${s.name}</button>`
+    ).join('');
+    el.querySelectorAll('button').forEach(b => b.onclick = () => {
       state.scene = Number(b.dataset.sc);
-      state.lightEV = SCENES[state.scene].baseEV;
+      const sc = SCENES[state.scene];
+      state.lightEV = sc.baseEV;
+      state.mode = sc.recMode;
+      state.comp = 0;
+      if (sc.id === 'rabbit') { state.apIdx = 2; state.isoIdx = 0; state.autoIso = false; }
+      else if (sc.id === 'bird') { state.shIdx = 11; state.isoIdx = 1; state.autoIso = false; }
+      else if (sc.id === 'owl') { state.apIdx = 2; state.shIdx = 8; state.isoIdx = 1; state.autoIso = false; }
+      else { state.isoIdx = 0; state.autoIso = false; }
       slLight.value = state.lightEV;
-      state.lastAction = `Sahne değişti: <b>${SCENES[state.scene].name}</b> (EV ${state.lightEV}). Seçili <b>${state.mode}</b> modu yeni ışığa göre anında tepki verdi.`;
+      state.lastAction = sc.id === 'owl'
+        ? '<b>Low-Key Baykuş</b> M (Manuel) modda −1.3 EV hedefli açıldı; siyah fon derin kaldı! Şimdi <b>AUTO</b> veya <b>P</b>’ye basıp makinenin karanlık fonu nasıl griye açtığını gör!'
+        : `<b>${sc.name}</b> açıldı (önerilen <b>${sc.recMode}</b> modu). Dilersen soldaki kadranla diğer modları da bu sahnede deneyebilirsin!`;
       syncUI();
-    }));
+    });
   }
 
   function renderMissionBar() {
-    const pills = document.getElementById('missionPills');
-    pills.innerHTML = MISSIONS.map((m, i) => `
-      <button type="button" class="${i === state.mIdx ? 'is-on' : ''} ${state.solved.has(i) ? 'is-done' : ''}" data-mi="${i}">
-        ${state.solved.has(i) ? '✓ ' : ''}Görev ${i + 1}
-      </button>`).join('');
-    pills.querySelectorAll('button').forEach(b => b.addEventListener('click', () => startMission(Number(b.dataset.mi))));
-    document.getElementById('missionScore').textContent = `${state.solved.size} / ${MISSIONS.length} Görev`;
+    const pills = $('missionPills');
+    pills.innerHTML = MISSIONS.map((m, i) =>
+      `<button type="button" class="${i === state.mIdx ? 'is-on' : ''} ${state.solved.has(i) ? 'is-done' : ''}" data-mi="${i}">${state.solved.has(i) ? '✓ ' : ''}G${i + 1}</button>`
+    ).join('');
+    pills.querySelectorAll('button').forEach(b => b.onclick = () => startMission(Number(b.dataset.mi)));
+    $('missionScore').textContent = `${state.solved.size} / ${MISSIONS.length} Görev`;
     const m = MISSIONS[state.mIdx];
-    document.getElementById('mTitle').textContent = m.title;
-    document.getElementById('mDesc').textContent = m.desc;
-    document.getElementById('mSceneBadge').textContent = `🔒 Sahne: ${SCENES[m.setup.scene].name}`;
+    $('mTitle').textContent = m.title;
+    $('mDesc').textContent = m.desc;
+    $('mSceneBadge').textContent = `Sahne: ${SCENES[m.setup.scene].name}`;
   }
 
   function setWorkMode(isMission) {
     state.missionOn = isMission;
-    document.getElementById('btnMissionMode').setAttribute('aria-pressed', String(isMission));
-    document.getElementById('btnFreeMode').setAttribute('aria-pressed', String(!isMission));
-    document.getElementById('missionBar').hidden = !isMission;
-    document.getElementById('sceneStrip').hidden = isMission;
-    if (isMission) {
-      startMission(state.mIdx);
-    } else {
-      state.lastAction = `<b>Serbest Sahneler</b> açık: Üstten dilediğin sahneyi seçip tüm modları özgürce deneyebilirsin.`;
+    $('btnMissionMode').setAttribute('aria-pressed', String(isMission));
+    $('btnFreeMode').setAttribute('aria-pressed', String(!isMission));
+    $('missionBar').hidden = !isMission;
+    $('sceneStrip').hidden = isMission;
+    if (isMission) startMission(state.mIdx);
+    else {
+      state.lastAction = '<b>Serbest Sahneler</b> açık: Üstten 5 sahneden birini seçip AUTO / P / A / S / M modlarını özgürce test et.';
       syncUI();
     }
   }
@@ -621,16 +666,9 @@ body.light .ev-zero{background:#222}
   function startMission(idx) {
     state.mIdx = idx;
     const s = MISSIONS[idx].setup;
-    state.scene = s.scene;
-    state.mode = s.mode;
-    state.apIdx = s.apIdx;
-    state.shIdx = s.shIdx;
-    state.isoIdx = s.isoIdx;
-    state.autoIso = s.autoIso;
-    state.comp = s.comp;
-    state.lightEV = SCENES[s.scene].baseEV;
+    Object.assign(state, { scene: s.scene, mode: s.mode, apIdx: s.apIdx, shIdx: s.shIdx, isoIdx: s.isoIdx, autoIso: s.autoIso, comp: s.comp, lightEV: SCENES[s.scene].baseEV });
     slLight.value = state.lightEV;
-    state.lastAction = `<b>Görev ${idx + 1}</b> yüklendi. Hangi ayarın SENDE, hangisinin MAKİNEDE olduğuna bakıp çöz!`;
+    state.lastAction = `<b>Görev ${idx + 1}</b> yüklendi. Altın <b>SEN</b> kadranlarıyla oyna; yeşil <b>MAKİNE</b> tepkisini sağdaki EXIF kutularından izle.`;
     syncUI();
   }
 
@@ -639,281 +677,270 @@ body.light .ev-zero{background:#222}
     renderScenesBar();
     renderMissionBar();
 
+    const isAuto = state.mode === 'AUTO';
     const userAp = state.mode === 'A' || state.mode === 'M';
     const userSh = state.mode === 'S' || state.mode === 'M';
-    const userIso = !state.autoIso;
-    const userComp = state.mode !== 'M' || state.autoIso;
+    const userIso = !isAuto && !state.autoIso;
+    const userComp = !isAuto && (state.mode !== 'M' || state.autoIso);
 
     document.querySelectorAll('.mbtn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === state.mode)));
-    document.getElementById('modeExplain').innerHTML = MODE_INFO[state.mode];
+    $('modeExplain').innerHTML = MODE_INFO[state.mode];
 
-    // Kart stilleri
-    const setCard = (cardId, tagId, lcdId, whoId, isUser, valTxt, isLimit) => {
-      const card = document.getElementById(cardId);
-      card.className = 'ctrl-card ' + (isUser ? 'is-user' : 'is-auto is-disabled');
-      const tag = document.getElementById(tagId);
-      tag.textContent = isUser ? 'SEN' : 'MAKİNE';
-      tag.className = 'who-tag ' + (isUser ? 'user' : 'auto');
+    const setCard = (cardId, tagId, lcdId, whoId, isUser, isLimit) => {
+      $(cardId).className = 'ctrl-card ' + (isUser ? 'is-user' : 'is-auto is-disabled');
+      const tag = $(tagId); tag.textContent = isUser ? 'SEN' : 'MAKİNE'; tag.className = 'who-tag ' + (isUser ? 'user' : 'auto');
       if (lcdId) {
-        document.getElementById(lcdId).className = 'lcd-cell ' + (isLimit ? 'is-limit' : (isUser ? 'is-user' : 'is-auto'));
-        const w = document.getElementById(whoId);
-        w.textContent = isUser ? 'SEN' : 'MAKİNE';
-        w.className = 'who-tag ' + (isUser ? 'user' : 'auto');
+        $(lcdId).className = 'lcd-cell ' + (isLimit ? 'is-limit' : (isUser ? 'is-user' : 'is-auto'));
+        const w = $(whoId); w.textContent = isUser ? 'SEN' : 'MAKİNE'; w.className = 'who-tag ' + (isUser ? 'user' : 'auto');
       }
-      return valTxt;
     };
 
     const apTxt = `f/${c.ap.toFixed(c.ap < 10 ? 1 : 0)}`;
     const shTxt = c.shLbl + (c.shLbl.includes('"') ? '' : ' sn');
-    setCard('cardAp', 'tagAp', 'lcdAp', 'whoAp', userAp, apTxt, state.mode === 'S' && !!c.limitWarn);
-    setCard('cardSh', 'tagSh', 'lcdSh', 'whoSh', userSh, shTxt, state.mode === 'A' && !!c.limitWarn);
-    setCard('cardIso', 'tagIso', 'lcdIso', 'whoIso', userIso, `ISO ${c.iso}`, false);
-    setCard('cardComp', 'tagComp', null, null, userComp, '', false);
+    setCard('cardAp', 'tagAp', 'lcdAp', 'whoAp', userAp, state.mode === 'S' && !!c.limitWarn);
+    setCard('cardSh', 'tagSh', 'lcdSh', 'whoSh', userSh, state.mode === 'A' && !!c.limitWarn);
+    setCard('cardIso', 'tagIso', 'lcdIso', 'whoIso', userIso, false);
+    setCard('cardComp', 'tagComp', null, null, userComp, false);
+
+    $('lcdEv').className = 'lcd-cell ' + (isAuto ? 'is-auto' : (Math.abs(c.meterEV) > 1.3 ? 'is-limit' : 'is-user'));
+    $('whoEv').textContent = isAuto ? 'MAKİNE' : (userComp ? '±EV' : 'POZ');
+    $('whoEv').className = 'who-tag ' + (isAuto ? 'auto' : 'user');
 
     slAp.value = c.apIdx; slSh.value = c.shIdx; slIso.value = c.isoIdx;
-    slComp.value = Math.round(state.comp * 3);
-    slLight.value = state.lightEV;
+    slComp.value = Math.round(state.comp * 3); slLight.value = state.lightEV;
 
-    document.getElementById('txtAp').textContent = apTxt;
-    document.getElementById('outAp').textContent = apTxt;
-    document.getElementById('txtSh').textContent = shTxt;
-    document.getElementById('outSh').textContent = c.shLbl;
-    document.getElementById('txtIso').textContent = `ISO ${c.iso}`;
-    document.getElementById('outIso').textContent = String(c.iso);
+    $('txtAp').textContent = apTxt; $('outAp').textContent = apTxt;
+    $('txtSh').textContent = shTxt; $('outSh').textContent = c.shLbl;
+    $('txtIso').textContent = `ISO ${c.iso}`; $('outIso').textContent = String(c.iso);
     const compStr = (state.comp > 0 ? '+' : '') + state.comp.toFixed(1) + ' EV';
-    document.getElementById('txtComp').textContent = userComp ? compStr : 'Devre Dışı (M)';
-    document.getElementById('compHint').textContent = userComp
-      ? 'P, A, S (ve M+Oto ISO) modlarında makinenin hedef pozlamasını kaydırır.'
-      : 'Tam Manuel (M) modda pozlama telafisi çalışmaz; parlaklığı diyafram/enstantane/ISO ile doğrudan ayarlarsın.';
+    $('txtComp').textContent = userComp ? compStr : (isAuto ? 'Kilitli (AUTO)' : 'Devre Dışı (M)');
+    $('compHint').textContent = isAuto
+      ? 'AUTO modunda ±EV telafisi kilitlidir; parlaklık kararı tamamen makinededir.'
+      : userComp
+        ? 'P, A, S (ve M+Oto ISO) modlarında makinenin hedef parlaklığını kaydırır.'
+        : 'Tam Manuel (M) modda ±EV devre dışıdır; parlaklığı doğrudan kadranlarla ayarlarsın.';
 
     const evStr = (c.meterEV >= 0 ? '+' : '') + c.meterEV.toFixed(1) + ' EV';
-    document.getElementById('outEv').textContent = evStr;
-    document.getElementById('meterReadout').textContent = evStr;
-    const evPin = document.getElementById('evPin');
+    $('outEv').textContent = evStr; $('meterReadout').textContent = evStr;
+    const evPin = $('evPin');
     evPin.style.left = (((clamp(c.meterEV, -3.2, 3.2) + 3.2) / 6.4) * 100) + '%';
     evPin.className = 'ev-pin ' + (Math.abs(c.meterEV) <= 0.6 ? 'ok' : (Math.abs(c.meterEV) > 1.5 ? 'err' : ''));
 
-    btnAutoIso.setAttribute('aria-pressed', String(state.autoIso));
-    btnAutoIso.textContent = state.autoIso ? 'OTO ISO: AÇIK' : 'OTO ISO: KAPALI';
-    document.getElementById('txtLight').textContent = `EV ${state.lightEV.toFixed(1)}`;
+    btnAutoIso.disabled = isAuto;
+    btnAutoIso.setAttribute('aria-pressed', String(isAuto || state.autoIso));
+    btnAutoIso.textContent = isAuto ? 'AUTO KİLİTLİ' : (state.autoIso ? 'OTO ISO: AÇIK' : 'OTO ISO: KAPALI');
+    $('txtLight').textContent = `EV ${state.lightEV.toFixed(1)}`;
 
-    // Üst durum etiketleri
-    const mNames = { P: 'P (PROGRAM)', A: 'A / Av (DİYAFRAM)', S: 'S / Tv (ENSTANTANE)', M: state.autoIso ? 'M + OTO ISO' : 'M (MANUEL)' };
-    document.getElementById('vMode').textContent = `MOD: ${mNames[state.mode]}`;
-    document.getElementById('vLight').textContent = `IŞIK: EV ${state.lightEV.toFixed(1)}`;
-    document.getElementById('vSceneName').textContent = SCENES[state.scene].name;
+    const mNames = { AUTO: 'AUTO (TAM OTOMATİK)', P: 'P (PROGRAM)', A: 'A / Av (DİYAFRAM)', S: 'S / Tv (ENSTANTANE)', M: state.autoIso ? 'M + OTO ISO' : 'M (MANUEL)' };
+    $('vMode').textContent = `MOD: ${mNames[state.mode]}`;
+    $('vLight').textContent = `IŞIK: EV ${state.lightEV.toFixed(1)}`;
+    $('vSceneName').textContent = SCENES[state.scene].name;
 
-    const vRisk = document.getElementById('vRisk');
-    if (c.limitWarn) {
-      vRisk.className = 'vbadge err'; vRisk.textContent = '⚠ SINIR UYARISI';
-    } else if (c.sh > 1 / 59) {
-      vRisk.className = 'vbadge warn'; vRisk.textContent = '⚠ ELDE TİTREŞİM RİSKİ';
-    } else if (Math.abs(c.meterEV) > 1.2 && !(state.scene === 3 && c.meterEV > 0.9 && c.meterEV < 1.85)) {
-      vRisk.className = 'vbadge err'; vRisk.textContent = c.meterEV > 0 ? '⚠ AŞIRI POZLAMA' : '⚠ EKSİK POZLAMA';
-    } else {
-      vRisk.className = 'vbadge ok'; vRisk.textContent = '✓ DENGELİ ÇEKİM';
-    }
+    const vRisk = $('vRisk');
+    const isOwl = SCENES[state.scene].id === 'owl';
+    const visEVCheck = isOwl ? (c.meterEV + 1.3) : c.meterEV;
+    if (c.limitWarn) { vRisk.className = 'vbadge err'; vRisk.textContent = '⚠ SINIR UYARISI'; }
+    else if (c.sh > 1 / 59) { vRisk.className = 'vbadge warn'; vRisk.textContent = '⚠ TİTREŞİM RİSKİ'; }
+    else if (isOwl && visEVCheck > 0.75) { vRisk.className = 'vbadge warn'; vRisk.textContent = '⚠ SİYAH FON GRİLEŞTİ'; }
+    else if (Math.abs(visEVCheck) > 1.2) {
+      vRisk.className = 'vbadge err'; vRisk.textContent = visEVCheck > 0 ? '⚠ AŞIRI POZLAMA' : '⚠ EKSİK POZLAMA';
+    } else if (isOwl && Math.abs(visEVCheck) <= 0.6) {
+      vRisk.className = 'vbadge ok'; vRisk.textContent = '✓ LOW-KEY DENGELİ';
+    } else { vRisk.className = 'vbadge ok'; vRisk.textContent = '✓ DENGELİ ÇEKİM'; }
 
-    causeBox.innerHTML = c.limitWarn
-      ? `<b>⚠ Sınır Uyarısı:</b> ${c.limitWarn}`
-      : state.lastAction;
+    causeBox.innerHTML = c.limitWarn ? `<b>⚠ Sınır Uyarısı:</b> ${c.limitWarn}` : state.lastAction;
 
-    // Görev kontrolü
     if (state.missionOn) {
       const m = MISSIONS[state.mIdx];
-      const ok = m.check(state, c);
-      const stEl = document.getElementById('mStatus');
-      if (ok) {
+      const stEl = $('mStatus');
+      if (m.check(state, c)) {
         state.solved.add(state.mIdx);
         stEl.className = 'mission-status ok';
-        stEl.textContent = '✓ Harika! Görev tamamlandı — diğer göreve geçebilirsin.';
+        stEl.textContent = '✓ Harika! Görev tamamlandı — sonraki göreve geçebilirsin.';
         renderMissionBar();
       } else {
         stEl.className = 'mission-status';
-        stEl.textContent = 'İstenen moda ve koşullara ulaşmak için kadranlarla oyna.';
+        stEl.textContent = 'İstenen moda ve koşullara ulaşmak için kadranları ayarla.';
       }
     }
   }
 
-  // Olaylar
-  document.querySelectorAll('.mbtn').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.mbtn').forEach(b => b.onclick = () => {
     const prev = solveCamera();
     state.apIdx = prev.apIdx; state.shIdx = prev.shIdx; state.isoIdx = prev.isoIdx;
     state.mode = b.dataset.mode;
-    state.lastAction = `Mod <b>${state.mode}</b> olarak değişti. Altın etiketli <b>SEN</b> kadranlarını çevir; yeşil <b>MAKİNE</b> değerinin nasıl tepki verdiğini izle!`;
+    state.lastAction = state.mode === 'AUTO'
+      ? '<b>AUTO</b> seçildi: Tüm kontrol makineye geçti! Ortam ışığını değiştirip makinenin her ayarı kendisinin yönettiğini izle.'
+      : `Mod <b>${state.mode}</b> seçildi. Altın <b>SEN</b> kadranlarını çevirip yeşil <b>MAKİNE</b> değerinin nasıl tepki verdiğini izle!`;
     syncUI();
-  }));
-  slAp.addEventListener('input', () => {
+  });
+  slAp.oninput = () => {
     state.apIdx = Number(slAp.value);
     const c = solveCamera();
     state.lastAction = state.mode === 'A'
-      ? `Diyaframı <b>f/${c.ap}</b> yaptın → Makine aynı parlaklığı korumak için enstantaneyi otomatik <b>${c.shLbl}</b> olarak hesapladı.`
-      : `Manuel modda diyaframı <b>f/${c.ap}</b> yaptın → Pozometre şimdi <b>${c.meterEV >= 0 ? '+' : ''}${c.meterEV.toFixed(1)} EV</b> gösteriyor.`;
+      ? `Diyaframı <b>f/${c.ap}</b> yaptın → Makine aynı pozlamayı korumak için enstantaneyi otomatik <b>${c.shLbl}</b> seçti.`
+      : `Manuel modda diyaframı <b>f/${c.ap}</b> yaptın → Pozometre şimdi <b>${c.meterEV >= 0 ? '+' : ''}${c.meterEV.toFixed(1)} EV</b>.`;
     syncUI();
-  });
-  slSh.addEventListener('input', () => {
+  };
+  slSh.oninput = () => {
     state.shIdx = Number(slSh.value);
     const c = solveCamera();
     state.lastAction = state.mode === 'S'
       ? `Enstantaneyi <b>${c.shLbl}</b> yaptın → Makine doğru pozlama için diyaframı otomatik <b>f/${c.ap}</b> yaptı.`
-      : `Manuel modda enstantaneyi <b>${c.shLbl}</b> yaptın → Pozometre şimdi <b>${c.meterEV >= 0 ? '+' : ''}${c.meterEV.toFixed(1)} EV</b> gösteriyor.`;
+      : `Manuel modda enstantaneyi <b>${c.shLbl}</b> yaptın → Pozometre şimdi <b>${c.meterEV >= 0 ? '+' : ''}${c.meterEV.toFixed(1)} EV</b>.`;
     syncUI();
-  });
-  slIso.addEventListener('input', () => {
+  };
+  slIso.oninput = () => {
     state.isoIdx = Number(slIso.value);
     const c = solveCamera();
     state.lastAction = `ISO <b>${c.iso}</b> oldu → ${state.mode === 'A' ? `Makine daha hızlı enstantane (<b>${c.shLbl}</b>) seçebildi.` : state.mode === 'S' ? `Makine diyaframı (<b>f/${c.ap}</b>) yeniden dengeledi.` : `Pozlama ${c.meterEV.toFixed(1)} EV oldu.`}`;
     syncUI();
-  });
-  btnAutoIso.addEventListener('click', () => {
+  };
+  btnAutoIso.onclick = () => {
+    if (state.mode === 'AUTO') return;
     state.autoIso = !state.autoIso;
     const c = solveCamera();
     state.lastAction = state.autoIso
-      ? `<b>Oto ISO Açık:</b> Işık azaldığında makine enstantaneyi güvenli tutmak için ISO’yu (<b>ISO ${c.iso}</b>) kendi yükseltir.`
-      : `<b>Oto ISO Kapalı:</b> ISO kontrolü tekrar senin elinde.`;
+      ? `<b>Oto ISO Açık:</b> Işık düştüğünde makine enstantaneyi güvenli tutmak için ISO’yu (<b>ISO ${c.iso}</b>) kendi yükseltir.`
+      : '<b>Oto ISO Kapalı:</b> ISO kontrolü tekrar senin elinde.';
     syncUI();
-  });
-  slComp.addEventListener('input', () => {
+  };
+  slComp.oninput = () => {
     state.comp = Number(slComp.value) / 3;
     const c = solveCamera();
     state.lastAction = `Pozlama telafisi <b>${state.comp >= 0 ? '+' : ''}${state.comp.toFixed(1)} EV</b> → Makine hedefini kaydırıp <b>${state.mode === 'S' ? 'f/' + c.ap : c.shLbl}</b> seçti.`;
     syncUI();
-  });
-  slLight.addEventListener('input', () => {
+  };
+  slLight.oninput = () => {
     state.lightEV = Number(slLight.value);
     const c = solveCamera();
     state.lastAction = `Ortam ışığı <b>EV ${state.lightEV.toFixed(1)}</b> oldu → ${state.mode === 'M' && !state.autoIso ? 'Manuel modda makine ayarlara DOKUNMADI; pozometre değişti!' : `<b>${state.mode}</b> modu parlaklığı korumak için ayarları otomatik güncelledi.`}`;
     syncUI();
-  });
+  };
 
-  document.getElementById('btnMissionMode').addEventListener('click', () => setWorkMode(true));
-  document.getElementById('btnFreeMode').addEventListener('click', () => setWorkMode(false));
-  document.getElementById('btnReset').addEventListener('click', () => {
-    if (state.missionOn) {
-      startMission(state.mIdx);
-    } else {
-      state.mode = 'A'; state.apIdx = 2; state.shIdx = 11; state.isoIdx = 0; state.autoIso = false; state.comp = 0;
-      state.lightEV = SCENES[state.scene].baseEV;
+  $('btnMissionMode').onclick = () => setWorkMode(true);
+  $('btnFreeMode').onclick = () => setWorkMode(false);
+  $('btnReset').onclick = () => {
+    if (state.missionOn) startMission(state.mIdx);
+    else {
+      const sc = SCENES[state.scene];
+      Object.assign(state, { mode: sc.recMode, apIdx: 2, shIdx: 11, isoIdx: 0, autoIso: false, comp: 0, lightEV: sc.baseEV });
+      if (sc.id === 'owl') { state.apIdx = 2; state.shIdx = 8; state.isoIdx = 1; }
       slLight.value = state.lightEV;
-      state.lastAction = `<b>${SCENES[state.scene].name}</b> varsayılan ayarlarına sıfırlandı.`;
+      state.lastAction = `<b>${sc.name}</b> varsayılan ayarlarına sıfırlandı.`;
       syncUI();
     }
-  });
+  };
+  $('themeBtn').onclick = () => document.body.classList.toggle('light');
+  $('fullBtn').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
+
+  function drawCover(im, x = 0, y = 0, w = 960, h = 600) {
+    const iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height;
+    const sc = Math.max(w / iw, h / ih);
+    const dw = iw * sc, dh = ih * sc;
+    ctx.drawImage(im, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+  }
 
   // =========================================================================
-  // CANLI ANİMASYONLU SAHNE ÇİZİMİ
+  // CANLI 3B SAHNE ÇİZİMİ (5 Sahne: Bokeh, Uçan Mavi Kuş, Işık İzleri, EV, ISO)
   // =========================================================================
+  const BIRD_SEQ = [0, 1, 2, 3, 2, 1];
   function drawScene(t) {
     const W = canvas.width, H = canvas.height;
     const c = solveCamera();
     const sc = SCENES[state.scene].id;
 
-    // Elde titreşim simülasyonu (< 1/60 sn)
-    const shakeAmt = c.sh > 1 / 59 ? clamp(Math.log2(c.sh * 60) * 3.2, 1.2, 13) : 0;
-    const sx = shakeAmt ? Math.sin(t * 26) * shakeAmt : 0;
-    const sy = shakeAmt ? Math.cos(t * 31) * shakeAmt * 0.7 : 0;
+    const shakeAmt = c.sh > 1 / 59 ? clamp(Math.log2(c.sh * 60) * 2.8, 1.2, 11) : 0;
+    const sx = shakeAmt ? Math.sin(t * 25) * shakeAmt : 0;
+    const sy = shakeAmt ? Math.cos(t * 19) * shakeAmt * 0.7 : 0;
+    const shakeBlur = shakeAmt * 0.42;
 
     ctx.save();
-    ctx.fillStyle = '#0a0c0b'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#0d100f';
+    ctx.fillRect(0, 0, W, H);
     ctx.translate(sx, sy);
 
-    if (sc === 'portrait') {
-      // Parkta Portre — bokeh diyaframa göre değişir
-      const g = ctx.createLinearGradient(0, 0, 0, H);
-      g.addColorStop(0, '#2e4e3a'); g.addColorStop(1, '#1b2a1e');
-      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-      const bokehR = clamp(32 / c.ap, 3, 22);
-      for (let i = 0; i < 22; i++) {
-        ctx.fillStyle = i % 2 ? 'rgba(255,232,162,.35)' : 'rgba(155,214,148,.25)';
-        ctx.beginPath();
-        ctx.arc((i * 97 + 40) % W + Math.sin(t + i) * 3, (i * 63 + 28) % (H * 0.8), bokehR + (i % 3) * 4, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      // Portre figürü
-      const cx = W * 0.5, cy = H * 0.45;
-      ctx.fillStyle = '#9c4a38'; ctx.beginPath(); ctx.ellipse(cx, H * 0.96, 128, 145, 0, Math.PI, 0); ctx.fill();
-      ctx.fillStyle = '#2b1f1a'; ctx.beginPath(); ctx.ellipse(cx, cy - 6, 66, 82, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#ecc09d'; ctx.beginPath(); ctx.ellipse(cx, cy, 48, 62, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#241a15'; ctx.beginPath(); ctx.arc(cx - 17, cy - 4, 4.5, 0, Math.PI * 2); ctx.arc(cx + 17, cy - 4, 4.5, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = '#965144'; ctx.lineWidth = 2.6; ctx.beginPath(); ctx.arc(cx, cy + 17, 13, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
-    } else if (sc === 'bike') {
-      // Bisikletli Sporcu — hareket izi enstantaneye bağlı!
-      const g = ctx.createLinearGradient(0, 0, 0, H * 0.66);
-      g.addColorStop(0, '#496178'); g.addColorStop(1, '#c5d3de');
-      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = '#2b3830'; ctx.fillRect(0, H * 0.54, W, H * 0.14);
-      ctx.fillStyle = '#25272b'; ctx.fillRect(0, H * 0.68, W, H * 0.32);
-      const bx = ((t * 260) % (W + 180)) - 90;
-      const blurTaps = c.sh > 1 / 500 ? 8 : 1;
-      const spread = clamp(c.sh * 850, 0, 62);
-      for (let k = 0; k < blurTaps; k++) {
-        const off = blurTaps === 1 ? 0 : ((k / (blurTaps - 1)) - 0.5) * spread;
-        ctx.save(); ctx.globalAlpha = 1 / blurTaps; ctx.translate(bx + off, H * 0.72);
-        ctx.strokeStyle = '#111'; ctx.lineWidth = 5;
-        ctx.beginPath(); ctx.arc(-36, 20, 22, 0, Math.PI * 2); ctx.arc(36, 20, 22, 0, Math.PI * 2); ctx.stroke();
-        ctx.strokeStyle = '#df483c'; ctx.lineWidth = 4.5;
-        ctx.beginPath(); ctx.moveTo(-36, 20); ctx.lineTo(-4, -12); ctx.lineTo(28, -12); ctx.lineTo(36, 20); ctx.stroke();
-        ctx.fillStyle = '#e8c288'; ctx.beginPath(); ctx.arc(14, -44, 10, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#d4453a'; ctx.beginPath(); ctx.ellipse(-2, -30, 19, 11, -0.35, 0, Math.PI * 2); ctx.fill();
+    if (sc === 'auto' && IMGS.auto) {
+      ctx.save();
+      if (shakeBlur > 0.2) ctx.filter = `blur(${shakeBlur.toFixed(1)}px)`;
+      drawCover(IMGS.auto, -14, -14, W + 28, H + 28);
+      ctx.restore();
+    } else if (sc === 'squirrel' && IMGS.squirrel) {
+      ctx.save();
+      if (shakeBlur > 0.2) ctx.filter = `blur(${shakeBlur.toFixed(1)}px)`;
+      drawCover(IMGS.squirrel, -14, -14, W + 28, H + 28);
+      ctx.restore();
+    } else if (sc === 'rabbit' && IMGS.rabbit) {
+      // Çiçekli Tavşan Portresi: Yumuşak geçişli gerçekçi bokeh (daire/kesik kenar YOK!)
+      const bgBlur = clamp((1 / c.ap - 1 / 11) * 14, 0, 7.5) + shakeBlur;
+      ctx.save();
+      if (bgBlur > 0.25) ctx.filter = `blur(${bgBlur.toFixed(1)}px)`;
+      drawCover(IMGS.rabbit, -14, -14, W + 28, H + 28);
+      ctx.restore();
+      if (IMGS.rabbitSoft && bgBlur > 0.35) {
+        ctx.save();
+        if (shakeBlur > 0.2) ctx.filter = `blur(${shakeBlur.toFixed(1)}px)`;
+        ctx.drawImage(IMGS.rabbitSoft, 0, 0, W, H);
         ctx.restore();
       }
-    } else if (sc === 'cafe') {
-      // Loş Kafe — sıcak ışık + kahve fincanı
-      const g = ctx.createLinearGradient(0, 0, 0, H);
-      g.addColorStop(0, '#241a14'); g.addColorStop(1, '#120e0c');
-      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-      // Sarkıt sıcak ampul
-      const lg = ctx.createRadialGradient(W * 0.5, H * 0.22, 6, W * 0.5, H * 0.22, 230);
-      lg.addColorStop(0, 'rgba(255,214,142,.88)'); lg.addColorStop(1, 'rgba(255,190,100,0)');
-      ctx.fillStyle = lg; ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = '#473021'; ctx.fillRect(0, H * 0.68, W, H * 0.32);
-      // Fincan & yükselen buhar
-      ctx.fillStyle = '#ece6db'; ctx.fillRect(W * 0.44, H * 0.56, 84, 62);
-      ctx.strokeStyle = '#ece6db'; ctx.lineWidth = 7; ctx.beginPath(); ctx.arc(W * 0.44 + 86, H * 0.56 + 30, 16, -1.2, 1.2); ctx.stroke();
-      ctx.strokeStyle = 'rgba(255,244,225,.32)'; ctx.lineWidth = 3;
-      for (let s = 0; s < 3; s++) {
-        ctx.beginPath();
-        ctx.moveTo(W * 0.47 + s * 18, H * 0.54);
-        ctx.quadraticCurveTo(W * 0.46 + s * 18 + Math.sin(t * 2 + s) * 14, H * 0.45, W * 0.48 + s * 18, H * 0.37);
-        ctx.stroke();
+    } else if (sc === 'bird' && IMGS.birdBg) {
+      // Uçan Mavi Kuş: 1/1000+ jilet gibi donuk; yavaşladıkça gerçek kanat & uçuş bulanıklığı!
+      ctx.save();
+      if (shakeBlur > 0.2) ctx.filter = `blur(${shakeBlur.toFixed(1)}px)`;
+      drawCover(IMGS.birdBg, -14, -14, W + 28, H + 28);
+      ctx.restore();
+      if (IMGS.birdSheet) {
+        const sp = IMGS.birdSheet;
+        const cw = sp.width / 2, ch = sp.height / 2;
+        const bw = 205, bh = 205;
+        const cycle = (t * 255) % (W + bw + 180);
+        const bx = cycle - bw * 0.65;
+        const by = H * 0.34 + Math.sin(t * 2.8) * 34;
+        const streak = clamp(c.sh * 720, 0, 115);
+        const taps = streak > 3 ? Math.min(11, Math.max(4, Math.round(streak / 9))) : 1;
+        for (let k = 0; k < taps; k++) {
+          const frac = taps === 1 ? 0 : (k / (taps - 1)) - 0.5;
+          const fIdx = BIRD_SEQ[Math.floor((t * 11 - frac * 2.2 + 100)) % BIRD_SEQ.length];
+          const col = fIdx % 2, row = (fIdx / 2) | 0;
+          ctx.save();
+          ctx.globalAlpha = taps === 1 ? 1 : (1 / (taps * 0.68));
+          ctx.drawImage(sp, col * cw, row * ch, cw, ch, bx - frac * streak, by - Math.sin(frac) * 6, bw, bh);
+          ctx.restore();
+        }
       }
-    } else {
-      // Karlı Manzara (0 EV'de gri, +1.3 EV'de saf beyaz)
-      const g = ctx.createLinearGradient(0, 0, 0, H * 0.55);
-      g.addColorStop(0, '#89a8c4'); g.addColorStop(1, '#c9d7e3');
-      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = '#aeb9c2';
-      ctx.beginPath(); ctx.moveTo(0, H * 0.58); ctx.lineTo(250, H * 0.24); ctx.lineTo(520, H * 0.46); ctx.lineTo(740, H * 0.22); ctx.lineTo(W, H * 0.45); ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.fill();
-      ctx.fillStyle = '#bec7cf'; ctx.fillRect(0, H * 0.62, W, H * 0.38);
-      ctx.fillStyle = '#2f3f4a';
-      [130, 185, W - 130].forEach(tx => { ctx.beginPath(); ctx.moveTo(tx, H * 0.46); ctx.lineTo(tx - 24, H * 0.74); ctx.lineTo(tx + 24, H * 0.74); ctx.closePath(); ctx.fill(); });
+    } else if (sc === 'owl' && IMGS.owl) {
+      // Low-Key Baykuş: Manuel modda −1.3 EV ile kadife siyah fon korunur; AUTO/P/A 0 EV'ye çekince fon grileşir!
+      ctx.save();
+      if (shakeBlur > 0.2) ctx.filter = `blur(${shakeBlur.toFixed(1)}px)`;
+      drawCover(IMGS.owl, -14, -14, W + 28, H + 28);
+      ctx.restore();
     }
 
-    // Parlaklık (EV) bindirmesi
-    const visEV = sc === 'snow' ? (c.meterEV - 1.3) : c.meterEV;
-    if (visEV > 0.08) {
-      ctx.fillStyle = `rgba(255,253,246,${clamp(visEV / 3.0, 0, 0.88)})`;
-      ctx.fillRect(0, 0, W, H);
-    } else if (visEV < -0.08) {
-      ctx.fillStyle = `rgba(4,6,8,${clamp(-visEV / 3.0, 0, 0.90)})`;
-      ctx.fillRect(0, 0, W, H);
+    // Pozlama (EV) görsel parlaklığı (Low-Key sahnede ideal görünüm meterEV ≈ -1.3 EV'de; 0 EV'de fon grileşir!)
+    const visEV = sc === 'owl' ? (c.meterEV + 1.3) : c.meterEV;
+    if (visEV > 0.06) {
+      ctx.fillStyle = `rgba(255,253,246,${clamp(visEV / 2.8, 0, 0.88).toFixed(3)})`;
+      ctx.fillRect(-20, -20, W + 40, H + 40);
+    } else if (visEV < -0.06) {
+      ctx.fillStyle = `rgba(4,6,8,${clamp(-visEV / 2.8, 0, 0.90).toFixed(3)})`;
+      ctx.fillRect(-20, -20, W + 40, H + 40);
     }
 
-    // Yüksek ISO kumlanma
+    // Yüksek ISO kumlanma (ISO >= 1600)
     if (c.iso >= 1600) {
-      const a = clamp(Math.log2(c.iso / 800) * 0.08, 0.05, 0.32);
-      ctx.fillStyle = `rgba(255,255,255,${a})`;
-      for (let i = 0; i < 360; i++) {
-        ctx.fillRect((i * 193 + Math.floor(t * 40) * 29) % W, (i * 127 + Math.floor(t * 40) * 19) % H, 2, 2);
+      const a = clamp(Math.log2(c.iso / 800) * 0.065, 0.04, 0.25);
+      ctx.fillStyle = `rgba(255,255,255,${a.toFixed(3)})`;
+      const step = Math.floor(t * 24);
+      for (let i = 0; i < 420; i++) {
+        ctx.fillRect((i * 197 + step * 31) % W, (i * 131 + step * 17) % H, 2, 2);
       }
     }
     ctx.restore();
     requestAnimationFrame(ms => drawScene(ms / 1000));
   }
 
-  startMission(0);
+  syncUI();
   requestAnimationFrame(ms => drawScene(ms / 1000));
 })();
 </script>
-</body>
-</html>
+</body></html>

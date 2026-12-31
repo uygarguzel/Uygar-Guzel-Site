@@ -1,180 +1,192 @@
-<!doctype html>
-<html lang="tr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Saat ve Kelvin (Beyaz Dengesi) · Simülatör · Uygar Güzel</title>
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saat ve Kelvin (Beyaz Dengesi) · Uygar Güzel Fotoğraf Akademisi</title>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<meta name="description" content="Günün saatine göre değişen ışık rengi (Kelvin), gölge sertliği ve fotoğraf makinesindeki Beyaz Dengesi (WB) ters telafi mantığını canlı deneyimle.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<meta name="description" content="Günün saatine göre değişen ışık rengi (Kelvin) ve fotoğraf makinesindeki Beyaz Dengesi (WB) ters telafi mantığını 3B sahnelerde ve 6 görevle canlı deneyimle.">
 <style>
-*{box-sizing:border-box}
-html,body{margin:0;padding:0;background:#111312;color:#f5f0e7;font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;overflow-x:clip;scroll-padding-top:86px;color-scheme:dark}
-:root{--bg:#111312;--card:#191c1a;--card2:#212522;--line:#2d322e;--gold:#e8c288;--ink:#f5f0e7;--muted:#b3b7b0;--cool:#6aa8f8;--warm:#f4a949}
+:root{--sans:'DM Sans',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--serif:'Iowan Old Style','Baskerville','Palatino Linotype',Georgia,serif}
+*{box-sizing:border-box;font-size:inherit}
+html{background:#121413}
+body{margin:0;min-height:100dvh;--bg:#121413;--panel:#1b1e1c;--card:#232724;--fg:#f6f3eb;--muted:#a4a8a2;--gold:#e3c18c;--green:#6ee09a;--sky:#7ec4ff;--warm:#f5a957;--line:rgba(255,255,255,.11);--line2:rgba(255,255,255,.18);background:var(--bg);color:var(--fg);font:13px/1.35 var(--sans);-webkit-font-smoothing:antialiased;color-scheme:dark}
+body.light{--bg:#eeede7;--panel:#f8f7f2;--card:#efede6;--fg:#181a17;--muted:#5e625b;--gold:#8b5d22;--green:#197a54;--sky:#1d67a8;--warm:#c46a1c;--line:rgba(24,26,23,.12);--line2:rgba(24,26,23,.22);color-scheme:light}
+main{width:min(1440px,96%);margin:8px auto 22px}
+small,em,summary{color:var(--gold)}
+p{margin:0}
 a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
-/* Sticky Üst Bar (#ugTop) */
-#ugTop{position:sticky;top:0;isolation:isolate;z-index:60;width:100%;background:rgba(18,20,19,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #ffffff1c;box-shadow:0 6px 22px rgba(0,0,0,.3);color:#faf8f3}
-#ugTop .ugHead{display:grid;grid-template-columns:1fr minmax(0,auto) 1fr;align-items:center;gap:14px;width:100%;max-width:1460px;min-height:68px;padding:10px clamp(16px,3vw,42px);margin:auto}
-#ugTop .ugBack,#ugTop .ugHome{display:flex;align-items:center;padding:4px 0;white-space:nowrap}
-#ugTop .ugBack{justify-self:start;gap:9px;font:500 14px/1.3 system-ui;color:#cccac5}
-#ugTop .ugBack svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6}
-#ugTop .ugHome{justify-self:end}
-#ugTop .ug-name{color:#ddbf91;font:italic 400 clamp(20px,1.8vw,26px)/1.2 'Iowan Old Style',Baskerville,Georgia,serif;letter-spacing:-.02em}
-#ugTop .ugBack:hover,#ugTop .ugHome:hover .ug-name{color:#ffe1ac}
-#ugTop .modules{position:relative;justify-self:center;text-align:center}
-#ugTop summary{display:flex;align-items:center;justify-content:center;gap:10px;list-style:none;cursor:pointer}
-#ugTop summary::-webkit-details-marker{display:none}
-#ugTop summary:after{content:'';width:8px;height:8px;border:solid #dbbb88;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);flex:none}
-#ugTop details[open] summary:after{transform:translateY(3px) rotate(225deg)}
-#ugTop .ugTitle{margin:0;font:500 clamp(22px,2.4vw,34px)/1.12 'Iowan Old Style',Baskerville,Georgia,serif;letter-spacing:-.025em}
-#ugTop .ugTitle em{font-style:italic;color:#debf90}
-#ugTop .ugMenu{position:absolute;z-index:10;top:calc(100% + 8px);left:50%;transform:translateX(-50%);width:min(320px,90vw);padding:6px;background:#202320;border:1px solid #ffffff2b;box-shadow:0 16px 40px #0008;border-radius:10px}
-#ugTop .ugMenu a{display:block;text-align:left;font:14px/1.35 system-ui;color:#f2efe8;padding:10px 12px;border-radius:6px}
-#ugTop .ugMenu a:is(:hover,:focus,[aria-current]){color:#efcd98;background:#ffffff10}
+/* Kompakt Stüdyo Araç Çubukları */
+.top-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;padding:6px 10px;background:var(--panel);border:1px solid var(--line);border-radius:11px;margin:0 0 8px}
+.top-tools button{min-height:29px;padding:4.5px 11px;font-size:12px;font-weight:500}
+.tool-sep{width:1px;height:16px;background:var(--line2);margin:0 2px}
+nav{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:6px 10px;background:var(--panel);border:1px solid var(--line);border-radius:11px;margin:0 0 8px}
+nav small{font:700 10px/1.2 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-right:4px}
+button{font:inherit;font-size:12px;font-weight:500;color:var(--fg);background:var(--card);border:1px solid var(--line2);padding:5px 11px;border-radius:8px;cursor:pointer;max-width:100%;transition:background .15s,color .15s,border-color .15s}
+button:hover,button.on,button[aria-pressed=true]{background:var(--gold);color:#141614;border-color:var(--gold);font-weight:600}
+button:disabled{opacity:.42;cursor:default}
+button:disabled:hover{background:var(--card);color:var(--fg);border-color:var(--line2);font-weight:500}
+.push{margin-left:auto}
+.btn-accent{background:rgba(110,224,154,.12);border-color:rgba(110,224,154,.38);color:var(--green);font-weight:600}
+.btn-accent:hover,.btn-accent.on,.btn-accent[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#101713}
+body.light .btn-accent{background:rgba(25,122,84,.09);border-color:rgba(25,122,84,.34);color:var(--green)}
+body.light .btn-accent:hover,body.light .btn-accent.on,body.light .btn-accent[aria-pressed=true]{background:var(--green);color:#fff}
 
-.wrap{max-width:1360px;margin:0 auto;padding:22px clamp(14px,3vw,36px) 52px}
+/* 6 Pratik Görev Şeridi */
+.mission-bar{background:var(--panel);border:1px solid rgba(227,193,140,.42);border-radius:11px;padding:9px 13px;margin:0 0 8px}
+.mission-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:7px}
+.mission-pills{display:flex;flex-wrap:wrap;gap:5px}
+.mpill{padding:3.5px 9px;border-radius:999px;font-size:11px;background:var(--card);border:1px solid var(--line2)}
+.mpill.is-on{background:var(--gold);border-color:var(--gold);color:#141614;font-weight:700}
+.mpill.is-pass{border-color:var(--green);color:var(--green)}
+.mpill.is-on.is-pass{background:var(--green);border-color:var(--green);color:#101713}
+.mission-score{font:700 11.5px/1.2 var(--sans);color:var(--gold);font-variant-numeric:tabular-nums}
+.mission-card{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:7px;border-top:1px solid var(--line)}
+.mission-card h3{margin:0 0 2px;font:500 15.5px/1.22 var(--serif);color:var(--fg)}
+.mission-card p{margin:0;font-size:12.2px;color:var(--muted);max-width:74ch}
+.mission-act{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.btn-gold{background:var(--gold);border-color:var(--gold);color:#141614;font-weight:700}
+.btn-gold:hover{filter:brightness(1.06)}
+.mission-fb{margin-top:8px;padding:8px 11px;border-radius:8px;font-size:12.2px;line-height:1.42}
+.mission-fb.ok{background:rgba(110,224,154,.14);border:1px solid rgba(110,224,154,.45);color:var(--green)}
+.mission-fb.warn{background:rgba(245,169,87,.14);border:1px solid rgba(245,169,87,.45);color:var(--warm)}
 
-.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 28px;flex-wrap:wrap;margin-bottom:18px}
-.kicker{font:700 11px/1.2 system-ui;letter-spacing:.15em;color:var(--gold);text-transform:uppercase;margin:0 0 6px}
-.hero h2{margin:0 0 6px;font:400 clamp(25px,3vw,38px)/1.12 Georgia,serif;letter-spacing:-.02em;color:#faf6ee}
-.hero p{margin:0;color:var(--muted);max-width:68ch;font-size:14.5px}
+/* Kompakt 3 Sütun Yerleşim: Sol Çekim Ayarları | Orta 3B Görsel | Sağ Dikey Denklem */
+.desk{display:grid;grid-template-columns:clamp(290px,24vw,334px) minmax(0,1fr) clamp(205px,16.5vw,244px);gap:11px;align-items:stretch}
 
-/* Mod Geçişi: Laboratuvar / Görevler */
-.mode-switch{display:inline-flex;gap:5px;padding:4px;border-radius:11px;background:#191c1a;border:1px solid var(--line)}
-.mode-btn{padding:9px 16px;border-radius:8px;border:0;background:transparent;color:#b2b6af;font:600 13.5px/1.2 system-ui;transition:background .16s,color .16s}
-.mode-btn:hover{color:#fff}
-.mode-btn.is-on{background:var(--gold);color:#141614}
+aside{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:9px;display:flex;flex-direction:column;gap:7px;height:100%}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 2px 5px;border-bottom:1px solid var(--line)}
+.panel-head b{font:700 10px/1.2 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
+.panel-head button{padding:3px 8px;font-size:10.8px;border-radius:6px}
 
-/* Görev Şeridi (Mod 2) */
-.mission-bar{background:var(--card);border:1px solid #4e4431;border-radius:14px;padding:15px 18px;margin-bottom:18px}
-.mission-bar[hidden]{display:none!important}
-.mission-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
-.mission-pills{display:flex;flex-wrap:wrap;gap:6px}
-.mpill{padding:6px 11px;border-radius:999px;border:1px solid #3c413d;background:#202421;color:#d6d3cb;font:600 12px/1.2 system-ui}
-.mpill.is-on{background:var(--gold);border-color:var(--gold);color:#141614}
-.mpill.is-pass{border-color:#6bc49c;color:#9de8c6}
-.mission-card{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--line)}
-.mission-card h3{margin:0 0 4px;font:400 19px/1.25 Georgia,serif;color:#faf6ee}
-.mission-card p{margin:0;font-size:13.5px;color:#c9ccc6;max-width:68ch}
-.mission-act{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.btn-gold{padding:9px 16px;border-radius:9px;border:1px solid var(--gold);background:var(--gold);color:#141614;font:650 13.5px/1.2 system-ui}
-.btn-gold:hover{background:#f5d5a2}
-.btn-ghost{padding:8px 13px;border-radius:9px;border:1px solid #414742;background:#202421;color:#e5e1d8;font:500 13px/1.2 system-ui}
-.btn-ghost:hover{border-color:var(--gold);color:#fff}
-.mission-fb{margin-top:11px;padding:11px 13px;border-radius:9px;font-size:13.5px;line-height:1.5}
-.mission-fb[hidden]{display:none!important}
-.mission-fb.ok{background:rgba(42,107,78,.28);border:1px solid rgba(114,207,164,.55);color:#ccf5e2}
-.mission-fb.warn{background:rgba(164,86,42,.24);border:1px solid rgba(235,165,105,.5);color:#f7dec4}
+.ctrl-card{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:7.5px 9px;display:flex;flex-direction:column;gap:5.5px}
+.ctrl-card.is-env{border-left:3px solid var(--warm)}
+.ctrl-card.is-wb{border-left:3px solid var(--sky)}
+.ctrl-card.is-coach{border-left:3px solid var(--gold);margin-top:auto;flex:1;justify-content:center}
+.ctrl-card.is-locked{opacity:.68}
+.ctrl-top{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.ctrl-lbl{font:700 10px/1.2 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:inline-flex;align-items:center;gap:5px}
+.step-dot{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;font:700 10px/1 var(--sans);background:rgba(227,193,140,.16);color:var(--gold);border:1px solid rgba(227,193,140,.4)}
+.val-pill{font:700 10.8px/1.1 var(--sans);font-variant-numeric:tabular-nums;padding:2.5px 7px;border-radius:999px;white-space:nowrap;border:1px solid rgba(227,193,140,.35);color:var(--gold);background:rgba(227,193,140,.13)}
+.is-wb .val-pill{color:var(--sky);background:rgba(126,196,255,.12);border-color:rgba(126,196,255,.35)}
+body.light .is-wb .val-pill{background:rgba(29,103,168,.09);border-color:rgba(29,103,168,.28)}
 
-/* Ana 2 Sütunlu Sahne */
-.stage{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,.95fr);gap:18px;align-items:start}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.panel-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:11px 15px;background:#151816;border-bottom:1px solid var(--line)}
-.scene-tabs{display:inline-flex;gap:4px;background:#101211;padding:3px;border-radius:9px;border:1px solid #2b2f2c}
-.sbtn{padding:6px 11px;border-radius:7px;border:0;background:transparent;color:#aeb2ab;font:600 12.5px/1.2 system-ui}
-.sbtn:hover{color:#fff}
-.sbtn.is-on{background:var(--gold);color:#141614}
-.neutral-toggle{padding:6px 11px;border-radius:8px;border:1px solid #3c423d;background:#1f2320;color:#d6d3cb;font:500 12px/1.2 system-ui}
-.neutral-toggle[aria-pressed=true]{border-color:var(--gold);background:rgba(232,194,136,.16);color:var(--gold)}
+.slider-lbl{display:flex;justify-content:space-between;font:600 10.6px/1.15 var(--sans);color:var(--muted)}
+input[type=range]{width:100%;appearance:none;height:6px;border-radius:999px;outline:none;cursor:pointer;margin:1px 0}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:14px;height:14px;border-radius:50%;background:#faf6ee;border:2px solid #141614;box-shadow:0 0 0 1.5px var(--gold);cursor:ew-resize}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#faf6ee;border:2px solid #141614}
+.track-time{background:linear-gradient(90deg,#1c3262 0%,#e28741 18%,#f4d08c 36%,#eef4fb 54%,#f2bc6b 74%,#c9633e 86%,#1a2c5a 100%)!important}
+.track-wb{background:linear-gradient(90deg,#4c8df5 0%,#8ebaf8 26%,#e8e6df 50%,#f2c26b 74%,#eb8a34 100%)!important}
+.dir-hint{display:flex;justify-content:space-between;gap:5px;font:600 9.6px/1.15 var(--sans)}
+.dir-cool{color:var(--sky)}
+.dir-warm{color:var(--warm)}
 
-.canvas-wrap{position:relative;background:#0c0e0d}
-#sceneCanvas{display:block;width:100%;height:auto;aspect-ratio:16/10;background:#0c0e0d}
-.hud-strip{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:7px 11px;border-radius:8px;background:rgba(14,16,15,.82);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(6px);font:600 11.5px/1.2 ui-monospace,monospace;color:#f3efe6}
-.hud-strip b{color:var(--gold)}
-
-/* Ters Mantık Canlı Denklemi */
-.eq-grid{display:grid;grid-template-columns:1fr auto 1fr auto 1.15fr;gap:8px;align-items:stretch;padding:14px 15px;background:#141715;border-top:1px solid var(--line)}
-.eq-box{padding:10px 11px;border-radius:10px;background:#1b1f1d;border:1px solid #2e332f;display:flex;flex-direction:column;gap:4px}
-.eq-box small{font:700 9.5px/1.2 system-ui;letter-spacing:.11em;color:#9da29a;text-transform:uppercase}
-.eq-box strong{font:700 15px/1.2 ui-monospace,monospace;color:#faf6ee}
-.eq-box span{font:400 12px/1.35 system-ui;color:#c0c4bd}
-.eq-swatch{height:5px;border-radius:999px;margin-top:auto}
-.eq-op{display:grid;place-items:center;font:700 18px/1 system-ui;color:#7a7f78}
-.eq-res{border-color:rgba(232,194,136,.42);background:#1f221e}
-
-/* Sağ Kontrol Paneli */
-.ctrl-body{padding:15px 17px 18px;display:flex;flex-direction:column;gap:16px}
-.ctrl-block{padding:13px 14px;border-radius:11px;background:#141715;border:1px solid #2a2f2b}
-.ctrl-block.is-locked{opacity:.72}
-.ctrl-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
-.ctrl-head h3{margin:0;font:600 14px/1.2 system-ui;color:#faf6ee;display:flex;align-items:center;gap:7px}
-.step-num{display:inline-grid;place-items:center;width:21px;height:21px;border-radius:50%;background:rgba(232,194,136,.18);border:1px solid rgba(232,194,136,.5);color:var(--gold);font:700 11px/1 ui-monospace,monospace}
-.val-pill{font:700 12.5px/1.2 ui-monospace,monospace;color:var(--gold);padding:3px 8px;border-radius:6px;background:rgba(232,194,136,.12)}
-
-.slider-row{margin:6px 0 10px}
-.slider-lbl{display:flex;justify-content:space-between;font-size:12px;color:#b8bcb5;margin-bottom:5px}
-input[type=range]{width:100%;appearance:none;height:8px;border-radius:999px;outline:none;cursor:pointer;background:#2f3430}
-input[type=range]::-webkit-slider-thumb{appearance:none;width:18px;height:18px;border-radius:50%;background:#faf6ee;border:2.5px solid #141614;box-shadow:0 0 0 1.5px var(--gold);cursor:ew-resize}
-input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#faf6ee;border:2.5px solid #141614}
-.track-time{background:linear-gradient(90deg,#1e325c 0%,#e08541 18%,#f4d08c 36%,#f2f5fa 54%,#f2bc6b 74%,#c9633e 86%,#1b2c59 100%)!important}
-.track-wb{background:linear-gradient(90deg,#eb8a34 0%,#f2c26b 26%,#e8e6df 50%,#8ebaf8 74%,#4c8df5 100%)!important}
-.track-tint{background:linear-gradient(90deg,#4db870 0%,#b8bcb6 50%,#d966c5 100%)!important}
-
-.dir-hint{display:flex;justify-content:space-between;gap:8px;font:600 10.5px/1.25 system-ui;margin-top:5px}
-.dir-cool{color:#7eb5ff}
-.dir-warm{color:#f5b462}
-
-.preset-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
-.pbtn{padding:6px 4px;border-radius:7px;border:1px solid #323733;background:#1e221f;color:#dcd8cf;font:500 11.5px/1.25 system-ui;text-align:center;transition:border-color .15s,background .15s}
-.pbtn small{display:block;font:600 10px/1.2 ui-monospace,monospace;color:#9da19a;margin-top:2px}
-.pbtn:hover{border-color:var(--gold);color:#fff}
+.preset-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3.5px}
+.pbtn{padding:4px 2px;border-radius:6px;border:1px solid var(--line2);background:var(--panel);color:var(--fg);font:500 10.4px/1.15 var(--sans);text-align:center}
+.pbtn small{display:block;font:600 9px/1.1 var(--sans);color:var(--muted);margin-top:1px;font-variant-numeric:tabular-nums}
+.pbtn:hover{border-color:var(--gold);background:var(--gold);color:#141614}
+.pbtn:hover small{color:#26231b}
 .pbtn.is-on{background:var(--gold);border-color:var(--gold);color:#141614;font-weight:700}
 .pbtn.is-on small{color:#26231b}
-.pbtn:disabled{opacity:.4;cursor:default}
 
-.coach-box{padding:11px 13px;border-radius:10px;background:rgba(232,194,136,.08);border:1px solid rgba(232,194,136,.3);font-size:13px;color:#ead9bc;line-height:1.52}
-.coach-box strong{color:var(--gold)}
+#coachBox{font-size:11.6px;line-height:1.42;color:var(--muted)}
+#coachBox strong,#coachBox b{color:var(--gold)}
 
-/* Alt Karşılaştırma Şeması: Doğadaki Işık vs Makine WB Etkisi */
-.dual-scale{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
-.dual-scale h3{margin:0 0 6px;font:400 20px/1.2 Georgia,serif;color:#faf6ee}
-.dual-scale>p{margin:0 0 14px;font-size:13.5px;color:var(--muted)}
-.scale-row{margin:12px 0}
-.scale-row strong{display:block;font-size:12.5px;color:#e7e3da;margin-bottom:6px}
-.scale-bar{height:26px;border-radius:8px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font:700 11px/1 ui-monospace,monospace;color:#141614;text-shadow:0 1px 0 rgba(255,255,255,.3)}
-.scale-phys{background:linear-gradient(90deg,#d96026 0%,#f09d44 25%,#f5dfab 45%,#f4f6f8 60%,#9ec4fa 80%,#4579d6 100%)}
+/* Orta 3B Görsel Kartı (Alt HUD çipleri görselin içine gömülü!) */
+figure{margin:0;min-width:0;background:#0d100f;border:1px solid var(--line);border-radius:13px;overflow:hidden;display:flex;flex-direction:column;height:100%}
+.vf-wrap{position:relative;flex:1;background:#0a0e12;display:flex;align-items:center;justify-content:center;overflow:hidden;min-height:360px}
+#sceneCanvas{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:16/10}
+.vf-corners{position:absolute;inset:10px;pointer-events:none}
+.vf-corners i{position:absolute;width:14px;height:14px;border-color:rgba(255,255,255,.28);border-style:solid;border-width:0}
+.vf-corners i:nth-child(1){top:0;left:0;border-top-width:1.5px;border-left-width:1.5px}
+.vf-corners i:nth-child(2){top:0;right:0;border-top-width:1.5px;border-right-width:1.5px}
+.vf-corners i:nth-child(3){bottom:0;left:0;border-bottom-width:1.5px;border-left-width:1.5px}
+.vf-corners i:nth-child(4){bottom:0;right:0;border-bottom-width:1.5px;border-right-width:1.5px}
+.vf-tag{position:absolute;top:11px;left:11px;background:rgba(12,15,14,.80);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.16);color:#f6f3eb;padding:4px 9px;border-radius:7px;font:600 11px/1.2 var(--sans);display:inline-flex;align-items:center;gap:5px;pointer-events:none}
+.vf-tag b{color:#f0ca8b;font-weight:700}
+
+/* Görselin İçine Gömülü Turuncu / Mavi / Yeşil HUD Çipleri */
+.vf-hud-bottom{position:absolute;left:12px;right:12px;bottom:11px;display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;pointer-events:none}
+.ex-chip{font:700 11.4px/1.1 var(--sans);font-variant-numeric:tabular-nums;padding:5px 10px;border-radius:8px;background:rgba(12,15,14,.84);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.ex-chip.light-k{color:#f5b462;border-color:rgba(245,180,98,.55)}
+.ex-chip.cam-k{color:#7ec4ff;border-color:rgba(126,196,255,.55)}
+.ex-chip.res-k{color:#6ee09a;border-color:rgba(110,224,154,.55)}
+
+/* Sağ Sütun: 3 Adımlı Ters Telafi Denklemi (Yukarıdan Aşağıya) */
+.eq-col{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:9px;display:flex;flex-direction:column;justify-content:space-between;gap:5px;height:100%}
+.eq-head{font:700 10px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);padding:0 2px 5px;border-bottom:1px solid var(--line);text-align:center}
+.eq-box{padding:8px 9px;border-radius:9px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;flex:1;justify-content:center}
+.eq-box.is-light{border-left:3px solid var(--warm)}
+.eq-box.is-cam{border-left:3px solid var(--sky)}
+.eq-box.eq-res{border-left:3px solid var(--green);border-color:rgba(110,224,154,.36)}
+.eq-box small{font:700 9.4px/1.15 var(--sans);letter-spacing:.09em;color:var(--muted);text-transform:uppercase}
+.eq-box strong{font:700 14.5px/1.2 var(--sans);font-variant-numeric:tabular-nums;color:var(--fg)}
+.eq-box span{font:500 11px/1.32 var(--sans);color:var(--muted)}
+.eq-swatch{width:100%;height:6px;border-radius:999px;margin-top:4px;border:1px solid rgba(255,255,255,.12)}
+.eq-op{display:grid;place-items:center;font:700 14px/1 var(--sans);color:var(--gold);height:16px;flex:none}
+
+/* Alt Tam Genişlik: Neden Ters Çalışır & Yardım */
+.dual-scale{margin-top:10px;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:11px 14px}
+.dual-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.dual-head h3{margin:0;font:500 15.5px/1.2 var(--serif);color:var(--gold)}
+.dual-head p{font-size:12px;color:var(--muted)}
+.dual-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.scale-row strong{display:block;font-size:11.8px;color:var(--fg);margin-bottom:4px}
+.scale-bar{height:22px;border-radius:7px;display:flex;align-items:center;justify-content:space-between;padding:0 9px;font:700 10px/1 var(--sans);color:#141614;text-shadow:0 1px 0 rgba(255,255,255,.35)}
+.scale-phys{background:linear-gradient(90deg,#d96026 0%,#f09d44 25%,#f5dfab 46%,#f4f6f8 60%,#9ec4fa 80%,#4579d6 100%)}
 .scale-cam{background:linear-gradient(90deg,#4579d6 0%,#9ec4fa 25%,#f4f6f8 52%,#f5dfab 70%,#f09d44 85%,#d96026 100%)}
-.scale-cap{display:flex;justify-content:space-between;font-size:11.5px;color:#a8aca4;margin-top:4px}
+.scale-cap{display:flex;justify-content:space-between;font-size:10.6px;color:var(--muted);margin-top:3px}
 
-footer{max-width:1360px;margin:0 auto;padding:18px clamp(14px,3vw,36px) 32px;border-top:1px solid #252926;color:#939790;font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.topbtn{position:fixed;right:20px;bottom:20px;z-index:70;padding:10px 15px;border-radius:999px;background:rgba(20,22,20,.92);border:1px solid rgba(232,194,136,.55);color:#f5efe4;font:600 12px/1 system-ui;letter-spacing:.1em;box-shadow:0 10px 24px rgba(0,0,0,.35);backdrop-filter:blur(8px)}
-.topbtn:hover{background:#e8c288;color:#141614}
-.topbtn[hidden]{display:none!important}
+.help-box{margin-top:10px;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:10px 14px;width:100%}
+.help-box summary{cursor:pointer;font-weight:600;font-size:13px}
+.help-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:16px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.help-col h3{margin:0 0 7px;font:500 15.5px/1.25 var(--serif);color:var(--gold)}
+.help-col ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;line-height:1.45;font-size:12.5px}
+.help-col dl{margin:0;display:grid;gap:6px}
+.help-col dt{font-weight:700;color:var(--gold);font-size:12.5px}
+.help-col dd{margin:1px 0 0;opacity:.92;line-height:1.42;font-size:12.5px}
+.help-col a{color:var(--gold);text-decoration:underline;text-underline-offset:2px}
 
-@media(max-width:1040px){
- .stage{grid-template-columns:1fr}
+@media(max-width:1180px){
+ .desk{grid-template-columns:clamp(280px,30vw,330px) minmax(0,1fr)}
+ .eq-col{grid-column:1/-1;flex-direction:row;align-items:stretch}
+ .eq-head{display:none}
+ .eq-op{height:auto;width:18px}
 }
-@media(max-width:760px){
- #ugTop .ugHead{grid-template-columns:1fr 1fr;gap:4px 8px;padding:6px 14px 9px}
- #ugTop .ugHome{grid-area:1/2}
- #ugTop .modules{grid-area:2/1/3/3}
- #ugTop .ugTitle{font-size:22px}
- #ugTop .ug-name{font-size:18px}
- .eq-grid{grid-template-columns:1fr;gap:6px}
+@media(max-width:860px){
+ .desk{grid-template-columns:1fr}
+ figure{order:-1}
+ aside,.eq-col{height:auto}
+ .eq-col{flex-direction:column}
  .eq-op{display:none}
- .preset-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dual-cols,.help-grid{grid-template-columns:1fr}
+ nav small{display:none}
+ .push{margin-left:0}
 }
-
-/* === MOBIL SABIT ONIZLEME === */
-@media(max-width:1040px){
-  #ugTop{position:static}
-  .stage>.panel:first-child{position:sticky;top:0;z-index:25;box-shadow:0 12px 26px rgba(0,0,0,.62)}
-}
-@media(max-width:760px){
-  .wrap{padding:10px 10px 36px}
-  .stage>.panel:first-child{margin-inline:-10px;border-radius:0 0 12px 12px;border-left:0;border-right:0}
-  .canvas-wrap{max-height:34dvh}
-  .canvas-wrap canvas{max-height:34dvh;object-fit:contain}
-  .hud-strip{padding:6px 10px;font-size:11.5px;gap:8px}
-}
-
 </style>
-<link rel="stylesheet" href="sim-ortak.css">
-</head>
+<style>#ugTop{position:relative;isolation:isolate;z-index:45;box-sizing:border-box;display:block;flex:none;width:100%;margin:0;padding:0;background:#141614;color:#faf8f3;border:0;border-bottom:1px solid #ffffff1c;overflow:visible;font:14px/1.3 var(--sans)}
+#ugTop *{box-sizing:border-box}
+#ugTop .ugHead{display:grid;grid-template-columns:1fr minmax(0,auto) 1fr;align-items:center;gap:14px;width:100%;max-width:1600px;min-height:60px;padding:8px clamp(16px,3vw,44px);margin:auto}
+#ugTop .ugHome,#ugTop .ugBack{margin:0;border:0;background:none;display:flex;align-items:center;padding:4px 0;text-decoration:none;white-space:nowrap;min-height:32px;width:auto}
+#ugTop .ugHome{justify-self:end}
+#ugTop .ug-name{color:#ddbf91;font:italic 400 clamp(19px,1.8vw,25px)/1.2 var(--serif);letter-spacing:-.02em}
+#ugTop .ugBack{justify-self:start;gap:9px;font:500 13.5px/1.3 var(--sans);color:#cccac5}
+#ugTop .ugBack svg{display:block;flex:none;width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6}
+#ugTop .ugBack:hover,#ugTop .ugHome:hover .ug-name{color:#ffe1ac}
+#ugTop .modules{display:block;position:relative;min-width:0;max-width:50vw;width:fit-content;justify-self:center;text-align:center;padding:0;border:0;margin:0;background:none;overflow:visible}
+#ugTop summary{display:flex;align-items:center;justify-content:center;padding:2px 0;gap:10px;list-style:none;cursor:pointer;border:0;background:none;color:#faf8f3}
+#ugTop summary::-webkit-details-marker{display:none}
+#ugTop summary:after{content:'';display:block;width:8px;height:8px;border:solid #dbbb88;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);flex:none;margin:0}
+#ugTop details[open] summary:after{transform:translateY(3px) rotate(225deg)}
+#ugTop .ugTitle{margin:0;font:500 clamp(21px,2.2vw,32px)/1.1 var(--serif);letter-spacing:-.025em;color:#faf8f3}
+#ugTop .ugTitle em{font-style:italic;color:#debf90}
+#ugTop .ugMenu{position:absolute;z-index:20;top:calc(100% + 8px);left:50%;transform:translateX(-50%);width:min(330px,90vw);padding:6px;background:#202320;border:1px solid #ffffff2b;box-shadow:0 16px 40px #0008;border-radius:10px}
+#ugTop .ugMenu a{display:block;text-align:left;font:14px/1.35 var(--sans);color:#f2efe8;padding:9px 12px;border-radius:5px;text-decoration:none}
+#ugTop .ugMenu a:is(:hover,:focus,[aria-current]){color:#efcd98;background:#ffffff10}
+@media(max-width:760px){#ugTop .ugHead{grid-template-columns:1fr 1fr;gap:4px 8px;padding:6px 14px 9px}#ugTop .ugHome{grid-area:1/2}#ugTop .modules{grid-area:2/1/3/3;max-width:96vw}#ugTop .ugTitle{font-size:21px}#ugTop .ug-name{font-size:18px}}
+</style>
 <body>
 <header id="ugTop">
  <div class="ugHead">
@@ -182,43 +194,44 @@ footer{max-width:1360px;margin:0 auto;padding:18px clamp(14px,3vw,36px) 32px;bor
   <details class="modules">
    <summary><h1 class="ugTitle">Saat ve <em>Kelvin</em></h1></summary>
    <div class="ugMenu">
-    <a href="../akademi/alan-derinligi.html">Diyafram ve Alan Derinliği</a>
-    <a href="../akademi/enstantane-ve-hareket.html">Enstantane ve Hareket</a>
-    <a href="../akademi/iso.html">ISO ve Görüntü Gürültüsü</a>
-    <a href="../akademi/pozlama-ucgeni.html">Pozlama Üçgeni</a>
-    <a href="../akademi/portre-isigi.html">Portre ve Yapay Işık (Stüdyo)</a>
-    <a href="../akademi/odak-perspektif.html">Odak Uzaklığı ve Perspektif</a>
-    <a href="../akademi/saat-kelvin.html" aria-current="page">Saat ve Kelvin (Beyaz Dengesi)</a>
-    <a href="../akademi/netleme-simulatoru.html">Netleme ve Konu Takibi</a>
-    <a href="../akademi/olcum-simulatoru.html">Ölçüm Modları</a>
-    <a href="../akademi/histogram-simulatoru.html">Histogram ve Detay Kaybı</a><a href="../akademi/cekim-modlari.html">Çekim Modları (P / A / S / M)</a><a href="../akademi/sensor-simulatoru.html">Sensör Boyutları ve Çarpan</a>
+    <a href="alan-derinligi.html">Diyafram ve Alan Derinliği</a>
+    <a href="enstantane-ve-hareket.html">Enstantane ve Hareket</a>
+    <a href="iso.html">ISO ve Görüntü Gürültüsü</a>
+    <a href="pozlama-ucgeni.html">Pozlama Üçgeni</a>
+    <a href="portre-isigi.html">Portre ve Yapay Işık (Stüdyo)</a>
+    <a href="odak-perspektif.html">Odak Uzaklığı ve Perspektif</a>
+    <a href="saat-kelvin.html" aria-current="page">Saat ve Kelvin (Beyaz Dengesi)</a>
+    <a href="netleme-simulatoru.html">Netleme ve Konu Takibi</a>
+    <a href="olcum-simulatoru.html">Ölçüm Modları</a>
+    <a href="histogram-simulatoru.html">Histogram ve Detay Kaybı</a>
+    <a href="cekim-modlari.html">Çekim Modları (P / A / S / M)</a>
+    <a href="sensor-simulatoru.html">Sensör Boyutları ve Çarpan</a>
    </div>
   </details>
   <a class="ugHome" href="../index.html" aria-label="Uygar Güzel · Ana sayfa"><span class="ug-name">Uygar Güzel</span></a>
  </div>
- <div class="ugTools">
-  <button type="button" onclick="document.body.classList.toggle('light')">◐ Tema</button>
-  <button type="button" onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()">⛶ Sunum</button>
- </div>
 </header>
 
-<main class="wrap">
- <section class="hero">
-  <div>
-   <p class="kicker">CANLI SİMÜLATÖR · GÜNÜN IŞIĞI &amp; BEYAZ DENGESİ</p>
-   <h2>Saat ve Kelvin Simülatörü</h2>
-   <p>Doğada düşük Kelvin sıcak (turuncu), yüksek Kelvin soğuktur (mavi). Fotoğraf makinesinde ise <b>tam tersi gibi</b> görünür; çünkü makineye seçtiğin Kelvin’i <b>nötrlemek için zıt rengi ekletirsin</b>. Aşağıdaki iki sürgüyle bu mantığı saniyeler içinde görerek kavra.</p>
-  </div>
-  <div class="mode-switch" role="group" aria-label="Atölye modu">
-   <button type="button" class="mode-btn is-on" data-mode="lab">Canlı Laboratuvar</button>
-   <button type="button" class="mode-btn" data-mode="mission">6 Pratik Görev</button>
-  </div>
- </section>
+<main>
+ <div class="top-tools">
+  <button type="button" id="themeBtn">◐ Tema</button>
+  <button type="button" id="fullBtn">⛶ Sunum</button>
+  <button type="button" id="resetBtn">↺ Sıfırla</button>
+  <span class="tool-sep" aria-hidden="true"></span>
+  <button type="button" class="on" data-mode="lab">Canlı Laboratuvar</button>
+  <button type="button" data-mode="mission">6 Pratik Görev</button>
+ </div>
+
+ <nav aria-label="Sahne seçimi" id="sceneTabs">
+  <small>Sahne</small>
+  <button type="button" class="on" data-scene="ege">Ege Meydanı</button>
+  <button type="button" class="btn-accent push" id="neutralBtn" aria-pressed="false">Nötr Referansı Göster</button>
+ </nav>
 
  <section class="mission-bar" id="missionBar" hidden>
   <div class="mission-top">
    <div class="mission-pills" id="missionPills"></div>
-   <span id="missionScore" style="font:600 12.5px/1.2 ui-monospace,monospace;color:#e8c288">0 / 6 tamamlandı</span>
+   <span class="mission-score" id="missionScore">0 / 6 tamamlandı</span>
   </div>
   <div class="mission-card">
    <div>
@@ -227,158 +240,159 @@ footer{max-width:1360px;margin:0 auto;padding:18px clamp(14px,3vw,36px) 32px;bor
    </div>
    <div class="mission-act">
     <button type="button" class="btn-gold" id="checkMissionBtn">Kararımı Kontrol Et</button>
-    <button type="button" class="btn-ghost" id="nextMissionBtn" hidden>Sonraki Görev →</button>
+    <button type="button" id="nextMissionBtn" hidden>Sonraki Görev →</button>
    </div>
   </div>
   <div class="mission-fb" id="missionFb" hidden></div>
  </section>
 
- <section class="stage">
-  <div class="panel">
-   <div class="panel-bar">
-    <div class="scene-tabs" id="sceneTabs" role="group" aria-label="Sahne seçimi">
-     <button type="button" class="sbtn is-on" data-scene="live">Canlı Gün Işığı Sahnesi</button>
-     <button type="button" class="sbtn" data-scene="landscape">Manzara Fotoğrafı</button>
-     <button type="button" class="sbtn" data-scene="portrait">Ocak Başında</button>
-    </div>
-    <button type="button" class="neutral-toggle" id="neutralBtn" aria-pressed="false">Nötr Referansı Göster</button>
+ <!-- Kompakt 3 Sütun: Sol Çekim Ayarları | Orta 3B Görsel | Sağ Dikey Denklem -->
+ <div class="desk">
+  <aside>
+   <div class="panel-head">
+    <b>Çekim Ayarları</b>
+    <button type="button" id="matchBtn">Ortama Eşitle</button>
    </div>
 
-   <div class="canvas-wrap">
+   <div class="ctrl-card is-env" id="envBlock">
+    <div class="ctrl-top">
+     <span class="ctrl-lbl"><span class="step-dot">1</span> Ortamdaki Işık</span>
+     <span class="val-pill" id="envValPill">Öğle · 5500 K</span>
+    </div>
+    <div class="slider-lbl"><span>Günün saati (yaz güneşi &amp; gökyüzü)</span><span id="timeTxt">12:30</span></div>
+    <input type="range" id="timeRange" class="track-time" min="345" max="1320" step="5" value="750" aria-label="Günün saati">
+    <div class="preset-grid" id="envPresets"></div>
+   </div>
+
+   <div class="ctrl-card is-wb">
+    <div class="ctrl-top">
+     <span class="ctrl-lbl"><span class="step-dot">2</span> Makine WB Ayarı</span>
+     <span class="val-pill" id="camValPill">Gün Işığı · 5500 K</span>
+    </div>
+    <div class="preset-grid" id="wbPresets"></div>
+    <div class="slider-lbl"><span>Manuel Kelvin (K)</span><span id="camKTxt">5500 K</span></div>
+    <input type="range" id="camKRange" class="track-wb" min="2000" max="10000" step="50" value="5500" aria-label="Makine Kelvin ayarı">
+    <div class="dir-hint">
+     <span class="dir-cool">← 2000K · Mavi ekler</span>
+     <span class="dir-warm">10000K · Turuncu ekler →</span>
+    </div>
+   </div>
+
+   <div class="ctrl-card is-coach">
+    <div class="ctrl-top">
+     <span class="ctrl-lbl">Ters Mantık &amp; Canlı İpucu</span>
+    </div>
+    <div id="coachBox"></div>
+   </div>
+  </aside>
+
+  <figure>
+   <div class="vf-wrap">
     <canvas id="sceneCanvas" width="960" height="600" aria-label="Günün ışığı ve beyaz dengesi canlı önizleme"></canvas>
-    <div class="hud-strip">
-     <span id="hudLight">IŞIK: <b>5500K</b></span>
-     <span id="hudWb">MAKİNE WB: <b>5500K</b></span>
-     <span id="hudDelta">SONUÇ: <b>NÖTR BEYAZ</b></span>
+    <div class="vf-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <span class="vf-tag"><b id="vfModeTag">CANLI</b> · <span id="vfSceneName">Ege Meydanı</span></span>
+    <div class="vf-hud-bottom" aria-label="Canlı Kelvin özeti">
+     <span class="ex-chip light-k" id="hudLight">ORTAM: 5500 K</span>
+     <span class="ex-chip cam-k" id="hudWb">MAKİNE WB: 5500 K</span>
+     <span class="ex-chip res-k" id="hudDelta">SONUÇ: Nötr Beyaz ✓</span>
     </div>
    </div>
+  </figure>
 
-   <div class="eq-grid" aria-label="Beyaz dengesi ters telafi denklemi">
-    <div class="eq-box">
-     <small>1 · Ortamdaki Gerçek Işık</small>
-     <strong id="eqLightK">5500 K</strong>
-     <span id="eqLightTxt">Öğle güneşi · Nötr beyaz ışık</span>
-     <div class="eq-swatch" id="eqLightSwatch"></div>
-    </div>
-    <div class="eq-op">+</div>
-    <div class="eq-box">
-     <small>2 · Makine WB Telafisi</small>
-     <strong id="eqCamK">5500 K</strong>
-     <span id="eqCamTxt">Gün Işığı · Ek renk telafisi yok</span>
-     <div class="eq-swatch" id="eqCamSwatch"></div>
-    </div>
-    <div class="eq-op">=</div>
-    <div class="eq-box eq-res">
-     <small>3 · Fotoğraftaki Sonuç</small>
-     <strong id="eqResTitle">Nötr Beyaz ✓</strong>
-     <span id="eqResTxt">İki değer eşitlendi, beyazlar tam beyaz çıkar.</span>
-     <div class="eq-swatch" id="eqResSwatch"></div>
-    </div>
+  <section class="eq-col" aria-label="Beyaz dengesi ters telafi denklemi">
+   <div class="eq-head">Ters Telafi Denklemi</div>
+   <div class="eq-box is-light">
+    <small>1 · Ortamdaki Gerçek Işık</small>
+    <strong id="eqLightK">5500 K</strong>
+    <span id="eqLightTxt">Öğle güneşi · Nötr beyaz ışık</span>
+    <div class="eq-swatch" id="eqLightSwatch"></div>
    </div>
-  </div>
-
-  <div class="panel">
-   <div class="panel-bar">
-    <strong style="font:600 13px/1.2 system-ui;color:#e8c288;letter-spacing:.06em;text-transform:uppercase">IŞIK &amp; MAKİNE AYARLARI</strong>
-    <button type="button" class="btn-ghost" id="matchBtn" style="padding:5px 10px;font-size:12px">Makineyi Ortama Eşitle</button>
+   <div class="eq-op" aria-hidden="true">+</div>
+   <div class="eq-box is-cam">
+    <small>2 · Makine WB Telafisi</small>
+    <strong id="eqCamK">5500 K</strong>
+    <span id="eqCamTxt">Nötr · Ek renk telafisi yok</span>
+    <div class="eq-swatch" id="eqCamSwatch"></div>
    </div>
-
-   <div class="ctrl-body">
-    <!-- 1. Ortamdaki Gerçek Işık -->
-    <div class="ctrl-block" id="envBlock">
-     <div class="ctrl-head">
-      <h3><span class="step-num">1</span> Ortamdaki Gerçek Işık</h3>
-      <span class="val-pill" id="envValPill">12:30 · 5500 K</span>
-     </div>
-     <div class="slider-row" id="timeSliderRow">
-      <div class="slider-lbl"><span>Günün saati (güneş açısı &amp; gölge değişir)</span><span id="timeTxt">12:30</span></div>
-      <input type="range" id="timeRange" class="track-time" min="345" max="1320" step="5" value="750" aria-label="Günün saati">
-     </div>
-     <div class="preset-grid" id="envPresets"></div>
-    </div>
-
-    <!-- 2. Makinede Seçilen WB -->
-    <div class="ctrl-block">
-     <div class="ctrl-head">
-      <h3><span class="step-num">2</span> Makinede Seçtiğin Beyaz Ayarı (WB)</h3>
-      <span class="val-pill" id="camValPill">Gün Işığı · 5500 K</span>
-     </div>
-     <div class="preset-grid" id="wbPresets" style="margin-bottom:10px"></div>
-     <div class="slider-row" style="margin-bottom:0">
-      <div class="slider-lbl"><span>Manuel Kelvin (K)</span><span id="camKTxt">5500 K</span></div>
-      <input type="range" id="camKRange" class="track-wb" min="2000" max="10000" step="50" value="5500" aria-label="Makine Kelvin ayarı">
-      <div class="dir-hint">
-       <span class="dir-cool">← 2000K (Sıcak ışık) · Fotoğrafa MAVİ ekler</span>
-       <span class="dir-warm">10000K (Soğuk ışık) · Fotoğrafa TURUNCU ekler →</span>
-      </div>
-     </div>
-    </div>
-
-    <div class="coach-box" id="coachBox"></div>
+   <div class="eq-op" aria-hidden="true">=</div>
+   <div class="eq-box eq-res">
+    <small>3 · Fotoğraftaki Sonuç</small>
+    <strong id="eqResTitle">Nötr Beyaz ✓</strong>
+    <span id="eqResTxt">İki değer eşitlendi, beyazlar tam beyaz çıkar.</span>
+    <div class="eq-swatch" id="eqResSwatch"></div>
    </div>
-  </div>
- </section>
+  </section>
+ </div>
 
  <section class="dual-scale" aria-labelledby="scaleTitle">
-  <h3 id="scaleTitle">Neden Ters Çalışıyor Gibi Görünür? (Tek Bakışta Özet)</h3>
-  <p>Aşağıdaki iki şeridi alt alta koyduğunda bütün kafa karışıklığı biter: <b>Üstteki</b> doğadaki ışığın rengidir; <b>alttaki</b> ise sabit 5500K gündüz ışığında makineye farklı Kelvin girdiğinde fotoğrafın nasıl çıkacağıdır.</p>
-  <div class="scale-row">
-   <strong>Doğadaki Işık Kaynağının Rengi (Fiziksel Kelvin)</strong>
-   <div class="scale-bar scale-phys"><span>2000K · Mum</span><span>3200K · Tungsten</span><span>5500K · Güneş</span><span>7500K · Gölge</span><span>10000K · Mavi Saat</span></div>
-   <div class="scale-cap"><span>← Düşük Kelvin = Sıcak (Turuncu) ışık</span><span>Yüksek Kelvin = Soğuk (Mavi) ışık →</span></div>
+  <div class="dual-head">
+   <h3 id="scaleTitle">Neden Ters Çalışıyor Gibi Görünür? (Tek Bakışta Özet)</h3>
+   <p>Sol şerit doğadaki ışığın rengini, sağ şerit ise 5500K gündüz ışığında makineye farklı Kelvin girince fotoğrafın nasıl çıkacağını gösterir.</p>
   </div>
-  <div class="scale-row">
-   <strong>Makinede Seçtiğin WB’nin Fotoğrafa Etkisi (Ters Telafi)</strong>
-   <div class="scale-bar scale-cam"><span>2000K → Çok Mavi</span><span>3200K → Soğuk</span><span>5500K → Nötr</span><span>7500K → Sıcak</span><span>10000K → Çok Turuncu</span></div>
-   <div class="scale-cap"><span>← Makineye düşük K girersen mavi telafi basar</span><span>Makineye yüksek K girersen turuncu telafi basar →</span></div>
+  <div class="dual-cols">
+   <div class="scale-row">
+    <strong>Doğadaki Işık Kaynağının Rengi (Fiziksel Kelvin)</strong>
+    <div class="scale-bar scale-phys"><span>2000K Mum</span><span>3200K Ampul</span><span>5500K Güneş</span><span>7500K Gölge</span><span>10000K Mavi</span></div>
+    <div class="scale-cap"><span>← Düşük K = Sıcak (Turuncu)</span><span>Yüksek K = Soğuk (Mavi) →</span></div>
+   </div>
+   <div class="scale-row">
+    <strong>Makinede Seçtiğin WB’nin Fotoğrafa Etkisi (Ters Telafi)</strong>
+    <div class="scale-bar scale-cam"><span>2000K Mavi</span><span>3200K Soğuk</span><span>5500K Nötr</span><span>7500K Sıcak</span><span>10000K Turuncu</span></div>
+    <div class="scale-cap"><span>← Düşük K seçersen mavi basar</span><span>Yüksek K seçersen turuncu basar →</span></div>
+   </div>
   </div>
  </section>
-</main>
 
-<button type="button" id="topBtn" class="topbtn" hidden aria-label="Yukarı çık">↑ YUKARI</button>
-<details class="help-box"><summary>Yardım · Simülatör Kılavuzu &amp; Terimler Sözlüğü</summary>
-<div class="help-grid">
- <div class="help-col">
-  <h3>Nasıl Kullanılır?</h3>
-  <ul>
-   <li><b>Günün saatini ve ışığını seç:</b> <em>Ortam Işığı (Doğadaki Kelvin)</em> sürgüsünü oynat veya hazır saat/ışık çiplerinden (mum, gün batımı, öğle, bulutlu, mavi saat) birine tıkla.</li>
-   <li><b>Makine Kelvin’ini ayarla:</b> İkinci sürgüyle kameradaki Kelvin değerini değiştirerek fotoğrafın nasıl soğuduğunu veya ısındığını canlı izle.</li>
-   <li><b>Ters mantığı test et:</b> 2800K sıcak ampul ışığını nötrlemek için makineyi 2800K’ya çektiğinde kameranın mavi eklediğini, 7500K’ya çektiğinde ise iyice turuncuya kaydığını gör.</li>
-   <li><b>6 Pratik Görev:</b> Sağ üstten görev modunu açıp farklı ışıklarda hem nötr hem yaratıcı atmosfer kararları ver.</li>
-  </ul>
- </div>
- <div class="help-col">
-  <h3>Temel Beyaz Dengesi Terimleri</h3>
-  <dl>
-   <div><dt>Renk Sıcaklığı (Kelvin · K)</dt><dd>Işığın renk tonunu ölçer. Doğada düşük Kelvin (2000–3200K) sıcak turuncu, yüksek Kelvin (6500–9000K) soğuk mavi ışıktır.</dd></div>
-   <div><dt>Makinedeki Ters Mantık</dt><dd>Makineye 3000K dediğinde “ortam çok turuncu, mavi ekleyip dengele” demiş olursun; 8000K dediğinde ise “ortam çok mavi, turuncu ekle” komutu verirsin.</dd></div>
-   <div><dt>Doğru Nötrleme Kuralı</dt><dd>Gerçek beyaz ton almak için <b>Makine Kelvin = Ortam Kelvin</b> yapılır. Sıcak atmosfer (altın saat) için ortamdan daha yüksek, soğuk atmosfer için daha düşük Kelvin seçilir.</dd></div>
-   <div><dt>AWB vs Manuel Kelvin</dt><dd>AWB gün batımındaki altın rengi fazla nötrleyip söndürebilir; gün ışığı (~5500K) veya elle Kelvin seçmek atmosferi korur.</dd></div>
-  </dl>
- </div>
-</div>
-</details>
+ <details class="help-box"><summary>Yardım · Simülatör Kılavuzu &amp; Terimler Sözlüğü</summary>
+  <div class="help-grid">
+   <div class="help-col">
+    <h3>Nasıl Kullanılır?</h3>
+    <ul>
+     <li><b>Günün saatini ve ışığını değiştir:</b> Sol paneldeki <em>Günün saati</em> sürgüsünü oynat; Ege Meydanı’nda yaz güneşinin doğudan tepeye çıkıp batıdan battığını, gökyüzünün altın ve mavi saate geçtiğini canlı izle.</li>
+     <li><b>Makine Kelvin’ini ayarla:</b> İkinci karttan hazır WB simgelerini veya <em>Manuel Kelvin</em> sürgüsünü oynatarak beyaz duvar, fincan, beyaz tişört ve sağ üstteki <b>%18 Gri</b> karttaki renk değişimini gözlemle.</li>
+     <li><b>Ters mantığı test et:</b> 2900K Tungsten ışıkta makineyi 2900K’ya çektiğinde kameranın mavi ekleyerek beyazı kurtardığını, 7500K’ya çektiğinde ise iyice turuncuya kaydığını gör.</li>
+     <li><b>6 Pratik Görev:</b> Üst araç çubuğundan görev moduna geçip farklı ışıklarda hem nötr hem yaratıcı atmosfer kararları ver.</li>
+    </ul>
+   </div>
+   <div class="help-col">
+    <h3>Temel Beyaz Dengesi Terimleri</h3>
+    <dl>
+     <div><dt>Renk Sıcaklığı (Kelvin · K)</dt><dd>Işığın renk tonunu ölçer. Doğada düşük Kelvin (2000–3200K) sıcak turuncu, yüksek Kelvin (6500–9500K) soğuk mavi ışıktır.</dd></div>
+     <div><dt>Makinedeki Ters Mantık</dt><dd>Makineye 3000K dediğinde “ortam çok turuncu, mavi ekleyip dengele” demiş olursun; 8000K dediğinde ise “ortam çok mavi, turuncu ekle” komutu verirsin.</dd></div>
+     <div><dt>Doğru Nötrleme Kuralı</dt><dd>Gerçek beyaz ton almak için <b>Makine Kelvin = Ortam Kelvin</b> yapılır. Sıcak atmosfer (altın saat) için ortamdan daha yüksek, soğuk atmosfer için daha düşük Kelvin seçilir.</dd></div>
+     <div><dt>İlgili Ders Notları</dt><dd><a href="beyaz-ayari-ders-notu.html">Beyaz Ayarı ve Kelvin</a> · <a href="isik-ders-notu.html">Işık ve Renk</a></dd></div>
+    </dl>
+   </div>
+  </div>
+ </details>
+</main>
 
 <script>
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const W = 960, H = 600;
 
-  // Dropdown close
   const topMenu = document.querySelector('#ugTop details');
-  document.addEventListener('click', e => { if (!topMenu.contains(e.target) || e.target.closest('.ugMenu a')) topMenu.open = false; });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && topMenu.open) { topMenu.open = false; topMenu.querySelector('summary').focus(); } });
+  if (topMenu) {
+    document.addEventListener('click', e => { if (!topMenu.contains(e.target) || e.target.closest('.ugMenu a')) topMenu.open = false; });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && topMenu.open) { topMenu.open = false; topMenu.querySelector('summary')?.focus(); } });
+  }
+
+  const SCENE_NAMES = {
+    ege: 'Ege Meydanı'
+  };
 
   const ENV_PRESETS = [
-    { id: 'candle', label: 'Mum', k: 2100, tint: 4, time: 1290, sunElev: -0.15, shadowSoft: 0.5, sky: ['#141624', '#262133'], desc: 'Çok sıcak mum/ateş ışığı' },
-    { id: 'tungsten', label: 'Tungsten', k: 2900, tint: 2, time: 1260, sunElev: -0.1, shadowSoft: 0.35, sky: ['#161b2e', '#2b2b3d'], desc: 'Sarı iç mekân ampulü' },
-    { id: 'golden', label: 'Altın Saat', k: 3500, tint: 4, time: 1110, sunElev: 0.14, shadowSoft: 0.25, sky: ['#2e4369', '#e59050'], desc: 'Gün doğumu / batımı sıcak ışığı' },
-    { id: 'fluor', label: 'Floresan', k: 4200, tint: -26, time: 840, sunElev: 0.55, shadowSoft: 0.65, sky: ['#495961', '#8ea09c'], desc: 'Ofis/market ışığı · hafif yeşil sapma' },
-    { id: 'noon', label: 'Öğle Güneşi', k: 5500, tint: 0, time: 750, sunElev: 0.88, shadowSoft: 0.12, sky: ['#2865b0', '#8ec2f0'], desc: 'Nötr beyaz gün ışığı · sert gölge' },
-    { id: 'cloudy', label: 'Bulutlu', k: 6500, tint: 0, time: 810, sunElev: 0.68, shadowSoft: 0.82, sky: ['#687889', '#aeb9c4'], desc: 'Hafif serin · yumuşak gölge' },
-    { id: 'shade', label: 'Açık Gölge', k: 7600, tint: -2, time: 870, sunElev: 0.62, shadowSoft: 0.9, sky: ['#385f99', '#88b2e3'], desc: 'Mavi gökyüzünden yansıyan soğuk ışık' },
-    { id: 'blue', label: 'Mavi Saat', k: 9200, tint: 2, time: 1185, sunElev: -0.05, shadowSoft: 0.85, sky: ['#0d1c45', '#345896'], desc: 'Gün batımı sonrası derin mavi alacakaranlık' }
+    { id: 'candle', label: 'Mum', k: 2100, tint: 4, time: 1290, sunElev: -0.15, sky: [[12, 16, 34], [28, 26, 46]], artificial: true },
+    { id: 'tungsten', label: 'Tungsten', k: 2900, tint: 2, time: 1260, sunElev: -0.12, sky: [[14, 22, 46], [34, 36, 58]], artificial: true },
+    { id: 'golden', label: 'Altın Saat', k: 3400, tint: 3, time: 1120, sunElev: 0.14, sky: [[40, 66, 114], [242, 146, 78]], artificial: false },
+    { id: 'fluor', label: 'Floresan', k: 4200, tint: -26, time: 840, sunElev: 0.55, sky: [[92, 122, 134], [156, 178, 174]], artificial: true },
+    { id: 'noon', label: 'Öğle', k: 5500, tint: 0, time: 750, sunElev: 0.96, sky: [[32, 134, 240], [116, 188, 252]], artificial: false },
+    { id: 'cloudy', label: 'Bulutlu', k: 6500, tint: 0, time: 810, sunElev: 0.74, sky: [[112, 130, 148], [188, 200, 212]], artificial: false },
+    { id: 'shade', label: 'Gölge', k: 7600, tint: -2, time: 870, sunElev: 0.65, sky: [[54, 98, 166], [138, 182, 232]], artificial: false },
+    { id: 'blue', label: 'Mavi Saat', k: 9200, tint: 2, time: 1190, sunElev: -0.05, sky: [[14, 30, 78], [52, 92, 158]], artificial: false }
   ];
 
   const WB_PRESETS = [
@@ -388,70 +402,70 @@ footer{max-width:1360px;margin:0 auto;padding:18px clamp(14px,3vw,36px) 32px;bor
     { id: 'daylight', label: 'Gün Işığı', sub: '5500K', k: 5500, tint: 0 },
     { id: 'cloudy', label: 'Bulutlu', sub: '6500K', k: 6500, tint: 0 },
     { id: 'shade', label: 'Gölge', sub: '7500K', k: 7500, tint: 0 },
-    { id: 'kelvin', label: 'K (Manuel)', sub: 'Serbest', k: 5500, tint: 0 }
+    { id: 'kelvin', label: 'K (Elle)', sub: 'Serbest', k: 5500, tint: 0 }
   ];
 
   const MISSIONS = [
     {
-      id: 0, title: 'Görev 1 · Sarı Kafede Beyaz Fincanı Nötrle',
-      desc: 'Ortam 2900K Tungsten ampulle aydınlanıyor ve her yer turuncu görünüyor. Beyaz duvarı ve fincanı doğal beyaz göstermek için makinenin WB ayarını ayarla.',
-      env: 'tungsten', scene: 'live',
-      check: (k, tint, wbId) => (k >= 2500 && k <= 3400 && Math.abs(tint) <= 14),
+      id: 0, title: 'Görev 1 · Sarı Ampul Altında Beyaz Fincanı ve Duvarı Nötrle',
+      desc: 'Ortam 2900K Tungsten ampulle aydınlanıyor ve her yer turuncu görünüyor. Beyaz duvarı ve kahve fincanını doğal beyaz göstermek için makinenin WB ayarını düzenle.',
+      env: 'tungsten', scene: 'ege',
+      check: (k, tint) => (k >= 2500 && k <= 3400 && Math.abs(tint) <= 14),
       okMsg: 'Harika! Ortam 2900K iken makineyi de ~2900–3200K (Tungsten) seçtin; makine mavi telafi uygulayıp sarı ışığı tam nötrledi.',
       hintMsg: 'İpucu: Ortam 2900K (çok sıcak). Fotoğrafı soğutmak/nötrlemek için makinede DÜŞÜK Kelvin (Tungsten · ~2900–3200K) seçmelisin!'
     },
     {
       id: 1, title: 'Görev 2 · Altın Saat Gün Batımını Öldürmeden Koru',
-      desc: 'Gün batımında (3500K) AWB açık olursa makine sıcak altın ışığı nötrleyip sahneyi sıradanlaştırır. Altın saat atmosferini korumak için hangi WB ayarını seçmelisin?',
-      env: 'golden', scene: 'landscape',
+      desc: 'Ege Meydanı’nda gün batımı (3400K) yaşanıyor. AWB açık kalırsa makine altın sıcaklığı nötrleyip sahneyi sıradanlaştırır. Altın saat atmosferini korumak için hangi WB’yi seçmelisin?',
+      env: 'golden', scene: 'ege',
       check: (k, tint, wbId) => wbId !== 'awb' && k >= 5200 && k <= 6800,
       okMsg: 'Süper karar! Gün batımında AWB yerine Gün Işığı (5500K) veya Bulutlu (6500K) seçtiğinde makine sıcaklığı silmez; altın atmosfer aynen kalır.',
-      hintMsg: 'İpucu: AWB sıcaklığı siler! Makineye Gün Işığı (5500K) veya Bulutlu (6500K) verirsen 3500K gün batımının sıcaklığı korunur.'
+      hintMsg: 'İpucu: AWB sıcaklığı siler! Makineye Gün Işığı (5500K) veya Bulutlu (6500K) verirsen 3400K gün batımının sıcaklığı korunur.'
     },
     {
-      id: 2, title: 'Görev 3 · Gölgedeki Karede Beyaz Yazmayı ve Teni Isıt',
-      desc: 'Ocak Başında karesine pencereden gelen soğuk gölge ışığı (7600K) hâkim; beyaz yazma ve ten rengi maviye kaçıyor. Doğal sıcaklığa dönmek için makinenin Kelvin ayarını yükselt.',
-      env: 'shade', scene: 'portrait',
-      check: (k, tint, wbId) => k >= 7000 && k <= 8400,
-      okMsg: 'Tam isabet! 7600K soğuk gölgede makineyi Gölge (~7500K) yaptığında makine sıcak telafi ekleyerek hem beyaz yazmayı hem ten rengini canlandırdı.',
-      hintMsg: 'İpucu: Gölge ışığı 7600K (soğuk mavi). Beyaz yazmayı nötrleyip teni ısıtmak için makinede YÜKSEK Kelvin (Gölge · 7200–8000K) seç!'
+      id: 2, title: 'Görev 3 · Açık Gölgedeki Portrede Teni ve Beyazı Isıt',
+      desc: 'Açık gölgede (7600K) mavi gökyüzü yansıması teni ve beyaz duvarı soğutuyor. Doğal sıcak tona dönmek için makinenin Kelvin ayarını yükselt.',
+      env: 'shade', scene: 'ege',
+      check: k => k >= 7000 && k <= 8400,
+      okMsg: 'Tam isabet! 7600K soğuk gölgede makineyi Gölge (~7500K) yaptığında makine sıcak telafi ekleyerek ten rengini canlandırdı.',
+      hintMsg: 'İpucu: Gölge ışığı 7600K (soğuk mavi). Teni ısıtmak ve nötrlemek için makinede YÜKSEK Kelvin (Gölge · 7200–8000K) seç!'
     },
     {
       id: 3, title: 'Görev 4 · Öğle Güneşinde Bilinçli Soğuk (Sinematik Mavi) Hava Kur',
-      desc: 'Şu an öğle güneşi (5500K) var. Nötr çekmek yerine, fotoğrafın bilinçli olarak soğuk-mavi bir gece/sinema tonunda çıkmasını istiyorsun. Makine WB’sini nereye çekersin?',
-      env: 'noon', scene: 'live',
+      desc: 'Ege Meydanı’nda öğle güneşi (5500K) var. Nötr çekmek yerine, fotoğrafın bilinçli olarak soğuk-mavi bir sinema tonunda çıkmasını istiyorsun. Makine WB’sini nereye çekersin?',
+      env: 'noon', scene: 'ege',
       check: (k, tint, wbId) => wbId !== 'awb' && k <= 3800,
       okMsg: 'Ters mantığı tam kaptın! 5500K nötr ışıkta makineye 3200K (Tungsten) söylediğinde makine ortamı sarı sanıp MAVİ bastı ve sinematik soğuk ton oluştu.',
       hintMsg: 'İpucu: Hatırla — makineye DÜŞÜK Kelvin (3800K ve altı) girdiğinde fotoğraf MAVİLEŞİR!'
     },
     {
-      id: 4, title: 'Görev 5 · Floresan Ofisteki Yeşil Sapmayı Düzelt',
-      desc: 'Floresan lambalı ofiste (4200K) sahne hafif sıcak ve yeşilimsi görünüyor. Makinede hangi hazır WB simgesini seçersen bu floresan sapması temizlenir?',
-      env: 'fluor', scene: 'live',
+      id: 4, title: 'Görev 5 · Floresan Işıktaki Yeşil Sapmayı Düzelt',
+      desc: 'Floresan ışık (4200K) sahnede hafif sıcak ve yeşilimsi sapma veriyor. Makinede hangi hazır WB önayarını seçersen bu yeşil sapma temizlenir?',
+      env: 'fluor', scene: 'ege',
       check: (k, tint, wbId) => wbId === 'fluor',
-      okMsg: 'Mükemmel! Floresan WB önayarı, hem 4000K civarı sıcaklığı hem de floresanın yeşil renk sapmasını makine içinde otomatik telafi eder (ince ayar gerekirse çekim sonrası Kadraj Lab’daki Ton sürgüsü kullanılır).',
-      hintMsg: 'İpucu: Manuel Kelvin yalnızca Mavi–Turuncu eksenini düzeltir; floresandaki yeşil sapmayı makinede temizlemek için doğrudan “Floresan (4000K)” önayarını seç!'
+      okMsg: 'Mükemmel! Floresan WB önayarı, hem 4000K civarı sıcaklığı hem de floresanın yeşil sapmasını makine içinde otomatik telafi eder.',
+      hintMsg: 'İpucu: Manuel Kelvin yalnızca Mavi–Turuncu eksenini düzeltir; yeşil sapmayı temizlemek için doğrudan “Floresan (4000K)” önayarını seç!'
     },
     {
       id: 5, title: 'Görev 6 · Mavi Saatte Gökyüzünü Derin Mavi Bırak',
       desc: 'Gün batımından hemen sonra mavi saat (9200K) başladı. Gökyüzünü griye çevirmeden o derin mavi atmosferi korumak için hangi WB’de kalmalısın?',
-      env: 'blue', scene: 'landscape',
+      env: 'blue', scene: 'ege',
       check: (k, tint, wbId) => wbId !== 'awb' && k >= 4200 && k <= 5800,
-      okMsg: 'Harika! Mavi saatte Gün Işığı (~5500K) veya biraz altında kalmak, 9200K gökyüzünün gerçek derin maviliğini fotoğrafına olduğu gibi taşır.',
-      hintMsg: 'İpucu: 9000K’ye çıkarsan mavi saat sıcak/griye döner. Gün Işığı (5500K) civarında kalırsan mavi saat mavisi korunur!'
+      okMsg: 'Harika! Mavi saatte Gün Işığı (~5500K) civarında kalmak, 9200K gökyüzünün gerçek derin maviliğini fotoğrafına olduğu gibi taşır.',
+      hintMsg: 'İpucu: 9000K’ye çıkarsan mavi saat gri/sıcak tona döner. Gün Işığı (5500K) civarında kalırsan mavi saat mavisi korunur!'
     }
   ];
 
   const state = {
-    mode: 'lab', // 'lab' | 'mission'
-    scene: 'live', // 'live' | 'landscape' | 'portrait'
+    mode: 'lab',
+    scene: 'ege',
     envId: 'noon',
-    timeMin: 750, // 12:30
+    timeMin: 750,
     sceneK: 5500,
     sceneTint: 0,
-    sunElev: 0.88,
-    shadowSoft: 0.12,
-    sky: ['#2865b0', '#8ec2f0'],
+    sunElev: 0.96,
+    sky: [[32, 134, 240], [116, 188, 252]],
+    artificial: false,
     wbId: 'daylight',
     camK: 5500,
     camTint: 0,
@@ -460,41 +474,125 @@ footer{max-width:1360px;margin:0 auto;padding:18px clamp(14px,3vw,36px) 32px;bor
     passed: new Set()
   };
 
-  // Real photos cache for pixel chromatic adaptation
-  const photoImgs = { landscape: null, portrait: null };
-  const photoData = { landscape: null, portrait: null };
-  function loadPhoto(key, src) {
+  // 3B Sahneleri Yükle + Ege Meydanı için Bağlantılı BFS Flood-Fill Gökyüzü Maskesi
+  const photoData = { ege: null };
+  let egeSkyMask = null;
+  let sunImg = null;
+
+  function buildEgeSkyMask(imd) {
+    const d = imd.data;
+    const horY = Math.round(H * 0.528);
+    const mask = new Float32Array(W * H);
+    const visited = new Uint8Array(W * H);
+    const qx = new Int16Array(W * H);
+    const qy = new Int16Array(W * H);
+    let qh = 0, qt = 0;
+
+    // 1) Üst kenardaki mavi gökyüzü piksellerinden BFS başlat
+    for (let x = 0; x < W; x++) {
+      const i = x * 4;
+      const r = d[i], g = d[i + 1], b = d[i + 2];
+      if (b > 170 && g > 110 && (b - r) > 40) {
+        visited[x] = 1;
+        mask[x] = 1.0;
+        qx[qt] = x; qy[qt] = 0; qt++;
+      }
+    }
+    // 1b) Sol kol ile beden/tişört arasındaki kapalı gökyüzü üçgeni (ve saç içi açık gökyüzü cepleri) için saf gökyüzü tohumu
+    const minSkyX = Math.round(W * 0.37);
+    const maxSeedY = Math.round(H * 0.515);
+    for (let y = 1; y < maxSeedY; y++) {
+      const row = y * W;
+      for (let x = minSkyX; x < W; x++) {
+        const idx = row + x;
+        if (visited[idx]) continue;
+        const i = idx * 4;
+        const r = d[i], g = d[i + 1], b = d[i + 2];
+        if (b > 210 && g > 165 && (b - r) > 65 && r < 170) {
+          visited[idx] = 1;
+          mask[idx] = 1.0;
+          qx[qt] = x; qy[qt] = y; qt++;
+        }
+      }
+    }
+
+    while (qh < qt) {
+      const x = qx[qh], y = qy[qh]; qh++;
+      const nb = [[x - 1, y], [x + 1, y], [x, y - 1], [x, y + 1]];
+      for (let k = 0; k < 4; k++) {
+        const nx = nb[k][0], ny = nb[k][1];
+        if (nx < 0 || nx >= W || ny < 0 || ny >= horY) continue;
+        const idx = ny * W + nx;
+        if (visited[idx]) continue;
+        const i = idx * 4;
+        const r = d[i], g = d[i + 1], b = d[i + 2];
+        const isSky = (b > 165 && g > 115 && (b - r) > 30 && r < 215);
+        // Ufuktaki küçük beyaz bulutlar (yalnızca açık gökyüzü koridorunda — evden ve kızdan tamamen uzak!)
+        const inCloudZone = (ny > H * 0.34 && ny < H * 0.495 &&
+          ((nx > W * 0.365 && nx < W * 0.53) || (nx > W * 0.72 && nx < W * 0.86) || nx > W * 0.915));
+        const isCloud = inCloudZone && r > 188 && g > 196 && b > 215 && b >= r;
+        if (isSky || isCloud) {
+          visited[idx] = 1;
+          mask[idx] = isSky ? 1.0 : 0.72;
+          qx[qt] = nx; qy[qt] = ny; qt++;
+        }
+      }
+    }
+
+    // 2) 2 geçişli anti-aliasing mavi kenar temizliği (evin kenarındaki 1-2 px mavi çizgiyi sıfırlar!)
+    for (let pass = 0; pass < 2; pass++) {
+      const addIdx = [], addVal = [];
+      for (let y = 0; y < horY; y++) {
+        const row = y * W;
+        for (let x = 0; x < W; x++) {
+          const idx = row + x;
+          if (mask[idx] > 0) continue;
+          if ((x > 0 && mask[idx - 1] >= 0.70) ||
+              (x < W - 1 && mask[idx + 1] >= 0.70) ||
+              (y > 0 && mask[idx - W] >= 0.70) ||
+              (y < horY - 1 && mask[idx + W] >= 0.70)) {
+            const i = idx * 4;
+            const r = d[i], g = d[i + 1], b = d[i + 2];
+            if (b > 120 && (b - r) > 16 && g > 90) {
+              addIdx.push(idx);
+              addVal.push(pass === 0 ? 0.82 : 0.48);
+            }
+          }
+        }
+      }
+      for (let j = 0; j < addIdx.length; j++) mask[addIdx[j]] = addVal[j];
+    }
+    return mask;
+  }
+
+  function loadSceneImg(key, src) {
     const img = new Image();
     img.onload = () => {
-      photoImgs[key] = img;
       const c = document.createElement('canvas');
-      c.width = 960; c.height = 600;
+      c.width = W; c.height = H;
       const g = c.getContext('2d');
-      // Center-crop cover into 960x600
-      const sc = Math.max(960 / img.width, 600 / img.height);
+      const sc = Math.max(W / img.width, H / img.height);
       const dw = img.width * sc, dh = img.height * sc;
-      g.drawImage(img, (960 - dw) / 2, (600 - dh) / 2, dw, dh);
-      photoData[key] = g.getImageData(0, 0, 960, 600);
+      g.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+      const imd = g.getImageData(0, 0, W, H);
+      photoData[key] = imd;
+      if (key === 'ege') egeSkyMask = buildEgeSkyMask(imd);
       if (state.scene === key) renderScene();
     };
     img.src = src;
   }
-  loadPhoto('landscape', '../assets/photos/son-isikta-gol.jpg');
-  loadPhoto('portrait', '../assets/photos/ocak-basinda.jpg');
 
-  // Physically grounded Kelvin -> linear-ish RGB (Tanner Helland curve, luminance-normalized)
-  function kelvinRGB(K) {
-    const t = clamp(K, 1500, 12000) / 100;
-    let r, g, b;
-    if (t <= 66) {
-      r = 255;
-      g = clamp(99.4708025861 * Math.log(t) - 161.1195681661, 0, 255);
-      b = t <= 19 ? 0 : clamp(138.5177312231 * Math.log(t - 10) - 305.0447927307, 0, 255);
-    } else {
-      r = clamp(329.698727446 * Math.pow(t - 60, -0.1332047592), 0, 255);
-      g = clamp(288.1221695283 * Math.pow(t - 60, -0.0755148492), 0, 255);
-      b = 255;
-    }
+  loadSceneImg('ege', 'sim-sahneler/kelvin-ege.jpg?v=1');
+  const sIm = new Image();
+  sIm.onload = () => { sunImg = sIm; if (state.scene === 'ege') renderScene(); };
+  sIm.src = 'sim-sahneler/kelvin-sun.png?v=1';
+
+  // Mired (Mikro-Ters Derece) tabanlı fiziksel renk dönüşümü (tam simetrik ve optik olarak doğru!)
+  function miredGains(deltaMired, tintShift = 0) {
+    const m = clamp(deltaMired / 180, -1.35, 1.35);
+    const r = Math.exp(m * 0.36 + tintShift * 0.004);
+    const g = Math.exp(m * 0.03 - tintShift * 0.008);
+    const b = Math.exp(-m * 0.44 + tintShift * 0.004);
     const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b || 1;
     return [r / lum, g / lum, b / lum];
   }
@@ -504,19 +602,21 @@ footer{max-width:1360px;margin:0 auto;padding:18px clamp(14px,3vw,36px) 32px;bor
     return '#' + f(r) + f(g) + f(b);
   }
 
-  function kelvinSwatchCSS(K, tint = 0) {
-    const [r, g, b] = kelvinRGB(K);
-    const tg = Math.exp(-tint * 0.008);
-    const m = Math.max(r, g * tg, b) || 1;
-    return rgbToHex(255 * r / m, 255 * g * tg / m, 255 * b / m);
+  function swatchFromMired(deltaMired, tintShift = 0) {
+    const [r, g, b] = miredGains(deltaMired, tintShift);
+    const m = Math.max(r, g, b) || 1;
+    return rgbToHex(252 * r / m, 252 * g / m, 252 * b / m);
   }
 
   function effectiveCameraWB() {
     if (state.wbId === 'awb') {
-      // AWB neutralizes ~82% of the scene color cast, leaving a faint trace (explains why AWB flattens golden hour!)
-      const k = Math.round((5500 + (state.sceneK - 5500) * 0.82) / 50) * 50;
+      // AWB ortam sapmasının ~%82'sini mired uzayında telafi eder
+      const mScene = 1e6 / state.sceneK;
+      const mDay = 1e6 / 5500;
+      const mCam = mDay + (mScene - mDay) * 0.82;
+      const k = Math.round((1e6 / mCam) / 50) * 50;
       const tint = Math.round(-state.sceneTint * 0.75);
-      return { k, tint };
+      return { k: clamp(k, 2000, 10000), tint };
     }
     return { k: state.camK, tint: state.camTint };
   }
@@ -524,32 +624,26 @@ footer{max-width:1360px;margin:0 auto;padding:18px clamp(14px,3vw,36px) 32px;bor
   function netGains() {
     if (state.showNeutral) return [1, 1, 1];
     const cam = effectiveCameraWB();
-    const L = kelvinRGB(state.sceneK);
-    const W = kelvinRGB(cam.k);
-    // Net tint = sceneTint (negative=green) + camTint (positive=magenta cancels negative green)
+    // Pozitif ΔM (sceneK < camK) -> Sıcak/Turuncu; Negatif ΔM (sceneK > camK) -> Soğuk/Mavi
+    const deltaMired = (1e6 / state.sceneK) - (1e6 / cam.k);
     const netTint = state.sceneTint + cam.tint;
-    // Soften extreme ratios slightly for pleasant photographic rendering while staying true to physics
-    let r = Math.pow(L[0] / W[0], 0.82) * Math.exp(netTint * 0.004);
-    let g = Math.pow(L[1] / W[1], 0.82) * Math.exp(-netTint * 0.008);
-    let b = Math.pow(L[2] / W[2], 0.82) * Math.exp(netTint * 0.004);
-    const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b || 1;
-    return [r / lum, g / lum, b / lum];
+    return miredGains(deltaMired, netTint);
   }
 
-  // Time-of-day interpolation (05:45 = 345 to 22:00 = 1320)
+  // Gerçekçi yaz günü güneş yayı ve doğal gökyüzü Kelvin eğrisi (05:45 Şafak -> 22:00 Gece Göğü)
   function applyTimeOfDay(mins) {
     state.timeMin = mins;
     state.envId = 'custom';
-    // Keyframes across the day: [min, K, sunElev, shadowSoft, skyTop, skyBot]
+    state.artificial = false;
     const kf = [
-      [345, 8600, -0.04, 0.85, [14, 28, 72], [58, 92, 152]],   // 05:45 Mavi saat (şafak)
-      [410, 3400,  0.12, 0.28, [46, 70, 112], [234, 146, 82]], // 06:50 Altın saat (sabah)
-      [540, 4800,  0.52, 0.22, [42, 102, 176], [156, 200, 236]],// 09:00 Sabah güneşi
-      [750, 5500,  0.90, 0.12, [38, 100, 178], [142, 194, 240]],// 12:30 Öğle güneşi
-      [960, 5100,  0.56, 0.22, [44, 96, 168], [164, 196, 228]], // 16:00 İkindi
-      [1110, 3400, 0.14, 0.26, [44, 64, 106], [232, 138, 74]],  // 18:30 Altın saat (batım)
-      [1185, 9000, -0.05, 0.85, [13, 28, 69], [52, 88, 150]],   // 19:45 Mavi saat
-      [1320, 2900, -0.15, 0.40, [14, 18, 32], [32, 34, 48]]     // 22:00 Gece (sokak lambası)
+      [345,  8500, [14, 28, 74],  [56, 92, 152]],  // 05:45 Şafak (Mavi Saat)
+      [405,  3200, [44, 68, 114], [240, 142, 74]], // 06:45 Gün Doğumu (Altın Saat)
+      [510,  4700, [38, 110, 198],[148, 196, 240]],// 08:30 Sabah Güneşi
+      [750,  5500, [32, 134, 240],[116, 188, 252]],// 12:30 Yaz Öğlesi
+      [990,  4800, [42, 104, 186],[162, 198, 234]],// 16:30 İkindi
+      [1125, 3300, [42, 62, 110], [240, 136, 70]], // 18:45 Gün Batımı (Altın Saat)
+      [1190, 9000, [13, 28, 72],  [52, 88, 150]],  // 19:50 Mavi Saat
+      [1320, 9500, [8, 14, 34],   [22, 34, 68]]    // 22:00 Gece Göğü (Soğuk Ay/Gece)
     ];
     let a = kf[0], b = kf[kf.length - 1];
     for (let i = 0; i < kf.length - 1; i++) {
@@ -559,11 +653,18 @@ footer{max-width:1360px;margin:0 auto;padding:18px clamp(14px,3vw,36px) 32px;bor
     const lerp = (u, v) => u + (v - u) * f;
     state.sceneK = Math.round(lerp(a[1], b[1]) / 50) * 50;
     state.sceneTint = 0;
-    state.sunElev = lerp(a[2], b[2]);
-    state.shadowSoft = lerp(a[3], b[3]);
+    // Yaz günü yüksek sinüs güneş yayı: 06:00 (360) doğuş -> 12:40 (760) tepe -> 19:20 (1160) batış
+    const sunProg = (mins - 360) / (1160 - 360);
+    if (sunProg >= 0 && sunProg <= 1) {
+      state.sunElev = Math.pow(Math.sin(sunProg * Math.PI), 0.78);
+    } else if (sunProg < 0) {
+      state.sunElev = Math.max(-0.16, sunProg * 1.4);
+    } else {
+      state.sunElev = Math.max(-0.16, -(sunProg - 1) * 1.1);
+    }
     state.sky = [
-      rgbToHex(lerp(a[4][0], b[4][0]), lerp(a[4][1], b[4][1]), lerp(a[4][2], b[4][2])),
-      rgbToHex(lerp(a[5][0], b[5][0]), lerp(a[5][1], b[5][1]), lerp(a[5][2], b[5][2]))
+      [lerp(a[2][0], b[2][0]), lerp(a[2][1], b[2][1]), lerp(a[2][2], b[2][2])],
+      [lerp(a[3][0], b[3][0]), lerp(a[3][1], b[3][1]), lerp(a[3][2], b[3][2])]
     ];
   }
 
@@ -575,205 +676,190 @@ footer{max-width:1360px;margin:0 auto;padding:18px clamp(14px,3vw,36px) 32px;bor
     state.sceneTint = p.tint;
     state.timeMin = p.time;
     state.sunElev = p.sunElev;
-    state.shadowSoft = p.shadowSoft;
     state.sky = p.sky;
+    state.artificial = !!p.artificial;
   }
 
   function fmtTime(m) {
-    const h = Math.floor(m / 60), mm = m % 60;
-    return String(h).padStart(2, '0') + ':' + String(mm).padStart(2, '0');
+    return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
   }
 
-  // Draw the live architectural + portrait + 18% gray card scene onto an offscreen canvas, then apply true optical RGB gains!
-  const baseCanvas = document.createElement('canvas');
-  baseCanvas.width = 960; baseCanvas.height = 600;
-  const bg = baseCanvas.getContext('2d');
-
-  function drawBaseLiveScene() {
-    const w = 960, h = 600;
-    // 1. Sky gradient (neutral daylight base modulated by time of day)
-    const skyG = bg.createLinearGradient(0, 0, 0, 390);
-    skyG.addColorStop(0, state.sky[0]);
-    skyG.addColorStop(1, state.sky[1]);
-    bg.fillStyle = skyG;
-    bg.fillRect(0, 0, w, 400);
-
-    // Sun position along sky arc based on timeMin (360..1140)
-    const dayProg = clamp((state.timeMin - 370) / (1140 - 370), 0, 1);
-    const sunX = 110 + dayProg * 740;
-    const sunY = 380 - Math.max(-0.1, state.sunElev) * 310;
-    if (state.sunElev > -0.02 && state.envId !== 'cloudy' && state.envId !== 'shade' && state.envId !== 'fluor') {
-      const glow = bg.createRadialGradient(sunX, sunY, 8, sunX, sunY, 150);
-      glow.addColorStop(0, 'rgba(255,250,235,0.95)');
-      glow.addColorStop(0.25, 'rgba(255,244,218,0.45)');
-      glow.addColorStop(1, 'rgba(255,244,218,0)');
-      bg.fillStyle = glow;
-      bg.fillRect(0, 0, w, 400);
-      bg.fillStyle = '#fffdf6';
-      bg.beginPath(); bg.arc(sunX, sunY, 22, 0, Math.PI * 2); bg.fill();
-    }
-
-    // Soft clouds
-    bg.fillStyle = state.sunElev < 0 ? 'rgba(180,195,220,0.12)' : 'rgba(245,248,252,0.34)';
-    [[200, 120, 90, 26], [640, 96, 120, 30], [790, 156, 84, 22]].forEach(([cx, cy, rx, ry]) => {
-      bg.beginPath(); bg.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); bg.fill();
-    });
-
-    // Distant hills
-    bg.fillStyle = state.sunElev < 0 ? '#1b2230' : '#586975';
-    bg.beginPath(); bg.moveTo(0, 390); bg.quadraticCurveTo(220, 290, 480, 355); bg.quadraticCurveTo(730, 310, 960, 370); bg.lineTo(960, 410); bg.lineTo(0, 410); bg.fill();
-
-    // Ground plaza (neutral warm-stone floor)
-    const floorG = bg.createLinearGradient(0, 385, 0, 600);
-    floorG.addColorStop(0, state.sunElev < 0 ? '#32363d' : '#a8a69f');
-    floorG.addColorStop(1, state.sunElev < 0 ? '#1f2228' : '#7a7973');
-    bg.fillStyle = floorG;
-    bg.fillRect(0, 385, w, 215);
-
-    // Dynamic shadow direction & softness from sun!
-    const shDir = state.sunElev <= 0 ? 0.2 : (0.5 - dayProg) * 2.2;
-    const shLen = state.sunElev <= 0 ? 45 : clamp(180 * (1 - state.sunElev * 0.78), 24, 210);
-    const shAlpha = clamp(0.42 * (1 - state.shadowSoft * 0.65), 0.1, 0.45);
-    bg.save();
-    bg.filter = `blur(${Math.round(2 + state.shadowSoft * 14)}px)`;
-    bg.fillStyle = `rgba(12,15,20,${shAlpha.toFixed(2)})`;
-    // Building cast shadow
-    bg.beginPath();
-    bg.moveTo(120, 435); bg.lineTo(395, 435);
-    bg.lineTo(395 + shDir * shLen, 435 + shLen * 0.52);
-    bg.lineTo(120 + shDir * shLen, 435 + shLen * 0.52);
-    bg.closePath(); bg.fill();
-    // Person cast shadow
-    bg.beginPath();
-    bg.ellipse(575 + shDir * shLen * 0.45, 468 + shLen * 0.15, 22 + Math.abs(shDir) * shLen * 0.35, 11, 0, 0, Math.PI * 2);
-    bg.fill();
-    bg.restore();
-
-    // White plaster cafe wall (key neutral white reference!)
-    const wallTone = state.sunElev < 0 ? '#9da2a8' : '#ecebe6';
-    const sideTone = state.sunElev < 0 ? '#696e75' : '#c7c6c0';
-    bg.fillStyle = wallTone;
-    bg.fillRect(120, 195, 275, 240);
-    bg.fillStyle = sideTone;
-    bg.fillRect(92, 205, 28, 230);
-    // Roof trim
-    bg.fillStyle = '#4c4f52';
-    bg.fillRect(110, 185, 295, 14);
-    // Arched wooden door & window
-    bg.fillStyle = '#5a4332';
-    bg.beginPath(); bg.roundRect(156, 280, 74, 155, [37, 37, 0, 0]); bg.fill();
-    bg.fillStyle = state.sunElev < 0 ? '#ffd89a' : '#2d3a45';
-    bg.fillRect(262, 268, 96, 84);
-    bg.strokeStyle = '#f2f1ec'; bg.lineWidth = 5;
-    bg.strokeRect(262, 268, 96, 84);
-    bg.beginPath(); bg.moveTo(310, 268); bg.lineTo(310, 352); bg.moveTo(262, 310); bg.lineTo(358, 310); bg.stroke();
-
-    // Cafe table + White Porcelain Cup (classic WB reference!)
-    bg.fillStyle = '#4e3c2f';
-    bg.fillRect(425, 405, 76, 8);
-    bg.fillRect(460, 413, 6, 42);
-    bg.fillRect(444, 453, 38, 5);
-    bg.fillStyle = '#f5f5f2'; // Pure white coffee cup
-    bg.beginPath(); bg.roundRect(452, 388, 22, 17, [2, 2, 7, 7]); bg.fill();
-    bg.strokeStyle = '#f5f5f2'; bg.lineWidth = 2.5;
-    bg.beginPath(); bg.arc(475, 396, 5, -1.2, 1.2); bg.stroke();
-
-    // Street lamp (lights up at night/blue hour/tungsten/candle)
-    bg.fillStyle = '#2d3033';
-    bg.fillRect(720, 195, 8, 255);
-    bg.fillRect(688, 195, 42, 6);
-    bg.beginPath(); bg.arc(694, 208, 11, 0, Math.PI * 2);
-    const lampOn = state.sunElev < 0 || state.envId === 'tungsten' || state.envId === 'candle';
-    bg.fillStyle = lampOn ? '#fff2cc' : '#858a90';
-    bg.fill();
-    if (lampOn) {
-      const lg = bg.createRadialGradient(694, 212, 8, 694, 235, 190);
-      lg.addColorStop(0, 'rgba(255,235,180,0.52)');
-      lg.addColorStop(1, 'rgba(255,235,180,0)');
-      bg.fillStyle = lg;
-      bg.fillRect(500, 180, 380, 310);
-    }
-
-    // Stylized Portrait Figure (shows neutral skin tone + white shirt + blue jeans!)
-    const px = 575, py = 335;
-    // White shirt
-    bg.fillStyle = '#f0f0ec';
-    bg.beginPath(); bg.roundRect(px - 26, py + 24, 52, 68, 12); bg.fill();
-    // Jeans
-    bg.fillStyle = '#3c5878';
-    bg.fillRect(px - 22, py + 86, 19, 52);
-    bg.fillRect(px + 3, py + 86, 19, 52);
-    // Natural skin face & neck
-    bg.fillStyle = '#ddb092';
-    bg.fillRect(px - 7, py + 12, 14, 16);
-    bg.beginPath(); bg.arc(px, py - 4, 22, 0, Math.PI * 2); bg.fill();
-    // Hair
-    bg.fillStyle = '#2d2622';
-    bg.beginPath(); bg.arc(px, py - 10, 23, Math.PI, Math.PI * 2); bg.fill();
-
-    // 18% Gray Card + Pure White Reference Card in top-right corner!
-    bg.fillStyle = '#141615';
-    bg.beginPath(); bg.roundRect(796, 20, 144, 62, 8); bg.fill();
-    bg.fillStyle = '#f4f4f4'; bg.fillRect(806, 30, 38, 28);
-    bg.fillStyle = '#808080'; bg.fillRect(849, 30, 38, 28);
-    bg.fillStyle = '#242424'; bg.fillRect(892, 30, 38, 28);
-    bg.fillStyle = '#cfcdc6'; bg.font = '600 9.5px ui-monospace,monospace';
-    bg.fillText('BEYAZ  %18 GRİ  SİYAH', 806, 72);
+  function timePeriodLabel(m) {
+    if (m < 385) return 'Şafak';
+    if (m < 445) return 'Gün Doğumu';
+    if (m < 660) return 'Sabah';
+    if (m < 870) return 'Öğle';
+    if (m < 1070) return 'İkindi';
+    if (m < 1155) return 'Gün Batımı';
+    if (m < 1230) return 'Mavi Saat';
+    return 'Gece Göğü';
   }
+
+  // Güneş küresini yalnızca gökyüzü maskesi içinde (kızın ve evin ARKASINDA) çizmek için yardımcı tuval
+  const sunLayer = document.createElement('canvas');
+  sunLayer.width = W; sunLayer.height = H;
+  const sunCtx = sunLayer.getContext('2d');
 
   function renderScene() {
     const cv = $('sceneCanvas');
     const ctx = cv.getContext('2d');
     const [gR, gG, gB] = netGains();
+    const base = photoData[state.scene];
 
-    let srcIm;
-    if (state.scene === 'live' || !photoData[state.scene]) {
-      drawBaseLiveScene();
-      srcIm = bg.getImageData(0, 0, 960, 600);
-    } else {
-      srcIm = photoData[state.scene];
+    if (!base) {
+      ctx.fillStyle = '#121614';
+      ctx.fillRect(0, 0, W, H);
+      return;
     }
 
-    const out = ctx.createImageData(960, 600);
-    const s = srcIm.data, d = out.data;
-    for (let i = 0; i < s.length; i += 4) {
-      d[i] = clamp(s[i] * gR, 0, 255);
-      d[i + 1] = clamp(s[i + 1] * gG, 0, 255);
-      d[i + 2] = clamp(s[i + 2] * gB, 0, 255);
-      d[i + 3] = 255;
+    const src = base.data;
+    const out = ctx.createImageData(W, H);
+    const dst = out.data;
+
+    const isEge = state.scene === 'ege' && egeSkyMask;
+    const skyBlend = isEge
+      ? clamp(
+          state.envId === 'noon' ? 0
+          : state.envId === 'cloudy' ? 0.72
+          : state.envId === 'shade' ? 0.34
+          : (1 - clamp((state.sunElev - 0.14) / 0.74, 0, 1)) * 0.94,
+          0, 0.95
+        )
+      : 0;
+    const duskDim = isEge && state.sunElev < 0.08 ? clamp(0.54 + (state.sunElev + 0.16) * 1.9, 0.54, 1) : 1;
+    const [sTop, sBot] = state.sky;
+
+    // 1. Yaz güneşi yörüngesi (varsa gökyüzü maskesi içinde hesapla ki asla ev/kız önüne geçmesin!)
+    let sunData = null;
+    const showSun = isEge && sunImg && state.sunElev > -0.01 &&
+      state.envId !== 'cloudy' && state.envId !== 'shade' && state.envId !== 'fluor' && !state.artificial;
+    if (showSun) {
+      const sunProg = clamp((state.timeMin - 360) / (1160 - 360), 0, 1);
+      // Doğu ufkundan (x=0.39, y=0.49) dik yaz kubbesiyle tepeye (x=0.64, y=0.055), batı ufkuna (x=0.89, y=0.49) iner!
+      const sunX = W * (0.39 + sunProg * 0.50);
+      const sunY = H * (0.49 - clamp(state.sunElev, 0, 1) * 0.435);
+      const sunSize = 108 + (1 - clamp(state.sunElev, 0, 1)) * 52;
+      sunCtx.clearRect(0, 0, W, H);
+      sunCtx.globalAlpha = clamp(0.55 + (1 - state.sunElev) * 0.42, 0.55, 0.95);
+      sunCtx.drawImage(sunImg, sunX - sunSize / 2, sunY - sunSize / 2, sunSize, sunSize);
+      sunCtx.globalAlpha = 1;
+      sunData = sunCtx.getImageData(0, 0, W, H).data;
+    }
+
+    for (let i = 0, p = 0; i < src.length; i += 4, p++) {
+      let r = src[i], g = src[i + 1], b = src[i + 2];
+      if (isEge) {
+        const m = egeSkyMask[p];
+        if (m > 0) {
+          if (skyBlend > 0.01) {
+            const yNorm = clamp((p / W) / (H * 0.525), 0, 1);
+            const tr = sTop[0] + (sBot[0] - sTop[0]) * yNorm;
+            const tg = sTop[1] + (sBot[1] - sTop[1]) * yNorm;
+            const tb = sTop[2] + (sBot[2] - sTop[2]) * yNorm;
+            const k = m * skyBlend;
+            r = r * (1 - k) + tr * k;
+            g = g * (1 - k) + tg * k;
+            b = b * (1 - k) + tb * k;
+          }
+          // Güneş ışığını yalnızca gökyüzü maskesi içinde (screen blend) ekle — kızın/evin/lambanın arkasında!
+          if (sunData && sunData[i + 3] > 2) {
+            const sa = (sunData[i + 3] / 255) * m;
+            const sr = sunData[i] * sa, sg = sunData[i + 1] * sa, sb = sunData[i + 2] * sa;
+            r = 255 - ((255 - r) * (255 - sr)) / 255;
+            g = 255 - ((255 - g) * (255 - sg)) / 255;
+            b = 255 - ((255 - b) * (255 - sb)) / 255;
+          }
+        } else if (duskDim < 0.99) {
+          r *= duskDim; g *= duskDim; b *= duskDim;
+        }
+      }
+      dst[i] = clamp(r * gR, 0, 255);
+      dst[i + 1] = clamp(g * gG, 0, 255);
+      dst[i + 2] = clamp(b * gB, 0, 255);
+      dst[i + 3] = 255;
     }
     ctx.putImageData(out, 0, 0);
 
-    // Optional label when showing neutral reference
+    // 2. Akşam / Mavi saat / Gece / Tungsten / Mum ışığında sokak lambası, kapı feneri ve pencere parlar
+    if (isEge) {
+      const lampOn = state.sunElev < 0.05 || state.envId === 'tungsten' || state.envId === 'candle';
+      if (lampOn) {
+        const lAlpha = state.sunElev < 0 ? 0.88 : 0.60;
+        const lampR = clamp(255 * gR, 120, 255), lampG = clamp(216 * gG, 110, 255), lampB = clamp(142 * gB, 80, 255);
+        const drawHalo = (lx, ly, rad, strength) => {
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+          const lg = ctx.createRadialGradient(lx, ly, 4, lx, ly, rad);
+          lg.addColorStop(0, `rgba(${lampR|0},${lampG|0},${lampB|0},${(0.80 * strength).toFixed(2)})`);
+          lg.addColorStop(0.28, `rgba(${lampR|0},${(lampG*0.86)|0},${(lampB*0.62)|0},${(0.35 * strength).toFixed(2)})`);
+          lg.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = lg;
+          ctx.beginPath(); ctx.arc(lx, ly, rad, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        };
+        drawHalo(W * 0.885, H * 0.215, 160, lAlpha);
+        drawHalo(W * 0.168, H * 0.256, 82, lAlpha * 0.82);
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.fillStyle = `rgba(${lampR|0},${(lampG*0.86)|0},${(lampB*0.54)|0},${(0.30 * lAlpha).toFixed(2)})`;
+        ctx.fillRect(W * 0.262, H * 0.342, W * 0.064, H * 0.114);
+        ctx.restore();
+      }
+    }
+
+    // 3. Sağ üstte canlı BEYAZ · %18 GRİ · SİYAH referans kartı
+    ctx.save();
+    ctx.fillStyle = 'rgba(16,18,17,0.84)';
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(W - 154, 12, 142, 52, 8); else ctx.rect(W - 154, 12, 142, 52);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.16)'; ctx.lineWidth = 1; ctx.stroke();
+    const chip = (x, baseV) => {
+      ctx.fillStyle = `rgb(${Math.round(clamp(baseV * gR, 0, 255))},${Math.round(clamp(baseV * gG, 0, 255))},${Math.round(clamp(baseV * gB, 0, 255))})`;
+      ctx.fillRect(x, 19, 36, 23);
+    };
+    chip(W - 144, 242);
+    chip(W - 101, 128);
+    chip(W - 58, 36);
+    ctx.fillStyle = '#dad6cc';
+    ctx.font = '700 8.6px "DM Sans",system-ui,sans-serif';
+    ctx.fillText('BEYAZ   %18 GRİ   SİYAH', W - 143, 55);
+    ctx.restore();
+
     if (state.showNeutral) {
-      ctx.fillStyle = 'rgba(18,20,18,0.85)';
-      ctx.fillRect(16, 16, 198, 30);
-      ctx.fillStyle = '#e8c288';
-      ctx.font = '700 12px system-ui';
-      ctx.fillText('NÖTR REFERANS (0 SAPMA)', 28, 35);
+      ctx.save();
+      ctx.fillStyle = 'rgba(16,22,18,0.88)';
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(12, 46, 198, 26, 7); else ctx.rect(12, 46, 198, 26);
+      ctx.fill();
+      ctx.fillStyle = '#6ee09a';
+      ctx.font = '700 11px "DM Sans",system-ui,sans-serif';
+      ctx.fillText('NÖTR REFERANS (0 SAPMA)', 22, 63);
+      ctx.restore();
     }
   }
 
   function describeLight(K) {
     if (K <= 2400) return 'Çok sıcak (mum / ateş)';
     if (K <= 3200) return 'Sıcak sarı (tungsten)';
-    if (K <= 4000) return 'Altın / sıcak gün batımı';
-    if (K <= 4800) return 'Ilık beyaz';
+    if (K <= 4000) return 'Altın saat (sıcak gün doğumu/batımı)';
+    if (K <= 4900) return 'Ilık güneş ışığı';
     if (K <= 5900) return 'Nötr beyaz gün ışığı';
     if (K <= 7000) return 'Hafif serin (bulutlu)';
     if (K <= 8400) return 'Soğuk mavi (açık gölge)';
-    return 'Derin mavi alacakaranlık';
+    return 'Derin mavi (alacakaranlık / gece)';
   }
 
   function updateUI() {
     const cam = effectiveCameraWB();
-    const diff = cam.k - state.sceneK; // > 0 => WARMER photo; < 0 => COOLER photo!
+    const deltaMired = (1e6 / state.sceneK) - (1e6 / cam.k);
+    const diff = cam.k - state.sceneK;
     const netTint = state.sceneTint + cam.tint;
 
-    // Pills & sliders
     const envPreset = ENV_PRESETS.find(p => p.id === state.envId);
-    $('envValPill').textContent = (envPreset ? envPreset.label : fmtTime(state.timeMin)) + ' · ' + state.sceneK + ' K';
-    $('timeTxt').textContent = fmtTime(state.timeMin);
+    const envLbl = envPreset ? envPreset.label : timePeriodLabel(state.timeMin);
+    $('envValPill').textContent = envLbl + ' · ' + state.sceneK + ' K';
+    $('timeTxt').textContent = fmtTime(state.timeMin) + (envPreset && envPreset.artificial ? ' (Yapay)' : '');
     $('timeRange').value = state.timeMin;
 
     const wbPreset = WB_PRESETS.find(p => p.id === state.wbId);
@@ -781,36 +867,37 @@ footer{max-width:1360px;margin:0 auto;padding:18px clamp(14px,3vw,36px) 32px;bor
     $('camKTxt').textContent = cam.k + ' K' + (state.wbId === 'awb' ? ' (Oto)' : '');
     $('camKRange').value = cam.k;
 
-    // HUD
-    $('hudLight').innerHTML = `ORTAM IŞIĞI: <b>${state.sceneK}K</b>`;
-    $('hudWb').innerHTML = `MAKİNE WB: <b>${state.wbId === 'awb' ? 'AWB (' + cam.k + 'K)' : cam.k + 'K'}</b>`;
+    $('vfModeTag').textContent = state.mode === 'mission' ? ('GÖREV ' + (state.missionIdx + 1)) : 'CANLI';
+    $('vfSceneName').textContent = SCENE_NAMES[state.scene] || 'Ege Meydanı';
 
-    let resTitle = 'Nötr Beyaz ✓', resTxt = 'Makine Kelvin’i ortam ışığıyla eşleşti; beyazlar doğal çıkar.';
-    if (Math.abs(diff) <= 300 && Math.abs(netTint) <= 10) {
+    $('hudLight').textContent = 'ORTAM: ' + state.sceneK + ' K';
+    $('hudWb').textContent = 'MAKİNE WB: ' + (state.wbId === 'awb' ? 'AWB (' + cam.k + 'K)' : cam.k + ' K');
+
+    let resTitle = 'Nötr Beyaz ✓', resTxt = 'İki değer dengelendi; beyazlar doğal çıkar.';
+    if (Math.abs(deltaMired) <= 14 && Math.abs(netTint) <= 10) {
       resTitle = 'Nötr Beyaz ✓';
-      resTxt = 'İki değer dengelendi; renk sapması olmadan doğal beyaz elde edildi.';
-    } else if (diff > 300) {
-      resTitle = diff > 1600 ? 'Çok Sıcak / Turuncu' : 'Sıcak / Altın Ton';
-      resTxt = `Makine ortamdan +${diff}K daha yüksek ayarlandı → fotoğrafa sıcak (turuncu) telafi eklendi.`;
-    } else if (diff < -300) {
-      resTitle = diff < -1600 ? 'Çok Soğuk / Mavi' : 'Soğuk / Mavimsi Ton';
-      resTxt = `Makine ortamdan ${diff}K daha düşük ayarlandı → fotoğrafa soğuk (mavi) telafi eklendi.`;
+      resTxt = 'Ortam ve makine WB eşitlendi; renk sapması olmadan doğal beyaz elde edildi.';
+    } else if (deltaMired > 14) {
+      resTitle = deltaMired > 90 ? 'Çok Sıcak / Turuncu' : 'Sıcak / Altın Ton';
+      resTxt = `Makine ortamdan +${Math.abs(diff)}K daha yüksek → fotoğrafa sıcak (turuncu) telafi eklendi.`;
+    } else if (deltaMired < -14) {
+      resTitle = deltaMired < -90 ? 'Çok Soğuk / Mavi' : 'Soğuk / Mavimsi Ton';
+      resTxt = `Makine ortamdan ${diff}K daha düşük → fotoğrafa soğuk (mavi) telafi eklendi.`;
     }
     if (Math.abs(netTint) > 10) {
-      resTxt += netTint < 0 ? ' (Floresan yeşil sapması var; Floresan WB önayarını seç!)' : ' (Floresan macenta telafisi aktif.)';
+      resTxt += netTint < 0 ? ' (Yeşil sapması var; Floresan WB seç!)' : ' (Macenta telafisi aktif.)';
     }
-    $('hudDelta').innerHTML = `SONUÇ: <b>${resTitle}</b>`;
+    $('hudDelta').textContent = 'SONUÇ: ' + resTitle;
 
-    // Equation cards
+    // Sağ Dikey Denklem Kartları
     $('eqLightK').textContent = state.sceneK + ' K';
     $('eqLightTxt').textContent = describeLight(state.sceneK) + (state.sceneTint < -10 ? ' + Yeşil' : '');
-    $('eqLightSwatch').style.background = kelvinSwatchCSS(state.sceneK, state.sceneTint);
+    $('eqLightSwatch').style.background = swatchFromMired((1e6 / state.sceneK) - (1e6 / 5500), state.sceneTint);
 
     $('eqCamK').textContent = state.wbId === 'awb' ? `AWB (${cam.k}K)` : `${cam.k} K`;
-    const compDir = cam.k < 5200 ? 'Mavi telafi uygular' : cam.k > 5800 ? 'Turuncu telafi uygular' : 'Nötr (telafi yok)';
+    const compDir = cam.k < 5200 ? 'Mavi telafi uygular (soğutur)' : cam.k > 5800 ? 'Turuncu telafi uygular (ısıtır)' : 'Nötr (ek telafi yok)';
     $('eqCamTxt').textContent = compDir + (cam.tint > 8 ? ' + Macenta' : cam.tint < -8 ? ' + Yeşil' : '');
-    // Compensation visual color is inverse of cam.k!
-    $('eqCamSwatch').style.background = kelvinSwatchCSS(clamp(11000 - cam.k, 2000, 10000), -cam.tint);
+    $('eqCamSwatch').style.background = swatchFromMired((1e6 / 5500) - (1e6 / cam.k), cam.tint);
 
     $('eqResTitle').textContent = resTitle;
     $('eqResTxt').textContent = resTxt;
@@ -818,20 +905,19 @@ footer{max-width:1360px;margin:0 auto;padding:18px clamp(14px,3vw,36px) 32px;bor
     const gm = Math.max(gR, gG, gB) || 1;
     $('eqResSwatch').style.background = rgbToHex(245 * gR / gm, 245 * gG / gm, 245 * gB / gm);
 
-    // Coach explanation
+    // Sol Panel İçi Ters Mantık / Canlı İpucu Kartı
     let coach = '';
     if (state.wbId === 'awb' && (state.sceneK <= 3800 || state.sceneK >= 8200)) {
-      coach = `<strong>AWB Uyarısı:</strong> Şu an ortamda karakteristik bir ışık (${state.sceneK}K) var. Otomatik WB bunun çoğunu nötrlemeye çalıştığı için sahnenin gerçek atmosferi soluklaşır. Atmosferi korumak için <b>Gün Işığı (5500K)</b> dene!`;
-    } else if (diff < -1000) {
-      coach = `<strong>Ters Mantığı Görüyorsun:</strong> Ortam ${state.sceneK}K iken makineyi ${cam.k}K yaptın. Makine “ortam çok sarı olmalı” sanıp <b>mavi</b> ekledi; bu yüzden fotoğraf soğudu.`;
-    } else if (diff > 1000) {
-      coach = `<strong>Ters Mantığı Görüyorsun:</strong> Ortam ${state.sceneK}K iken makineyi ${cam.k}K yaptın. Makine “ortam çok mavi olmalı” sanıp <b>turuncu/altın</b> ekledi; bu yüzden fotoğraf ısındı.`;
+      coach = `<strong>AWB Uyarısı:</strong> Ortamda karakteristik bir ışık (${state.sceneK}K) var. Otomatik WB bunu nötrlediği için atmosfer soluklaşır; gerçek havayı korumak için <b>Gün Işığı (5500K)</b> dene.`;
+    } else if (deltaMired < -35) {
+      coach = `<strong>Ters Mantık:</strong> Ortam ${state.sceneK}K iken makineyi ${cam.k}K yaptın. Makine “ortam çok sarı” sanıp <b>mavi</b> ekledi; bu yüzden kare soğudu.`;
+    } else if (deltaMired > 35) {
+      coach = `<strong>Ters Mantık:</strong> Ortam ${state.sceneK}K iken makineyi ${cam.k}K yaptın. Makine “ortam çok mavi” sanıp <b>turuncu/altın</b> ekledi; bu yüzden kare ısındı.`;
     } else {
-      coach = `<strong>Denge Kuralı:</strong> Beyazları tam nötrlemek istiyorsan <b>Makine WB ≈ Ortam Işığı (${state.sceneK}K)</b> yap. Bilinçli sıcaklık/soğukluk istiyorsan makine Kelvin’ini ortamın üstüne (ısıtır) veya altına (soğutur) çek.`;
+      coach = `<strong>Denge Kuralı:</strong> Nötr beyaz için <b>Makine WB = Ortam (${state.sceneK}K)</b> yap. Isıtmak için makine Kelvin’ini yükselt, soğutmak için düşür.`;
     }
     $('coachBox').innerHTML = coach;
 
-    // Active button states
     $('envPresets').querySelectorAll('.pbtn').forEach(b => {
       b.classList.toggle('is-on', b.dataset.id === state.envId);
       b.disabled = state.mode === 'mission';
@@ -839,7 +925,7 @@ footer{max-width:1360px;margin:0 auto;padding:18px clamp(14px,3vw,36px) 32px;bor
     $('timeRange').disabled = state.mode === 'mission';
     $('envBlock').classList.toggle('is-locked', state.mode === 'mission');
     $('wbPresets').querySelectorAll('.pbtn').forEach(b => b.classList.toggle('is-on', b.dataset.id === state.wbId));
-    $('sceneTabs').querySelectorAll('.sbtn').forEach(b => b.classList.toggle('is-on', b.dataset.scene === state.scene));
+    $('sceneTabs').querySelectorAll('button[data-scene]').forEach(b => b.classList.toggle('on', b.dataset.scene === state.scene));
     $('neutralBtn').setAttribute('aria-pressed', String(state.showNeutral));
     $('matchBtn').hidden = state.mode === 'mission';
 
@@ -864,7 +950,6 @@ footer{max-width:1360px;margin:0 auto;padding:18px clamp(14px,3vw,36px) 32px;bor
     const m = MISSIONS[idx];
     applyEnvPreset(m.env);
     state.scene = m.scene;
-    // Start student at a revealing default (Daylight 5500K or AWB for sunset)
     state.wbId = idx === 1 ? 'awb' : 'daylight';
     state.camK = 5500;
     state.camTint = 0;
@@ -873,14 +958,10 @@ footer{max-width:1360px;margin:0 auto;padding:18px clamp(14px,3vw,36px) 32px;bor
     updateUI();
   }
 
-  // Build preset grids
   $('envPresets').innerHTML = ENV_PRESETS.map(p =>
     `<button type="button" class="pbtn" data-id="${p.id}">${p.label}<small>${p.k}K</small></button>`
   ).join('');
-  $('envPresets').querySelectorAll('.pbtn').forEach(b => b.onclick = () => {
-    applyEnvPreset(b.dataset.id);
-    updateUI();
-  });
+  $('envPresets').querySelectorAll('.pbtn').forEach(b => b.onclick = () => { applyEnvPreset(b.dataset.id); updateUI(); });
 
   $('wbPresets').innerHTML = WB_PRESETS.map(p =>
     `<button type="button" class="pbtn" data-id="${p.id}">${p.label}<small>${p.sub}</small></button>`
@@ -892,24 +973,23 @@ footer{max-width:1360px;margin:0 auto;padding:18px clamp(14px,3vw,36px) 32px;bor
     updateUI();
   });
 
-  // Sliders & controls
   $('timeRange').oninput = e => { applyTimeOfDay(+e.target.value); updateUI(); };
   $('camKRange').oninput = e => { state.wbId = 'kelvin'; state.camK = +e.target.value; state.camTint = 0; updateUI(); };
   $('matchBtn').onclick = () => {
-    if (state.envId === 'fluor') {
-      state.wbId = 'fluor'; state.camK = 4000; state.camTint = 24;
-    } else {
-      state.wbId = 'kelvin'; state.camK = state.sceneK; state.camTint = 0;
-    }
+    if (state.envId === 'fluor') { state.wbId = 'fluor'; state.camK = 4000; state.camTint = 24; }
+    else { state.wbId = 'kelvin'; state.camK = state.sceneK; state.camTint = 0; }
     updateUI();
   };
   $('neutralBtn').onclick = () => { state.showNeutral = !state.showNeutral; updateUI(); };
-  $('sceneTabs').querySelectorAll('.sbtn').forEach(b => b.onclick = () => { state.scene = b.dataset.scene; updateUI(); });
 
-  // Mode toggle
-  document.querySelectorAll('.mode-btn').forEach(b => b.onclick = () => {
+  $('sceneTabs').querySelectorAll('button[data-scene]').forEach(b => b.onclick = () => {
+    state.scene = b.dataset.scene;
+    updateUI();
+  });
+
+  document.querySelectorAll('.top-tools button[data-mode]').forEach(b => b.onclick = () => {
     state.mode = b.dataset.mode;
-    document.querySelectorAll('.mode-btn').forEach(x => x.classList.toggle('is-on', x === b));
+    document.querySelectorAll('.top-tools button[data-mode]').forEach(x => x.classList.toggle('on', x.dataset.mode === state.mode));
     $('missionBar').hidden = state.mode !== 'mission';
     if (state.mode === 'mission') startMission(state.missionIdx);
     else updateUI();
@@ -918,7 +998,7 @@ footer{max-width:1360px;margin:0 auto;padding:18px clamp(14px,3vw,36px) 32px;bor
   $('checkMissionBtn').onclick = () => {
     const m = MISSIONS[state.missionIdx];
     const cam = effectiveCameraWB();
-    const ok = m.check(cam.k, cam.tint, state.wbId);
+    const ok = m.check(cam.k, state.sceneTint + cam.tint, state.wbId);
     const fb = $('missionFb');
     fb.hidden = false;
     fb.className = 'mission-fb ' + (ok ? 'ok' : 'warn');
@@ -926,23 +1006,28 @@ footer{max-width:1360px;margin:0 auto;padding:18px clamp(14px,3vw,36px) 32px;bor
     if (ok) {
       state.passed.add(state.missionIdx);
       $('missionScore').textContent = `${state.passed.size} / ${MISSIONS.length} tamamlandı`;
-      $('missionPills').querySelectorAll('.mpill')[state.missionIdx]?.classList.add('is-pass');
+      $('missionPills').querySelectorAll('.mpill').forEach((p, i) => {
+        p.classList.toggle('is-pass', state.passed.has(i));
+        p.textContent = (state.passed.has(i) ? '✓ ' : '') + 'Görev ' + (i + 1);
+      });
       $('nextMissionBtn').hidden = state.missionIdx >= MISSIONS.length - 1;
     }
   };
-  $('nextMissionBtn').onclick = () => startMission(Math.min(MISSIONS.length - 1, state.missionIdx + 1));
+  $('nextMissionBtn').onclick = () => startMission((state.missionIdx + 1) % MISSIONS.length);
 
-  // Back to top
-  const topBtn = $('topBtn');
-  const syncTop = () => { topBtn.hidden = window.scrollY < 240; };
-  window.addEventListener('scroll', syncTop, { passive: true });
-  topBtn.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
-  syncTop();
+  $('resetBtn').onclick = () => {
+    state.mode = 'lab';
+    document.querySelectorAll('.top-tools button[data-mode]').forEach(x => x.classList.toggle('on', x.dataset.mode === 'lab'));
+    $('missionBar').hidden = true;
+    state.scene = 'ege';
+    applyEnvPreset('noon');
+    state.wbId = 'daylight'; state.camK = 5500; state.camTint = 0; state.showNeutral = false;
+    updateUI();
+  };
+  $('themeBtn').onclick = () => document.body.classList.toggle('light');
+  $('fullBtn').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
 
-  // Initial state: Golden Hour (3500K) + Daylight WB (5500K) or Noon + Noon -> let's start at Noon 5500K so it's crystal clear
-  applyEnvPreset('noon');
   updateUI();
 })();
 </script>
-</body>
-</html>
+</body></html>
