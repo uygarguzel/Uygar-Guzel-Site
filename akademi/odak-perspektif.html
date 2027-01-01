@@ -31,11 +31,16 @@ button:disabled:hover{background:var(--card);color:var(--fg);border-color:var(--
 body.light .btn-accent{background:rgba(25,122,84,.09);border-color:rgba(25,122,84,.34);color:var(--green)}
 body.light .btn-accent:hover,body.light .btn-accent.on{background:var(--green);color:#fff}
 
-/* Ana 2 Sütun Yerleşim (Sol: Çekim Ayarları | Sağ: 3B Perspektif Sahnesi) */
+/* Ana Yerleşim (Hürmetçi: Hizalı 2 Satır × 3 Sütun | Kapadokya/Köprü: 2 Sütun) */
 .desk{display:grid;grid-template-columns:clamp(278px,22.5vw,320px) minmax(0,1fr);gap:14px;align-items:stretch}
+.desk.is-fov{grid-template-columns:clamp(256px,20.5vw,292px) minmax(0,1fr) clamp(244px,20vw,284px);gap:12px;align-items:stretch}
 
-/* Sol Kontrol Paneli & Kartlarla Ayrıştırılmış Yapı */
+/* Sol & Sağ Kontrol Panelleri · Kartlarla Ayrıştırılmış Yapı */
 aside{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:11px;display:flex;flex-direction:column;gap:8px;height:100%}
+.fov-note-card{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;padding:9px 11px;display:flex;flex-direction:column;gap:4px}
+.fov-note-card small{font:700 10px/1.2 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--gold)}
+.fov-note-card p{font-size:12px;line-height:1.45;color:var(--fg);opacity:.94}
+.desk.is-fov .metric-hero{margin-top:0}
 .panel-head{display:flex;align-items:center;justify-content:space-between;padding:0 2px 6px;border-bottom:1px solid var(--line)}
 .panel-head b{font:700 10.5px/1.2 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
 .panel-head span{font:600 10.5px/1.2 var(--sans);color:var(--muted)}
@@ -83,12 +88,15 @@ input[type=range]:disabled{opacity:.45;cursor:not-allowed}
 .m-row output{color:var(--fg);font-weight:700;font-variant-numeric:tabular-nums}
 .m-row output.hi{color:var(--gold)}
 
-/* Sağ Sahne Alanı (Tek Kare veya A / B Karşılaştırma) */
-#stage{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;height:100%;align-items:stretch}
+/* Orta Sahne Alanı (Tek Kare veya A / B Karşılaştırma) */
+#stage{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;height:100%;align-items:stretch;min-width:0}
 #stage.duo{grid-template-columns:repeat(2,minmax(0,1fr))}
 figure{margin:0;min-width:0;background:#0d100f;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;height:100%}
 .vf-wrap{position:relative;flex:1;background:#0a0e12;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .vf-wrap canvas{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:9/4}
+.desk.is-fov .vf-wrap canvas{width:100%;height:auto;aspect-ratio:3/2;max-height:none;object-fit:contain}
+.vf-wrap.is-aimable{cursor:crosshair}
+.vf-wrap.is-aimable:active{cursor:grabbing}
 .vf-corners{position:absolute;inset:12px;pointer-events:none}
 .vf-corners i{position:absolute;width:15px;height:15px;border-color:rgba(255,255,255,.30);border-style:solid;border-width:0}
 .vf-corners i:nth-child(1){top:0;left:0;border-top-width:1.5px;border-left-width:1.5px}
@@ -97,6 +105,40 @@ figure{margin:0;min-width:0;background:#0d100f;border:1px solid var(--line);bord
 .vf-corners i:nth-child(4){bottom:0;right:0;border-bottom-width:1.5px;border-right-width:1.5px}
 .vf-tag{position:absolute;top:12px;left:12px;background:rgba(12,15,14,.80);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.16);color:#f6f3eb;padding:4px 10px;border-radius:8px;font:600 11.5px/1.2 var(--sans);display:inline-flex;align-items:center;gap:6px;pointer-events:none}
 .vf-tag b{color:#f0ca8b;font-weight:700}
+.vf-aim-hint{position:absolute;top:12px;right:12px;background:rgba(12,15,14,.78);backdrop-filter:blur(8px);border:1px solid rgba(126,196,255,.32);color:#d7eeff;padding:4px 10px;border-radius:8px;font:600 11px/1.2 var(--sans);pointer-events:none}
+
+/* Hürmetçi Hedef Seçim Kartı & Canlı Görüş Açısı Konisi */
+.ctrl-card.is-aim{border-left:3px solid var(--sky)}
+.aim-grid{display:grid;grid-template-columns:1fr;gap:5px}
+.aim-grid button{padding:6px 9px;font-size:12px;border-radius:7px;background:var(--panel);text-align:left;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.aim-grid button small{font:600 10px/1 var(--sans);color:var(--muted);letter-spacing:.04em}
+.aim-grid button[aria-pressed=true]{background:var(--sky);color:#0c141c;border-color:var(--sky);font-weight:700}
+.aim-grid button[aria-pressed=true] small{color:#0c141c;opacity:.75}
+/* Alt Satır: Sol + Orta = Canlı Görüş Açısı Konisi | Sağ = 12 mm Kadraj Haritası */
+.fov-card{grid-column:1/3;background:#0d1115;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+body.light .fov-card{background:#12171d;border-color:rgba(24,26,23,.18)}
+.fov-head{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;padding:7px 13px;background:#13181e;border-bottom:1px solid rgba(255,255,255,.09);color:#f3f0e8}
+.fov-head b{font:700 10px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#e3c18c}
+.fov-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fov-cat{font:700 11px/1.15 var(--sans);padding:2.5px 9px;border-radius:999px;border:1px solid rgba(126,196,255,.4);background:rgba(126,196,255,.14);color:#7ec4ff}
+.fov-deg{font:700 11.5px/1.15 var(--sans);font-variant-numeric:tabular-nums;color:#f6f3eb}
+#fovCanvas{width:100%;height:152px;display:block;cursor:pointer}
+.fov-zones{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:6px 10px 8px;background:#10151a;border-top:1px solid rgba(255,255,255,.07)}
+.fov-z{text-align:center;font:600 10px/1.2 var(--sans);color:#8f9aa6;padding:4px 4px;border-radius:7px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);transition:all .15s}
+.fov-z.on{color:#fff;font-weight:700;border-color:var(--zc,#7ec4ff);background:color-mix(in srgb,var(--zc,#7ec4ff) 20%,transparent);box-shadow:0 0 12px color-mix(in srgb,var(--zc,#7ec4ff) 22%,transparent)}
+
+.map-card{grid-column:3/4;background:#0d1115;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+body.light .map-card{background:#12171d;border-color:rgba(24,26,23,.18)}
+.map-head{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 12px;background:#13181e;border-bottom:1px solid rgba(255,255,255,.09);color:#f3f0e8}
+.map-head b{font:700 10px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#e3c18c}
+.map-head output{font:700 11px/1 var(--sans);font-variant-numeric:tabular-nums;color:#7ec4ff;padding:2px 7px;border-radius:999px;background:rgba(126,196,255,.14);border:1px solid rgba(126,196,255,.35)}
+.map-body{flex:1;padding:8px;display:flex;align-items:center;justify-content:center;background:#0a0f14}
+#mapCanvas{width:100%;height:100%;max-height:178px;aspect-ratio:3/2;display:block;border-radius:8px;cursor:crosshair}
+
+@media(max-width:680px){
+  .fov-zones{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #fovCanvas{height:136px}
+}
 
 /* Kamera Altı EXIF & Perspektif Bilgi Bandı */
 figcaption{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;padding:9px 14px;background:#131715;border-top:1px solid rgba(255,255,255,.10);color:#f4f0e8;font-size:12px}
@@ -122,11 +164,12 @@ figcaption{display:flex;align-items:center;justify-content:space-between;gap:8px
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 [hidden]{display:none!important}
 
-@media(max-width:1100px){
-  .desk{grid-template-columns:1fr}
+@media(max-width:1180px){
+  .desk,.desk.is-fov{grid-template-columns:1fr}
+  .fov-card,.map-card{grid-column:1/-1}
   aside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;height:auto}
-  .panel-head,.metric-hero{grid-column:1/-1}
-  .metric-hero{margin-top:0}
+  .panel-head,.metric-hero,.fov-note-card{grid-column:1/-1}
+  .metric-hero,.fov-note-card{margin-top:0}
 }
 @media(max-width:860px){
   #stage.duo{grid-template-columns:1fr}
@@ -202,17 +245,18 @@ body.note #ugTop :is(summary,.ugTitle em){color:black}
 
  <nav aria-label="Sahne ve karşılaştırma seç">
   <small>SAHNE</small>
-  <button data-sc="0" class="on">Köprü</button>
+  <button data-sc="0" class="on">Hürmetçi · Görüş Açısı</button>
   <button data-sc="1">Kapadokya</button>
+  <button data-sc="2">Köprü</button>
   <button id="save" class="push btn-accent">Kareyi tut · A/B kıyasla</button>
   <button id="clear" hidden>Tek kareye dön</button>
  </nav>
 
- <div class="desk">
-  <aside>
+ <div class="desk" id="desk">
+  <aside id="leftCol">
    <div class="panel-head"><b>Çekim Ayarları</b><span id="modeBadge">Konu boyunu koru</span></div>
 
-   <div class="ctrl-card">
+   <div class="ctrl-card persp-only" id="modeCard">
     <span class="ctrl-lbl">Çekim Modu</span>
     <select id="mode" aria-label="Çekim modu">
      <option value="lock">Konu boyunu koru (Perspektif sıkışması)</option>
@@ -239,7 +283,7 @@ body.note #ugTop :is(summary,.ugTitle em){color:black}
     <div id="stops"></div>
    </div>
 
-   <div class="ctrl-card is-dist">
+   <div class="ctrl-card is-dist persp-only" id="distCard">
     <div class="ctrl-top">
      <span class="ctrl-lbl">Konuya Uzaklık</span>
      <output class="val-pill" id="dv">4,2 m</output>
@@ -248,12 +292,12 @@ body.note #ugTop :is(summary,.ugTitle em){color:black}
     <div class="mini-ruler" aria-hidden="true">
      <span class="mr-pin" id="pinCam" style="left:45%"><span>Kamera</span><i></i></span>
      <span class="mr-pin" id="pinSubj"><span>Konu</span><i></i></span>
-     <span class="mr-pin" id="pinBg"><span id="bgLbl">Kule</span><i></i></span>
+     <span class="mr-pin" id="pinBg"><span id="bgLbl">Peri Bacaları</span><i></i></span>
     </div>
     <div class="dist-hint" id="hint">Odak arttıkça kamera konuyu aynı boyda tutmak için otomatik geri gider.</div>
    </div>
 
-   <div class="ctrl-card">
+   <div class="ctrl-card persp-only" id="elevCard">
     <div class="ctrl-top">
      <span class="ctrl-lbl">Kamera Yüksekliği</span>
      <output class="val-pill" id="evLbl">155 cm</output>
@@ -262,33 +306,90 @@ body.note #ugTop :is(summary,.ugTitle em){color:black}
     <div class="ends"><span>40 cm (Çömel)</span><span>155 cm (Göz)</span><span>200 cm (Yukarı)</span></div>
    </div>
 
-   <div class="metric-hero">
+   <div class="metric-hero persp-only" id="perspMetricCard">
     <small>Optik &amp; Perspektif Özeti</small>
     <div class="m-row"><span>35 mm eşdeğer odak</span><output id="eq" class="hi">35 mm</output></div>
     <div class="m-row"><span>Yatay görüş açısı</span><output id="angle">54,4°</output></div>
     <div class="m-row"><span>Konudaki alan eni</span><output id="area">4,3 m</output></div>
     <div class="m-row"><span>Arka plan sıkışması</span><output id="comp" class="hi">1,38×</output></div>
    </div>
+
+   <div class="fov-note-card fov-only" id="fovNoteCard" hidden>
+    <small>Not · Zoom Mantığı</small>
+    <p id="fovNoteText"></p>
+   </div>
   </aside>
 
   <div id="stage">
    <figure id="past" hidden>
     <div class="vf-wrap">
-     <canvas id="still" width="1080" height="480" aria-label="Tutulan karşılaştırma karesi"></canvas>
+     <canvas id="still" width="1080" height="720" aria-label="Tutulan karşılaştırma karesi"></canvas>
      <div class="vf-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-     <div class="vf-tag"><b>A · Tutulan</b><span id="pastScene">Köprü</span></div>
+     <div class="vf-tag"><b>A · Tutulan</b><span id="pastScene">Hürmetçi · Görüş Açısı</span></div>
     </div>
     <figcaption id="caption"></figcaption>
    </figure>
    <figure>
-    <div class="vf-wrap">
-     <canvas id="view" width="1080" height="480" aria-label="Seçilen odak uzaklığı ve mesafedeki 3B sahne"></canvas>
+    <div class="vf-wrap" id="liveWrap">
+     <canvas id="view" width="1080" height="720" aria-label="Seçilen odak uzaklığı ve mesafedeki 3B sahne"></canvas>
      <div class="vf-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-     <div class="vf-tag"><b id="liveTag">Vizör</b><span id="liveScene">Köprü</span></div>
+     <div class="vf-tag"><b id="liveTag">Vizör</b><span id="liveScene">Hürmetçi · Görüş Açısı</span></div>
+     <div class="vf-aim-hint" id="aimHint" hidden>Hedeflemek için görsele tıkla / sürükle</div>
     </div>
     <figcaption id="current"></figcaption>
    </figure>
   </div>
+
+  <aside id="rightCol" class="fov-only" hidden>
+   <div class="panel-head"><b>Hedef &amp; Optik Özet</b><span id="aimName">Genel Sürü</span></div>
+
+   <div class="ctrl-card is-aim" id="aimCard">
+    <span class="ctrl-lbl">Zoom Hedef Noktaları</span>
+    <div class="aim-grid" id="aimGrid">
+     <button type="button" data-aim="0" aria-pressed="true"><span>Genel Sürü</span><small>Atın göz ortası</small></button>
+     <button type="button" data-aim="1" aria-pressed="false"><span>Soldaki Binici</span><small>Yüz merkezi</small></button>
+     <button type="button" data-aim="2" aria-pressed="false"><span>Sağdaki Binici</span><small>Yüz merkezi</small></button>
+    </div>
+    <div class="dist-hint">Görselde dilediğin noktaya tıkla ya da sürükle; zoom tam seçtiğin kesite daralsın.</div>
+   </div>
+
+   <div class="metric-hero" id="fovMetricCard">
+    <small>Görüş Açısı &amp; Zoom Özeti</small>
+    <div class="m-row"><span>35 mm eşdeğer odak</span><output id="fovEq" class="hi">12 mm</output></div>
+    <div class="m-row"><span>Çapraz görüş açısı</span><output id="fovDiag">122,0°</output></div>
+    <div class="m-row"><span>Yatay görüş açısı</span><output id="fovHoriz">112,6°</output></div>
+    <div class="m-row"><span>12 mm kadraj kapsamı</span><output id="fovCrop">%100</output></div>
+    <div class="m-row"><span>Objektif sınıfı</span><output id="fovClass" class="hi">Ultra Geniş Açı</output></div>
+   </div>
+  </aside>
+
+  <section class="fov-card fov-only" id="fovCard" hidden aria-label="Canlı görüş açısı daralması diyagramı">
+   <div class="fov-head">
+    <b>Canlı Görüş Açısı Konisi · Zoom = Açıyı Daraltmak</b>
+    <div class="fov-meta">
+     <span class="fov-cat" id="fovCatBadge">Ultra Geniş Açı</span>
+     <span class="fov-deg" id="fovDegReadout">122,0° çapraz · 112,6° yatay</span>
+    </div>
+   </div>
+   <canvas id="fovCanvas" width="1080" height="152" aria-label="Odak uzaklığı arttıkça daralan görüş açısı konisi"></canvas>
+   <div class="fov-zones" id="fovZones">
+    <div class="fov-z" data-z="0" style="--zc:#38bdf8">Ultra Geniş (≤20 mm)</div>
+    <div class="fov-z" data-z="1" style="--zc:#60a5fa">Geniş Açı (21–35 mm)</div>
+    <div class="fov-z" data-z="2" style="--zc:#a78bfa">Standart (36–70 mm)</div>
+    <div class="fov-z" data-z="3" style="--zc:#fbbf24">Telefoto (71–250 mm)</div>
+    <div class="fov-z" data-z="4" style="--zc:#fb923c">Süper Tele (&gt;250 mm)</div>
+   </div>
+  </section>
+
+  <section class="map-card fov-only" id="mapCard" hidden aria-label="12 mm panoramik kadraj haritası">
+   <div class="map-head">
+    <b>12 mm İçindeki Kadraj</b>
+    <output id="mapPct">%100</output>
+   </div>
+   <div class="map-body">
+    <canvas id="mapCanvas" width="360" height="240" aria-label="12 mm geniş açı içinde seçili zoom kesiti"></canvas>
+   </div>
+  </section>
  </div>
 
  <p id="tip"></p>
@@ -301,7 +402,8 @@ body.note #ugTop :is(summary,.ugTitle em){color:black}
      <li><b>Perspektif sıkışmasını gör:</b> <em>Konu boyunu koru</em> modunda önce <b>24 mm</b>’de <em>Kareyi tut · A/B kıyasla</em> düğmesine bas, ardından <b>135 mm</b> veya <b>200 mm</b>’ye geç. Ön plandaki konu aynı boyda kalırken arkadaki saat kulesinin, peri bacalarının veya balonların nasıl devleşip yaklaştığını yan yana gör.</li>
      <li><b>Kamera sabit (Kırpma):</b> Bu moda geçip odağı değiştir. Yerinden kıpırdamadığın için konu da arka plan da aynı oranda büyür — perspektif değişmez, yalnızca kadraj daralır.</li>
      <li><b>Serbest çekim:</b> Odak uzaklığını sabit tutup yalnızca <em>Konuya Uzaklık</em> sürgüsünü oynat; perspektifi değiştiren tek etkenin kamera–konu mesafesi olduğunu canlı gözlemle.</li>
-     <li><b>Sensör değiştir:</b> Alan Derinliği simülatörüyle birebir aynı sensörler arasında geçerek her sensörün <b>24–200 mm</b> eşdeğeri gerçek odak aralığını ve görüş açısını incele.</li>
+     <li><b>Hürmetçi · Görüş Açısı (12–600 mm FF / 8–400 mm APS-C):</b> <em>Hürmetçi</em> sahnesini seçip görselde soldaki veya sağdaki biniciye tıkla; odağı artırdıkça alttaki <b>Görüş Açısı Konisi</b>nin 122°’den 4°’ye nasıl daraldığını ve seçtiğin noktanın tüm kadrajı nasıl doldurduğunu izle.</li>
+     <li><b>Sensör değiştir:</b> Alan Derinliği simülatörüyle birebir aynı sensörler arasında geçerek her sensörün gerçek odak aralığını ve görüş açısını incele.</li>
     </ul>
    </div>
    <div class="help-col">
@@ -318,34 +420,61 @@ body.note #ugTop :is(summary,.ugTitle em){color:black}
 </main>
 
 <script>
-const $=id=>document.getElementById(id),ctx=$('view').getContext('2d')
+const $=id=>document.getElementById(id),ctx=$('view').getContext('2d'),fCtx=$('fovCanvas').getContext('2d'),mCtx=$('mapCanvas').getContext('2d')
 const fmt=(n,d=1)=>n.toLocaleString('tr-TR',{maximumFractionDigits:d})
 const W=1080,H=480
 
-// Alan Derinliği simülatörüyle birebir aynı sensör listesi (her sensörde 24–200 mm eşdeğeri aralık!)
-// [Ad, En mm, Boy mm, Min Odak mm, Max Odak mm]
+// Alan Derinliği simülatörüyle birebir aynı sensör listesi
+// [Ad, En mm, Boy mm, PerspMin, PerspMax (24-200 FF), FovMin, FovMax (12-600 FF / 8-400 APS-C)]
 const SENSORS=[
- ['Orta format · 0,79×',44,33,30,250],
- ['Full Frame · 1×',36,24,24,200],
- ['APS-C · 1,5×',23.5,15.6,16,135],
- ['APS-C · 1,6× (Canon)',22.3,14.9,15,125],
- ['Micro Four Thirds · 2×',17.3,13,12,100],
- ['1 inç · 2,7×',13.2,8.8,9,74]
+ ['Orta format · 0,79×',44,33,30,250,15,760],
+ ['Full Frame · 1×',36,24,24,200,12,600],
+ ['APS-C · 1,5×',23.5,15.6,16,135,8,400],
+ ['APS-C · 1,6× (Canon)',22.3,14.9,15,125,8,375],
+ ['Micro Four Thirds · 2×',17.3,13,12,100,6,300],
+ ['1 inç · 2,7×',13.2,8.8,9,74,4,222]
 ]
 const cropOf=s=>Math.hypot(36,24)/Math.hypot(s[1],s[2])
 const EQ_STOPS=[24,35,50,85,135,200]
+const FOV_STOPS=[12,24,50,135,300,600]
 const SCENES=[
- {id:'bridge',name:'Köprü',bgName:'Saat Kulesi',bgPhrase:'saat kulesinin ve dağların',refBgZ:36},
- {id:'cappadocia',name:'Kapadokya',bgName:'Peri Bacaları & Balonlar',bgPhrase:'peri bacalarının, balonların ve karlı vadinin',refBgZ:42}
+ {id:'hurmetci',name:'Hürmetçi · Görüş Açısı',bgName:'Yılkı Sürüsü',bgPhrase:'Hürmetçi sazlığındaki yılkı sürüsünün',refBgZ:90,isFov:true},
+ {id:'cappadocia',name:'Kapadokya',bgName:'Peri Bacaları & Balonlar',bgPhrase:'peri bacalarının, balonların ve karlı vadinin',refBgZ:42,isFov:false},
+ {id:'bridge',name:'Köprü',bgName:'Saat Kulesi',bgPhrase:'saat kulesinin ve dağların',refBgZ:36,isFov:false}
 ]
 
+// Hürmetçi 4 kademeli keskin optik zoom piramidi (12 mm 2000px -> 32/43 mm 1248px -> 75 mm 1536px -> 400 mm HD kareler!)
+const HUR_32={cx:0.4958,cy:0.4976,w:0.2803,h:0.2803}
+HUR_32.u0=HUR_32.cx-HUR_32.w/2;HUR_32.u1=HUR_32.cx+HUR_32.w/2
+HUR_32.v0=HUR_32.cy-HUR_32.h/2;HUR_32.v1=HUR_32.cy+HUR_32.h/2
+
+const HUR_75={cx:0.4975,cy:0.5030,w:0.1732,h:0.1732}
+HUR_75.u0=HUR_75.cx-HUR_75.w/2;HUR_75.u1=HUR_75.cx+HUR_75.w/2
+HUR_75.v0=HUR_75.cy-HUR_75.h/2;HUR_75.v1=HUR_75.cy+HUR_75.h/2
+
+// 3 kesin odak hedefi: Genel Sürü (ortadaki atın göz ortası), Soldaki Binici (yüz), Sağdaki Binici (yüz)
+const HUR_AIMS=[
+ {name:'Genel Sürü',u:0.4991,v:0.4971,tileKey:'hur400',fx:0.492,fy:0.195},
+ {name:'Soldaki Binici',u:0.4504,v:0.4853,tileKey:'hurLeft',fx:0.498,fy:0.112},
+ {name:'Sağdaki Binici',u:0.5189,v:0.4855,tileKey:'hurRight',fx:0.492,fy:0.110}
+]
+const TILE_SPAN=0.0560 // 12 / 0.0560 = 214 mm FF tam en -> 215..600 mm arası kesintisiz HD detay!
+const HUR_TILES=HUR_AIMS.map(a=>{
+ const u0=a.u-a.fx*TILE_SPAN,v0=a.v-a.fy*TILE_SPAN
+ return {key:a.tileKey,u0,v0,u1:u0+TILE_SPAN,v1:v0+TILE_SPAN,w:TILE_SPAN,h:TILE_SPAN,cx:a.u,cy:a.v}
+})
+
 // =========================================================================
-// ÇOK KATMANLI 3B VARLIKLAR (Köprü 7 Katman + Kapadokya 7 Katman)
+// ÇOK KATMANLI 3B VARLIKLAR (Hürmetçi 4 Kademeli HD Zoom + Kapadokya + Köprü)
 // =========================================================================
+let scIdx=0,sensorIdx=1,dist=5.08,elevCm=155,uiReady=false // Açılış sahnesi: Hürmetçi · Full Frame 12 mm
+let aimU=HUR_AIMS[0].u,aimV=HUR_AIMS[0].v,aimLabel=HUR_AIMS[0].name
+let lastHurWin={u0:0,v0:0,winW:1,winH:1}
 const ASSETS={
  mtn:null,water:null,village:null,tower:null,bridge:null,lamp:null,nagihan:null,
  capValley:null,capFar:null,capGround:null,capBalloon:null,capCluster:null,capBig:null,capSelen:null,capUygar:null,
- bridgeTile:null,capTile:null,capBushes:[]
+ bridgeTile:null,capTile:null,capBushes:[],
+ hur12:null,hur32:null,hur75:null,hur400:null,hurLeft:null,hurRight:null
 }
 
 function buildSprite(im,protectBoxes,holeMode='all'){
@@ -557,6 +686,14 @@ ASSETS.capTile=buildCapFloorTile()
  load('sim-sahneler/cap-big-chimney.png?v=1',im=>{ASSETS.capBig=im;show()})
  load('sim-sahneler/cap-selen.png?v=1',im=>{ASSETS.capSelen=im;show()})
  load('sim-sahneler/cap-uygar.png?v=2',im=>{ASSETS.capUygar=im;show()})
+
+ // 3. Hürmetçi Sazlığı · 4 Kademeli HD Zoom Varlıkları (12 mm 2000px + 32 mm 1248px + 75 mm 1536px + 3×400 mm Tele Detay)
+ load('sim-sahneler/hurmetci-12mm.jpg?v=3',im=>{ASSETS.hur12=im;show()})
+ load('sim-sahneler/hurmetci-32mm.jpg?v=1',im=>{ASSETS.hur32=im;show()})
+ load('sim-sahneler/hurmetci-75mm.jpg?v=3',im=>{ASSETS.hur75=im;show()})
+ load('sim-sahneler/hurmetci-400mm.jpg?v=1',im=>{ASSETS.hur400=im;show()})
+ load('sim-sahneler/hurmetci-left-rider.jpg?v=1',im=>{ASSETS.hurLeft=im;show()})
+ load('sim-sahneler/hurmetci-right-rider.jpg?v=1',im=>{ASSETS.hurRight=im;show()})
 })()
 
 // =========================================================================
@@ -921,36 +1058,343 @@ function drawCappadociaScene(eqMm,d,elevCm,isFixed){
 }
 
 // =========================================================================
+// 3. HÜRMETÇİ · ÇİFT ÇÖZÜNÜRLÜKLÜ GÖRÜŞ AÇISI & ZOOM MOTORU (12–600 mm FF)
+// =========================================================================
+
+function getLensCategory(eq){
+ if(eq<=20)return {idx:0,name:'Ultra Geniş Açı',color:'#38bdf8'}
+ if(eq<=35)return {idx:1,name:'Geniş Açı',color:'#60a5fa'}
+ if(eq<=70)return {idx:2,name:'Standart',color:'#a78bfa'}
+ if(eq<=250)return {idx:3,name:'Telefoto',color:'#fbbf24'}
+ return {idx:4,name:'Süper Telefoto',color:'#fb923c'}
+}
+
+function drawHurmetciScene(eqMm){
+ const cW=$('view').width,cH=$('view').height
+ const smoothstep=x=>{const t=Math.max(0,Math.min(1,x));return t*t*(3-2*t)}
+ // Doğrusal optik ölçek (3:2 kaynak -> 3:2 vizör 1080×720): winW = winH = 12 / eqMm
+ const winW=Math.max(0.015,Math.min(1,12/Math.max(10,eqMm)))
+ const winH=winW*(1.5/(cW/cH))
+ let u0=Math.max(0,Math.min(1-winW,aimU-winW/2))
+ let v0=Math.max(0,Math.min(1-winH,aimV-winH/2))
+
+ // Hedefe en yakın 400 mm HD detay karesi (eğer hedef o bölgedeyse)
+ let nearTile=null,nearD=Infinity
+ HUR_TILES.forEach(t=>{
+  if(aimU>=t.u0&&aimU<=t.u1&&aimV>=t.v0&&aimV<=t.v1){
+   const d=Math.hypot(aimU-t.cx,aimV-t.cy)
+   if(d<nearD){nearD=d;nearTile=t}
+  }
+ })
+
+ // Yumuşak kademe kilidi:
+ // 1) 34–44 mm arası 32/43 mm ara katmana, 2) 56–70 mm arası 75 mm katmana, 3) 190–218 mm arası 400 mm HD kareye oturt!
+ const aimIn32=(aimU>=HUR_32.u0&&aimU<=HUR_32.u1&&aimV>=HUR_32.v0&&aimV<=HUR_32.v1)
+ const aimIn75=(aimU>=HUR_75.u0&&aimU<=HUR_75.u1&&aimV>=HUR_75.v0&&aimV<=HUR_75.v1)
+ if(aimIn32&&winW<=HUR_32.w&&winH<=HUR_32.h){
+  const tL=smoothstep((eqMm-34)/10)
+  const lu0=Math.max(HUR_32.u0,Math.min(HUR_32.u1-winW,aimU-winW/2))
+  const lv0=Math.max(HUR_32.v0,Math.min(HUR_32.v1-winH,aimV-winH/2))
+  u0=u0+(lu0-u0)*tL;v0=v0+(lv0-v0)*tL
+ }
+ if(aimIn75&&winW<=HUR_75.w&&winH<=HUR_75.h){
+  const tL=smoothstep((eqMm-56)/14)
+  const lu0=Math.max(HUR_75.u0,Math.min(HUR_75.u1-winW,aimU-winW/2))
+  const lv0=Math.max(HUR_75.v0,Math.min(HUR_75.v1-winH,aimV-winH/2))
+  u0=u0+(lu0-u0)*tL;v0=v0+(lv0-v0)*tL
+ }
+ if(nearTile&&winW<=nearTile.w&&winH<=nearTile.h){
+  const tL=smoothstep((eqMm-190)/28)
+  const lu0=Math.max(nearTile.u0,Math.min(nearTile.u1-winW,aimU-winW/2))
+  const lv0=Math.max(nearTile.v0,Math.min(nearTile.v1-winH,aimV-winH/2))
+  u0=u0+(lu0-u0)*tL;v0=v0+(lv0-v0)*tL
+ }
+ lastHurWin={u0,v0,winW,winH}
+
+ const drawLayerCrop=(im,box,alpha=1)=>{
+  if(!im||alpha<=0.001)return false
+  const iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height
+  if(!iw||!ih)return false
+  const su=((u0-box.u0)/box.w)*iw
+  const sv=((v0-box.v0)/box.h)*ih
+  const sw=(winW/box.w)*iw
+  const sh=(winH/box.h)*ih
+  ctx.save()
+  ctx.globalAlpha=alpha
+  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high'
+  ctx.drawImage(im,su,sv,sw,sh,0,0,cW,cH)
+  ctx.restore()
+  return true
+ }
+ const fitsInside=(box,pad=0.0015)=>u0>=box.u0-pad&&u0+winW<=box.u1+pad&&v0>=box.v0-pad&&v0+winH<=box.v1+pad
+
+ ctx.fillStyle='#0b1520';ctx.fillRect(0,0,cW,cH)
+
+ // 4 KADEMELİ KESKİN ZOOM PİRAMİDİ (12 mm -> 43 mm -> 75 mm -> 215..600 mm HD!)
+ const box12={u0:0,v0:0,w:1,h:1}
+ const in32=ASSETS.hur32&&fitsInside(HUR_32,0.002)
+ const in75=ASSETS.hur75&&fitsInside(HUR_75,0.002)
+ const in400=nearTile&&ASSETS[nearTile.key]&&fitsInside(nearTile,0.002)
+
+ const t32=in32?smoothstep((eqMm-43)/9):0
+ const t75=in75?smoothstep((eqMm-70)/12):0
+ const t400=in400?smoothstep((eqMm-216)/46):0
+
+ if(t400>=0.999){
+  drawLayerCrop(ASSETS[nearTile.key],nearTile,1)
+ }else if(t75>=0.999){
+  drawLayerCrop(ASSETS.hur75,HUR_75,1)
+  if(t400>0)drawLayerCrop(ASSETS[nearTile.key],nearTile,t400)
+ }else if(t32>=0.999){
+  drawLayerCrop(ASSETS.hur32,HUR_32,1)
+  if(t75>0)drawLayerCrop(ASSETS.hur75,HUR_75,t75)
+ }else{
+  drawLayerCrop(ASSETS.hur12,box12,1)
+  if(t32>0)drawLayerCrop(ASSETS.hur32,HUR_32,t32)
+  else if(t75>0)drawLayerCrop(ASSETS.hur75,HUR_75,t75)
+ }
+
+ // Hedef noktası nişangâhı (seçilen at gözü / binici yüzü üzerinde zarif AF işaretçisi)
+ const tx=((aimU-u0)/winW)*cW
+ const ty=((aimV-v0)/winH)*cH
+ if(tx>=14&&tx<=cW-14&&ty>=14&&ty<=cH-14){
+  const r=eqMm<24?15:18
+  ctx.save()
+  ctx.strokeStyle='rgba(0,0,0,0.55)';ctx.lineWidth=3.2
+  ctx.beginPath();ctx.arc(tx,ty,r,0,Math.PI*2);ctx.stroke()
+  ctx.strokeStyle='#7ec4ff';ctx.lineWidth=1.8
+  ctx.beginPath();ctx.arc(tx,ty,r,0,Math.PI*2);ctx.stroke()
+  const tick=6
+  ctx.beginPath()
+  ctx.moveTo(tx-r-tick,ty);ctx.lineTo(tx-r+3,ty)
+  ctx.moveTo(tx+r-3,ty);ctx.lineTo(tx+r+tick,ty)
+  ctx.moveTo(tx,ty-r-tick);ctx.lineTo(tx,ty-r+3)
+  ctx.moveTo(tx,ty+r-3);ctx.lineTo(tx,ty+r+tick)
+  ctx.stroke()
+  ctx.fillStyle='#f0ca8b'
+  ctx.beginPath();ctx.arc(tx,ty,2.6,0,Math.PI*2);ctx.fill()
+  ctx.restore()
+ }
+
+ // Ayrı kutudaki 12 mm Kadraj Haritasını çiz (sağ alt panel)
+ drawMapBox(eqMm,u0,v0,winW,winH)
+}
+
+function drawMapBox(eqMm,u0,v0,winW,winH){
+ const c=$('mapCanvas'),mw=c.width,mh=c.height
+ mCtx.clearRect(0,0,mw,mh)
+ mCtx.fillStyle='#0a0f14';mCtx.fillRect(0,0,mw,mh)
+ if(ASSETS.hur12){
+  const iw=ASSETS.hur12.naturalWidth||2000,ih=ASSETS.hur12.naturalHeight||1333
+  mCtx.save()
+  mCtx.imageSmoothingEnabled=true;mCtx.imageSmoothingQuality='high'
+  mCtx.drawImage(ASSETS.hur12,0,0,iw,ih,0,0,mw,mh)
+  const rx=u0*mw,ry=v0*mh,rw=Math.max(4,winW*mw),rh=Math.max(3,winH*mh)
+  // Dış alanı hafifçe karart ki aktif kesit pırıl pırıl öne çıksın
+  mCtx.fillStyle='rgba(6,10,16,0.52)'
+  mCtx.fillRect(0,0,mw,Math.max(0,ry))
+  mCtx.fillRect(0,ry+rh,mw,Math.max(0,mh-(ry+rh)))
+  mCtx.fillRect(0,ry,Math.max(0,rx),rh)
+  mCtx.fillRect(rx+rw,ry,Math.max(0,mw-(rx+rw)),rh)
+  const cat=getLensCategory(eqMm)
+  mCtx.strokeStyle=cat.color;mCtx.lineWidth=2.4
+  mCtx.strokeRect(rx,ry,rw,rh)
+  // Hedef noktası
+  mCtx.fillStyle='#fff'
+  mCtx.beginPath();mCtx.arc(aimU*mw,aimV*mh,3,0,Math.PI*2);mCtx.fill()
+  mCtx.strokeStyle='#000';mCtx.lineWidth=1;mCtx.stroke()
+  mCtx.restore()
+ }
+ $('mapPct').textContent='%'+Math.max(2,Math.min(100,Math.round(winW*100)))
+}
+
+// =========================================================================
+// CANLI GÖRÜŞ AÇISI KONİSİ DİYAGRAMI (12 mm / 122° -> 600 mm / 4,1°)
+// =========================================================================
+const FOV_TICKS=[12,14,20,24,35,50,75,135,200,400,600]
+let fovTickPos=[]
+
+function drawFovFan(eqMm,realMm,crop){
+ const c=$('fovCanvas'),W2=c.width,H2=c.height
+ fCtx.clearRect(0,0,W2,H2)
+ // Derin stüdyo arka planı
+ const bg=fCtx.createLinearGradient(0,0,W2,0)
+ bg.addColorStop(0,'#0b1016');bg.addColorStop(0.5,'#0e151d');bg.addColorStop(1,'#0a0f14')
+ fCtx.fillStyle=bg;fCtx.fillRect(0,0,W2,H2)
+
+ const ox=96,oy=H2*0.51 // Lensin optik merkezi
+ const xStart=156,xEnd=W2-44
+ const logMin=Math.log(12),logMax=Math.log(600)
+ const xOf=mm=>xStart+((Math.log(Math.max(12,Math.min(600,mm)))-logMin)/(logMax-logMin))*(xEnd-xStart)
+ const diagRad=mm=>2*Math.atan(21.633/mm) // 35 mm FF köşegen (43,27 mm)
+ const halfY=(mm,len)=>{
+  // Gerçek optik açıya orantılı koni açıklığı (12 mm = 122° tam yelpaze, 600 mm = 4,1° ince ışın)
+  const rad=diagRad(mm)/2
+  const maxHalf=H2*0.32
+  return Math.min(maxHalf,Math.tan(Math.min(rad,1.12))*len*0.38)
+ }
+
+ // 1) Arka planda referans katman yelpazesi (14..600 mm arası renk geçişli)
+ const refSpecs=[
+  [12,'#0ea5e9'],[14,'#2563eb'],[24,'#4f46e5'],[35,'#7c3aed'],
+  [50,'#a855f7'],[75,'#eab308'],[135,'#f59e0b'],[200,'#f97316'],[400,'#ea580c'],[600,'#dc2626']
+ ]
+ refSpecs.forEach(([rmm,col])=>{
+  const tx=xOf(rmm),len=tx-ox
+  const hy=halfY(rmm,len)
+  fCtx.save()
+  fCtx.fillStyle=col;fCtx.globalAlpha=0.10
+  fCtx.beginPath();fCtx.moveTo(ox,oy);fCtx.lineTo(tx,oy-hy);fCtx.lineTo(tx,oy+hy);fCtx.closePath();fCtx.fill()
+  fCtx.strokeStyle=col;fCtx.globalAlpha=0.22;fCtx.lineWidth=1
+  fCtx.beginPath();fCtx.moveTo(tx,oy-hy);fCtx.lineTo(tx,oy+hy);fCtx.stroke()
+  fCtx.restore()
+ })
+
+ // 2) Aktif Canlı Görüş Açısı Konisi (parlayan ışın demeti!)
+ const cat=getLensCategory(eqMm)
+ const actX=xOf(eqMm),actLen=actX-ox
+ const actHalf=halfY(eqMm,actLen)
+ const diagDeg=(diagRad(eqMm)*180)/Math.PI
+ const horizDeg=(360/Math.PI)*Math.atan(18/eqMm)
+
+ fCtx.save()
+ const coneG=fCtx.createLinearGradient(ox,oy,actX,oy)
+ coneG.addColorStop(0,cat.color+'bb')
+ coneG.addColorStop(0.65,cat.color+'44')
+ coneG.addColorStop(1,cat.color+'1c')
+ fCtx.fillStyle=coneG
+ fCtx.beginPath();fCtx.moveTo(ox,oy);fCtx.lineTo(actX,oy-actHalf);fCtx.lineTo(actX,oy+actHalf);fCtx.closePath();fCtx.fill()
+
+ // Koni sınır çizgileri
+ fCtx.strokeStyle=cat.color;fCtx.lineWidth=2.4
+ fCtx.beginPath()
+ fCtx.moveTo(ox,oy);fCtx.lineTo(actX,oy-actHalf)
+ fCtx.moveTo(ox,oy);fCtx.lineTo(actX,oy+actHalf)
+ fCtx.stroke()
+
+ // Sağ uç dikey kesit vurgusu
+ fCtx.strokeStyle='#ffffff';fCtx.globalAlpha=0.85;fCtx.lineWidth=2
+ fCtx.beginPath();fCtx.moveTo(actX,oy-actHalf);fCtx.lineTo(actX,oy+actHalf);fCtx.stroke()
+
+ // Lens önünde canlı açı yayı (gerçek daralma açısı!)
+ const visAngle=Math.atan2(actHalf,actLen)
+ fCtx.globalAlpha=1;fCtx.strokeStyle='#fff';fCtx.lineWidth=1.8
+ fCtx.beginPath();fCtx.arc(ox,oy,42,-visAngle,visAngle);fCtx.stroke()
+ // Açı derecesi etiketi
+ fCtx.fillStyle='#ffffff';fCtx.font='700 13px "DM Sans",sans-serif';fCtx.textAlign='left';fCtx.textBaseline='middle'
+ const degTxt=fmt(diagDeg,diagDeg<10?1:0)+'°'
+ fCtx.fillText(degTxt,ox+50,oy)
+ fCtx.restore()
+
+ // 3) Tıklanabilir odak uzaklığı işaretçileri (üstte mm, altta derece)
+ fovTickPos=[]
+ FOV_TICKS.forEach(tmm=>{
+  const tx=xOf(tmm),isNear=Math.abs(Math.log(tmm)-Math.log(eqMm))<0.11
+  const tDeg=(diagRad(tmm)*180)/Math.PI
+  fovTickPos.push({mm:tmm,x:tx})
+  fCtx.save()
+  fCtx.strokeStyle=isNear?cat.color:'rgba(255,255,255,0.18)'
+  fCtx.lineWidth=isNear?2:1
+  fCtx.beginPath();fCtx.moveTo(tx,22);fCtx.lineTo(tx,30);fCtx.stroke()
+  fCtx.fillStyle=isNear?'#ffffff':'#9aa6b4'
+  fCtx.font=(isNear?'700 11.5px':'500 10.5px')+' "DM Sans",sans-serif'
+  fCtx.textAlign='center';fCtx.textBaseline='top'
+  fCtx.fillText(tmm+' mm',tx,7)
+  fCtx.fillStyle=isNear?cat.color:'#6c7886'
+  fCtx.font='600 10px "DM Sans",sans-serif';fCtx.textBaseline='bottom'
+  fCtx.fillText(fmt(tDeg,tDeg<10?1:0)+'°',tx,H2-6)
+  fCtx.restore()
+ })
+
+ // 4) Sol tarafta stilize fotoğraf makinesi silueti
+ fCtx.save()
+ // Gövde
+ fCtx.fillStyle='#242b33';fCtx.strokeStyle='rgba(255,255,255,0.28)';fCtx.lineWidth=1.4
+ fCtx.beginPath();fCtx.roundRect(22,oy-24,42,48,7);fCtx.fill();fCtx.stroke()
+ // Vizör çıkıntısı
+ fCtx.beginPath();fCtx.roundRect(30,oy-33,22,11,4);fCtx.fill();fCtx.stroke()
+ // Objektif gövdesi (odak arttıkça hafifçe uzayan objektif!)
+ const lensLen=20+Math.min(18,((Math.log(Math.max(12,eqMm))-logMin)/(logMax-logMin))*18)
+ fCtx.fillStyle='#191f26'
+ fCtx.beginPath();fCtx.roundRect(63,oy-15,lensLen,30,4);fCtx.fill();fCtx.stroke()
+ // Ön cam parıltısı
+ fCtx.fillStyle=cat.color
+ fCtx.beginPath();fCtx.roundRect(63+lensLen-3,oy-12,4,24,2);fCtx.fill()
+ // Kırmızı odak noktası göstergesi
+ fCtx.fillStyle='#e3c18c'
+ fCtx.beginPath();fCtx.arc(33,oy-12,2.5,0,Math.PI*2);fCtx.fill()
+ fCtx.restore()
+
+ // Üst bilgi rozetleri & alt kategori şeridi güncelle
+ $('fovCatBadge').textContent=cat.name
+ $('fovCatBadge').style.color=cat.color
+ $('fovCatBadge').style.borderColor=cat.color+'77'
+ $('fovCatBadge').style.background=cat.color+'22'
+ $('fovDegReadout').textContent=fmt(diagDeg,1)+'° çapraz · '+fmt(horizDeg,1)+'° yatay ('+fmt(realMm,0)+' mm · FF '+fmt(eqMm,0)+' mm)'
+ document.querySelectorAll('#fovZones .fov-z').forEach(el=>el.classList.toggle('on',+el.dataset.z===cat.idx))
+}
+
+// =========================================================================
 // KONTROLLER, SENSÖRLER & A / B KARŞILAŞTIRMA
 // =========================================================================
-let scIdx=0,sensorIdx=1,dist=5.08,elevCm=155 // Full Frame 35 mm · Göz hizası varsayılan
 const fEl=$('f'),dEl=$('d'),elevEl=$('elev'),sensorEl=$('sensor'),modeEl=$('mode')
 const MODE_NAMES={lock:'Konu boyunu koru',fixed:'Kamera sabit',free:'Serbest çekim'}
 
 sensorEl.innerHTML=SENSORS.map((s,i)=>`<option value="${i}" ${i===sensorIdx?'selected':''}>${s[0]}</option>`).join('')
 
+function getBounds(){
+ const s=SENSORS[sensorIdx]
+ return SCENES[scIdx].isFov?[s[5],s[6]]:[s[3],s[4]]
+}
+function sliderToMm(val){
+ const [lo,hi]=getBounds()
+ if(!SCENES[scIdx].isFov)return Math.max(lo,Math.min(hi,+val))
+ const t=Math.max(0,Math.min(1,+val/1000))
+ return Math.round(lo*Math.pow(hi/lo,t))
+}
+function mmToSlider(mm){
+ const [lo,hi]=getBounds()
+ const clamped=Math.max(lo,Math.min(hi,mm))
+ if(!SCENES[scIdx].isFov)return Math.round(clamped)
+ return Math.round(1000*Math.log(clamped/lo)/Math.log(hi/lo))
+}
+
 function syncSensorRange(targetMm,isEq=false){
- const s=SENSORS[sensorIdx],crop=cropOf(s)
- const lo=s[3],hi=s[4]
- fEl.min=lo;fEl.max=hi
+ const s=SENSORS[sensorIdx],crop=cropOf(s),isFov=SCENES[scIdx].isFov
+ const [lo,hi]=getBounds()
  const rawF=isEq?Math.round(targetMm/crop):Math.round(targetMm)
  const newF=Math.max(lo,Math.min(hi,rawF))
- fEl.value=newF
+ if(isFov){
+  fEl.min=0;fEl.max=1000;fEl.step=1
+  fEl.value=mmToSlider(newF)
+ }else{
+  fEl.min=lo;fEl.max=hi;fEl.step=1
+  fEl.value=newF
+ }
  $('lensBadge').textContent=lo+'–'+hi+' mm'
  $('fMin').textContent=lo+' mm (Geniş)'
  $('fMax').textContent=hi+' mm (Tele)'
- // Aktif sensöre uyarlanmış 6 standart odak durağı (24 / 35 / 50 / 85 / 135 / 200 eşdeğeri)
  $('stops').replaceChildren()
- EQ_STOPS.forEach(eqSt=>{
+ const stopList=isFov?FOV_STOPS:EQ_STOPS
+ stopList.forEach(eqSt=>{
   const realMm=Math.max(lo,Math.min(hi,Math.round(eqSt/crop)))
   const b=document.createElement('button')
   b.type='button';b.textContent=realMm;b.dataset.mm=realMm;b.title=eqSt+' mm FF eşdeğeri'
-  b.onclick=()=>{fEl.value=realMm;show()}
+  b.onclick=()=>{fEl.value=mmToSlider(realMm);show()}
   $('stops').append(b)
  })
 }
 
-function buildCaptionHtml(mm,crop,dVal,fovDeg,compVal){
+function buildCaptionHtml(mm,crop,dVal,fovDeg,compVal,isFov=false,diagDeg=0){
+ if(isFov){
+  const cat=getLensCategory(mm*crop)
+  return `<div class="ex-group">
+   <span class="ex-chip fl">${fmt(mm,0)} mm</span>
+   <span class="ex-chip fov">${fmt(diagDeg,1)}° çapraz · ${fmt(fovDeg,1)}° yatay</span>
+   <span class="ex-chip dist">${aimLabel}</span>
+  </div>
+  <span class="comp-tag">FF eşdeğeri <b>${fmt(mm*crop,0)} mm</b> · <b>${cat.name}</b></span>`
+ }
  return `<div class="ex-group">
   <span class="ex-chip fl">${fmt(mm,0)} mm</span>
   <span class="ex-chip dist">${fmt(dVal,1)} m</span>
@@ -959,61 +1403,94 @@ function buildCaptionHtml(mm,crop,dVal,fovDeg,compVal){
  <span class="comp-tag">FF eşdeğeri <b>${fmt(mm*crop,0)} mm</b> · Arka plan <b>${fmt(compVal,2)}×</b></span>`
 }
 
-function show(){
- const s=SENSORS[sensorIdx],crop=cropOf(s)
- const mm=+fEl.value,eq=mm*crop
- const sc=SCENES[scIdx]
- if(modeEl.value==='lock')dist=+(eq*0.145).toFixed(2) // Konu boyunu %100 sabit tutar!
- dEl.value=Math.max(+dEl.min,Math.min(+dEl.max,dist))
- dEl.disabled=modeEl.value!=='free'
- elevCm=+elevEl.value
- const elevTag=elevCm<115?' (Çömel)':(elevCm>175?' (Yukarı)':' (Göz)')
- $('evLbl').textContent=elevCm+' cm'+elevTag
+function updateSceneUiMode(){
+ const isFov=SCENES[scIdx].isFov
+ $('desk').classList.toggle('is-fov',isFov)
+ document.querySelectorAll('.persp-only').forEach(el=>el.hidden=isFov)
+ document.querySelectorAll('.fov-only').forEach(el=>el.hidden=!isFov)
+ $('fovCard').hidden=!isFov
+ $('mapCard').hidden=!isFov
+ $('aimHint').hidden=!isFov
+ $('tip').hidden=isFov
+ $('liveWrap').classList.toggle('is-aimable',isFov)
+ // Hürmetçi 3:2 (1080×720) doğal fotoğraf oranı, Kapadokya/Köprü 9:4 (1080×480) korunur
+ const targetH=isFov?720:480
+ if($('view').height!==targetH){$('view').height=targetH;$('still').height=targetH}
+}
 
- $('modeBadge').textContent=MODE_NAMES[modeEl.value]
- $('bgLbl').textContent=sc.bgName
+function show(){
+ if(!uiReady)return
+ const s=SENSORS[sensorIdx],crop=cropOf(s)
+ const sc=SCENES[scIdx],isFov=sc.isFov
+ const mm=sliderToMm(fEl.value),eq=mm*crop
  $('liveScene').textContent=sc.name
 
- // Gerçek sahneyi çiz (Kamera sabit modunda saf 2B optik kırpma -> sıfır kayma!)
- ctx.clearRect(0,0,W,H)
- const isFixed=modeEl.value==='fixed'
- if(scIdx===0){
-  drawBridgeScene(eq,dist,elevCm,isFixed)
+ ctx.clearRect(0,0,$('view').width,$('view').height)
+ const horizDeg=(360/Math.PI)*Math.atan(18/eq)
+ const diagDeg=(360/Math.PI)*Math.atan(21.633/eq)
+
+ if(isFov){
+  $('modeBadge').textContent='Görüş açısı'
+  drawHurmetciScene(eq)
+  drawFovFan(eq,mm,crop)
+  const cat=getLensCategory(eq)
+  const cropPct=Math.max(2,Math.min(100,Math.round((12/Math.max(12,eq))*100)))
+  $('fv').textContent=fmt(mm,0)+' mm'
+  $('fovEq').textContent=fmt(eq,0)+' mm'
+  $('fovDiag').textContent=fmt(diagDeg,1)+'°'
+  $('fovHoriz').textContent=fmt(horizDeg,1)+'°'
+  $('fovCrop').textContent='%'+cropPct
+  $('fovClass').textContent=cat.name
+  $('aimName').textContent=aimLabel
+  $('current').innerHTML=buildCaptionHtml(mm,crop,dist,horizDeg,1,true,diagDeg)
+  $('fovNoteText').textContent='Yerinden kıpırdamadan zoom yaptığında odak '+fmt(eq,0)+' mm FF eşdeğerine çıkar ve çapraz görüş açısı '+fmt(diagDeg,1)+'°’ye daralır ('+cat.name+'). Zoom konuya yaklaşmak değil, seçtiğin noktaya doğru görüş açısını daraltmaktır. Sağdaki hedefleri seçip 12–600 mm arasında keskin farkı dene.'
  }else{
-  drawCappadociaScene(eq,dist,elevCm,isFixed)
+  if(modeEl.value==='lock')dist=+(eq*0.145).toFixed(2) // Konu boyunu %100 sabit tutar!
+  dEl.value=Math.max(+dEl.min,Math.min(+dEl.max,dist))
+  dEl.disabled=modeEl.value!=='free'
+  elevCm=+elevEl.value
+  const elevTag=elevCm<115?' (Çömel)':(elevCm>175?' (Yukarı)':' (Göz)')
+  $('evLbl').textContent=elevCm+' cm'+elevTag
+
+  $('modeBadge').textContent=MODE_NAMES[modeEl.value]
+  $('bgLbl').textContent=sc.bgName
+
+  const isFixed=modeEl.value==='fixed'
+  if(scIdx===1){
+   drawCappadociaScene(eq,dist,elevCm,isFixed)
+  }else{
+   drawBridgeScene(eq,dist,elevCm,isFixed)
+  }
+
+  const areaM=(36*dist)/eq
+  const bgZ=sc.refBgZ
+  const relRatio=(dist/(dist+bgZ))/(3.48/(3.48+bgZ))
+
+  $('fv').textContent=fmt(mm,0)+' mm'
+  $('dv').textContent=fmt(dist,1)+' m'
+  $('eq').textContent=fmt(eq,0)+' mm'
+  $('angle').textContent=fmt(horizDeg,1)+'°'
+  $('area').textContent=fmt(areaM,1)+' m'
+  $('comp').textContent=fmt(relRatio,2)+'×'
+  $('current').innerHTML=buildCaptionHtml(mm,crop,dist,horizDeg,relRatio,false,diagDeg)
+
+  const camLeft=Math.max(8,Math.min(54,56-(dist/32)*48))
+  $('pinCam').style.left=camLeft.toFixed(1)+'%'
+
+  $('hint').textContent=modeEl.value==='lock'
+   ? 'Kamera otomatik geri/ileri giderek konuyu aynı boyda tutar.'
+   : modeEl.value==='fixed'
+    ? 'Kamera sabit ('+fmt(dist,1)+' m). Yalnızca odak değişerek kadraj daralır.'
+    : 'Mesafeyi kendin değiştirerek konunun arka plana göre nasıl büyüdüğünü gör.'
+
+  $('tip').textContent=modeEl.value==='lock'
+   ? 'Konu boyu sabit kalıyor. Önce 24 mm’de “Kareyi tut · A/B kıyasla”ya bas, sonra 135 mm veya 200 mm’ye geç: kamera geri yürüyüp zoom yaptığında '+sc.bgPhrase+' konuya göre '+fmt(relRatio,1)+'× büyüyüp sıkıştığını gör.'
+   : modeEl.value==='fixed'
+    ? 'Kamera yerinde sabit ('+fmt(dist,1)+' m). Odağı artırdığında konu da '+sc.bgName+' de aynı oranda büyür — perspektif değişmez, yalnızca kırpma (dar kadraj) yapılır.'
+    : 'Serbest çekim: Odağı sabit tutup yalnızca Konuya Uzaklık sürgüsünü oynat. Yaklaştıkça ön plandaki konu arkadaki '+sc.bgName+' yapısından çok daha hızlı büyür.'
  }
 
- // Optik hesaplar & arka plan sıkışma çarpanı (24mm referansa göre arka planın konuya kıyasla bağıl büyümesi!)
- const fovDeg=(360/Math.PI)*Math.atan(18/eq)
- const areaM=(36*dist)/eq
- const bgZ=sc.refBgZ
- const relRatio=(dist/(dist+bgZ))/(3.48/(3.48+bgZ))
-
- $('fv').textContent=fmt(mm,0)+' mm'
- $('dv').textContent=fmt(dist,1)+' m'
- $('eq').textContent=fmt(eq,0)+' mm'
- $('angle').textContent=fmt(fovDeg,1)+'°'
- $('area').textContent=fmt(areaM,1)+' m'
- $('comp').textContent=fmt(relRatio,2)+'×'
- $('current').innerHTML=buildCaptionHtml(mm,crop,dist,fovDeg,relRatio)
-
- // Mini üstten cetvel: kamera konumu uzaklaştıkça sola kayar (0 m -> %60, 32 m -> %8)
- const camLeft=Math.max(8,Math.min(54,56-(dist/32)*48))
- $('pinCam').style.left=camLeft.toFixed(1)+'%'
-
- $('hint').textContent=modeEl.value==='lock'
-  ? 'Kamera otomatik geri/ileri giderek konuyu aynı boyda tutar.'
-  : modeEl.value==='fixed'
-   ? 'Kamera sabit ('+fmt(dist,1)+' m). Yalnızca odak değişerek kadraj daralır.'
-   : 'Mesafeyi kendin değiştirerek konunun arka plana göre nasıl büyüdüğünü gör.'
-
- $('tip').textContent=modeEl.value==='lock'
-  ? 'Konu boyu sabit kalıyor. Önce 24 mm’de “Kareyi tut · A/B kıyasla”ya bas, sonra 135 mm veya 200 mm’ye geç: kamera geri yürüyüp zoom yaptığında '+sc.bgPhrase+' konuya göre '+fmt(relRatio,1)+'× büyüyüp sıkıştığını gör.'
-  : modeEl.value==='fixed'
-   ? 'Kamera yerinde sabit ('+fmt(dist,1)+' m). Odağı artırdığında konu da '+sc.bgName+' de aynı oranda büyür — perspektif değişmez, yalnızca kırpma (dar kadraj) yapılır.'
-   : 'Serbest çekim: Odağı sabit tutup yalnızca Konuya Uzaklık sürgüsünü oynat. Yaklaştıkça ön plandaki konu arkadaki '+sc.bgName+' yapısından çok daha hızlı büyür.'
-
- document.querySelectorAll('#stops button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.mm===Math.round(mm))))
+ document.querySelectorAll('#stops button').forEach(b=>b.setAttribute('aria-pressed',String(Math.abs(+b.dataset.mm-mm)<=Math.max(1,Math.round(mm*0.03)))))
 }
 
 function clearPair(){
@@ -1032,17 +1509,116 @@ $('save').onclick=()=>{
 }
 $('clear').onclick=clearPair
 
-document.querySelectorAll('nav button[data-sc]').forEach(btn=>{
- btn.onclick=()=>{
-  scIdx=+btn.dataset.sc
-  document.querySelectorAll('nav button[data-sc]').forEach(b=>b.classList.toggle('on',+b.dataset.sc===scIdx))
-  clearPair();show()
+function selectScene(nextIdx,preserveFocal=false){
+ const wasFov=SCENES[scIdx].isFov
+ const curEq=sliderToMm(fEl.value)*cropOf(SENSORS[sensorIdx])
+ scIdx=nextIdx
+ const nowFov=SCENES[scIdx].isFov
+ document.querySelectorAll('nav button[data-sc]').forEach(b=>b.classList.toggle('on',+b.dataset.sc===scIdx))
+ updateSceneUiMode()
+ if(nowFov&&!wasFov){
+  aimU=HUR_AIMS[0].u;aimV=HUR_AIMS[0].v;aimLabel=HUR_AIMS[0].name
+  document.querySelectorAll('#aimGrid button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===0)))
+  syncSensorRange(12,true) // Hürmetçi açılışta tam 12 mm FF (8 mm APS-C) geniş açı başlar!
+ }else if(!nowFov&&wasFov){
+  syncSensorRange(35,true)
+ }else{
+  syncSensorRange(preserveFocal?curEq:35,true)
  }
+ clearPair();show()
+}
+
+document.querySelectorAll('nav button[data-sc]').forEach(btn=>{
+ btn.onclick=()=>selectScene(+btn.dataset.sc,true)
+})
+
+// Hürmetçi hazır hedef düğmeleri
+document.querySelectorAll('#aimGrid button').forEach(btn=>{
+ btn.onclick=()=>{
+  const idx=+btn.dataset.aim,a=HUR_AIMS[idx]
+  if(!a)return
+  aimU=a.u;aimV=a.v;aimLabel=a.name
+  document.querySelectorAll('#aimGrid button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.aim===idx)))
+  show()
+ }
+})
+
+// Hürmetçi görsel üzerinde tıklayarak hedefleme & sürükleyerek kaydırma
+let dragActive=false,dragMoved=false,dragStartX=0,dragStartY=0,dragStartU=0,dragStartV=0
+const viewEl=$('view')
+function canvasNorm(ev){
+ const r=viewEl.getBoundingClientRect()
+ return {nx:Math.max(0,Math.min(1,(ev.clientX-r.left)/Math.max(1,r.width))),ny:Math.max(0,Math.min(1,(ev.clientY-r.top)/Math.max(1,r.height)))}
+}
+viewEl.addEventListener('pointerdown',ev=>{
+ if(!SCENES[scIdx].isFov)return
+ dragActive=true;dragMoved=false
+ dragStartX=ev.clientX;dragStartY=ev.clientY
+ dragStartU=aimU;dragStartV=aimV
+ viewEl.setPointerCapture?.(ev.pointerId)
+})
+viewEl.addEventListener('pointermove',ev=>{
+ if(!dragActive||!SCENES[scIdx].isFov)return
+ const dx=ev.clientX-dragStartX,dy=ev.clientY-dragStartY
+ if(Math.hypot(dx,dy)>5)dragMoved=true
+ if(dragMoved){
+  const r=viewEl.getBoundingClientRect()
+  aimU=Math.max(0.02,Math.min(0.98,dragStartU-(dx/Math.max(1,r.width))*lastHurWin.winW))
+  aimV=Math.max(0.05,Math.min(0.95,dragStartV-(dy/Math.max(1,r.height))*lastHurWin.winH))
+  aimLabel='Seçilen Nokta'
+  document.querySelectorAll('#aimGrid button').forEach(b=>b.setAttribute('aria-pressed','false'))
+  show()
+ }
+})
+viewEl.addEventListener('pointerup',ev=>{
+ if(!dragActive||!SCENES[scIdx].isFov)return
+ dragActive=false
+ if(!dragMoved){
+  const {nx,ny}=canvasNorm(ev)
+  aimU=Math.max(0.02,Math.min(0.98,lastHurWin.u0+nx*lastHurWin.winW))
+  aimV=Math.max(0.05,Math.min(0.95,lastHurWin.v0+ny*lastHurWin.winH))
+  // Eğer bilinen hedeflerden birinin çok yakınına tıklandıysa adını da yakala!
+  let matched=null
+  HUR_AIMS.forEach((a,i)=>{
+   if(Math.hypot(aimU-a.u,aimV-a.v)<0.018)matched={a,idx:i}
+  })
+  aimLabel=matched?matched.a.name:'Seçilen Nokta'
+  document.querySelectorAll('#aimGrid button').forEach(b=>b.setAttribute('aria-pressed',String(matched?+b.dataset.aim===matched.idx:false)))
+  show()
+ }
+})
+viewEl.addEventListener('pointercancel',()=>{dragActive=false})
+
+// Canlı Görüş Açısı Konisi üzerine tıklayınca ilgili odak uzaklığına zıpla!
+$('fovCanvas').addEventListener('click',ev=>{
+ if(!SCENES[scIdx].isFov||!fovTickPos.length)return
+ const r=$('fovCanvas').getBoundingClientRect()
+ const cx=((ev.clientX-r.left)/Math.max(1,r.width))*$('fovCanvas').width
+ let best=fovTickPos[0],bestD=Infinity
+ fovTickPos.forEach(t=>{const d=Math.abs(t.x-cx);if(d<bestD){bestD=d;best=t}})
+ const crop=cropOf(SENSORS[sensorIdx])
+ const [lo,hi]=getBounds()
+ const targetReal=Math.max(lo,Math.min(hi,Math.round(best.mm/crop)))
+ fEl.value=mmToSlider(targetReal)
+ show()
+})
+
+// 12 mm Kadraj Haritasına tıklayarak da doğrudan hedef seçilebilsin!
+$('mapCanvas').addEventListener('click',ev=>{
+ if(!SCENES[scIdx].isFov)return
+ const r=$('mapCanvas').getBoundingClientRect()
+ aimU=Math.max(0.02,Math.min(0.98,(ev.clientX-r.left)/Math.max(1,r.width)))
+ aimV=Math.max(0.05,Math.min(0.95,(ev.clientY-r.top)/Math.max(1,r.height)))
+ let matched=null
+ HUR_AIMS.forEach((a,i)=>{if(Math.hypot(aimU-a.u,aimV-a.v)<0.022)matched={a,idx:i}})
+ aimLabel=matched?matched.a.name:'Seçilen Nokta'
+ document.querySelectorAll('#aimGrid button').forEach(b=>b.setAttribute('aria-pressed',String(matched?+b.dataset.aim===matched.idx:false)))
+ show()
 })
 
 sensorEl.onchange=()=>{
  // Aynı fiziksel odak uzaklığını (mm) koru -> sensör değiştiğinde kırpma çarpanı ve kadraj anında değişsin!
- const curMm=+fEl.value
+ const curMm=sliderToMm(fEl.value)
  sensorIdx=+sensorEl.value
  syncSensorRange(curMm,false)
  show()
@@ -1053,13 +1629,30 @@ dEl.oninput=()=>{dist=+dEl.value;show()}
 elevEl.oninput=show
 $('reset').onclick=()=>{
  scIdx=0;sensorIdx=1;sensorEl.value='1';modeEl.value='lock';elevEl.value='155';elevCm=155
+ aimU=HUR_AIMS[0].u;aimV=HUR_AIMS[0].v;aimLabel=HUR_AIMS[0].name
  document.querySelectorAll('nav button[data-sc]').forEach(b=>b.classList.toggle('on',+b.dataset.sc===0))
- syncSensorRange(35);clearPair();show()
+ document.querySelectorAll('#aimGrid button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===0)))
+ updateSceneUiMode()
+ syncSensorRange(12,true);clearPair();show()
 }
 $('theme').onclick=()=>document.body.classList.toggle('light')
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()
 
-syncSensorRange(35)
+// Açılış sahnesi: Hürmetçi · Görüş Açısı (12 mm FF), isteğe göre #kapadokya veya #kopru desteklenir
+if(location.hash==='#kapadokya'){
+ scIdx=1
+ document.querySelectorAll('nav button[data-sc]').forEach(b=>b.classList.toggle('on',+b.dataset.sc===1))
+ updateSceneUiMode();syncSensorRange(35,true)
+}else if(location.hash==='#kopru'){
+ scIdx=2
+ document.querySelectorAll('nav button[data-sc]').forEach(b=>b.classList.toggle('on',+b.dataset.sc===2))
+ updateSceneUiMode();syncSensorRange(35,true)
+}else{
+ scIdx=0
+ document.querySelectorAll('nav button[data-sc]').forEach(b=>b.classList.toggle('on',+b.dataset.sc===0))
+ updateSceneUiMode();syncSensorRange(12,true)
+}
+uiReady=true
 show()
 </script>
 </body></html>

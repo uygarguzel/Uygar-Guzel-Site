@@ -11,10 +11,28 @@ button,a,select{color:inherit;font:500 .875rem system-ui;text-decoration:none;bo
 button:hover,a:hover{border-color:var(--gold)}button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:#efc68a14}
 .primary{background:var(--gold);color:#181919;border-color:transparent;font-weight:650}button:disabled{opacity:.4;cursor:default}
 [hidden]{display:none!important}main{flex:1;min-height:0}
-#empty{margin:auto;max-width:640px;padding:24px 14px;text-align:center}
-#empty img{max-width:94%;width:315px;border:6px solid white;box-shadow:0 8px 25px #0006;transform:rotate(-3deg);margin:15px 0 12px}
+#empty{margin:auto;width:min(780px,calc(100% - 28px));max-width:780px;padding:28px 26px 24px;text-align:center;background:#17191a;border:1px solid rgba(255,255,255,.10);border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.32);font-family:'DM Sans',system-ui,sans-serif}
+.empty-ico{width:52px;height:52px;margin:0 auto 14px;border-radius:14px;background:rgba(235,202,148,.11);border:1px solid rgba(235,202,148,.34);display:grid;place-items:center;color:#ebca94}
+.empty-ico svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#empty h1{font:600 clamp(22px,2.3vw,27px)/1.2 'DM Sans',system-ui,sans-serif;letter-spacing:-.02em;color:#f7f4ec;margin:0 0 8px}
+#empty .empty-sub{margin:0 auto 14px;max-width:520px;font:400 13.5px/1.55 'DM Sans',system-ui,sans-serif;color:#b4b6b0}
+.empty-formats{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);color:#9ea29c;font:500 11.5px/1.2 'DM Sans',system-ui,sans-serif;margin:0 0 18px}
+.empty-cta-row{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:0}
+.empty-cta-row .primary{padding:11px 28px;border-radius:999px;font:700 14px/1.2 'DM Sans',system-ui,sans-serif;letter-spacing:.01em;background:#ebca94;color:#141614;border:1px solid #ebca94;box-shadow:0 6px 18px rgba(235,202,148,.22);transition:transform .16s ease,background .16s ease}
+.empty-cta-row .primary:hover{background:#f6dbb0;transform:translateY(-1px)}
+.sample-wrap{margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,.09)}
+.sample-title{margin:0 0 14px;font:700 10.5px/1.2 'DM Sans',system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#d9bc8e}
+.sample-grid.is-single{display:grid;grid-template-columns:minmax(0,290px);justify-content:center;margin:0 auto}
+.sample-card{display:flex;flex-direction:column;padding:0;margin:0;overflow:hidden;border-radius:11px;border:1px solid rgba(255,255,255,.12);background:#1e2022;text-align:left;cursor:pointer;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.sample-card:hover,.sample-card:focus-visible{transform:translateY(-3px);border-color:#ebca94;box-shadow:0 10px 24px rgba(0,0,0,.32)}
+.sample-card img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;transition:transform .3s ease}
+.sample-card:hover img{transform:scale(1.04)}
+.sample-card span{padding:9px 12px 10px;display:flex;flex-direction:column;gap:2px}
+.sample-card strong{font:600 13px/1.25 'DM Sans',system-ui,sans-serif;color:#f6f2ea}
+.sample-card em{font:400 11.5px/1.35 'DM Sans',system-ui,sans-serif;color:#aeb1aa;font-style:normal}
 h1,h2{font:normal 30px Georgia;margin:15px 0 10px}h2{font-size:21px;margin:0 0 10px}h3{font-size:13.5px;margin:14px 0 7px;color:#e6e4de}
-p,footer,small{color:var(--muted)}p{line-height:1.55}.empty-actions{display:grid;grid-template-columns:repeat(2,minmax(0,180px));justify-content:center;gap:10px;margin:18px 0 14px}.empty-actions button{width:100%;padding:11px 18px;margin:0;font-size:14.5px;border-radius:7px}
+p,footer,small{color:var(--muted)}p{line-height:1.55}
+@media(max-width:640px){#empty{padding:22px 16px 18px}}
 footer{justify-content:center;border-top:1px solid var(--line);border-bottom:0;font-size:13px;padding:9px;gap:6px;text-align:center}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold)}
 .row{gap:7px}.spread{justify-content:space-between}
@@ -116,11 +134,20 @@ dialog h2{margin:0;font-size:22px}dialog small{display:block;margin-top:5px}
 <script>(()=>{const m=document.querySelector('#ugTop details');document.addEventListener('click',e=>{if(!m.contains(e.target)||e.target.closest('.ugMenu a'))m.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}})})()</script>
 
 <div id="empty">
- <img src="assets/photos/iki-bardak-cay.jpg" alt="İki bardak çay taşıyan bir adam">
+ <div class="empty-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><rect x="6.5" y="7.5" width="11" height="9" rx="1"/></svg></div>
  <h1>Paylaşımını hazırla</h1>
- <p>Fotoğraflarına çerçeve, imza ve çekim (EXIF) bilgisi ekle; sosyal medya boyutunda indir.</p>
- <div class="empty-actions"><button class="primary" id="choose">Fotoğraf seç</button><button id="example">Örnekle dene</button></div>
- <small>JPEG, PNG, WebP veya HEIC · Birden çok fotoğraf seçebilirsin.</small>
+ <p class="empty-sub">Fotoğraflarına galeri çerçevesi, imza, filigran ve EXIF şeridi ekle; sosyal medya oranında indir.</p>
+ <div class="empty-formats">JPEG · PNG · WebP · HEIC · Çoklu seçim</div>
+ <div class="empty-cta-row"><button class="primary" id="choose">Fotoğraf seç</button></div>
+ <div class="sample-wrap">
+  <p class="sample-title">Veya hazır örnekle hemen dene</p>
+  <div class="sample-grid is-single">
+   <button type="button" class="sample-card" id="example" title="İki Yaka örneğiyle hemen dene">
+    <img src="assets/photos/iki-yaka.jpg" alt="İki Yaka — gün batımında iki vapur" loading="lazy">
+    <span><strong>İki Yaka</strong><em>Doğa · Çerçeve &amp; Filigran Örneği</em></span>
+   </button>
+  </div>
+ </div>
 </div>
 
 <main id="desk" hidden>
@@ -436,8 +463,8 @@ $('remove').onclick=()=>{if(lock)return;items=items.filter(x=>x!==current);if(it
 
 $('example').onclick=async()=>{
  try{
-  let blob=await (await fetch($('empty').querySelector('img').src)).blob();
-  let o={file:new File([blob],'İki bardak çay.jpg',{type:'image/jpeg'})};
+  let blob=await (await fetch('assets/photos/iki-yaka.jpg')).blob();
+  let o={file:new File([blob],'İki Yaka.jpg',{type:'image/jpeg'})};
   items.push(o);select(o);
  }catch{say('Örnek fotoğraf yüklenemedi.')}
 };
@@ -747,5 +774,49 @@ window.KADRAJ_HELP = {
   }
 };
 </script>
-<link rel="stylesheet" href="kadraj-ortak.css">
-<script src="kadraj-yardim.js"></script></body></html>
+<link rel="stylesheet" href="kadraj-ortak.css?v=2">
+<script src="kadraj-yardim.js"></script><style id="ug-studio-polish">@media screen{
+ :root{--sans:'DM Sans',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--serif:'Iowan Old Style','Baskerville','Palatino Linotype',Georgia,serif;--studio-bg:#111312;--studio-panel:#171a19;--studio-card:#1d201f;--studio-line:rgba(255,255,255,.11);--studio-line2:rgba(255,255,255,.16);--studio-gold:#ebca94;--studio-fg:#f4f2ec;--studio-muted:#a6aba5}
+ body{font-family:var(--sans);font-size:14px;line-height:1.48;letter-spacing:-.004em;-webkit-font-smoothing:antialiased}
+ button,input,select,textarea,summary,label,p,small,footer,dialog,dl,dt,dd,th,td{font-family:var(--sans)}
+ #ugTop{background:transparent!important;border:0!important;border-bottom:0!important;box-shadow:none!important;font-family:var(--sans)}
+ #ugTop .ugHead{background:#141615;border-bottom:1px solid var(--studio-line);max-width:none}
+ #ugTop .ugBack,#ugTop .ugMenu a{font-family:var(--sans)}
+ #ugTop .ugTools{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;width:min(1440px,calc(100% - 28px));margin:10px auto 4px;padding:6px 12px;background:var(--studio-panel);border:1px solid var(--studio-line);border-radius:11px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+ #ugTop .ugTools button{font-family:var(--sans);font-size:12px;font-weight:600;min-height:29px;border-radius:8px;padding:5px 11.5px;background:var(--studio-card);border:1px solid var(--studio-line2);color:var(--studio-fg);transition:border-color .16s ease,background .16s ease,color .16s ease}
+ #ugTop .ugTools button:hover{background:var(--studio-gold);border-color:var(--studio-gold);color:#141614}
+ #ugTop .ugTools button.primary{background:var(--studio-gold);color:#141614;border-color:var(--studio-gold);font-weight:700}
+ #ugTop .ugTools button.primary:hover{background:#f5dcb2;border-color:#f5dcb2;color:#141614}
+ body.light #ugTop .ugHead{background:#f3efe6;border-bottom:1px solid rgba(24,26,23,.12)}
+ body.light #ugTop .ugTools{background:#f4f0e6;border-color:rgba(24,26,23,.13);box-shadow:0 3px 10px rgba(24,26,23,.06)}
+ body.light #ugTop .ugTools button{background:#fffdf8;border-color:rgba(24,26,23,.16);color:#171916}
+ body.light #ugTop .ugTools button:hover,body.light #ugTop .ugTools button.primary{background:#974433;border-color:#974433;color:#faf7ef}
+ output{font-variant-numeric:tabular-nums}
+ footer{background:#141615;border-top:1px solid var(--studio-line);color:var(--studio-muted);font-size:12px;padding:9px 16px}
+ body.light footer{background:#efebe1;border-top-color:rgba(24,26,23,.12);color:#5a5c55}
+}
+
+@media screen{
+ body:not(.light){background:var(--studio-bg);color:var(--studio-fg);--gold:#ebca94;--line:rgba(255,255,255,.11);--muted:#a6aba5}
+ button,a,select,input,textarea{font-family:var(--sans)}
+ button,a,select{font-size:12.5px;font-weight:500;border-radius:8px;border-color:rgba(255,255,255,.14);background:#222625;transition:border-color .16s ease,background .16s ease}
+ button:hover,a:hover,select:hover{border-color:rgba(235,202,148,.65)}
+ button[aria-pressed=true]{border-color:var(--studio-gold);color:var(--studio-gold);background:rgba(235,202,148,.12);font-weight:600}
+ .primary{background:var(--studio-gold);color:#141614;border-color:var(--studio-gold);font-weight:700}
+ :where(input:not([type=checkbox],[type=range],[type=color]),textarea,select){border-radius:8px;padding:8px 10px;font-size:13px}
+ #desk{width:min(1468px,100%);margin:0 auto;padding:8px 14px 12px;gap:12px}
+ body:not(.light) #visual{background:#141716;border:1px solid rgba(255,255,255,.09);border-radius:13px;padding:12px 14px}
+ body:not(.light) #rail,body:not(.light) aside{background:var(--studio-panel);border:1px solid var(--studio-line);border-radius:13px;padding:15px}
+ body.light #visual{background:#ece8de;border:1px solid rgba(24,26,23,.12);border-radius:13px;padding:12px 14px}
+ body.light #rail,body.light aside{background:#f7f4ec;border:1px solid rgba(24,26,23,.13);border-radius:13px;padding:15px}
+ .rail-head h2,h2{font:600 16px/1.25 var(--sans);letter-spacing:-.015em}
+ h3{font:600 13px/1.3 var(--sans)}
+ .sec-kicker{font:700 10.5px/1.2 var(--sans);letter-spacing:.14em;color:var(--gold)}
+ label{font-size:12.5px}
+ #rail button{font-size:12.5px;border-radius:8px}
+ .est-box{border-radius:10px;padding:11px 13px;font-size:13px}
+ dialog{border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+ dialog h2{font:600 18px/1.25 var(--sans)}
+ @media(max-width:800px){#desk{padding:6px 10px 10px}#ugTop .ugTools{width:calc(100% - 20px)}}
+}</style>
+</body></html>

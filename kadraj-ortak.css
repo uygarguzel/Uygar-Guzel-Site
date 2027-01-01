@@ -19,8 +19,8 @@ body{
   background:var(--ug-bg);
   color:var(--ug-ink);
 }
-body h1,body h2{font-family:var(--serif)}
-#ugTop{background:#141614!important;border-bottom:1px solid #ffffff1c!important;font-family:var(--sans)!important}
+body h1,body h2{font-family:var(--sans)}
+#ugTop{background:transparent!important;border-bottom:0!important;font-family:var(--sans)!important}
 #ugTop .ugBack,#ugTop .ugMenu a,#ugTop .ugTools button{font-family:var(--sans)!important}
 #ugTop .ugTools button.ug-help-btn{border-color:#d6b88b66!important;color:#ebca94!important}
 #ugTop .ugTools button.ug-help-btn:hover{background:#d6b88b!important;color:#141614!important;border-color:#d6b88b!important}

@@ -212,22 +212,40 @@ body.note #ugTop :is(.ugBack,.ugHome,.ugMenu,summary:after){display:none!importa
 body.note #ugTop :is(summary,.ugTitle em){color:black}
 }
 
-/* === Kadraj Lab v2: Hazır Örnekler, Kırpma Göstergesi, Fujifilm Benzetimleri, Akıllı Maskeler === */
-.sample-wrap{margin-top:30px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12)}
-body.light .sample-wrap{border-color:rgba(20,22,20,.14)}
-.sample-title{margin:0 0 14px!important;font:600 12px/1.3 system-ui;letter-spacing:.14em;text-transform:uppercase;color:#d6b88b}
-body.light .sample-title{color:#834826}
-.sample-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:740px;margin:0 auto}
-.sample-card{display:flex;flex-direction:column;padding:0!important;overflow:hidden;border-radius:10px;border:1px solid #3c3d40;background:#1e2022;text-align:left;transition:transform .18s ease,border-color .18s ease}
-.sample-card:hover{transform:translateY(-2px);border-color:var(--gold)}
-.sample-card img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
-.sample-card span{padding:9px 11px 10px;display:flex;flex-direction:column;gap:2px}
-.sample-card strong{font:600 13px/1.25 system-ui;color:#f6f2ea}
-.sample-card em{font:400 11.5px/1.35 system-ui;color:#b8b6b0;font-style:normal}
-body.light .sample-card{background:#f0eee8!important;border-color:#cbc6ba!important;color:#151715!important}
-body.light .sample-card strong{color:#151715}
-body.light .sample-card em{color:#585952}
-@media(max-width:640px){.sample-grid{grid-template-columns:1fr;max-width:340px}}
+/* === Kadraj Lab: Ortak Modern Stüdyo Fotoğraf Seçim Ekranı === */
+main.blank #empty{margin:auto;width:min(780px,calc(100% - 28px));max-width:780px;padding:28px 26px 24px;text-align:center;background:#17191a;border:1px solid rgba(255,255,255,.10);border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.32);font-family:var(--sans)}
+.empty-ico{width:52px;height:52px;margin:0 auto 14px;border-radius:14px;background:rgba(235,202,148,.11);border:1px solid rgba(235,202,148,.34);display:grid;place-items:center;color:#ebca94}
+.empty-ico svg{width:26px!important;height:26px!important;margin:0!important;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#empty h2{font:600 clamp(22px,2.3vw,27px)/1.2 var(--sans);letter-spacing:-.02em;color:#f7f4ec;margin:0 0 8px}
+#empty .empty-sub{margin:0 auto 14px;max-width:520px;font:400 13.5px/1.55 var(--sans);color:#b4b6b0}
+.empty-formats{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);color:#9ea29c;font:500 11.5px/1.2 var(--sans);margin:0 0 18px}
+.empty-cta-row{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:0}
+.empty-cta-row .primary{padding:11px 28px;border-radius:999px;font:700 14px/1.2 var(--sans);letter-spacing:.01em;background:#ebca94;color:#141614;border:1px solid #ebca94;box-shadow:0 6px 18px rgba(235,202,148,.22);transition:transform .16s ease,background .16s ease}
+.empty-cta-row .primary:hover{background:#f6dbb0;transform:translateY(-1px)}
+.sample-wrap{margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,.09)}
+body.light main.blank #empty{background:#fbf9f3;border-color:#d8d2c4;box-shadow:0 16px 40px rgba(24,24,20,.08)}
+body.light .empty-ico{background:rgba(151,68,51,.09);border-color:rgba(151,68,51,.28);color:#974433}
+body.light #empty h2{color:#171916}
+body.light #empty .empty-sub{color:#5a5c55}
+body.light .empty-formats{background:#f1ede2;border-color:#d9d3c5;color:#62645c}
+body.light .empty-cta-row .primary{background:#974433;border-color:#974433;color:#faf7ef;box-shadow:0 6px 16px rgba(151,68,51,.22)}
+body.light .empty-cta-row .primary:hover{background:#7e3628}
+body.light .sample-wrap{border-color:rgba(24,24,20,.10)}
+.sample-title{margin:0 0 14px!important;font:700 10.5px/1.2 var(--sans)!important;letter-spacing:.15em;text-transform:uppercase;color:#d9bc8e!important}
+body.light .sample-title{color:#8a4f2d!important}
+.sample-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:720px;margin:0 auto}
+.sample-card{display:flex;flex-direction:column;padding:0!important;margin:0!important;overflow:hidden;border-radius:11px!important;border:1px solid rgba(255,255,255,.12)!important;background:#1e2022!important;text-align:left;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.sample-card:hover,.sample-card:focus-visible{transform:translateY(-3px);border-color:#ebca94!important;box-shadow:0 10px 24px rgba(0,0,0,.32)}
+.sample-card img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;transition:transform .3s ease}
+.sample-card:hover img{transform:scale(1.04)}
+.sample-card span{padding:9px 12px 10px;display:flex;flex-direction:column;gap:2px}
+.sample-card strong{font:600 13px/1.25 var(--sans);color:#f6f2ea}
+.sample-card em{font:400 11.5px/1.35 var(--sans);color:#aeb1aa;font-style:normal}
+body.light .sample-card{background:#f2eee3!important;border-color:#d4cebf!important;color:#151715!important}
+body.light .sample-card:hover{border-color:#974433!important;box-shadow:0 8px 20px rgba(24,24,20,.10)}
+body.light .sample-card strong{color:#171916}
+body.light .sample-card em{color:#62645c}
+@media(max-width:640px){main.blank #empty{padding:22px 16px 18px}.sample-grid{grid-template-columns:1fr;max-width:320px}}
 
 .hist-head{display:flex;align-items:center;gap:6px}
 .hist-head small{margin-right:auto}
@@ -424,13 +442,13 @@ body.light .view-modes button[aria-pressed="true"]{background:#835d2e!important;
  <a class="ugHome" href="./" aria-label="Uygar Güzel · Ana sayfa"><span class="ug-name">Uygar Güzel</span></a></div><div class="ugTools"><button id="theme">◐ Tema</button><button id="full">⛶ Sunum</button>
 <input hidden id="file" type="file" multiple accept="image/jpeg,image/png,image/webp,.heic,.heif,image/heic,image/heif"><button id="pick">İçe aktar</button><div class="savePair"><button class="primary" id="save" disabled>Dışa aktar</button><button id="multiSave" disabled hidden>Toplu dışa aktar</button></div></div></header>
  <script>(()=>{const m=document.querySelector('#ugTop details');document.addEventListener('click',e=>{if(!m.contains(e.target)||e.target.closest('.ugMenu a'))m.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}})})()</script>
-<div id="notice" role="status"></div><main class="blank"><div id="empty"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="9" width="36" height="32" rx="4"/><circle cx="15" cy="20" r="4"/><path d="M5 35l10-8 7 6 7-10 11 13M37 3v12M31 9h12"/></svg><h2>Fotoğraflarını içe aktar</h2><p>JPEG, PNG, WebP veya HEIC<br>Bir veya birden fazla fotoğrafı buraya sürükle ya da cihazından seç.</p><button class="primary" id="choose">Fotoğraf seç</button>
+<div id="notice" role="status"></div><main class="blank"><div id="empty"><div class="empty-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-6 6-3-3-4 4"/></svg></div><h2>Fotoğraflarını içe aktar</h2><p class="empty-sub">Bir veya birden fazla fotoğrafını buraya sürükleyip bırak ya da cihazından seç.</p><div class="empty-formats">JPEG · PNG · WebP · HEIC</div><div class="empty-cta-row"><button class="primary" id="choose">Fotoğraf seç</button></div>
 <div class="sample-wrap">
 <p class="sample-title">Veya hazır bir fotoğrafla hemen dene</p>
 <div class="sample-grid">
-<button type="button" class="sample-card" data-sample="assets/photos/son-isikta-gol.jpg" data-name="son-isikta-gol.jpg"><img src="assets/photos/son-isikta-gol.jpg" alt="Son Işıkta Göl" loading="lazy"><span><strong>Son Işıkta Göl</strong><em>Manzara · Gökyüzü &amp; Işık</em></span></button>
-<button type="button" class="sample-card" data-sample="assets/photos/kare-125935.jpg" data-name="mavi-yazma.jpg"><img src="assets/photos/kare-125935.jpg" alt="Mavi Yazma" loading="lazy"><span><strong>Mavi Yazma</strong><em>Portre · Ten &amp; Gölge</em></span></button>
-<button type="button" class="sample-card" data-sample="assets/photos/dagin-eteginde.jpg" data-name="dagin-eteginde.jpg"><img src="assets/photos/dagin-eteginde.jpg" alt="Dağın Eteğinde" loading="lazy"><span><strong>Dağın Eteğinde</strong><em>Belgesel · Ton &amp; Renk</em></span></button>
+<button type="button" class="sample-card" data-sample="assets/photos/suyun-ritmi.jpg" data-name="suyun-ritmi.jpg"><img src="assets/photos/suyun-ritmi.jpg" alt="Suyun Ritmi" loading="lazy"><span><strong>Suyun Ritmi</strong><em>Doğa · Hareket &amp; Işık</em></span></button>
+<button type="button" class="sample-card" data-sample="assets/photos/telefon-gorusmesi.jpg" data-name="telefon-gorusmesi.jpg"><img src="assets/photos/telefon-gorusmesi.jpg" alt="Bir Telefon Görüşmesi" loading="lazy"><span><strong>Bir Telefon Görüşmesi</strong><em>Sokak · Kontrast &amp; Ton</em></span></button>
+<button type="button" class="sample-card" data-sample="assets/photos/bir-baska-yuz.jpg" data-name="bir-baska-yuz.jpg"><img src="assets/photos/bir-baska-yuz.jpg" alt="Bir Başka Yüz" loading="lazy"><span><strong>Bir Başka Yüz</strong><em>Portre · Renk &amp; Gölge</em></span></button>
 </div></div></div><section><div class="row spread"><div class="row"><button id="undo">Geri al</button><button id="redo">Yinele</button></div><div class="view-modes" role="group" aria-label="Görünüm modu"><button type="button" id="viewGridBtn" aria-pressed="false" title="Izgara görünümü (G)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Izgara</button><button type="button" id="viewLoupeBtn" aria-pressed="true" title="Tek kare görünümü (E)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="12" r="3"/></svg>Tek Kare</button><button type="button" id="lightsBtn" aria-pressed="false" title="Işıkları kapat / Siyah zemin (L)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor" stroke="none"/></svg>Siyah Zemin</button></div><div class="zooms"><button id="fit">Sığdır</button><button id="actual">%100</button><select id="level" aria-label="Yakınlaştırma"><option value="0">Sığdır</option><option value="12.5">%12,5</option><option value="25">%25</option><option value="50">%50</option><option value="75">%75</option><option value="100">%100</option><option value="150">%150</option><option value="200">%200</option><option value="300">%300</option></select></div><button id="before" aria-pressed="false" title="Öncesi / Sonrası (⌘+B / Ctrl+B)">Öncesi / Sonrası</button></div>
 <div class="stage"><div class="pane" id="left" hidden><canvas id="source"></canvas><canvas id="detailL" class="detailTile" hidden></canvas><span class="tag">Öncesi</span></div><div class="pane" id="right"><canvas id="photo" aria-label="Fotoğraf önizlemesi"></canvas><canvas id="detailR" class="detailTile" hidden></canvas><span class="tag">Sonrası</span></div></div><div id="gridStage" hidden></div><div id="rollWrap"><div id="meta" class="row spread"><span id="position"></span><span id="filename"></span><span id="dims"></span><span role="status" id="status"></span></div><div id="multiBar" hidden>
 <label title="Tüm fotoğrafları seç veya seçimi kaldır"><input type="checkbox" id="allFrames"> Tümü</label>
@@ -2513,4 +2531,46 @@ $('offlineRaw')?.addEventListener('click',async e=>{
 });
 
 buttons();
-</script></html>
+</script><style id="ug-studio-polish">@media screen{
+ :root{--sans:'DM Sans',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--serif:'Iowan Old Style','Baskerville','Palatino Linotype',Georgia,serif;--studio-bg:#111312;--studio-panel:#171a19;--studio-card:#1d201f;--studio-line:rgba(255,255,255,.11);--studio-line2:rgba(255,255,255,.16);--studio-gold:#ebca94;--studio-fg:#f4f2ec;--studio-muted:#a6aba5}
+ body{font-family:var(--sans);font-size:14px;line-height:1.48;letter-spacing:-.004em;-webkit-font-smoothing:antialiased}
+ button,input,select,textarea,summary,label,p,small,footer,dialog,dl,dt,dd,th,td{font-family:var(--sans)}
+ #ugTop{background:transparent!important;border:0!important;border-bottom:0!important;box-shadow:none!important;font-family:var(--sans)}
+ #ugTop .ugHead{background:#141615;border-bottom:1px solid var(--studio-line);max-width:none}
+ #ugTop .ugBack,#ugTop .ugMenu a{font-family:var(--sans)}
+ #ugTop .ugTools{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;width:min(1440px,calc(100% - 28px));margin:10px auto 4px;padding:6px 12px;background:var(--studio-panel);border:1px solid var(--studio-line);border-radius:11px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+ #ugTop .ugTools button{font-family:var(--sans);font-size:12px;font-weight:600;min-height:29px;border-radius:8px;padding:5px 11.5px;background:var(--studio-card);border:1px solid var(--studio-line2);color:var(--studio-fg);transition:border-color .16s ease,background .16s ease,color .16s ease}
+ #ugTop .ugTools button:hover{background:var(--studio-gold);border-color:var(--studio-gold);color:#141614}
+ #ugTop .ugTools button.primary{background:var(--studio-gold);color:#141614;border-color:var(--studio-gold);font-weight:700}
+ #ugTop .ugTools button.primary:hover{background:#f5dcb2;border-color:#f5dcb2;color:#141614}
+ body.light #ugTop .ugHead{background:#f3efe6;border-bottom:1px solid rgba(24,26,23,.12)}
+ body.light #ugTop .ugTools{background:#f4f0e6;border-color:rgba(24,26,23,.13);box-shadow:0 3px 10px rgba(24,26,23,.06)}
+ body.light #ugTop .ugTools button{background:#fffdf8;border-color:rgba(24,26,23,.16);color:#171916}
+ body.light #ugTop .ugTools button:hover,body.light #ugTop .ugTools button.primary{background:#974433;border-color:#974433;color:#faf7ef}
+ output{font-variant-numeric:tabular-nums}
+ footer{background:#141615;border-top:1px solid var(--studio-line);color:var(--studio-muted);font-size:12px;padding:9px 16px}
+ body.light footer{background:#efebe1;border-top-color:rgba(24,26,23,.12);color:#5a5c55}
+}
+
+@media screen{
+ body:not(.light){background:var(--studio-bg);color:var(--studio-fg);--gold:#ebca94;--line:rgba(255,255,255,.11)}
+ main:not(.blank){width:min(1468px,100%);margin:0 auto;padding:8px 14px 12px;gap:12px;grid-template-columns:minmax(0,1fr) 360px}
+ body:not(.light) main:not(.blank) > section{background:#141716;border:1px solid rgba(255,255,255,.09);border-radius:13px;padding:12px 14px}
+ body:not(.light) aside{background:var(--studio-panel);border:1px solid var(--studio-line);border-radius:13px;padding:14px 15px}
+ body:not(.light) aside details,body:not(.light) .maskCard,body:not(.light) .panel-box{background:var(--studio-card);border:1px solid rgba(255,255,255,.09);border-radius:10px;padding:8px 10px;margin-bottom:8px}
+ body:not(.light) button,body:not(.light) select{background:#222625;border:1px solid rgba(255,255,255,.14);border-radius:8px;font-size:13px}
+ body:not(.light) button:hover,body:not(.light) select:hover{border-color:rgba(235,202,148,.65)}
+ body:not(.light) .primary,body:not(.light) button[aria-pressed=true]{background:#ebca94;color:#141614;border-color:#ebca94;font-weight:600}
+ body:not(.light) dialog{background:#181b1a;border:1px solid rgba(255,255,255,.14);border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+ body.light main:not(.blank) > section{background:#ece8de;border:1px solid rgba(24,26,23,.12);border-radius:13px;padding:12px 14px}
+ body.light aside{background:#f7f4ec;border:1px solid rgba(24,26,23,.13);border-radius:13px;padding:14px 15px}
+ body.light aside details{background:#fffdf8;border:1px solid rgba(24,26,23,.11);border-radius:10px;padding:8px 10px;margin-bottom:8px}
+ aside h1,aside h2,dialog h2{font-family:var(--sans);font-weight:600;letter-spacing:-.015em}
+ aside h2{font-size:14.5px}
+ dialog h2{font-size:18px}
+ button,select,input{border-radius:8px}
+ nav button{border-radius:8px 8px 0 0;font-size:12.5px;font-weight:600;letter-spacing:.01em}
+ .tag{border-radius:7px;font-size:11.5px;font-weight:600}
+ @media(max-width:800px){main:not(.blank){padding:6px 10px 10px}#ugTop .ugTools{width:calc(100% - 20px)}}
+}</style>
+</html>
