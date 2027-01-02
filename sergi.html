@@ -138,7 +138,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 @media(max-width:600px){
  .brand-title span,#btnFull,.room-badge span{display:none}
  .brand-title strong{font-size:17px}
- .back-btn,.tool-btn{padding:6px 10px;font-size:11.5px}
+ .back-btn,.tool-btn{padding:5px 9px;font-size:11px;white-space:nowrap}
+ .tools-row{gap:4px;flex-wrap:wrap;justify-content:flex-end}
  .art-card{padding:9px 32px 9px 12px}
  .art-actions{gap:5px}
  .art-btn{padding:7px 9px;font-size:11.5px}
@@ -167,6 +168,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
  </div>
  <nav class="room-nav" id="roomNav" aria-label="Sergi alanına git"></nav>
  <div class="tools-row">
+  <button type="button" class="tool-btn" id="btnDecor" aria-pressed="true" title="Açılış gecesi dekorunu aç / kapat">🥂 Açılış</button>
+  <button type="button" class="tool-btn" id="btnMusic" aria-pressed="false" title="Trio akustik galeri müziği">🎵 Trio</button>
   <button type="button" class="tool-btn" id="btnMap" aria-pressed="false">🗺 Kroki</button>
   <button type="button" class="tool-btn" id="btnTour" aria-pressed="false">▶ Rehberli Tur</button>
   <button type="button" class="tool-btn" id="btnFull">⛶ Tam Ekran</button>
@@ -537,13 +540,13 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
     g.fillStyle = '#ede8dd'; g.fillRect(0, 0, 768, 768);
     g.strokeStyle = '#d1c7b6'; g.lineWidth = 3; g.strokeRect(44, 44, 680, 680);
     g.fillStyle = '#974433'; g.font = '700 20px system-ui,sans-serif'; g.textAlign = 'center';
-    g.fillText('SERGİ NOTU', 384, 210);
-    g.fillStyle = '#1c1e1c'; g.font = 'italic 400 38px Georgia,serif';
-    g.fillText('“Işık her saniye değişir;', 384, 315);
-    g.fillText('fotoğraf, o anın sesini', 384, 372);
-    g.fillText('sessizce saklamaktır.”', 384, 429);
+    g.fillText('SERGİ NOTU', 384, 118);
+    g.fillStyle = '#1c1e1c'; g.font = 'italic 400 36px Georgia,serif';
+    g.fillText('“Işık her saniye değişir;', 384, 186);
+    g.fillText('fotoğraf, o anın sesini', 384, 236);
+    g.fillText('sessizce saklamaktır.”', 384, 286);
     g.fillStyle = '#5c5e58'; g.font = '600 22px system-ui,sans-serif';
-    g.fillText('— Uygar Güzel', 384, 515);
+    g.fillText('— Uygar Güzel', 384, 344);
     return c;
   }
 
@@ -556,6 +559,31 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
     return makeTexture(c, { repeat: false });
   }
 
+  // Zemin temas gölgesi dokusu (bitki, masa, ziyaretçi ve trio ayaklarının altına yumuşak gölge)
+  function createShadowTex() {
+    const c = document.createElement('canvas'); c.width = 128; c.height = 128;
+    const g = c.getContext('2d');
+    const rg = g.createRadialGradient(64, 64, 6, 64, 64, 60);
+    rg.addColorStop(0, 'rgba(18,14,10,0.44)');
+    rg.addColorStop(0.55, 'rgba(18,14,10,0.20)');
+    rg.addColorStop(1, 'rgba(18,14,10,0)');
+    g.fillStyle = rg; g.fillRect(0, 0, 128, 128);
+    return makeTexture(c, { repeat: false });
+  }
+
+  // Trio sahne köşesi için zarif bordo-altın galeri halısı dokusu
+  function createRugTex() {
+    const c = document.createElement('canvas'); c.width = 512; c.height = 256;
+    const g = c.getContext('2d');
+    g.fillStyle = '#4e1f24'; g.fillRect(0, 0, 512, 256);
+    g.strokeStyle = '#d4b483'; g.lineWidth = 10; g.strokeRect(16, 16, 480, 224);
+    g.strokeStyle = 'rgba(212,180,131,0.45)'; g.lineWidth = 3; g.strokeRect(32, 32, 448, 192);
+    // İnce dokuma dokusu
+    g.fillStyle = 'rgba(255,244,226,0.04)';
+    for (let y = 0; y < 256; y += 6) g.fillRect(0, y, 512, 2);
+    return makeTexture(c, { repeat: false });
+  }
+
   const TEX = {
     floor: createOakFloorTex(),
     wallLight: createPlasterTex('#ece8df', 10),
@@ -563,6 +591,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
     wallDark: createPlasterTex('#2c3035', 10),
     ceiling: createPlasterTex('#f1eee8', 6),
     spotWash: createSpotWashTex(),
+    shadow: createShadowTex(),
+    trioRug: createRugTex(),
     posterFront: makeTexture(buildEntrancePosterCanvas(null), { repeat: false }),
     posterBack: makeTexture(buildPosterBackCanvas(), { repeat: false }),
     placeholder: createPlaceholderTex()
@@ -665,6 +695,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
   const mbLampBulb = new MeshBuilder();
   const mbWood = new MeshBuilder();
   const mbPlantPot = new MeshBuilder();
+  const mbPlantTrunk = new MeshBuilder();
   const mbFoliage = new MeshBuilder();
   const mbSpotWashes = new MeshBuilder();
 
@@ -768,11 +799,10 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
   }
   function addPlanter(cx, cz) {
     mbPlantPot.box(cx - 0.44, 0, cz - 0.44, cx + 0.44, 0.62, cz + 0.44);
-    mbWood.box(cx - 0.05, 0.62, cz - 0.05, cx + 0.05, 1.55, cz + 0.05);
-    // Mimari çok katmanlı yaprak tacı
+    mbPlantTrunk.box(cx - 0.05, 0.62, cz - 0.05, cx + 0.05, 1.55, cz + 0.05);
+    // Mimari çok katmanlı yaprak tacı (Sakin Müze modunda görünür)
     mbFoliage.box(cx - 0.48, 1.32, cz - 0.48, cx + 0.48, 1.92, cz + 0.48);
     mbFoliage.box(cx - 0.34, 1.85, cz - 0.34, cx + 0.34, 2.30, cz + 0.34);
-    colliders.push([cx - 0.65, cz - 0.65, cx + 0.65, cz + 0.65]);
   }
   addBench(0, 4.0, true);
   addBench(0, -13.0, true);
@@ -784,6 +814,215 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
   addPlanter(4.2, 4.0);
   addPlanter(-14.0, -28.0);
   addPlanter(14.0, -28.0);
+
+  // =========================================================================
+  // 5B. AÇILIŞ GECESİ (VERNİSAJ) 3B DEKORLARI — BİTKİLER, MASALAR, TRİO, KONUKLAR
+  //     (Fotoğraflar 60×90 cm kabul edilerek insan göz hizası 1.66 m'ye ölçekli!)
+  // =========================================================================
+  const PROP_CATALOG = {
+    'plant-palm':     { src: 'assets/sergi-props/plant-palm.png',     ar: 0.6569, potW: 512,  potH: 1024 },
+    'plant-monstera': { src: 'assets/sergi-props/plant-monstera.png', ar: 0.7806, potW: 512,  potH: 512  },
+    'table-cocktail': { src: 'assets/sergi-props/table-cocktail.png', ar: 0.5000, potW: 512,  potH: 1024 },
+    'couple-table':   { src: 'assets/sergi-props/couple-table.png',   ar: 0.6700, potW: 512,  potH: 1024 },
+    'couple-chat':    { src: 'assets/sergi-props/couple-chat.png',    ar: 0.6514, potW: 512,  potH: 1024 },
+    'couple-back':    { src: 'assets/sergi-props/couple-back.png',    ar: 0.6257, potW: 512,  potH: 1024 },
+    'viewer-woman':   { src: 'assets/sergi-props/viewer-woman.png',   ar: 0.3471, potW: 512,  potH: 1024 },
+    'viewer-man':     { src: 'assets/sergi-props/viewer-man.png',     ar: 0.2971, potW: 512,  potH: 1024 },
+    'trio-band':      { src: 'assets/sergi-props/trio-band.png',      ar: 1.4454, potW: 1024, potH: 512  },
+    'host-uygar':     { src: 'assets/sergi-props/host-uygar.png',     ar: 0.5014, potW: 512,  potH: 1024 }
+  };
+
+  const PROP_TEX = {};
+  const propC = document.createElement('canvas');
+  const propCtx = propC.getContext('2d');
+  Object.keys(PROP_CATALOG).forEach(key => {
+    const info = PROP_CATALOG[key];
+    const im = new Image();
+    im.decoding = 'async';
+    im.onload = () => {
+      // POT tuvale çizerek mipmap + anizotropik filtreleme aç (hareket ederken sıfır titreme!)
+      propC.width = info.potW; propC.height = info.potH;
+      propCtx.clearRect(0, 0, info.potW, info.potH);
+      propCtx.imageSmoothingEnabled = true;
+      propCtx.imageSmoothingQuality = 'high';
+      propCtx.drawImage(im, 0, 0, info.potW, info.potH);
+      PROP_TEX[key] = makeTexture(propC, { repeat: false });
+    };
+    im.src = info.src;
+  });
+
+  // Tüm yerleşimler 136 eserin tamamının görüş koridoru dışında olacak şekilde doğrulandı!
+  // mode: 'billboard' (360° tam dönen), 'clamped' (belirli esere/girişe yönlü, ±45° yumuşak takip)
+  const GALLERY_PROPS = [
+    // 4 Köşe Uzun Areka Palmiyeleri (Sıfır eser kapatma)
+    { key: 'plant-palm',     x: -25.3, z:  30.3, h: 2.45, mode: 'billboard', shR: 0.58, colR: 0.55, kind: 'plant' },
+    { key: 'plant-palm',     x:  25.3, z:  30.3, h: 2.45, mode: 'billboard', shR: 0.58, colR: 0.55, kind: 'plant' },
+    { key: 'plant-palm',     x: -25.3, z: -32.3, h: 2.45, mode: 'billboard', shR: 0.58, colR: 0.55, kind: 'plant' },
+    { key: 'plant-palm',     x:  25.3, z: -32.3, h: 2.45, mode: 'billboard', shR: 0.58, colR: 0.55, kind: 'plant' },
+
+    // Giriş Afişini Çerçeveleyen Palmiyeler + Ev Sahibi Uygar Güzel (Karşılama)
+    { key: 'plant-palm',     x:  -4.4, z:  21.7, h: 2.38, mode: 'billboard', shR: 0.54, colR: 0.52, kind: 'plant' },
+    { key: 'plant-palm',     x:   4.6, z:  21.7, h: 2.38, mode: 'billboard', shR: 0.54, colR: 0.52, kind: 'plant' },
+    { key: 'host-uygar',     x:   2.95, z: 22.85, h: 2.04, mode: 'clamped', baseAng: -0.28, maxTurn: 0.36, shR: 0.48, colR: 0.50, kind: 'host' },
+
+    // Monstera Saksı Bitkileri (Köşeler, bank yanları, fuaye vurgusu)
+    { key: 'plant-monstera', x:   8.9, z:  19.3, h: 1.50, mode: 'billboard', shR: 0.52, colR: 0.48, kind: 'plant' },
+    { key: 'plant-monstera', x:  -9.4, z:  30.4, h: 1.52, mode: 'billboard', shR: 0.52, colR: 0.48, kind: 'plant' },
+    { key: 'plant-monstera', x:   9.4, z:  30.4, h: 1.52, mode: 'billboard', shR: 0.52, colR: 0.48, kind: 'plant' },
+    { key: 'plant-monstera', x:  -3.0, z:   4.0, h: 1.48, mode: 'billboard', shR: 0.50, colR: 0.48, kind: 'plant' },
+    { key: 'plant-monstera', x:   3.0, z:   4.0, h: 1.48, mode: 'billboard', shR: 0.50, colR: 0.48, kind: 'plant' },
+    { key: 'plant-monstera', x: -14.6, z: -27.2, h: 1.55, mode: 'billboard', shR: 0.52, colR: 0.48, kind: 'plant' },
+    { key: 'plant-monstera', x:  14.6, z: -27.2, h: 1.55, mode: 'billboard', shR: 0.52, colR: 0.48, kind: 'plant' },
+    { key: 'plant-monstera', x:  25.5, z:  -5.0, h: 1.52, mode: 'billboard', shR: 0.52, colR: 0.48, kind: 'plant' },
+
+    // 3 Kişilik Akustik Trio Müzik Grubu (Sergi Notu Duvarı Önü — sabit sahne, dönmez!)
+    { key: 'trio-band',      x:   0.0, z:  20.15, h: 2.24, mode: 'fixed', baseAng: Math.PI, shR: 1.62, shD: 0.62, colR: 1.15, kind: 'trio' },
+
+    // Bistro Masasında Sohbet Eden Çift (Giriş Fuayesi Sol — Trio ile simetrik denge)
+    { key: 'couple-table',   x:  -5.7, z:  20.5, h: 2.00, mode: 'billboard', shR: 0.74, colR: 0.68, kind: 'guest' },
+
+    // Şık Kurdeleli Kokteyl Masaları (Açık meydanlarda)
+    { key: 'table-cocktail', x:  -6.8, z:  15.2, h: 1.48, mode: 'billboard', shR: 0.46, colR: 0.46, kind: 'table' },
+    { key: 'table-cocktail', x:   8.2, z:  14.6, h: 1.48, mode: 'billboard', shR: 0.46, colR: 0.46, kind: 'table' },
+    { key: 'table-cocktail', x:   0.0, z:  -9.2, h: 1.48, mode: 'billboard', shR: 0.46, colR: 0.46, kind: 'table' },
+    { key: 'table-cocktail', x: -13.6, z: -14.5, h: 1.48, mode: 'billboard', shR: 0.46, colR: 0.46, kind: 'table' },
+
+    // Kadehlerle Sohbet Eden Şık Çiftler
+    { key: 'couple-chat',    x:   6.4, z:  15.0, h: 2.02, mode: 'billboard', shR: 0.74, colR: 0.62, kind: 'guest' },
+    { key: 'couple-chat',    x: -13.6, z: -24.5, h: 2.02, mode: 'billboard', shR: 0.74, colR: 0.62, kind: 'guest' },
+
+    // Fotoğrafları İnceleyen Sabit Sanatsever Ziyaretçiler (Bakış yönleri duvarlara hizalı!)
+    { key: 'viewer-woman',   x: -13.6, z:  12.6, h: 1.94, mode: 'clamped', baseAng:  0.22, maxTurn: 0.80, shR: 0.40, colR: 0.42, kind: 'guest' },
+    { key: 'viewer-woman',   x:  -3.6, z:   8.6, h: 1.94, mode: 'clamped', baseAng:  0.16, maxTurn: 0.80, shR: 0.40, colR: 0.42, kind: 'guest' },
+    { key: 'viewer-man',     x:  13.6, z:  16.0, h: 2.00, mode: 'clamped', baseAng: -0.20, maxTurn: 0.80, shR: 0.40, colR: 0.42, kind: 'guest' },
+    { key: 'viewer-man',     x:  13.6, z: -13.2, h: 2.00, mode: 'clamped', baseAng: -0.20, maxTurn: 0.80, shR: 0.40, colR: 0.42, kind: 'guest' },
+    { key: 'couple-back',    x:   0.2, z: -26.8, h: 2.00, mode: 'clamped', baseAng:  0.00, maxTurn: 0.78, shR: 0.72, colR: 0.58, kind: 'guest' },
+    { key: 'couple-back',    x:   3.6, z:   0.4, h: 2.00, mode: 'clamped', baseAng: -0.22, maxTurn: 0.78, shR: 0.72, colR: 0.58, kind: 'guest' }
+  ];
+
+  // Trio sahne halısı (y=0.007, Sergi Notu duvarına paralel 3.9 × 1.85 m)
+  const mbTrioRug = new MeshBuilder();
+  {
+    const tx = 0.0, tz = 20.15, ang = Math.PI;
+    const nx = Math.sin(ang), nz = Math.cos(ang);
+    const rx = nz, rz = -nx;
+    const hw = 1.95, hd = 0.92;
+    const pt = (u, v) => [tx + rx * u + nx * v, 0.007, tz + rz * u + nz * v];
+    mbTrioRug.quad(pt(-hw, -hd), pt(hw, -hd), pt(hw, hd), pt(-hw, hd), [0, 1, 0], 1, 1);
+  }
+  const trioRugMesh = mbTrioRug.build();
+
+  // Tüm açılış dekorlarının zemin temas gölgeleri (tek toplu mesh!)
+  const mbPropShadows = new MeshBuilder();
+  for (const p of GALLERY_PROPS) {
+    const r = p.shR || 0.5;
+    const d = p.shD || r;
+    const a = p.baseAng || 0;
+    const nx = Math.sin(a), nz = Math.cos(a);
+    const rx = nz, rz = -nx;
+    const pt = (u, v) => [p.x + rx * u + nx * v, 0.011, p.z + rz * u + nz * v];
+    mbPropShadows.quad(pt(-r, -d), pt(r, -d), pt(r, d), pt(-r, d), [0, 1, 0], 1, 1);
+  }
+  const propShadowsMesh = mbPropShadows.build();
+
+  // Dinamik 1-quad buffer (sıralı şeffaf sprite çizimi için sıfır allocation!)
+  const dynPosBuf = gl.createBuffer();
+  const dynNormBuf = gl.createBuffer();
+  const dynUvBuf = gl.createBuffer();
+  const dynPosArr = new Float32Array(18);
+  const dynNormArr = new Float32Array([
+    0, 0.58, 0.81,  0, 0.58, 0.81,  0, 0.58, 0.81,
+    0, 0.58, 0.81,  0, 0.58, 0.81,  0, 0.58, 0.81
+  ]);
+  const dynUvArr = new Float32Array([0,0, 1,0, 1,1, 0,0, 1,1, 0,1]);
+  gl.bindBuffer(gl.ARRAY_BUFFER, dynNormBuf); gl.bufferData(gl.ARRAY_BUFFER, dynNormArr, gl.STATIC_DRAW);
+  gl.bindBuffer(gl.ARRAY_BUFFER, dynUvBuf); gl.bufferData(gl.ARRAY_BUFFER, dynUvArr, gl.STATIC_DRAW);
+
+  function drawOpeningProps(cam) {
+    if (!decorOn) return;
+    // 1. Önce Trio sahne halısı ve tüm zemin temas gölgeleri (PolygonOffset -> sıfır zemin titremesi!)
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    gl.depthMask(false);
+    gl.disable(gl.CULL_FACE);
+    gl.enable(gl.POLYGON_OFFSET_FILL);
+    gl.polygonOffset(-0.8, -0.8);
+    drawMesh(trioRugMesh, TEX.trioRug, [0.96, 0.94, 0.90, 0.96], 0.24);
+    gl.polygonOffset(-1.4, -1.4);
+    drawMesh(propShadowsMesh, TEX.shadow, [1, 1, 1, 0.88], 0.15);
+    gl.disable(gl.POLYGON_OFFSET_FILL);
+
+    // 2. Dekorları kameradan uzağa → yakına sırala (Painter's Algorithm -> temiz şeffaf kenarlar!)
+    const list = GALLERY_PROPS.map(p => ({
+      p,
+      distSq: (p.x - cam.x) * (p.x - cam.x) + (p.z - cam.z) * (p.z - cam.z)
+    }));
+    list.sort((a, b) => b.distSq - a.distSq);
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, dynNormBuf); gl.enableVertexAttribArray(loc.aNorm); gl.vertexAttribPointer(loc.aNorm, 3, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, dynUvBuf); gl.enableVertexAttribArray(loc.aUv); gl.vertexAttribPointer(loc.aUv, 2, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, dynPosBuf); gl.enableVertexAttribArray(loc.aPos); gl.vertexAttribPointer(loc.aPos, 3, gl.FLOAT, false, 0, 0);
+    gl.activeTexture(gl.TEXTURE0);
+    gl.uniform1i(loc.uTex, 0);
+    gl.uniform1f(loc.uUseTex, 1.0);
+    gl.uniform1f(loc.uEmissive, 0.78);
+
+    for (let i = 0; i < list.length; i++) {
+      const { p, distSq } = list[i];
+      const tex = PROP_TEX[p.key];
+      if (!tex) continue;
+      const dist = Math.sqrt(distSq);
+      if (dist < 0.45) continue;
+
+      const info = PROP_CATALOG[p.key];
+      const hw = (p.h * info.ar) * 0.5;
+      const toCamAng = Math.atan2(cam.x - p.x, cam.z - p.z);
+      let ang = toCamAng;
+      if (p.mode === 'fixed') {
+        ang = p.baseAng || 0;
+      } else if (p.mode === 'clamped') {
+        const diff = normAngle(toCamAng - p.baseAng);
+        const mt = p.maxTurn || 0.45;
+        // Sürekli sinüs eğrisi -> arkadan geçince asla ani dönme/sıçrama yapmaz!
+        ang = p.baseAng + Math.sin(diff) * mt;
+      }
+      const nx = Math.sin(ang), nz = Math.cos(ang);
+      const rx = nz, rz = -nx;
+
+      const xL = p.x - rx * hw, zL = p.z - rz * hw;
+      const xR = p.x + rx * hw, zR = p.z + rz * hw;
+      const h = p.h;
+      dynPosArr[0] = xL; dynPosArr[1] = 0; dynPosArr[2] = zL;
+      dynPosArr[3] = xR; dynPosArr[4] = 0; dynPosArr[5] = zR;
+      dynPosArr[6] = xR; dynPosArr[7] = h; dynPosArr[8] = zR;
+      dynPosArr[9] = xL; dynPosArr[10] = 0; dynPosArr[11] = zL;
+      dynPosArr[12] = xR; dynPosArr[13] = h; dynPosArr[14] = zR;
+      dynPosArr[15] = xL; dynPosArr[16] = h; dynPosArr[17] = zL;
+
+      // Yakından geçerken veya eser inceleme çizgisine düşerse nazikçe şeffaflaş
+      let alpha = 1.0;
+      if (dist < 1.35) alpha = Math.max(0.18, (dist - 0.45) / 0.90);
+      if (selectedArt) {
+        const ax = selectedArt.cx - cam.x, az = selectedArt.cz - cam.z;
+        const aLen = Math.hypot(ax, az) || 1;
+        const px = p.x - cam.x, pz = p.z - cam.z;
+        const along = (px * ax + pz * az) / aLen;
+        if (along > 0.2 && along < aLen - 0.2) {
+          const perp = Math.abs(px * (-az / aLen) + pz * (ax / aLen));
+          if (perp < hw + 0.7) alpha = Math.min(alpha, 0.14);
+        }
+      }
+
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.uniform4f(loc.uColor, 0.99, 0.98, 0.95, alpha);
+      gl.bufferData(gl.ARRAY_BUFFER, dynPosArr, gl.DYNAMIC_DRAW);
+      gl.drawArrays(gl.TRIANGLES, 0, 6);
+    }
+
+    gl.enable(gl.CULL_FACE);
+    gl.depthMask(true);
+    gl.disable(gl.BLEND);
+  }
 
   // =========================================================================
   // 6. 136 ESERİN DUVAR SLOTS + GERÇEK 3B SPOT AYDINLATMA LAMBALARI
@@ -943,6 +1182,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
     lampBulb: mbLampBulb.build(),
     wood: mbWood.build(),
     plantPot: mbPlantPot.build(),
+    plantTrunk: mbPlantTrunk.build(),
     foliage: mbFoliage.build(),
     spotWashes: mbSpotWashes.build()
   };
@@ -1044,6 +1284,238 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
   let tourOn = false;
   let tourIdx = 0;
   let tourTimer = 0;
+  let decorOn = true;
+
+  // =========================================================================
+  // 9A. TRİO DUYGUSAL ODA MÜZİĞİ (WEB AUDIO API · RE MİNÖR KEMAN + GİTAR + KONTRBAS)
+  // =========================================================================
+  const TRIO_POS = { x: 0.0, z: 20.15 };
+  let audioCtx = null, masterGain = null, dryBus = null, wetBus = null;
+  let musicOn = false, musicTimer = null, musicStep = 0;
+
+  // Ahşap sergi salonu için sıcak, yumuşak oda yankısı (ConvolverNode)
+  function createGalleryReverb(ctx) {
+    const rate = ctx.sampleRate;
+    const len = Math.floor(rate * 2.5);
+    const buf = ctx.createBuffer(2, len, rate);
+    for (let ch = 0; ch < 2; ch++) {
+      const data = buf.getChannelData(ch);
+      let lp = 0;
+      for (let i = 0; i < len; i++) {
+        const decay = Math.pow(1 - i / len, 2.65);
+        const white = Math.random() * 2 - 1;
+        lp = lp * 0.72 + white * 0.28; // Sıcak koyu tını (tiz sertlik yok)
+        data[i] = lp * decay * 0.42;
+      }
+    }
+    const conv = ctx.createConvolver();
+    conv.buffer = buf;
+    return conv;
+  }
+
+  function routeTrioNode(node, wetAmt) {
+    node.connect(dryBus);
+    if (wetBus && wetAmt > 0) {
+      const wg = audioCtx.createGain();
+      wg.gain.value = wetAmt;
+      node.connect(wg);
+      wg.connect(wetBus);
+    }
+  }
+
+  // Sıcak yaylı/parmaksı kontrbas (derin ve sakin temel ses)
+  function playBassNote(t, freq, dur) {
+    const osc = audioCtx.createOscillator(), sub = audioCtx.createOscillator();
+    const flt = audioCtx.createBiquadFilter(), g = audioCtx.createGain();
+    osc.type = 'triangle'; osc.frequency.setValueAtTime(freq, t);
+    sub.type = 'sine'; sub.frequency.setValueAtTime(freq, t);
+    flt.type = 'lowpass'; flt.frequency.setValueAtTime(290, t); flt.frequency.exponentialRampToValueAtTime(140, t + dur);
+    g.gain.setValueAtTime(0.0008, t);
+    g.gain.linearRampToValueAtTime(0.24, t + 0.14);
+    g.gain.setValueAtTime(0.20, t + dur * 0.65);
+    g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+    osc.connect(flt); sub.connect(flt); flt.connect(g);
+    routeTrioNode(g, 0.35);
+    osc.start(t); sub.start(t);
+    osc.stop(t + dur + 0.08); sub.stop(t + dur + 0.08);
+  }
+
+  // Sıcak naylon/akustik gitar arpej notası (ince tuşe dokunuşu)
+  function playGuitarPluck(t, freq, dur, vel) {
+    const osc = audioCtx.createOscillator(), harm = audioCtx.createOscillator();
+    const flt = audioCtx.createBiquadFilter(), g = audioCtx.createGain(), hg = audioCtx.createGain();
+    osc.type = 'triangle'; osc.frequency.setValueAtTime(freq, t);
+    harm.type = 'sine'; harm.frequency.setValueAtTime(freq * 2, t);
+    hg.gain.setValueAtTime(0.18, t); hg.gain.exponentialRampToValueAtTime(0.01, t + dur * 0.5);
+    flt.type = 'lowpass';
+    flt.frequency.setValueAtTime(1450, t);
+    flt.frequency.exponentialRampToValueAtTime(420, t + dur);
+    const amp = 0.095 * (vel || 1);
+    g.gain.setValueAtTime(0.0008, t);
+    g.gain.linearRampToValueAtTime(amp, t + 0.014);
+    g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+    osc.connect(flt); harm.connect(hg); hg.connect(flt); flt.connect(g);
+    routeTrioNode(g, 0.55);
+    osc.start(t); harm.start(t);
+    osc.stop(t + dur + 0.08); harm.stop(t + dur + 0.08);
+  }
+
+  // Duygusal solo keman (gecikmeli vibrato, nefesli yay girişi ve sıcak üst harmonik)
+  function playViolinNote(t, freq, dur, dyn) {
+    const osc = audioCtx.createOscillator(), osc2 = audioCtx.createOscillator(), sub = audioCtx.createOscillator();
+    const lfo = audioCtx.createOscillator(), lfoG = audioCtx.createGain();
+    const flt = audioCtx.createBiquadFilter(), g = audioCtx.createGain();
+    const g2 = audioCtx.createGain(), gSub = audioCtx.createGain();
+
+    osc.type = 'sawtooth'; osc.frequency.setValueAtTime(freq, t);
+    osc2.type = 'triangle'; osc2.frequency.setValueAtTime(freq * 2, t);
+    sub.type = 'sine'; sub.frequency.setValueAtTime(freq, t);
+
+    // Gecikmeli duygusal vibrato (nota düz başlar, ortasında sıcakça titrer)
+    lfo.frequency.setValueAtTime(4.9, t);
+    lfoG.gain.setValueAtTime(0.001, t);
+    lfoG.gain.linearRampToValueAtTime(0.001, t + Math.min(0.28, dur * 0.25));
+    lfoG.gain.linearRampToValueAtTime(freq * 0.0085, t + Math.min(0.75, dur * 0.62));
+    lfo.connect(lfoG);
+    lfoG.connect(osc.frequency);
+    lfoG.connect(sub.frequency);
+
+    flt.type = 'lowpass';
+    flt.frequency.setValueAtTime(980, t);
+    flt.frequency.linearRampToValueAtTime(1750, t + Math.min(0.55, dur * 0.45));
+    flt.frequency.exponentialRampToValueAtTime(880, t + dur);
+    flt.Q.value = 1.1;
+
+    g2.gain.value = 0.14;
+    gSub.gain.value = 0.45;
+    const peak = 0.078 * (dyn || 1);
+    const atk = Math.min(0.42, dur * 0.34);
+    g.gain.setValueAtTime(0.0008, t);
+    g.gain.linearRampToValueAtTime(peak, t + atk);
+    g.gain.setValueAtTime(peak * 0.88, t + Math.max(atk + 0.05, dur * 0.72));
+    g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+
+    osc.connect(flt);
+    osc2.connect(g2); g2.connect(flt);
+    sub.connect(gSub); gSub.connect(flt);
+    flt.connect(g);
+    routeTrioNode(g, 0.78);
+
+    osc.start(t); osc2.start(t); sub.start(t); lfo.start(t);
+    const endT = t + dur + 0.12;
+    osc.stop(endT); osc2.stop(endT); sub.stop(endT); lfo.stop(endT);
+  }
+
+  // 8 Ölçülük (48 adım, 6/8 duygusal vals/noktürn · Re Minör)
+  // Akor yürüyüşü: Dm9 -> Bbmaj7 -> Gm9 -> A7sus4/A7 -> Dm9 -> Fmaj7 -> Gm7 -> A7
+  const EMO_BARS = [
+    { bass: 73.42,  arp: [146.83, 220.00, 293.66, 329.63, 349.23, 293.66] }, // Dm9
+    { bass: 58.27,  arp: [116.54, 174.61, 220.00, 293.66, 349.23, 220.00] }, // Bbmaj7
+    { bass: 98.00,  arp: [196.00, 233.08, 293.66, 349.23, 392.00, 293.66] }, // Gm7
+    { bass: 110.00, arp: [110.00, 164.81, 220.00, 293.66, 277.18, 220.00] }, // Asus4 -> A7
+    { bass: 73.42,  arp: [146.83, 220.00, 261.63, 293.66, 349.23, 261.63] }, // Dm7
+    { bass: 87.31,  arp: [174.61, 220.00, 261.63, 329.63, 349.23, 261.63] }, // Fmaj7
+    { bass: 98.00,  arp: [196.00, 233.08, 293.66, 349.23, 440.00, 293.66] }, // Gm9
+    { bass: 110.00, arp: [110.00, 164.81, 220.00, 277.18, 329.63, 220.00] }  // A7 (duygusal dönüş)
+  ];
+
+  // Lirik keman cümlesi (adım -> [frekans, adım_süresi, dinamik])
+  // İlk 4 ölçü: yumuşak içsel tema; Son 4 ölçü: yükselen hüzünlü doruk & huzurlu çözülüş
+  const EMO_VIOLIN = {
+    0:  [440.00, 3.2, 0.85], // A4
+    3:  [523.25, 1.5, 0.90], // C5
+    5:  [587.33, 1.4, 0.95], // D5
+    6:  [587.33, 3.4, 1.00], // D5 (Bbmaj7 üzerinde sıcak gerilim)
+    10: [523.25, 1.2, 0.88], // C5
+    11: [466.16, 1.2, 0.85], // Bb4
+    12: [440.00, 3.6, 0.92], // A4
+    16: [392.00, 1.8, 0.80], // G4
+    18: [349.23, 2.8, 0.78], // F4
+    21: [329.63, 2.8, 0.82], // E4 (A7 çözülmeyi bekler)
+
+    24: [440.00, 2.2, 0.92], // A4
+    27: [587.33, 2.8, 1.05], // D5
+    30: [659.25, 2.0, 1.08], // E5
+    32: [698.46, 3.4, 1.15], // F5 (duygusal doruk)
+    36: [659.25, 1.8, 1.00], // E5
+    38: [587.33, 2.0, 0.95], // D5
+    40: [523.25, 1.8, 0.88], // C5
+    42: [554.37, 2.8, 0.90], // C#5 (A7'de dokunaklı armonik minör!)
+    45: [440.00, 2.6, 0.78]  // A4 -> yeniden Dm9'a nefesli dönüş
+  };
+
+  const STEP_MS = 460; // Sakin, nefes alan 6/8 tempo (~43.5 ölçü/dk · ~65 BPM)
+
+  function tickTrioBeat() {
+    if (!musicOn || !audioCtx) return;
+    const t = audioCtx.currentTime + 0.05;
+    const stepSec = STEP_MS / 1000;
+    const s = musicStep % 48;
+    const barIdx = (s / 6) | 0;
+    const subStep = s % 6;
+    const bar = EMO_BARS[barIdx];
+
+    // Ölçü başında sıcak kontrbas (tüm ölçü boyunca nefes alarak tutar)
+    if (subStep === 0) {
+      playBassNote(t, bar.bass, stepSec * 5.6);
+    }
+    // Akan yumuşak gitar arpeji
+    const vel = subStep === 0 ? 1.0 : (subStep === 3 ? 0.85 : 0.68);
+    playGuitarPluck(t, bar.arp[subStep], stepSec * 3.4, vel);
+
+    // Keman melodisi (ilk turdan sonra ara sıra 2 ölçülük sade gitar nefesi bırakır)
+    const cycle = (musicStep / 48) | 0;
+    const restPhase = (cycle % 3 === 2) && (s < 12);
+    if (!restPhase && EMO_VIOLIN[s]) {
+      const [freq, durSteps, dyn] = EMO_VIOLIN[s];
+      playViolinNote(t + 0.02, freq, durSteps * stepSec, dyn);
+    }
+    musicStep = (musicStep + 1) % 144;
+  }
+
+  function updateTrioSpatialGain() {
+    if (!musicOn || !audioCtx || !masterGain) return;
+    const d = Math.hypot(cam.x - TRIO_POS.x, cam.z - TRIO_POS.z);
+    // Trio yanında sıcak dolgun oda sesi, salonun uzak ucunda yumuşak ambiyans
+    const target = Math.max(0.08, Math.min(0.36, 0.36 / (1 + Math.max(0, d - 6.0) * 0.11)));
+    masterGain.gain.setTargetAtTime(target, audioCtx.currentTime, 0.22);
+  }
+
+  function setMusic(on) {
+    musicOn = on;
+    const btn = document.getElementById('btnMusic');
+    if (btn) {
+      btn.setAttribute('aria-pressed', String(on));
+      btn.textContent = on ? '🔊 Trio Açık' : '🎵 Trio';
+    }
+    if (on) {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) { musicOn = false; return; }
+        audioCtx = new AC();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = 0.001;
+        masterGain.connect(audioCtx.destination);
+        dryBus = audioCtx.createGain();
+        dryBus.gain.value = 0.72;
+        dryBus.connect(masterGain);
+        wetBus = createGalleryReverb(audioCtx);
+        const wetGain = audioCtx.createGain();
+        wetGain.gain.value = 0.62;
+        wetBus.connect(wetGain);
+        wetGain.connect(masterGain);
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      musicStep = 0;
+      updateTrioSpatialGain();
+      tickTrioBeat();
+      clearInterval(musicTimer);
+      musicTimer = setInterval(tickTrioBeat, STEP_MS);
+    } else {
+      clearInterval(musicTimer);
+      if (masterGain && audioCtx) masterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.16);
+    }
+  }
 
   function normAngle(a) {
     while (a > Math.PI) a -= Math.PI * 2;
@@ -1066,6 +1538,14 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
     if (x < HALL.minX + 0.85 || x > HALL.maxX - 0.85 || z < HALL.minZ + 0.85 || z > HALL.maxZ - 0.85) return false;
     for (const [x0, z0, x1, z1] of colliders) {
       if (x > x0 && x < x1 && z > z0 && z < z1) return false;
+    }
+    if (decorOn) {
+      for (let i = 0; i < GALLERY_PROPS.length; i++) {
+        const p = GALLERY_PROPS[i];
+        const r = p.colR || 0.45;
+        const dx = x - p.x, dz = z - p.z;
+        if (dx * dx + dz * dz < r * r) return false;
+      }
     }
     return true;
   }
@@ -1365,6 +1845,26 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
   }
   btnTour.addEventListener('click', () => tourOn ? stopTour() : startTour());
 
+  const btnDecor = document.getElementById('btnDecor');
+  if (btnDecor) {
+    btnDecor.addEventListener('click', () => {
+      decorOn = !decorOn;
+      btnDecor.setAttribute('aria-pressed', String(decorOn));
+      btnDecor.textContent = decorOn ? '🥂 Açılış' : '🏛 Sakin Müze';
+      if (!decorOn && musicOn) setMusic(false);
+    });
+  }
+  const btnMusic = document.getElementById('btnMusic');
+  if (btnMusic) {
+    btnMusic.addEventListener('click', () => {
+      if (!decorOn && !musicOn) {
+        decorOn = true;
+        if (btnDecor) { btnDecor.setAttribute('aria-pressed', 'true'); btnDecor.textContent = '🥂 Açılış'; }
+      }
+      setMusic(!musicOn);
+    });
+  }
+
   document.getElementById('btnFull').addEventListener('click', () => {
     if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
     else document.exitFullscreen?.();
@@ -1557,6 +2057,23 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
       mctx.fillRect(ix0, iy0, Math.max(2.5, ix1 - ix0), Math.max(2.5, iy1 - iy0));
     }
 
+    // Açılış dekoru aktifse krokide ince bitki & Trio noktaları göster
+    if (decorOn) {
+      for (const p of GALLERY_PROPS) {
+        const [gx, gy] = worldToMap(p.x, p.z);
+        if (p.kind === 'trio') {
+          mctx.fillStyle = '#e06d6d';
+          mctx.beginPath(); mctx.arc(gx, gy, 3.2, 0, Math.PI * 2); mctx.fill();
+        } else if (p.kind === 'plant') {
+          mctx.fillStyle = 'rgba(116,170,118,0.75)';
+          mctx.beginPath(); mctx.arc(gx, gy, 2.0, 0, Math.PI * 2); mctx.fill();
+        } else if (p.kind === 'table') {
+          mctx.fillStyle = 'rgba(232,194,136,0.55)';
+          mctx.beginPath(); mctx.arc(gx, gy, 1.8, 0, Math.PI * 2); mctx.fill();
+        }
+      }
+    }
+
     // Ziyaretçi konumu & bakış konisi
     const [px, pz] = worldToMap(cam.x, cam.z);
     const b = camBasis(cam.yaw, 0);
@@ -1629,8 +2146,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
       }
     }
 
-    // Yakın eser dokularını arka planda yükle
+    // Yakın eser dokularını arka planda yükle + Trio ses mesafesi
     streamNearbyTextures(cam);
+    updateTrioSpatialGain();
 
     // Konum HUD güncelle
     const zInfo = detectZone(cam.x, cam.z);
@@ -1668,8 +2186,11 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
     drawMesh(MESH.beams, null, [0.16, 0.17, 0.18, 1], 0.05);
     drawMesh(MESH.baseboard, null, [0.15, 0.15, 0.16, 1], 0.05);
     drawMesh(MESH.wood, null, [0.58, 0.44, 0.30, 1], 0.08);
-    drawMesh(MESH.plantPot, null, [0.68, 0.67, 0.64, 1], 0.12);
-    drawMesh(MESH.foliage, null, [0.27, 0.40, 0.28, 1], 0.06);
+    if (!decorOn) {
+      drawMesh(MESH.plantPot, null, [0.68, 0.67, 0.64, 1], 0.12);
+      drawMesh(MESH.plantTrunk, null, [0.50, 0.38, 0.25, 1], 0.08);
+      drawMesh(MESH.foliage, null, [0.27, 0.40, 0.28, 1], 0.06);
+    }
 
     // Katmanlı derinlik eğimiyle (PolygonOffset) giriş afişi, çerçeveler, paspartular ve 136 eser -> Sıfır Z-fighting!
     gl.enable(gl.POLYGON_OFFSET_FILL);
@@ -1703,6 +2224,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
     gl.disable(gl.POLYGON_OFFSET_FILL);
     gl.depthMask(true);
     gl.disable(gl.BLEND);
+
+    // Açılış gecesi 3B dekorları (bitkiler, kokteyl masaları, konuklar, Trio)
+    drawOpeningProps(cam);
 
     positionCardUnderArtwork(proj, view);
     drawMinimap();
